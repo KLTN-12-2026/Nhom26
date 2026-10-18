@@ -9,6 +9,8 @@ class ChucNang extends Model
 {
     use SoftDeletes;
 
+    public const TRANG_THAI_TAM_TAT   = 0;
+    public const TRANG_THAI_HOAT_DONG = 1;
 
     protected $table = 'chuc_nangs';
 
@@ -19,6 +21,8 @@ class ChucNang extends Model
     protected $fillable = [
         'ma_chuc_nang',
         'ten_chuc_nang',
-        'mo_ta'
+        'duong_dan',
+        'trang_thai',
+        'mo_ta',
     ];
 }
