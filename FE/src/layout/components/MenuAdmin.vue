@@ -8,7 +8,7 @@
     >
         <!-- 1. Top Header: Logo & Toggle Button -->
         <div class="capsule-header">
-            <div class="brand-box">
+            <router-link to="/admin/thong-ke" class="brand-box text-decoration-none" title="Trang chủ Quản trị viên">
                 <!-- Stylized Minimalist Logo (White) -->
                 <div class="brand-logo-circle">
                     <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
@@ -23,7 +23,7 @@
                     <div class="brand-name">SmartTrip <span class="brand-accent">AI</span></div>
                     <div class="brand-desc">ĐÀ NẴNG PORTAL</div>
                 </div>
-            </div>
+            </router-link>
 
             <!-- Toggle Button ">" at top beside logo -->
             <button 
@@ -246,7 +246,7 @@ export default {
             if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị viên Admin Portal?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_admin');
-                this.$router.push('/admin/dashboard');
+                this.$router.push('/login');
             }
         }
     }

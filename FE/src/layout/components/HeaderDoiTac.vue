@@ -88,7 +88,7 @@
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 py-2">
                         <li class="dropdown-header text-muted font-11 fw-bold text-uppercase">Tài khoản Doanh Nghiệp</li>
                         <li>
-                            <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/doitac/ho-so">
+                            <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/doitac/ho-so-doanh-nghiep">
                                 <i class="bx bx-buildings text-muted"></i> Hồ Sơ Doanh Nghiệp (KYC)
                             </router-link>
                         </li>

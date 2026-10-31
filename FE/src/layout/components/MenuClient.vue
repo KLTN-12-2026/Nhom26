@@ -8,7 +8,7 @@
     >
         <!-- 1. Top Header: Logo & Toggle Button -->
         <div class="capsule-header">
-            <div class="brand-box">
+            <router-link to="/client/home" class="brand-box text-decoration-none" title="Trang chủ khách hàng">
                 <!-- Stylized Minimalist Logo (Pure White #E7E9EB) -->
                 <div class="brand-logo-circle">
                     <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
@@ -23,7 +23,7 @@
                     <div class="brand-name">SmartTrip <span class="brand-accent">AI</span></div>
                     <div class="brand-desc">KHÁCH HÀNG PORTAL</div>
                 </div>
-            </div>
+            </router-link>
 
             <!-- Toggle Button ">" beside logo -->
             <button 
@@ -39,6 +39,18 @@
         <!-- 2. Scrollable Navigation Menu -->
         <div class="capsule-scrollable">
             <nav class="capsule-nav">
+                <!-- GROUP 0: TỔNG QUAN -->
+                <div class="capsule-section-title" v-show="isExpanded">TỔNG QUAN</div>
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/home" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-home-alt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Trang Chủ Du Lịch</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Trang Chủ Du Lịch</span>
+                    </router-link>
+                </div>
+
                 <!-- GROUP 1: LẬP KẾ HOẠCH AI (TRỌNG TÂM) -->
                 <div class="capsule-section-title" v-show="isExpanded">LẬP KẾ HOẠCH AI</div>
                 

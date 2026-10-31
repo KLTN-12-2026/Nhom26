@@ -241,6 +241,7 @@ const routes = [
         meta: { layout: 'doitac' }
     },
     { path: '/doitac/thong-tin-cong-ty', redirect: '/doitac/ho-so-doanh-nghiep' },
+    { path: '/doitac/ho-so', redirect: '/doitac/ho-so-doanh-nghiep' },
     {
         path: '/doitac/tai-khoan',
         component: () => import('../components/doitac/TaiKhoanBaoMat/index.vue'),

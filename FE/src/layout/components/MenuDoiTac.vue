@@ -8,7 +8,7 @@
     >
         <!-- 1. Header Area: Logo & Toggle Button -->
         <div class="capsule-header">
-            <div class="brand-box">
+            <router-link to="/doitac/thong-ke" class="brand-box text-decoration-none" title="Trang chủ đối tác">
                 <!-- Stylized Minimalist Logo (White) -->
                 <div class="brand-logo-circle">
                     <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
@@ -23,7 +23,7 @@
                     <div class="brand-name">SmartTrip <span class="brand-accent">B2B</span></div>
                     <div class="brand-desc">PARTNER PORTAL</div>
                 </div>
-            </div>
+            </router-link>
 
             <!-- Toggle Button ">" at top beside logo -->
             <button 
@@ -138,7 +138,7 @@
                 <!-- GROUP 4: TÀI KHOẢN & PHÁP LÝ -->
                 <div class="capsule-section-title" v-show="isExpanded">TÀI KHOẢN &amp; PHÁP LÝ</div>
                 <div class="nav-item-wrapper">
-                    <router-link to="/doitac/ho-so" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                    <router-link to="/doitac/ho-so-doanh-nghiep" class="capsule-nav-link" active-class="active" @click="handleItemClick">
                         <span class="nav-icon-circle">
                             <i class="bx bx-id-card"></i>
                         </span>
