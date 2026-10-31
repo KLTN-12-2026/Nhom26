@@ -9,6 +9,7 @@ import BlankLayout from './layout/wrapper/blank.vue'
 
 import ToastPlugin from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-bootstrap.css';
+import './assets/css/pure-black-white-theme.css';
 
 const app = createApp(App)
 

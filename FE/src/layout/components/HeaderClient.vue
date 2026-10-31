@@ -17,7 +17,7 @@
                 </nav>
             </div>
 
-            <!-- Center: Omnibar Search Box (Giống trong hình: Tìm danh lam, ẩm thực, lịch trình... (Ctrl+K)) -->
+            <!-- Center: Omnibar Search Box -->
             <div class="header-center">
                 <div class="omnibar-search">
                     <i class="bx bx-search search-icon"></i>
@@ -32,29 +32,22 @@
                 </div>
             </div>
 
-            <!-- Right: Language, Notifications & User Info -->
+            <!-- Right: Notifications & User Info -->
             <div class="header-right">
-                <!-- Language switcher: VN | EN -->
-                <div class="lang-switch-capsule d-none d-sm-flex">
-                    <button type="button" class="lang-pill" :class="{ 'active': currentLang === 'VN' }" @click="currentLang = 'VN'">VN</button>
-                    <span class="lang-divider">|</span>
-                    <button type="button" class="lang-pill" :class="{ 'active': currentLang === 'EN' }" @click="currentLang = 'EN'">EN</button>
-                </div>
-
-                <!-- Notifications with red dot badge -->
+                <!-- Notifications with dot badge -->
                 <div class="dropdown">
                     <button class="icon-notif-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Thông báo">
                         <i class="bx bx-bell"></i>
-                        <span class="badge-dot-pink"></span>
+                        <span class="badge-dot-black"></span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg border-0">
                         <div class="notif-header d-flex align-items-center justify-content-between p-3 border-bottom">
-                            <h6 class="mb-0 fw-bold text-dark">Thông Báo Của Bạn</h6>
-                            <span class="badge bg-danger-subtle text-danger font-11">1 mới</span>
+                            <h6 class="mb-0 fw-bold text-pure-black">Thông Báo Của Bạn</h6>
+                            <span class="badge bg-pure-black text-pure-white font-11">1 mới</span>
                         </div>
                         <div class="notif-body">
                             <router-link to="/client/lich-trinh-toi-uu" class="dropdown-item p-3 border-bottom d-flex gap-2 align-items-start">
-                                <div class="notif-icon bg-danger-subtle text-danger"><i class="bx bx-atom"></i></div>
+                                <div class="notif-icon bg-light text-pure-black"><i class="bx bx-bot"></i></div>
                                 <div>
                                     <div class="fw-bold text-dark small">AI đã tối ưu xong lịch trình 3N2Đ</div>
                                     <div class="text-muted smaller">Lộ trình Biển Mỹ Khê - Bà Nà Hills sẵn sàng xem.</div>
@@ -63,15 +56,15 @@
                             </router-link>
                         </div>
                         <div class="p-2 text-center bg-light">
-                            <router-link to="/client/lich-su-ke-hoach" class="small text-danger text-decoration-none fw-bold">Xem tất cả lịch trình</router-link>
+                            <router-link to="/client/lich-su-ke-hoach" class="small text-pure-black text-decoration-none fw-bold">Xem tất cả lịch trình</router-link>
                         </div>
                     </div>
                 </div>
 
-                <!-- User Profile Pill: Trần Minh Anh / VIP Explorer ♦ (Giống y hệt hình) -->
+                <!-- User Profile Pill: Pure Black / Pure White -->
                 <div class="dropdown">
                     <button class="user-header-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <div class="user-header-avatar-pink">
+                        <div class="user-header-avatar">
                             <i class="bx bx-user"></i>
                         </div>
                         <div class="user-header-text d-none d-lg-flex flex-column text-start">
@@ -83,33 +76,33 @@
 
                     <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 user-dropdown-menu">
                         <li class="px-3 py-2 border-bottom">
-                            <div class="fw-bold text-dark">Trần Minh Anh</div>
+                            <div class="fw-bold text-pure-black">Trần Minh Anh</div>
                             <small class="text-muted">tranminhanh@gmail.com</small>
-                            <div class="mt-1"><span class="badge bg-danger text-white font-10">VIP Explorer</span></div>
+                            <div class="mt-1"><span class="badge bg-pure-black text-pure-white font-10">VIP Explorer</span></div>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/ho-so-so-thich">
-                                <i class="bx bx-user-pin me-2 text-primary"></i>Hồ Sơ & Sở Thích
+                                <i class="bx bx-user-pin me-2 text-secondary"></i>Hồ Sơ &amp; Sở Thích
                             </router-link>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/don-dat-thanh-toan">
-                                <i class="bx bx-receipt me-2 text-primary"></i>Đơn Đặt & Thanh Toán
+                                <i class="bx bx-credit-card me-2 text-secondary"></i>Đơn Đặt &amp; Thanh Toán
                             </router-link>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/diem-den-yeu-thich">
-                                <i class="bx bx-heart me-2 text-danger"></i>Điểm Đến Yêu Thích
+                                <i class="bx bx-heart me-2 text-secondary"></i>Điểm Đến Yêu Thích
                             </router-link>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/bao-mat-tai-khoan">
-                                <i class="bx bx-shield-quarter me-2 text-success"></i>Bảo Mật Tài Khoản
+                                <i class="bx bx-shield-quarter me-2 text-secondary"></i>Bảo Mật Tài Khoản
                             </router-link>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/bao-cao-su-co">
-                                <i class="bx bx-error-alt me-2 text-warning"></i>Báo Cáo Sự Cố
+                                <i class="bx bx-error-alt me-2 text-secondary"></i>Báo Cáo Sự Cố
                             </router-link>
                         </li>
                         <li><hr class="dropdown-divider my-1"></li>
@@ -137,7 +130,7 @@ export default {
     computed: {
         parentRoute() {
             const path = this.$route.path;
-            if (path.includes('kham-pha') || path.includes('ban-do') || path.includes('danh-muc-tour')) {
+            if (path.includes('kham-pha') || path.includes('ban-do') || path.includes('chi-tiet') || path.includes('danh-muc-tour')) {
                 return { name: 'Khám Phá & Bản Đồ', to: '/client/kham-pha-dia-diem' };
             }
             if (path.includes('ai-travel-planner') || path.includes('lich-trinh') || path.includes('ke-hoach')) {
@@ -151,14 +144,14 @@ export default {
         currentRouteName() {
             const path = this.$route.path;
             if (path.includes('kham-pha-dia-diem')) return 'Khám Phá Địa Điểm OSM';
-            if (path.includes('ban-do-tuong-tac')) return 'Bản Đồ Tương Tác OSM';
+            if (path.includes('chi-tiet') || path.includes('ban-do-tuong-tac')) return 'Chi Tiết & Đánh Giá';
             if (path.includes('danh-muc-tour')) return 'Danh Mục Tour & So Sánh';
             if (path.includes('ai-travel-planner')) return 'AI Travel Planner';
             if (path.includes('lich-trinh-toi-uu')) return 'Lịch Trình Tối Ưu';
             if (path.includes('lich-su-ke-hoach')) return 'Lịch Sử Kế Hoạch';
             if (path.includes('don-dat-thanh-toan')) return 'Đơn Đặt & Thanh Toán';
             if (path.includes('diem-den-yeu-thich')) return 'Điểm Đến Yêu Thích';
-            if (path.includes('danh-gia-gop-y')) return 'Đánh Giá & Góp Ý';
+            if (path.includes('quan-ly-don') || path.includes('danh-gia-gop-y')) return 'Quản Lý Đơn Đặt Tour';
             if (path.includes('bao-cao-su-co')) return 'Báo Cáo Sự Cố';
             if (path.includes('ho-so-so-thich')) return 'Hồ Sơ & Sở Thích';
             if (path.includes('bao-mat-tai-khoan')) return 'Bảo Mật Tài Khoản';
@@ -187,7 +180,7 @@ export default {
 <style scoped>
 .client-header {
     background-color: #ffffff;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e5e7eb;
     position: sticky;
     top: 0;
     z-index: 1030;
@@ -216,7 +209,7 @@ export default {
     background: none;
     border: none;
     font-size: 24px;
-    color: #475569;
+    color: #242424;
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
@@ -242,7 +235,7 @@ export default {
 }
 
 .breadcrumb-link:hover {
-    color: #db2777;
+    color: #242424;
     text-decoration: underline;
 }
 
@@ -252,11 +245,11 @@ export default {
 }
 
 .breadcrumb-current {
-    color: #0f172a;
+    color: #242424;
     font-weight: 700;
 }
 
-/* Center Omnibar Search (giống trong hình) */
+/* Center Omnibar Search */
 .header-center {
     flex: 1 1 380px;
     max-width: 440px;
@@ -285,15 +278,15 @@ export default {
     border-radius: 999px;
     padding: 0 45px 0 38px;
     font-size: 0.8rem;
-    color: #1e293b;
+    color: #242424;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
     background-color: #ffffff;
-    border-color: #db2777;
+    border-color: #242424;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.12);
 }
 
 .search-kbd-badge {
@@ -315,39 +308,6 @@ export default {
     flex-shrink: 0;
 }
 
-/* Language capsule VN | EN */
-.lang-switch-capsule {
-    display: flex;
-    align-items: center;
-    background: #fdf2f8;
-    border: 1px solid #fbcfe8;
-    border-radius: 999px;
-    padding: 2px 6px;
-    gap: 4px;
-}
-
-.lang-pill {
-    border: none;
-    background: transparent;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #94a3b8;
-    padding: 2px 6px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s;
-}
-
-.lang-pill.active {
-    background-color: #db2777;
-    color: #ffffff;
-}
-
-.lang-divider {
-    color: #cbd5e1;
-    font-size: 0.72rem;
-}
-
 /* Notification Bell */
 .icon-notif-btn {
     width: 36px;
@@ -355,7 +315,7 @@ export default {
     border-radius: 50%;
     border: 1px solid #e2e8f0;
     background: #ffffff;
-    color: #475569;
+    color: #242424;
     font-size: 1.15rem;
     display: flex;
     align-items: center;
@@ -365,16 +325,15 @@ export default {
 }
 
 .icon-notif-btn:hover {
-    background-color: #fdf2f8;
-    color: #db2777;
-    border-color: #fbcfe8;
+    background-color: #f4f5f7;
+    border-color: #242424;
 }
 
-.badge-dot-pink {
+.badge-dot-black {
     position: absolute;
     top: 6px;
     right: 6px;
-    background: #db2777;
+    background: #242424;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -398,6 +357,18 @@ export default {
     flex-shrink: 0;
 }
 
+.text-pure-black {
+    color: #242424 !important;
+}
+
+.bg-pure-black {
+    background-color: #242424 !important;
+}
+
+.text-pure-white {
+    color: #E7E9EB !important;
+}
+
 /* User Pill */
 .user-header-pill {
     display: flex;
@@ -413,15 +384,15 @@ export default {
 
 .user-header-pill:hover {
     background: #f8fafc;
-    border-color: #cbd5e1;
+    border-color: #242424;
 }
 
-.user-header-avatar-pink {
+.user-header-avatar {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ec4899, #db2777);
-    color: #ffffff;
+    background-color: #242424;
+    color: #E7E9EB;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -432,13 +403,13 @@ export default {
 .user-name {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #242424;
     line-height: 1.15;
 }
 
 .user-role {
     font-size: 0.65rem;
-    color: #8b5cf6;
+    color: #64748b;
     line-height: 1;
 }
 

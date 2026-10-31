@@ -1,163 +1,188 @@
 <template>
-    <aside class="client-sidebar" :class="{ 'sidebar-mobile-open': isOpen }">
-        <!-- 1. Top Brand Logo (Giống y hệt hình: Da Nang SmartTrip AI / ĐÀ NẴNG TRIP OPTIMIZER) -->
-        <div class="sidebar-header">
-            <router-link to="/client/ai-travel-planner" class="brand-wrapper" @click="handleItemClick">
-                <div class="brand-sparkle-icon">
-                    <svg viewBox="0 0 24 24" fill="none" class="sparkle-svg">
-                        <circle cx="12" cy="12" r="10" fill="url(#pinkGrad)" />
-                        <!-- 8-point AI sparkle star -->
-                        <path d="M12 5V19M5 12H19M7.05 7.05L16.95 16.95M7.05 16.95L16.95 7.05" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-                        <defs>
-                            <linearGradient id="pinkGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#ec4899" />
-                                <stop offset="1" stop-color="#be185d" />
-                            </linearGradient>
-                        </defs>
+    <aside 
+        class="capsule-sidebar" 
+        :class="{ 
+            'capsule-expanded': isExpanded, 
+            'capsule-mobile-open': isOpen 
+        }"
+    >
+        <!-- 1. Top Header: Logo & Toggle Button -->
+        <div class="capsule-header">
+            <div class="brand-box">
+                <!-- Stylized Minimalist Logo (Pure White #E7E9EB) -->
+                <div class="brand-logo-circle">
+                    <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
+                        <path d="M8 22L14 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
+                        <path d="M15 22L21 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="23" cy="8" r="2.5" fill="#E7E9EB" />
                     </svg>
                 </div>
-                <div class="brand-info">
-                    <h2 class="brand-title">Da Nang SmartTrip AI</h2>
-                    <span class="brand-subtitle">ĐÀ NẴNG TRIP OPTIMIZER</span>
-                </div>
-            </router-link>
 
-            <!-- Close icon on mobile -->
-            <button class="mobile-close-btn d-lg-none" @click="closeSidebar" type="button" aria-label="Đóng menu">
-                <i class="bx bx-x"></i>
+                <!-- Brand Name (Visible only when Expanded) -->
+                <div class="brand-text" v-show="isExpanded">
+                    <div class="brand-name">SmartTrip <span class="brand-accent">AI</span></div>
+                    <div class="brand-desc">KHÁCH HÀNG PORTAL</div>
+                </div>
+            </div>
+
+            <!-- Toggle Button ">" beside logo -->
+            <button 
+                class="capsule-toggle-tab" 
+                type="button" 
+                @click="toggleExpand" 
+                :title="isExpanded ? 'Thu gọn menu (<)' : 'Mở rộng menu (>)'"
+            >
+                <i class="bx" :class="isExpanded ? 'bx-chevron-left' : 'bx-chevron-right'"></i>
             </button>
         </div>
 
-        <!-- 2. Scrollable Navigation Menu (4 nhóm chức năng giống y hệt hình) -->
-        <div class="sidebar-scrollable">
-            <nav class="sidebar-menu">
-                <!-- NHÓM 1: KHÁM PHÁ & BẢN ĐỒ -->
-                <div class="menu-section">
-                    <div class="section-label">KHÁM PHÁ & BẢN ĐỒ</div>
-                    <ul class="menu-list">
-                        <li class="menu-item">
-                            <router-link to="/client/kham-pha-dia-diem" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-compass"></i></span>
-                                <span class="menu-text">Khám Phá Địa Điểm OSM</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/ban-do-tuong-tac" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-map-alt"></i></span>
-                                <span class="menu-text">Bản Đồ Tương Tác OSM</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/danh-muc-tour" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-layer"></i></span>
-                                <span class="menu-text">Danh Mục Tour & So Sánh</span>
-                            </router-link>
-                        </li>
-                    </ul>
+        <!-- 2. Scrollable Navigation Menu -->
+        <div class="capsule-scrollable">
+            <nav class="capsule-nav">
+                <!-- GROUP 1: LẬP KẾ HOẠCH AI (TRỌNG TÂM) -->
+                <div class="capsule-section-title" v-show="isExpanded">LẬP KẾ HOẠCH AI</div>
+                
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/ai-travel-planner" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-bot"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">AI Travel Planner</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">AI Travel Planner</span>
+                    </router-link>
                 </div>
 
-                <!-- NHÓM 2: LẬP KẾ HOẠCH AI (CÓ BADGE TRỌNG TÂM) -->
-                <div class="menu-section">
-                    <div class="section-label d-flex align-items-center justify-content-between">
-                        <span>LẬP KẾ HOẠCH AI</span>
-                        <span class="badge-trong-tam">TRỌNG TÂM</span>
-                    </div>
-                    <ul class="menu-list">
-                        <li class="menu-item">
-                            <router-link to="/client/ai-travel-planner" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-bot"></i></span>
-                                <span class="menu-text">AI Travel Planner</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/lich-trinh-toi-uu" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-directions"></i></span>
-                                <span class="menu-text">Lịch Trình Tối Ưu</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/lich-su-ke-hoach" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-history"></i></span>
-                                <span class="menu-text">Lịch Sử Kế Hoạch</span>
-                            </router-link>
-                        </li>
-                    </ul>
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/lich-trinh-toi-uu" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-directions"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Lịch Trình Tối Ưu</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Lịch Trình Tối Ưu</span>
+                    </router-link>
                 </div>
 
-                <!-- NHÓM 3: TRẢI NGHIỆM & GIAO DỊCH -->
-                <div class="menu-section">
-                    <div class="section-label">TRẢI NGHIỆM & GIAO DỊCH</div>
-                    <ul class="menu-list">
-                        <li class="menu-item">
-                            <router-link to="/client/don-dat-thanh-toan" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-receipt"></i></span>
-                                <span class="menu-text">Đơn Đặt & Thanh Toán</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/diem-den-yeu-thich" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-heart"></i></span>
-                                <span class="menu-text">Điểm Đến Yêu Thích</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/danh-gia-gop-y" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-star"></i></span>
-                                <span class="menu-text">Đánh Giá & Góp Ý</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/bao-cao-su-co" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-error-alt"></i></span>
-                                <span class="menu-text">Báo Cáo Sự Cố</span>
-                            </router-link>
-                        </li>
-                    </ul>
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/lich-su-ke-hoach" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-history"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Lịch Sử Kế Hoạch</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Lịch Sử Kế Hoạch</span>
+                    </router-link>
                 </div>
 
-                <!-- NHÓM 4: CÁ NHÂN -->
-                <div class="menu-section mb-2">
-                    <div class="section-label">CÁ NHÂN</div>
-                    <ul class="menu-list">
-                        <li class="menu-item">
-                            <router-link to="/client/ho-so-so-thich" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-user-pin"></i></span>
-                                <span class="menu-text">Hồ Sơ & Sở Thích</span>
-                            </router-link>
-                        </li>
-                        <li class="menu-item">
-                            <router-link to="/client/bao-mat-tai-khoan" class="menu-link" active-class="active" @click="handleItemClick">
-                                <span class="menu-icon"><i class="bx bx-shield-quarter"></i></span>
-                                <span class="menu-text">Bảo Mật Tài Khoản</span>
-                            </router-link>
-                        </li>
-                    </ul>
+                <!-- GROUP 2: KHÁM PHÁ & BẢN ĐỒ -->
+                <div class="capsule-section-title" v-show="isExpanded">KHÁM PHÁ &amp; BẢN ĐỒ</div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/kham-pha-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-compass"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Khám Phá Địa Điểm OSM</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Khám Phá Địa Điểm OSM</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/chi-tiet-danh-gia" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-map-pin"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Chi Tiết &amp; Đánh Giá</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Chi Tiết &amp; Đánh Giá</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/danh-muc-tour" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-layer"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Danh Mục Tour &amp; So Sánh</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Danh Mục Tour &amp; So Sánh</span>
+                    </router-link>
+                </div>
+
+                <!-- GROUP 3: TRẢI NGHIỆM & GIAO DỊCH -->
+                <div class="capsule-section-title" v-show="isExpanded">TRẢI NGHIỆM &amp; GIAO DỊCH</div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/don-dat-thanh-toan" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-credit-card"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Đơn Đặt &amp; Thanh Toán</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Đơn Đặt &amp; Thanh Toán</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/diem-den-yeu-thich" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-heart"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Điểm Đến Yêu Thích</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Điểm Đến Yêu Thích</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/quan-ly-don-dat-tour" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-receipt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Quản Lý Đơn Đặt Tour</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Quản Lý Đơn Đặt Tour</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/bao-cao-su-co" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-error-alt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Báo Cáo Sự Cố</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Báo Cáo Sự Cố</span>
+                    </router-link>
+                </div>
+
+                <!-- GROUP 4: CÁ NHÂN -->
+                <div class="capsule-section-title" v-show="isExpanded">CÁ NHÂN</div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/ho-so-so-thich" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-user-pin"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Hồ Sơ &amp; Sở Thích</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Hồ Sơ &amp; Sở Thích</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper">
+                    <router-link to="/client/bao-mat-tai-khoan" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-shield-quarter"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Bảo Mật Tài Khoản</span>
+                        <span class="nav-floating-tooltip" v-if="!isExpanded">Bảo Mật Tài Khoản</span>
+                    </router-link>
                 </div>
             </nav>
         </div>
 
-        <!-- 3. Bottom User Footer Card & Hotline (Giống y hệt hình: avatar hồng, Trần Minh Anh, VIP Explorer ♦, Hotline ĐN) -->
-        <div class="sidebar-user-footer">
-            <div class="user-card-wrapper">
-                <div class="user-avatar-pink">
-                    <i class="bx bx-user"></i>
-                </div>
-                <div class="user-meta-info">
-                    <div class="user-display-name">Trần Minh Anh</div>
-                    <div class="user-sub-badge">VIP Explorer ♦</div>
-                </div>
-                <button type="button" class="btn-logout-sidebar" title="Đăng xuất" @click="handleLogout">
-                    <i class="bx bx-log-out"></i>
-                </button>
-            </div>
-
-            <!-- Hotline Bar -->
-            <div class="hotline-bar">
-                <div class="d-flex align-items-center gap-1">
-                    <i class="bx bx-phone-call text-primary font-14"></i>
-                    <span class="hotline-title">Hotline ĐN:</span>
-                </div>
-                <a href="tel:02363650111" class="hotline-number">0236 3650 111</a>
+        <!-- 3. Bottom Footer: Logout Button -->
+        <div class="capsule-footer">
+            <div class="nav-item-wrapper w-100">
+                <a href="javascript:;" class="capsule-nav-link logout-link" @click="handleLogout">
+                    <span class="nav-icon-circle">
+                        <i class="bx bx-log-out"></i>
+                    </span>
+                    <span class="nav-label" v-show="isExpanded">Đăng Xuất Khách Hàng</span>
+                    <span class="nav-floating-tooltip" v-if="!isExpanded">Đăng Xuất Khách Hàng</span>
+                </a>
             </div>
         </div>
     </aside>
@@ -170,9 +195,16 @@ export default {
         isOpen: {
             type: Boolean,
             default: false
+        },
+        isExpanded: {
+            type: Boolean,
+            default: false
         }
     },
     methods: {
+        toggleExpand() {
+            this.$emit('toggle-expand');
+        },
         closeSidebar() {
             this.$emit('close');
         },
@@ -182,7 +214,7 @@ export default {
             }
         },
         handleLogout() {
-            if (confirm('Bạn có chắc chắn muốn đăng xuất khỏi tài khoản khách hàng?')) {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Khách Hàng?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_client');
                 localStorage.removeItem('nguoi_dung_token');
@@ -195,311 +227,296 @@ export default {
 </script>
 
 <style scoped>
-/* Main Sidebar Shell */
-.client-sidebar {
-    width: 250px;
-    height: 100vh;
+/* Main Capsule Sidebar: Pure Black (#242424) */
+.capsule-sidebar {
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    background-color: #ffffff;
-    border-right: 1px solid #e2e8f0;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: 68px;
+    background-color: #242424;
+    border-radius: 38px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     z-index: 1040;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: inherit;
-    box-shadow: 1px 0 10px rgba(0, 0, 0, 0.02);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(231, 233, 235, 0.1);
+    color: #E7E9EB;
 }
 
-/* Header Brand */
-.sidebar-header {
-    padding: 16px 16px 14px;
-    border-bottom: 1px solid #f1f5f9;
-    flex-shrink: 0;
+/* Expanded state: expands to 260px */
+.capsule-sidebar.capsule-expanded {
+    width: 260px;
+    border-radius: 26px;
+}
+
+/* Header Area */
+.capsule-header {
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.brand-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    min-width: 0;
-}
-
-.brand-sparkle-icon {
-    width: 32px;
-    height: 32px;
+    padding: 0 14px;
+    position: relative;
+    border-bottom: 1px solid rgba(231, 233, 235, 0.08);
     flex-shrink: 0;
 }
 
-.sparkle-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.brand-info {
+.brand-box {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
 }
 
-.brand-title {
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.25;
-    margin: 0;
+.brand-logo-circle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background-color: rgba(231, 233, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo-svg {
+    width: 22px;
+    height: 22px;
+}
+
+.brand-text {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.15;
 }
 
-.brand-subtitle {
-    font-size: 0.62rem;
+.brand-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #E7E9EB;
+    letter-spacing: -0.2px;
+}
+
+.brand-accent {
+    color: #FFFFFF;
+    background: rgba(231, 233, 235, 0.2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.brand-desc {
+    font-size: 0.58rem;
     font-weight: 700;
-    color: #db2777;
+    color: rgba(231, 233, 235, 0.6);
+    letter-spacing: 0.8px;
     margin-top: 2px;
-    line-height: 1.1;
-    letter-spacing: 0.6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.mobile-close-btn {
-    background: none;
-    border: none;
-    font-size: 22px;
-    color: #64748b;
+/* Capsule Toggle Tab Button (">" tab sticking out on right edge) */
+.capsule-toggle-tab {
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #242424;
+    border: 1px solid rgba(231, 233, 235, 0.35);
+    color: #E7E9EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    padding: 2px;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    z-index: 1050;
 }
 
-/* Scrollable Menu */
-.sidebar-scrollable {
+.capsule-toggle-tab:hover {
+    background-color: #E7E9EB;
+    color: #242424;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Scrollable Menu Area */
+.capsule-scrollable {
     flex: 1 1 auto;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 12px 10px;
 }
 
-.sidebar-scrollable::-webkit-scrollbar {
-    width: 4px;
+.capsule-scrollable::-webkit-scrollbar {
+    width: 3px;
+}
+.capsule-scrollable::-webkit-scrollbar-thumb {
+    background-color: rgba(231, 233, 235, 0.2);
+    border-radius: 3px;
 }
 
-.sidebar-scrollable::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    border-radius: 4px;
+.capsule-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
-/* Section Header */
-.menu-section {
-    margin-bottom: 14px;
-}
-
-.section-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #94a3b8;
+/* Section Header (when expanded) */
+.capsule-section-title {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: rgba(231, 233, 235, 0.45);
     letter-spacing: 0.6px;
-    padding: 4px 10px 6px;
+    text-transform: uppercase;
+    padding: 12px 10px 4px;
+    white-space: nowrap;
 }
 
-.badge-trong-tam {
-    font-size: 0.58rem;
-    font-weight: 700;
-    background-color: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
-    padding: 1px 6px;
-    border-radius: 999px;
-    line-height: 1.2;
+/* Nav Item Wrapper */
+.nav-item-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
 }
 
-.menu-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.menu-item {
-    margin-bottom: 2px;
-}
-
-/* Menu Link */
-.menu-link {
+/* Navigation Links */
+.capsule-nav-link {
+    width: 100%;
+    height: 44px;
     display: flex;
     align-items: center;
-    padding: 8px 10px;
-    color: #334155;
     text-decoration: none;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    font-weight: 500;
+    color: rgba(231, 233, 235, 0.7);
+    border-radius: 22px;
+    padding: 0 4px;
     transition: all 0.15s ease;
-    cursor: pointer;
-    user-select: none;
+    position: relative;
 }
 
-.menu-link:hover {
-    background-color: #f8fafc;
-    color: #db2777;
+.capsule-nav-link:hover {
+    color: #FFFFFF;
 }
 
-.menu-link:hover .menu-icon {
-    color: #db2777;
+.capsule-nav-link:hover .nav-icon-circle {
+    color: #FFFFFF;
+    background-color: rgba(231, 233, 235, 0.15);
 }
 
-/* Active Link State */
-.menu-link.active,
-.menu-link.router-link-active {
-    background-color: #fdf2f8 !important;
-    color: #be185d !important;
-    font-weight: 600;
-}
-
-.menu-link.active .menu-icon,
-.menu-link.router-link-active .menu-icon {
-    color: #be185d !important;
-}
-
-.menu-icon {
-    font-size: 1.15rem;
-    width: 22px;
-    margin-right: 9px;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.15s;
-}
-
-.menu-text {
-    flex: 1 1 auto;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* 3. Bottom User Card & Hotline */
-.sidebar-user-footer {
-    padding: 12px;
-    border-top: 1px solid #f1f5f9;
-    background: #ffffff;
-    flex-shrink: 0;
-}
-
-.user-card-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 9px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-.user-avatar-pink {
-    width: 32px;
-    height: 32px;
+/* Icon Circle */
+.nav-icon-circle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ec4899, #db2777);
-    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
+    font-size: 20px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.user-meta-info {
-    flex: 1 1 auto;
-    min-width: 0;
+/* Active Link State: Pure White pill circle + Pure Black icon */
+.capsule-nav-link.active,
+.capsule-nav-link.router-link-exact-active {
+    color: #FFFFFF;
 }
 
-.user-display-name {
+.capsule-nav-link.active .nav-icon-circle,
+.capsule-nav-link.router-link-exact-active .nav-icon-circle {
+    background-color: #E7E9EB;
+    color: #242424;
+    box-shadow: 0 3px 10px rgba(231, 233, 235, 0.35);
+}
+
+/* Nav Label (Expanded Mode) */
+.nav-label {
     font-size: 0.8rem;
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: 600;
+    margin-left: 10px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.2;
+    color: #E7E9EB;
 }
 
-.user-sub-badge {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: #8b5cf6;
-    line-height: 1.1;
-    margin-top: 1px;
-}
-
-.btn-logout-sidebar {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 1.15rem;
-    cursor: pointer;
-    padding: 3px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-}
-
-.btn-logout-sidebar:hover {
-    color: #ef4444;
-    background: #fee2e2;
-}
-
-/* Hotline Bar */
-.hotline-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 6px;
-    background: #f8fafc;
-    border-radius: 6px;
-    font-size: 0.72rem;
-}
-
-.hotline-title {
-    color: #64748b;
-    font-weight: 500;
-}
-
-.hotline-number {
+.capsule-nav-link.active .nav-label,
+.capsule-nav-link.router-link-exact-active .nav-label {
+    color: #FFFFFF;
     font-weight: 700;
-    color: #0284c7;
-    text-decoration: none;
 }
 
-.hotline-number:hover {
-    text-decoration: underline;
+/* Floating Pill Tooltip in Collapsed Mode */
+.nav-floating-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(0);
+    background-color: #242424;
+    color: #E7E9EB;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(231, 233, 235, 0.2);
+    z-index: 1060;
 }
 
-.font-14 {
-    font-size: 14px;
+.nav-item-wrapper:hover .nav-floating-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(4px);
 }
 
-/* Mobile drawer behavior */
+/* Footer Logout */
+.capsule-footer {
+    padding: 10px;
+    border-top: 1px solid rgba(231, 233, 235, 0.08);
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.logout-link {
+    color: rgba(231, 233, 235, 0.6);
+}
+
+.logout-link:hover {
+    color: #FFFFFF;
+}
+
+.logout-link:hover .nav-icon-circle {
+    background-color: rgba(239, 68, 68, 0.25);
+    color: #EF4444;
+}
+
+/* Responsive Mobile Behavior */
 @media (max-width: 991.98px) {
-    .client-sidebar {
+    .capsule-sidebar {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 0;
         transform: translateX(-100%);
+        width: 260px;
     }
 
-    .client-sidebar.sidebar-mobile-open {
+    .capsule-sidebar.capsule-mobile-open {
         transform: translateX(0);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
     }
 }
 </style>
