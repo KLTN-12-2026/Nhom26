@@ -1,175 +1,197 @@
 <template>
-    <aside class="client-sidebar" :class="{ 'sidebar-mobile-open': isOpen }">
-        <!-- 1. Top Brand Logo -->
-        <div class="sidebar-header">
-            <router-link to="/client/home" class="brand-wrapper" @click="handleItemClick">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 32 32" fill="none" class="brand-svg">
-                        <rect width="32" height="32" rx="8" fill="#0284C7" />
-                        <!-- Globe / Compass lines -->
-                        <circle cx="16" cy="16" r="9" stroke="#FFFFFF" stroke-width="2" />
-                        <ellipse cx="16" cy="16" rx="4.5" ry="9" stroke="#FFFFFF" stroke-width="1.6" />
-                        <path d="M7 16H25" stroke="#FFFFFF" stroke-width="1.6" />
+    <aside 
+        class="capsule-sidebar" 
+        :class="{ 
+            'capsule-expanded': isExpanded, 
+            'capsule-mobile-open': isOpen 
+        }"
+    >
+        <!-- 1. Top Header: Logo & Toggle Button -->
+        <div class="capsule-header">
+            <router-link to="/client/home" class="brand-box text-decoration-none" title="Trang chủ khách hàng">
+                <!-- Stylized Minimalist Logo (Pure White #E7E9EB) -->
+                <div class="brand-logo-circle">
+                    <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
+                        <path d="M8 22L14 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
+                        <path d="M15 22L21 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="23" cy="8" r="2.5" fill="#E7E9EB" />
                     </svg>
                 </div>
-                <div class="brand-info">
-                    <h2 class="brand-title" title="Đà Nẵng Smart Travel">Đà Nẵng Smart Travel</h2>
-                    <span class="brand-subtitle" title="Hệ thống hỗ trợ lập kế hoạch du lịch cá nhân hóa tại Đà Nẵng">Tối ưu Lịch trình AI</span>
+
+                <!-- Brand Name (Visible only when Expanded) -->
+                <div class="brand-text" v-show="isExpanded">
+                    <div class="brand-name">SmartTrip <span class="brand-accent">AI</span></div>
+                    <div class="brand-desc">KHÁCH HÀNG PORTAL</div>
                 </div>
             </router-link>
 
-            <!-- Close icon on mobile -->
-            <button class="mobile-close-btn d-lg-none" @click="closeSidebar" type="button" aria-label="Đóng menu">
-                <i class="bx bx-x"></i>
+            <!-- Toggle Button ">" beside logo -->
+            <button 
+                class="capsule-toggle-tab" 
+                type="button" 
+                @click="toggleExpand" 
+                :title="isExpanded ? 'Thu gọn menu (<)' : 'Mở rộng menu (>)'"
+            >
+                <i class="bx" :class="isExpanded ? 'bx-chevron-left' : 'bx-chevron-right'"></i>
             </button>
         </div>
 
-        <!-- 2. Scrollable Navigation Menu (Đầy đủ các chức năng theo yêu cầu & hình ảnh) -->
-        <div class="sidebar-scrollable">
-            <nav class="sidebar-menu">
-                <ul class="menu-list">
-                    <!-- 1. Trang chủ -->
-                    <li class="menu-item">
-                        <router-link to="/client/home" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-home-alt"></i></span>
-                            <span class="menu-text">Trang chủ</span>
-                        </router-link>
-                    </li>
+        <!-- 2. Scrollable Navigation Menu -->
+        <div class="capsule-scrollable" @scroll="hideTooltip">
+            <nav class="capsule-nav">
+                <!-- GROUP 0: TỔNG QUAN -->
+                <div class="capsule-section-title" v-show="isExpanded">TỔNG QUAN</div>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Trang Chủ Du Lịch')" @mouseleave="hideTooltip">
+                    <router-link to="/client/home" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Trang Chủ Du Lịch' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-home-alt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Trang Chủ Du Lịch</span>
+                    </router-link>
+                </div>
 
-                    <!-- 2. Khám phá (Tìm kiếm & lọc địa điểm / Xem chi tiết địa điểm) -->
-                    <li class="menu-item has-sub" :class="{ 'open': expandedMenus.khamPha }">
-                        <div class="menu-link" :class="{ 'active': isRouteActive(['/client/tim-kiem-dia-diem', '/client/chi-tiet-dia-diem']) }" @click="toggleSubMenu('khamPha')">
-                            <span class="menu-icon"><i class="bx bx-compass"></i></span>
-                            <span class="menu-text">Khám phá</span>
-                            <i class="bx bx-chevron-down sub-arrow"></i>
-                        </div>
-                        <ul class="submenu-list" v-show="expandedMenus.khamPha">
-                            <li>
-                                <router-link to="/client/tim-kiem-dia-diem" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-search-alt-2 me-2"></i>Tìm kiếm & lọc địa điểm
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link to="/client/chi-tiet-dia-diem" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-info-circle me-2"></i>Xem chi tiết địa điểm
-                                </router-link>
-                            </li>
-                        </ul>
-                    </li>
+                <!-- GROUP 1: LẬP KẾ HOẠCH AI (TRỌNG TÂM) -->
+                <div class="capsule-section-title" v-show="isExpanded">LẬP KẾ HOẠCH AI</div>
+                
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'AI Travel Planner')" @mouseleave="hideTooltip">
+                    <router-link to="/client/ai-travel-planner" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'AI Travel Planner' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-bot"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">AI Travel Planner</span>
+                    </router-link>
+                </div>
 
-                    <!-- 3. Lập kế hoạch AI -->
-                    <li class="menu-item">
-                        <router-link to="/client/lap-ke-hoach-ai" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-bot"></i></span>
-                            <span class="menu-text">Lập kế hoạch AI</span>
-                            <span class="badge-mini-ai">AI</span>
-                        </router-link>
-                    </li>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Lịch Trình Tối Ưu')" @mouseleave="hideTooltip">
+                    <router-link to="/client/lich-trinh-toi-uu" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Lịch Trình Tối Ưu' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-directions"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Lịch Trình Tối Ưu</span>
+                    </router-link>
+                </div>
 
-                    <!-- 4. Kế hoạch của tôi (Quản lý kế hoạch, Quản lý nhóm du lịch, Quản lý hoạt động) -->
-                    <li class="menu-item has-sub" :class="{ 'open': expandedMenus.keHoach }">
-                        <div class="menu-link" :class="{ 'active': isRouteActive(['/client/ke-hoach', '/client/nhom-du-lich', '/client/hoat-dong']) }" @click="toggleSubMenu('keHoach')">
-                            <span class="menu-icon"><i class="bx bx-calendar-event"></i></span>
-                            <span class="menu-text">Kế hoạch của tôi</span>
-                            <i class="bx bx-chevron-down sub-arrow"></i>
-                        </div>
-                        <ul class="submenu-list" v-show="expandedMenus.keHoach">
-                            <li>
-                                <router-link to="/client/ke-hoach" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-folder me-2"></i>Quản lý kế hoạch
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link to="/client/nhom-du-lich" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-group me-2"></i>Quản lý nhóm du lịch
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link to="/client/hoat-dong" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-task me-2"></i>Quản lý hoạt động
-                                </router-link>
-                            </li>
-                        </ul>
-                    </li>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Lịch Sử Kế Hoạch')" @mouseleave="hideTooltip">
+                    <router-link to="/client/lich-su-ke-hoach" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Lịch Sử Kế Hoạch' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-history"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Lịch Sử Kế Hoạch</span>
+                    </router-link>
+                </div>
 
-                    <!-- 5. Tour du lịch (Xem tour & lịch khởi hành, Đặt tour & thanh toán) -->
-                    <li class="menu-item has-sub" :class="{ 'open': expandedMenus.tour }">
-                        <div class="menu-link" :class="{ 'active': isRouteActive(['/client/tour', '/client/dat-tour']) }" @click="toggleSubMenu('tour')">
-                            <span class="menu-icon"><i class="bx bx-map-alt"></i></span>
-                            <span class="menu-text">Tour du lịch</span>
-                            <i class="bx bx-chevron-down sub-arrow"></i>
-                        </div>
-                        <ul class="submenu-list" v-show="expandedMenus.tour">
-                            <li>
-                                <router-link to="/client/tour" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-calendar-star me-2"></i>Xem tour & lịch khởi hành
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link to="/client/dat-tour" class="submenu-link" active-class="active" @click="handleItemClick">
-                                    <i class="bx bx-credit-card-front me-2"></i>Đặt tour & thanh toán
-                                </router-link>
-                            </li>
-                        </ul>
-                    </li>
+                <!-- GROUP 2: KHÁM PHÁ & BẢN ĐỒ -->
+                <div class="capsule-section-title" v-show="isExpanded">KHÁM PHÁ &amp; BẢN ĐỒ</div>
 
-                    <!-- 6. Đơn hàng (Lịch sử du lịch & đơn đặt) -->
-                    <li class="menu-item">
-                        <router-link to="/client/lich-su" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-receipt"></i></span>
-                            <span class="menu-text">Đơn hàng / Lịch sử</span>
-                        </router-link>
-                    </li>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Khám Phá Địa Điểm OSM')" @mouseleave="hideTooltip">
+                    <router-link to="/client/kham-pha-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Khám Phá Địa Điểm OSM' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-compass"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Khám Phá Địa Điểm OSM</span>
+                    </router-link>
+                </div>
 
-                    <!-- 7. Yêu thích (Địa điểm yêu thích) -->
-                    <li class="menu-item">
-                        <router-link to="/client/yeu-thich" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-heart"></i></span>
-                            <span class="menu-text">Địa điểm yêu thích</span>
-                        </router-link>
-                    </li>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Chi Tiết & Đánh Giá')" @mouseleave="hideTooltip">
+                    <router-link to="/client/chi-tiet-danh-gia" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Chi Tiết & Đánh Giá' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-map-pin"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Chi Tiết &amp; Đánh Giá</span>
+                    </router-link>
+                </div>
 
-                    <!-- 8. Đánh giá -->
-                    <li class="menu-item">
-                        <router-link to="/client/danh-gia" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-star"></i></span>
-                            <span class="menu-text">Đánh giá</span>
-                        </router-link>
-                    </li>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Danh Mục Tour & So Sánh')" @mouseleave="hideTooltip">
+                    <router-link to="/client/danh-muc-tour" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Danh Mục Tour & So Sánh' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-layer"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Danh Mục Tour &amp; So Sánh</span>
+                    </router-link>
+                </div>
 
-                    <!-- 9. Phản hồi / Báo cáo lỗi -->
-                    <li class="menu-item">
-                        <router-link to="/client/bao-cao-loi" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-message-square-error"></i></span>
-                            <span class="menu-text">Gửi báo cáo lỗi</span>
-                        </router-link>
-                    </li>
+                <!-- GROUP 3: TRẢI NGHIỆM & GIAO DỊCH -->
+                <div class="capsule-section-title" v-show="isExpanded">TRẢI NGHIỆM &amp; GIAO DỊCH</div>
 
-                    <!-- 10. Tài khoản khách hàng -->
-                    <li class="menu-item">
-                        <router-link to="/client/profile" class="menu-link" active-class="active" @click="handleItemClick">
-                            <span class="menu-icon"><i class="bx bx-user-circle"></i></span>
-                            <span class="menu-text">Tài khoản khách hàng</span>
-                        </router-link>
-                    </li>
-                </ul>
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Đơn Đặt & Thanh Toán')" @mouseleave="hideTooltip">
+                    <router-link to="/client/don-dat-thanh-toan" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Đơn Đặt & Thanh Toán' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-credit-card"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Đơn Đặt &amp; Thanh Toán</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Điểm Đến Yêu Thích')" @mouseleave="hideTooltip">
+                    <router-link to="/client/diem-den-yeu-thich" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Điểm Đến Yêu Thích' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-heart"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Điểm Đến Yêu Thích</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Quản Lý Đơn Đặt Tour')" @mouseleave="hideTooltip">
+                    <router-link to="/client/quan-ly-don-dat-tour" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Quản Lý Đơn Đặt Tour' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-receipt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Quản Lý Đơn Đặt Tour</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Báo Cáo Sự Cố')" @mouseleave="hideTooltip">
+                    <router-link to="/client/bao-cao-su-co" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Báo Cáo Sự Cố' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-error-alt"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Báo Cáo Sự Cố</span>
+                    </router-link>
+                </div>
+
+                <!-- GROUP 4: CÁ NHÂN -->
+                <div class="capsule-section-title" v-show="isExpanded">CÁ NHÂN</div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Hồ Sơ & Sở Thích')" @mouseleave="hideTooltip">
+                    <router-link to="/client/ho-so-so-thich" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Hồ Sơ & Sở Thích' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-user-pin"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Hồ Sơ &amp; Sở Thích</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Bảo Mật Tài Khoản')" @mouseleave="hideTooltip">
+                    <router-link to="/client/bao-mat-tai-khoan" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Bảo Mật Tài Khoản' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-shield-quarter"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Bảo Mật Tài Khoản</span>
+                    </router-link>
+                </div>
             </nav>
         </div>
 
-        <!-- 3. Bottom User Footer Card (Giống hệt hình: avatar xanh, tên Nguyễn Văn An, mã KH-2025-0834 & Đăng xuất) -->
-        <div class="sidebar-user-footer">
-            <div class="user-card-wrapper">
-                <div class="user-avatar-circle">
-                    <i class="bx bx-user"></i>
-                </div>
-                <div class="user-meta-info">
-                    <div class="user-display-name">Nguyễn Văn An</div>
-                    <div class="user-sub-code">KH-2025-0834</div>
-                </div>
-                <button type="button" class="btn-logout-sidebar" title="Đăng xuất" @click="handleLogout">
-                    <i class="bx bx-log-out"></i>
-                </button>
+        <!-- 3. Bottom Footer: Logout Button -->
+        <div class="capsule-footer">
+            <div class="nav-item-wrapper w-100" @mouseenter="showTooltip($event, 'Đăng Xuất Khách Hàng')" @mouseleave="hideTooltip">
+                <a href="javascript:;" class="capsule-nav-link logout-link" @click="handleLogout" :title="!isExpanded ? 'Đăng Xuất Khách Hàng' : ''">
+                    <span class="nav-icon-circle">
+                        <i class="bx bx-log-out"></i>
+                    </span>
+                    <span class="nav-label" v-show="isExpanded">Đăng Xuất Khách Hàng</span>
+                </a>
             </div>
+        </div>
+
+        <!-- Floating Pill Tooltip in Collapsed Mode (Outside scrollable container to prevent overflow clipping) -->
+        <div 
+            class="capsule-floating-tooltip" 
+            :class="{ 'show': activeTooltip.show }"
+            :style="{ top: activeTooltip.top + 'px' }"
+            v-if="!isExpanded"
+        >
+            {{ activeTooltip.text }}
         </div>
     </aside>
 </template>
@@ -181,350 +203,366 @@ export default {
         isOpen: {
             type: Boolean,
             default: false
+        },
+        isExpanded: {
+            type: Boolean,
+            default: false
         }
     },
     data() {
         return {
-            expandedMenus: {
-                khamPha: true,
-                keHoach: true,
-                tour: true
+            activeTooltip: {
+                show: false,
+                text: '',
+                top: 0
             }
-        }
+        };
     },
     methods: {
-        toggleSubMenu(key) {
-            this.expandedMenus[key] = !this.expandedMenus[key];
+        showTooltip(event, text) {
+            if (this.isExpanded) return;
+            const sidebarEl = this.$el;
+            if (!sidebarEl) return;
+            const sidebarRect = sidebarEl.getBoundingClientRect();
+            const targetRect = event.currentTarget.getBoundingClientRect();
+            this.activeTooltip = {
+                show: true,
+                text: text,
+                top: (targetRect.top - sidebarRect.top) + (targetRect.height / 2)
+            };
         },
-        isRouteActive(paths) {
-            return paths.some(path => this.$route.path.startsWith(path));
+        hideTooltip() {
+            this.activeTooltip.show = false;
+        },
+        toggleExpand() {
+            this.hideTooltip();
+            this.$emit('toggle-expand');
         },
         closeSidebar() {
+            this.hideTooltip();
             this.$emit('close');
         },
         handleItemClick() {
+            this.hideTooltip();
             if (window.innerWidth < 992) {
                 this.closeSidebar();
             }
         },
         handleLogout() {
-            if (confirm('Bạn có chắc chắn muốn đăng xuất khỏi tài khoản khách hàng?')) {
+            this.hideTooltip();
+            if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Khách Hàng?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_client');
                 localStorage.removeItem('nguoi_dung_token');
                 localStorage.removeItem('nguoi_dung');
-                this.$router.push('/client/home');
+                this.$router.push('/login');
             }
         }
     }
-}
+};
 </script>
 
 <style scoped>
-/* Main Sidebar Shell */
-.client-sidebar {
-    width: 250px;
-    height: 100vh;
+/* Main Capsule Sidebar: Pure Black (#242424) */
+.capsule-sidebar {
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    background-color: #ffffff;
-    border-right: 1px solid #e2e8f0;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: 68px;
+    background-color: #242424;
+    border-radius: 38px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     z-index: 1040;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: inherit;
-    box-shadow: 1px 0 10px rgba(0, 0, 0, 0.02);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(231, 233, 235, 0.1);
+    color: #E7E9EB;
 }
 
-/* Header Brand */
-.sidebar-header {
-    padding: 16px 16px 14px;
-    border-bottom: 1px solid #f1f5f9;
-    flex-shrink: 0;
+/* Expanded state: expands to 260px */
+.capsule-sidebar.capsule-expanded {
+    width: 260px;
+    border-radius: 26px;
+}
+
+/* Header Area */
+.capsule-header {
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.brand-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    min-width: 0;
-}
-
-.brand-logo-icon {
-    width: 34px;
-    height: 34px;
+    padding: 0 14px;
+    position: relative;
+    border-bottom: 1px solid rgba(231, 233, 235, 0.08);
     flex-shrink: 0;
 }
 
-.brand-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.brand-info {
+.brand-box {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
 }
 
-.brand-title {
-    font-size: 0.88rem;
+.brand-logo-circle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background-color: rgba(231, 233, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo-svg {
+    width: 22px;
+    height: 22px;
+}
+
+.brand-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+}
+
+.brand-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #E7E9EB;
+    letter-spacing: -0.2px;
+}
+
+.brand-accent {
+    color: #FFFFFF;
+    background: rgba(231, 233, 235, 0.2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.brand-desc {
+    font-size: 0.58rem;
     font-weight: 700;
-    color: #0f172a;
-    line-height: 1.25;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.brand-subtitle {
-    font-size: 0.68rem;
-    color: #64748b;
+    color: rgba(231, 233, 235, 0.6);
+    letter-spacing: 0.8px;
     margin-top: 2px;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.mobile-close-btn {
-    background: none;
-    border: none;
-    font-size: 22px;
-    color: #64748b;
+/* Capsule Toggle Tab Button (">" tab sticking out on right edge) */
+.capsule-toggle-tab {
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #242424;
+    border: 1px solid rgba(231, 233, 235, 0.35);
+    color: #E7E9EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    padding: 2px;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    z-index: 1050;
 }
 
-/* Scrollable Menu */
-.sidebar-scrollable {
+.capsule-toggle-tab:hover {
+    background-color: #E7E9EB;
+    color: #242424;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Scrollable Menu Area */
+.capsule-scrollable {
     flex: 1 1 auto;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 12px 10px;
 }
 
-.sidebar-scrollable::-webkit-scrollbar {
-    width: 4px;
+.capsule-scrollable::-webkit-scrollbar {
+    width: 3px;
+}
+.capsule-scrollable::-webkit-scrollbar-thumb {
+    background-color: rgba(231, 233, 235, 0.2);
+    border-radius: 3px;
 }
 
-.sidebar-scrollable::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    border-radius: 4px;
-}
-
-.menu-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.menu-item {
-    margin-bottom: 3px;
-}
-
-/* Menu Link - Exact replica of the screenshot active & inactive state */
-.menu-link {
+.capsule-nav {
     display: flex;
-    align-items: center;
-    padding: 9px 12px;
-    color: #334155;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: all 0.15s ease;
-    cursor: pointer;
-    user-select: none;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.menu-link:hover {
-    background-color: #f8fafc;
-    color: #0284c7;
-}
-
-.menu-link:hover .menu-icon {
-    color: #0284c7;
-}
-
-/* Active Link State: Exactly like "Tour du lịch" in the image */
-.menu-link.active,
-.menu-link.router-link-exact-active {
-    background-color: #0369a1 !important;
-    color: #ffffff !important;
-    font-weight: 600;
-}
-
-.menu-link.active .menu-icon,
-.menu-link.router-link-exact-active .menu-icon {
-    color: #ffffff !important;
-}
-
-.menu-icon {
-    font-size: 1.15rem;
-    width: 24px;
-    margin-right: 10px;
-    color: #475569;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.15s;
-}
-
-.menu-text {
-    flex: 1 1 auto;
+/* Section Header (when expanded) */
+.capsule-section-title {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: rgba(231, 233, 235, 0.45);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 12px 10px 4px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.badge-mini-ai {
-    font-size: 0.65rem;
-    font-weight: 700;
-    background: #e0f2fe;
-    color: #0284c7;
-    padding: 2px 6px;
-    border-radius: 999px;
-    line-height: 1;
+/* Nav Item Wrapper */
+.nav-item-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
 }
 
-.menu-link.active .badge-mini-ai {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-}
-
-.sub-arrow {
-    font-size: 1rem;
-    transition: transform 0.2s;
-    color: #94a3b8;
-}
-
-.menu-item.open .sub-arrow {
-    transform: rotate(180deg);
-}
-
-.menu-link.active .sub-arrow {
-    color: #ffffff;
-}
-
-/* Submenu */
-.submenu-list {
-    list-style: none;
-    padding: 4px 0 4px 28px;
-    margin: 0;
-}
-
-.submenu-link {
+/* Navigation Links */
+.capsule-nav-link {
+    width: 100%;
+    height: 44px;
     display: flex;
     align-items: center;
-    padding: 6px 10px;
-    color: #64748b;
     text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 500;
-    border-radius: 6px;
+    color: rgba(231, 233, 235, 0.7);
+    border-radius: 22px;
+    padding: 0 4px;
     transition: all 0.15s ease;
+    position: relative;
 }
 
-.submenu-link:hover {
-    color: #0284c7;
-    background-color: #f0f9ff;
+.capsule-nav-link:hover {
+    color: #FFFFFF;
 }
 
-.submenu-link.active {
-    color: #0284c7;
-    font-weight: 700;
-    background-color: #e0f2fe;
+.capsule-nav-link:hover .nav-icon-circle {
+    color: #FFFFFF;
+    background-color: rgba(231, 233, 235, 0.15);
 }
 
-/* 3. Bottom User Card */
-.sidebar-user-footer {
-    padding: 12px 14px;
-    border-top: 1px solid #f1f5f9;
-    background: #fafafa;
-    flex-shrink: 0;
-}
-
-.user-card-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-}
-
-.user-avatar-circle {
-    width: 34px;
-    height: 34px;
+/* Icon Circle */
+.nav-icon-circle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
     border-radius: 50%;
-    background-color: #0284c7;
-    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
-    flex-shrink: 0;
+    font-size: 20px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.user-meta-info {
-    flex: 1 1 auto;
-    min-width: 0;
+/* Active Link State: Pure White pill circle + Pure Black icon */
+.capsule-nav-link.active,
+.capsule-nav-link.router-link-exact-active {
+    color: #FFFFFF;
 }
 
-.user-display-name {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #0f172a;
+.capsule-nav-link.active .nav-icon-circle,
+.capsule-nav-link.router-link-exact-active .nav-icon-circle {
+    background-color: #E7E9EB;
+    color: #242424;
+    box-shadow: 0 3px 10px rgba(231, 233, 235, 0.35);
+}
+
+/* Nav Label (Expanded Mode) */
+.nav-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 10px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #E7E9EB;
 }
 
-.user-sub-code {
-    font-size: 0.68rem;
-    color: #64748b;
-    line-height: 1.1;
+.capsule-nav-link.active .nav-label,
+.capsule-nav-link.router-link-exact-active .nav-label {
+    color: #FFFFFF;
+    font-weight: 700;
 }
 
-.btn-logout-sidebar {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 1.15rem;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 6px;
+/* Floating Pill Tooltip in Collapsed Mode (Fixed at sidebar level, outside scroll container) */
+.capsule-floating-tooltip {
+    position: absolute;
+    left: calc(100% + 14px);
+    transform: translateY(-50%) translateX(-4px);
+    background-color: #242424;
+    color: #E7E9EB;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(231, 233, 235, 0.25);
+    z-index: 1060;
+}
+
+.capsule-floating-tooltip.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+.capsule-floating-tooltip::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent #242424 transparent transparent;
+}
+
+/* Footer Logout */
+.capsule-footer {
+    padding: 10px;
+    border-top: 1px solid rgba(231, 233, 235, 0.08);
+    flex-shrink: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
-    transition: all 0.15s;
 }
 
-.btn-logout-sidebar:hover {
-    color: #ef4444;
-    background: #fee2e2;
+.logout-link {
+    color: rgba(231, 233, 235, 0.6);
 }
 
-/* Mobile drawer behavior */
+.logout-link:hover {
+    color: #FFFFFF;
+}
+
+.logout-link:hover .nav-icon-circle {
+    background-color: rgba(239, 68, 68, 0.25);
+    color: #EF4444;
+}
+
+/* Responsive Mobile Behavior */
 @media (max-width: 991.98px) {
-    .client-sidebar {
+    .capsule-sidebar {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 0;
         transform: translateX(-100%);
+        width: 260px;
     }
 
-    .client-sidebar.sidebar-mobile-open {
+    .capsule-sidebar.capsule-mobile-open {
         transform: translateX(0);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
     }
 }
 </style>
