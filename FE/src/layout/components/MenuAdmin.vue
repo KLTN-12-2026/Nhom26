@@ -37,166 +37,159 @@
         </div>
 
         <!-- 2. Scrollable Navigation Menu -->
-        <div class="capsule-scrollable">
+        <div class="capsule-scrollable" @scroll="hideTooltip">
             <nav class="capsule-nav">
                 <!-- GROUP 1: TỔNG QUAN -->
                 <div class="capsule-section-title" v-show="isExpanded">TỔNG QUAN</div>
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/thong-ke" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Thống Kê & Báo Cáo')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/thong-ke" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Thống Kê & Báo Cáo' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-bar-chart-alt-2"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Thống Kê &amp; Báo Cáo</span>
-                        <!-- Floating Pill Tooltip in Collapsed Mode -->
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Thống Kê &amp; Báo Cáo</span>
                     </router-link>
                 </div>
 
                 <!-- GROUP 2: TÀI KHOẢN & PHÂN QUYỀN -->
                 <div class="capsule-section-title" v-show="isExpanded">TÀI KHOẢN &amp; PHÂN QUYỀN</div>
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/tai-khoan-admin" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Quản Lý Quản Trị Viên')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/tai-khoan-admin" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Quản Lý Quản Trị Viên' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-user-pin"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Quản Lý Quản Trị Viên</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Quản Lý Quản Trị Viên</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/phan-quyen" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Quản Lý Chức Vụ')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/chuc-vu" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Quản Lý Chức Vụ' : ''">
+                        <span class="nav-icon-circle">
+                            <i class="bx bx-id-card"></i>
+                        </span>
+                        <span class="nav-label" v-show="isExpanded">Quản Lý Chức Vụ</span>
+                    </router-link>
+                </div>
+
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Phân Quyền Hệ Thống')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/phan-quyen" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Phân Quyền Hệ Thống' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-shield-quarter"></i>
                         </span>
-                        <span class="nav-label" v-show="isExpanded">Phân Quyền &amp; Chức Vụ</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Phân Quyền &amp; Chức Vụ</span>
+                        <span class="nav-label" v-show="isExpanded">Phân Quyền Hệ Thống</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/chuc-nang" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Chức Năng Hệ Thống')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/chuc-nang" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Chức Năng Hệ Thống' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-layer"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Chức Năng Hệ Thống</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Chức Năng Hệ Thống</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/nguoi-dung" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Tài Khoản Người Dùng')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/nguoi-dung" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Tài Khoản Người Dùng' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-group"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Tài Khoản Người Dùng</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Tài Khoản Người Dùng</span>
                     </router-link>
                 </div>
 
                 <!-- GROUP 3: ĐỐI TÁC & KIỂM DUYỆT -->
                 <div class="capsule-section-title" v-show="isExpanded">ĐỐI TÁC &amp; KIỂM DUYỆT</div>
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/doi-tac" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Xét Duyệt Đối Tác')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/doi-tac" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Xét Duyệt Đối Tác' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-building-house"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Xét Duyệt Đối Tác</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Xét Duyệt Đối Tác</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/tour" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Kiểm Duyệt Tour Du Lịch')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/tour" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Kiểm Duyệt Tour Du Lịch' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-flag"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Kiểm Duyệt Tour Du Lịch</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Kiểm Duyệt Tour Du Lịch</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/de-xuat-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Địa Điểm Đề Xuất (POI)')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/de-xuat-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Địa Điểm Đề Xuất (POI)' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-map-pin"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Địa Điểm Đề Xuất (POI)</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Địa Điểm Đề Xuất (POI)</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/danh-gia" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Đánh Giá & Bình Luận')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/danh-gia" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Đánh Giá & Bình Luận' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-message-square-detail"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Đánh Giá &amp; Bình Luận</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Đánh Giá &amp; Bình Luận</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/bao-cao-vi-pham" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Báo Cáo Vi Phạm')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/bao-cao-vi-pham" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Báo Cáo Vi Phạm' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-error-circle"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Báo Cáo Vi Phạm</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Báo Cáo Vi Phạm</span>
                     </router-link>
                 </div>
 
                 <!-- GROUP 4: KHO DỮ LIỆU ĐÀ NẴNG -->
                 <div class="capsule-section-title" v-show="isExpanded">KHO DỮ LIỆU ĐÀ NẴNG</div>
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/kho-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Kho Địa Điểm')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/kho-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Kho Địa Điểm' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-map-alt"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Kho Địa Điểm</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Kho Địa Điểm</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/danh-muc-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Danh Mục Địa Điểm')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/danh-muc-dia-diem" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Danh Mục Địa Điểm' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-category-alt"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Danh Mục Địa Điểm</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Danh Mục Địa Điểm</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/tag" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Thẻ Sở Thích (Tags)')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/tag" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Thẻ Sở Thích (Tags)' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-purchase-tag-alt"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Thẻ Sở Thích (Tags)</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Thẻ Sở Thích (Tags)</span>
                     </router-link>
                 </div>
 
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/voucher" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Voucher Sàn')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/voucher" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Voucher Sàn' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-gift"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Voucher Sàn</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Voucher Sàn</span>
                     </router-link>
                 </div>
 
                 <!-- GROUP 5: CẤU HÌNH & HỆ THỐNG -->
                 <div class="capsule-section-title" v-show="isExpanded">CẤU HÌNH &amp; HỆ THỐNG</div>
-                <div class="nav-item-wrapper">
-                    <router-link to="/admin/thuat-toan-ai" class="capsule-nav-link" active-class="active" @click="handleItemClick">
+                <div class="nav-item-wrapper" @mouseenter="showTooltip($event, 'Tham Số Thuật Toán AI')" @mouseleave="hideTooltip">
+                    <router-link to="/admin/thuat-toan-ai" class="capsule-nav-link" active-class="active" @click="handleItemClick" :title="!isExpanded ? 'Tham Số Thuật Toán AI' : ''">
                         <span class="nav-icon-circle">
                             <i class="bx bx-chip"></i>
                         </span>
                         <span class="nav-label" v-show="isExpanded">Tham Số Thuật Toán AI</span>
-                        <span class="nav-floating-tooltip" v-if="!isExpanded">Tham Số Thuật Toán AI</span>
                     </router-link>
                 </div>
             </nav>
@@ -204,15 +197,24 @@
 
         <!-- 3. Bottom Footer: Logout Button -->
         <div class="capsule-footer">
-            <div class="nav-item-wrapper w-100">
-                <a href="javascript:;" class="capsule-nav-link logout-link" @click="handleLogout">
+            <div class="nav-item-wrapper w-100" @mouseenter="showTooltip($event, 'Đăng Xuất An Toàn')" @mouseleave="hideTooltip">
+                <a href="javascript:;" class="capsule-nav-link logout-link" @click="handleLogout" :title="!isExpanded ? 'Đăng Xuất An Toàn' : ''">
                     <span class="nav-icon-circle">
                         <i class="bx bx-log-out"></i>
                     </span>
                     <span class="nav-label" v-show="isExpanded">Đăng Xuất An Toàn</span>
-                    <span class="nav-floating-tooltip" v-if="!isExpanded">Đăng Xuất An Toàn</span>
                 </a>
             </div>
+        </div>
+
+        <!-- Floating Pill Tooltip in Collapsed Mode (Direct child of capsule-sidebar to prevent overflow clipping) -->
+        <div 
+            class="capsule-floating-tooltip" 
+            :class="{ 'show': activeTooltip.show }"
+            :style="{ top: activeTooltip.top + 'px' }"
+            v-if="!isExpanded"
+        >
+            {{ activeTooltip.text }}
         </div>
     </aside>
 </template>
@@ -230,19 +232,47 @@ export default {
             default: false
         }
     },
+    data() {
+        return {
+            activeTooltip: {
+                show: false,
+                text: '',
+                top: 0
+            }
+        };
+    },
     methods: {
+        showTooltip(event, text) {
+            if (this.isExpanded) return;
+            const sidebarEl = this.$el;
+            if (!sidebarEl) return;
+            const sidebarRect = sidebarEl.getBoundingClientRect();
+            const targetRect = event.currentTarget.getBoundingClientRect();
+            this.activeTooltip = {
+                show: true,
+                text: text,
+                top: (targetRect.top - sidebarRect.top) + (targetRect.height / 2)
+            };
+        },
+        hideTooltip() {
+            this.activeTooltip.show = false;
+        },
         toggleExpand() {
+            this.hideTooltip();
             this.$emit('toggle-expand');
         },
         closeSidebar() {
+            this.hideTooltip();
             this.$emit('close');
         },
         handleItemClick() {
+            this.hideTooltip();
             if (window.innerWidth < 992) {
                 this.closeSidebar();
             }
         },
         handleLogout() {
+            this.hideTooltip();
             if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị viên Admin Portal?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_admin');
@@ -480,12 +510,11 @@ export default {
     font-weight: 700;
 }
 
-/* Floating Pill Tooltip in Collapsed Mode */
-.nav-floating-tooltip {
+/* Floating Pill Tooltip in Collapsed Mode (Outside scrollable container to prevent overflow clipping) */
+.capsule-floating-tooltip {
     position: absolute;
-    left: calc(100% + 12px);
-    top: 50%;
-    transform: translateY(-50%) translateX(0);
+    left: calc(100% + 14px);
+    transform: translateY(-50%) translateX(-4px);
     background-color: #242424;
     color: #E7E9EB;
     padding: 6px 14px;
@@ -496,16 +525,27 @@ export default {
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.15s ease;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(231, 233, 235, 0.2);
+    transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(231, 233, 235, 0.25);
     z-index: 1060;
 }
 
-.nav-item-wrapper:hover .nav-floating-tooltip {
+.capsule-floating-tooltip.show {
     opacity: 1;
     visibility: visible;
-    transform: translateY(-50%) translateX(4px);
+    transform: translateY(-50%) translateX(0);
+}
+
+.capsule-floating-tooltip::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent #242424 transparent transparent;
 }
 
 /* Footer Logout */
