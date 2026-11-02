@@ -288,11 +288,15 @@ const routes = [
         meta: { layout: 'admin' }
     },
     {
+        path: '/admin/chuc-vu',
+        component: () => import('../components/Admin/ChucVu/index.vue'),
+        meta: { layout: 'admin' }
+    },
+    {
         path: '/admin/phan-quyen',
         component: () => import('../components/Admin/PhanQuyen/index.vue'),
         meta: { layout: 'admin' }
     },
-    { path: '/admin/chuc-vu', redirect: '/admin/phan-quyen' },
     {
         path: '/admin/chuc-nang',
         component: () => import('../components/Admin/ChucNang/index.vue'),
