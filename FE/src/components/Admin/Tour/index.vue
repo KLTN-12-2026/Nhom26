@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15);">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">TOUR QUALITY CONTROL & PRICING VERIFICATION</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">TOUR QUALITY CONTROL & PRICING VERIFICATION</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Kiểm Duyệt Nội Dung & Biểu Giá Tour Du Lịch</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -40,13 +40,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HÀNG ĐỢI CHỜ DUYỆT</div>
                             <div class="d-flex align-items-baseline gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">15</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                                     +3 tour mới trong ngày
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-folder-open font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-folder-open font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -108,8 +108,8 @@
                                 <span class="text-muted font-12 fw-medium">/ 5.0</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-star font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-star font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
@@ -205,7 +205,7 @@
                                             <span class="text-muted text-truncate" style="max-width: 130px;">
                                                 {{ tour.partnerName }}
                                             </span>
-                                            <span class="fw-bold font-12" style="color: #E11D48;">
+                                            <span class="fw-bold font-12" style="color: #242424;">
                                                 {{ tour.adultPriceStr }}
                                             </span>
                                         </div>
@@ -246,7 +246,7 @@
                     <!-- Top Breadcrumb & Partner Pill Block -->
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-2">
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1 font-mono" style="background-color: #FDF2F8; color: #E11D48;">
+                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1 font-mono" style="background-color: #E7E9EB; color: #242424;">
                                 MÃ: {{ selectedTour.code }}
                             </span>
                             <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #F3E8FF; color: #7C3AED;">
@@ -268,7 +268,7 @@
                                     <i class="bx bxs-check-circle text-primary font-14"></i>
                                 </div>
                                 <div class="d-flex align-items-center gap-2 font-10">
-                                    <span class="fw-bold text-pink">Đối Tác Vàng (Tier 1)</span>
+                                    <span class="fw-bold" style="color: #242424;">Đối Tác Vàng (Tier 1)</span>
                                     <span class="text-muted">•</span>
                                     <span class="text-muted d-flex align-items-center gap-0-5">
                                         <i class="bx bxs-star text-warning font-11"></i> 4.9 (420+ chuyến)
@@ -287,7 +287,7 @@
                     <div class="row g-2 mb-4">
                         <div class="col-12 col-sm-6 col-xl-3">
                             <div class="p-2-5 rounded-3 bg-light border d-flex align-items-center gap-2 h-100">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-pink" style="background-color: #FDF2F8; width: 32px; height: 32px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 32px; height: 32px; color: #242424;">
                                     <i class="bx bx-map-pin font-16"></i>
                                 </div>
                                 <div>
@@ -340,7 +340,7 @@
                     <div class="border rounded-4 p-3 p-lg-4 mb-4" style="background-color: #FAFAFA;">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-wallet font-18 text-pink"></i>
+                                <i class="bx bx-wallet font-18" style="color: #242424;"></i>
                                 <div>
                                     <h6 class="fw-bold text-dark mb-0 font-14">Biểu Giá Đăng Ký & Dịch Vụ Đi Kèm</h6>
                                     <span class="font-11 text-muted">Bảng giá niêm yết theo chính sách bình ổn giá TP Đà Nẵng</span>
@@ -355,12 +355,12 @@
                         <div class="row g-3 mb-3">
                             <!-- Card 1: Vé người lớn -->
                             <div class="col-12 col-md-4">
-                                <div class="price-tier-box p-3 rounded-4 bg-white border h-100 shadow-2xs position-relative" style="border-color: #FECDD3 !important; background-color: #FFF1F2 !important;">
-                                    <span class="badge position-absolute top-0 end-0 m-2 font-9 fw-bold rounded-pill text-white" style="background-color: #E11D48;">
+                                <div class="price-tier-box p-3 rounded-4 bg-white border h-100 shadow-2xs position-relative" style="border-color: rgba(36, 36, 36, 0.2) !important; background-color: #E7E9EB !important;">
+                                    <span class="badge position-absolute top-0 end-0 m-2 font-9 fw-bold rounded-pill" style="background-color: #242424; color: #E7E9EB;">
                                         Chuẩn sàn
                                     </span>
                                     <div class="font-11 text-muted fw-bold text-uppercase mb-1">VÉ NGƯỜI LỚN (Từ 11 tuổi)</div>
-                                    <div class="font-20 fw-bold text-pink mb-1">{{ selectedTour.adultPriceStr }}</div>
+                                    <div class="font-20 fw-bold mb-1" style="color: #242424;">{{ selectedTour.adultPriceStr }}</div>
                                     <div class="font-11 text-muted">Bao gồm trọn gói cano, áo phao và ăn trưa</div>
                                 </div>
                             </div>
@@ -389,25 +389,25 @@
                         <div class="row g-2 font-11">
                             <div class="col-12 col-md-6">
                                 <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-bus text-pink font-15"></i>
+                                    <i class="bx bx-bus font-15" style="color: #242424;"></i>
                                     <span class="text-dark fw-medium">Xe du lịch Ford Transit đưa đón tận nơi máy lạnh</span>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-dish text-pink font-15"></i>
+                                    <i class="bx bx-dish font-15" style="color: #242424;"></i>
                                     <span class="text-dark fw-medium">Bữa trưa hải sản chuẩn biển tại Nhà Hàng Bé Mặn</span>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-swim text-pink font-15"></i>
+                                    <i class="bx bx-swim font-15" style="color: #242424;"></i>
                                     <span class="text-dark fw-medium">Kính lặn, ống thở, áo phao tiêu chuẩn châu Âu</span>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-id-card text-pink font-15"></i>
+                                    <i class="bx bx-id-card font-15" style="color: #242424;"></i>
                                     <span class="text-dark fw-medium">Hướng dẫn viên suốt tuyến có thẻ Quốc tế</span>
                                 </div>
                             </div>
@@ -438,7 +438,7 @@
                                 <path d="M 120,220 Q 250,90 420,110 T 680,80 L 700,220 Z" fill="#BBF7D0" opacity="0.4"/>
                                 
                                 <!-- Route Path Line -->
-                                <path d="M 160,180 Q 280,120 440,135 T 580,110" fill="none" stroke="#E11D48" stroke-width="4" stroke-dasharray="6,4"/>
+                                <path d="M 160,180 Q 280,120 440,135 T 580,110" fill="none" stroke="#242424" stroke-width="4" stroke-dasharray="6,4"/>
                             </svg>
 
                             <!-- Son Tra Peninsula Mountain Landmark Overlay -->
@@ -450,7 +450,7 @@
                             <!-- Waypoint Markers Overlay on Map -->
                             <div class="position-absolute d-flex align-items-center justify-content-between px-4 w-100" style="bottom: 15px;">
                                 <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
-                                    <span class="waypoint-num" style="background-color: #E11D48;">1</span>
+                                    <span class="waypoint-num" style="background-color: #242424;">1</span>
                                     <span>Khởi hành: Trung Tâm</span>
                                 </div>
                                 <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
@@ -502,7 +502,7 @@
                         <div class="col-12 col-md-6">
                             <div class="border rounded-4 p-3 bg-white h-100">
                                 <div class="d-flex align-items-center gap-2 mb-3">
-                                    <i class="bx bx-calendar-x text-pink font-18"></i>
+                                    <i class="bx bx-calendar-x font-18" style="color: #242424;"></i>
                                     <h6 class="font-13 fw-bold text-dark mb-0">Chính Sách Hủy Tour</h6>
                                 </div>
                                 <div class="d-flex flex-column gap-2 font-11">
@@ -539,7 +539,7 @@
                                         <i class="bx bx-calendar-event text-purple font-18"></i>
                                         <h6 class="font-13 fw-bold text-dark mb-0">Lịch Khởi Hành Mẫu</h6>
                                     </div>
-                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                                         HÀNG NGÀY
                                     </span>
                                 </div>
@@ -584,9 +584,9 @@
                     </div>
 
                     <!-- Panel 3: Quyết Định Kiểm Duyệt Tour (Bottom Action Form) -->
-                    <div class="border rounded-4 p-3 p-lg-4" style="background-color: #FFFDFD; border-color: #FECDD3 !important;">
+                    <div class="border rounded-4 p-3 p-lg-4" style="background-color: #FAFAFA; border: 1px solid rgba(36, 36, 36, 0.15) !important;">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="background-color: #7C3AED; width: 32px; height: 32px;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="background-color: #242424; color: #E7E9EB; width: 32px; height: 32px;">
                                 <i class="bx bx-check-double font-18"></i>
                             </div>
                             <div>
@@ -647,7 +647,7 @@
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 620px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
-                        <i class="bx bx-book-content text-pink"></i> Quy Chuẩn Kiểm Định Tour Du Lịch SmartTrip
+                        <i class="bx bx-book-content" style="color: #242424;"></i> Quy Chuẩn Kiểm Định Tour Du Lịch SmartTrip
                     </h5>
                     <button class="btn btn-sm btn-light rounded-circle p-1" @click="showModalQuyChuan = false">
                         <i class="bx bx-x font-18"></i>
@@ -697,8 +697,8 @@ export default {
                     statusBg: '#E0F2FE',
                     statusColor: '#0284C7',
                     tagText: '#DIFF-2025 • Ưu tiên cao nhất',
-                    tagBg: '#FDF2F8',
-                    tagColor: '#E11D48',
+                    tagBg: '#E7E9EB',
+                    tagColor: '#242424',
                     isUrgent: true,
                     isRevised: false
                 },
@@ -832,7 +832,7 @@ export default {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #E11D48 !important; }
+.text-pink { color: #242424 !important; }
 .text-purple { color: #7C3AED !important; }
 .text-cyan { color: #0284C7 !important; }
 
@@ -840,36 +840,38 @@ export default {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%) !important;
+    color: #E7E9EB !important;
+    border: 1px solid #242424 !important;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #1a1a1a !important;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 .shadow-xs {
@@ -884,9 +886,9 @@ export default {
 
 /* Left Queue Cards */
 .active-tour-card {
-    background-color: #FFF1F2 !important;
-    border-color: #FECDD3 !important;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08) !important;
+    background-color: #E7E9EB !important;
+    border-color: #242424 !important;
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.1) !important;
 }
 
 .hover-shadow:hover {

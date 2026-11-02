@@ -3,14 +3,14 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">RBAC DYNAMIC ARCHITECTURE v2.4</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">RBAC DYNAMIC ARCHITECTURE v2.4</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">
                     Quản Lý Danh Mục Chức Năng Hệ Thống 
                     <span class="text-muted fw-normal">|</span> 
-                    <span style="color: #E11D48;">Module Catalog</span>
+                    <span style="color: #242424;">Module Catalog</span>
                 </h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 860px;">
                     Khai báo, giám sát thực thể <code class="badge-code">chuc_nang</code>, 
@@ -25,7 +25,7 @@
                     <i class="bx bx-scan text-purple font-16"></i>
                     <span>Tải Quét Route & API</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD;" @click="dongBoMaTran">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="dongBoMaTran">
                     <i class="bx bx-refresh font-16" :class="{ 'bx-spin': isSyncing }"></i>
                     <span>Đồng Bộ Ma Trận Phân Quyền</span>
                 </button>
@@ -46,13 +46,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG CHỨC NĂNG</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">38</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-1" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-1" style="background-color: #E7E9EB; color: #242424;">
                                     100% Khả Dụng
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-grid-alt font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                            <i class="bx bx-grid-alt font-22" style="color: #242424;"></i>
                         </div>
                     </div>
                 </div>
@@ -107,8 +107,8 @@
                                 <span class="text-muted font-12 fw-medium">Thực thể <code class="badge-code">chuc_vu</code></span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-id-card font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                            <i class="bx bx-id-card font-22" style="color: #242424;"></i>
                         </div>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
                     :class="{ 'border-pink text-pink fw-bold': activeFilterModule === 'AI Engine' }"
                     @click="activeFilterModule = activeFilterModule === 'AI Engine' ? '' : 'AI Engine'">
-                    <span class="dot-sm" style="background-color: #E11D48;"></span> Lập kế hoạch AI
+                    <span class="dot-sm" style="background-color: #242424;"></span> Lập kế hoạch AI
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
                     :class="{ 'border-pink text-pink fw-bold': activeFilterModule === 'Quản lý Tour' }"
@@ -306,7 +306,7 @@
                 <div class="card border-0 rounded-4 shadow-xs bg-white h-100 p-3 p-md-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bx bx-git-repo-forked font-20" style="color: #E11D48;"></i>
+                            <i class="bx bx-git-repo-forked font-20" style="color: #242424;"></i>
                             <h6 class="fw-bold text-dark font-14 mb-0">Cấu Trúc Quan Hệ Bảng RBAC (Schema Preview)</h6>
                         </div>
                         <span class="badge rounded-pill font-11 fw-semibold px-2-5 py-1" style="background-color: #EDE9FE; color: #7C3AED;">
@@ -734,33 +734,37 @@ export default {
 
 /* Colors & Buttons */
 .text-pink {
-    color: #E11D48 !important;
+    color: #242424 !important;
 }
 .bg-pink {
-    background-color: #E11D48 !important;
+    background-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 .bg-pink-subtle {
-    background-color: #FFF1F2 !important;
+    background-color: #E7E9EB !important;
+    color: #242424 !important;
 }
 .border-pink-subtle {
-    border-color: #FCE7F3 !important;
+    border-color: rgba(36, 36, 36, 0.15) !important;
 }
 .border-pink {
-    border-color: #E11D48 !important;
+    border-color: #242424 !important;
 }
 .hover-pink:hover {
-    color: #E11D48 !important;
+    color: #242424 !important;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #383838;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 /* Dots */
@@ -768,9 +772,9 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    box-shadow: 0 0 0 2px rgba(36, 36, 36, 0.2);
 }
 .dot-sm {
     width: 6px;
@@ -781,19 +785,19 @@ export default {
 
 /* Code & Badges */
 .badge-code {
-    background-color: #F8FAFC;
-    color: #E11D48;
+    background-color: #E7E9EB;
+    color: #242424;
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 11px;
-    border: 1px solid #F1F5F9;
+    border: 1px solid rgba(36, 36, 36, 0.12);
 }
 .badge-func-code {
-    color: #E11D48;
-    background-color: #FFF1F2;
+    color: #242424;
+    background-color: #E7E9EB;
     padding: 1px 6px;
     border-radius: 4px;
-    border: 1px dashed #FDA4AF;
+    border: 1px solid rgba(36, 36, 36, 0.15);
 }
 
 /* HTTP Method Badges */
@@ -817,16 +821,16 @@ export default {
 .perm-thêm { background-color: #F0FDF4; color: #16A34A; }
 .perm-sửa { background-color: #F5F3FF; color: #7C3AED; }
 .perm-xóa { background-color: #FEF2F2; color: #DC2626; }
-.perm-duyệt { background-color: #FFF1F2; color: #E11D48; }
+.perm-duyệt { background-color: #E7E9EB; color: #242424; }
 
 /* Status Badges */
 .badge-status-active {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 9999px;
-    background-color: #FFF1F2;
-    color: #E11D48;
-    border: 1px solid #FDA4AF;
+    background-color: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.2);
 }
 .badge-status-inactive {
     display: inline-block;
@@ -867,9 +871,9 @@ export default {
     background-color: #FFFFFF;
 }
 .pagination-circle-btn.active {
-    background-color: #E11D48 !important;
-    border-color: #E11D48 !important;
-    color: #FFFFFF !important;
+    background-color: #242424 !important;
+    border-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 
 .btn-icon-round {

@@ -461,7 +461,7 @@
         <div class="modal fade" id="quyChuanModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content border-0 rounded-4 shadow">
-                    <div class="modal-header bg-pink text-white rounded-top-4">
+                    <div class="modal-header bg-pure-black text-pure-white rounded-top-4">
                         <h5 class="modal-title fw-bold font-16">Quy Chuẩn Thẩm Định Điểm Đến Mới (SmartTrip POI Standards)</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -751,9 +751,9 @@ export default {
 
 /* 1. Header Badges */
 .badge-portal-pink {
-    background: #fff1f2;
-    color: #e11d48;
-    border: 1px solid #fecdd3;
+    background: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     font-size: 0.72rem;
     font-weight: 700;
     padding: 4px 12px;
@@ -763,9 +763,9 @@ export default {
 }
 
 .badge-live-queue {
-    background: #faf5ff;
-    color: #9333ea;
-    border: 1px solid #f3e8ff;
+    background: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     font-size: 0.72rem;
     font-weight: 700;
     padding: 4px 12px;
@@ -779,14 +779,14 @@ export default {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #9333ea;
-    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.2);
+    background-color: #242424;
+    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.2);
 }
 
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #242424;
     letter-spacing: -0.3px;
 }
 
@@ -797,33 +797,36 @@ export default {
 
 /* Buttons */
 .btn-soft-purple {
-    background-color: #f5f3ff;
-    color: #6366f1;
-    border: 1px solid #e0e7ff;
+    background-color: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     transition: all 0.2s;
 }
 .btn-soft-purple:hover {
-    background-color: #ede9fe;
-    color: #4f46e5;
+    background-color: #dcdfe3;
+    color: #000000;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-    border: none;
-    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
+    box-shadow: 0 3px 10px rgba(36, 36, 36, 0.22);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .btn-pink-gradient:hover {
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(225, 29, 72, 0.35);
+    background: #383838;
+    color: #FFFFFF !important;
+    box-shadow: 0 5px 14px rgba(36, 36, 36, 0.32);
 }
 
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
+.text-pink { color: #242424 !important; }
+.bg-pink { background-color: #242424 !important; color: #E7E9EB !important; }
 
 /* 2. KPI Cards */
 .kpi-card {
-    border-color: #f1f5f9 !important;
+    border-color: rgba(36, 36, 36, 0.08) !important;
     transition: transform 0.2s;
 }
 .kpi-card:hover {
@@ -841,6 +844,7 @@ export default {
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.5px;
+    color: #242424;
 }
 .kpi-icon-box {
     width: 44px;
@@ -852,16 +856,16 @@ export default {
     font-size: 1.35rem;
     flex-shrink: 0;
 }
-.bg-pink-subtle { background-color: #fff1f2; }
-.bg-purple-subtle { background-color: #faf5ff; }
+.bg-pink-subtle { background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.1); }
+.bg-purple-subtle { background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.1); }
 .bg-primary-subtle { background-color: #eff6ff; }
 .bg-indigo-subtle { background-color: #f5f3ff; }
-.text-purple { color: #9333ea; }
-.text-indigo { color: #4f46e5; }
+.text-purple { color: #242424; }
+.text-indigo { color: #242424; }
 
 /* 3. Left Master List */
 .filter-pill-btn {
-    border: 1px solid #f1f5f9;
+    border: 1px solid rgba(36, 36, 36, 0.12);
     background-color: #ffffff;
     color: #64748b;
     font-size: 0.76rem;
@@ -871,9 +875,9 @@ export default {
     transition: all 0.15s ease;
 }
 .filter-pill-btn.active {
-    background-color: #e11d48;
-    color: #ffffff;
-    border-color: #e11d48;
+    background-color: #242424;
+    color: #E7E9EB;
+    border-color: #242424;
 }
 
 .queue-item-card {
@@ -881,22 +885,23 @@ export default {
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .queue-item-card:hover {
-    border-color: #fecdd3 !important;
+    border-color: rgba(36, 36, 36, 0.2) !important;
     transform: translateX(2px);
 }
 .queue-item-card.item-selected {
-    border-color: #fda4af !important;
-    background-color: #fff5f7 !important;
-    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08) !important;
+    border-color: #242424 !important;
+    background-color: #E7E9EB !important;
+    box-shadow: 0 4px 14px rgba(36, 36, 36, 0.08) !important;
 }
 
 .badge-poi-code {
-    background: #fff1f2;
-    color: #e11d48;
+    background: #E7E9EB;
+    color: #242424;
     font-size: 0.74rem;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 6px;
+    border: 1px solid rgba(36, 36, 36, 0.12);
     font-family: var(--bs-font-monospace);
 }
 
@@ -913,7 +918,7 @@ export default {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #e11d48;
+    background-color: #242424;
     display: inline-block;
     margin-right: 4px;
 }
@@ -924,9 +929,9 @@ export default {
 }
 
 .badge-detail-code {
-    background: #fff1f2;
-    color: #e11d48;
-    border: 1px solid #fecdd3;
+    background: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     font-size: 0.78rem;
     font-weight: 700;
     padding: 4px 12px;
@@ -1019,11 +1024,11 @@ export default {
     display: flex;
     align-items: center;
     gap: 6px;
-    background-color: rgba(225, 29, 72, 0.95);
+    background-color: rgba(36, 36, 36, 0.95);
     color: #ffffff;
     padding: 4px 10px;
     border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.35);
     font-size: 0.74rem;
     font-weight: 700;
     pointer-events: none;
@@ -1078,8 +1083,8 @@ export default {
     transition: background-color 0.15s;
 }
 .check-pink:checked {
-    background-color: #e11d48;
-    border-color: #e11d48;
+    background-color: #242424;
+    border-color: #242424;
 }
 
 .cursor-pointer { cursor: pointer; }

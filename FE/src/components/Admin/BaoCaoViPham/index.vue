@@ -11,7 +11,7 @@
                 <span class="badge bg-light text-secondary border font-11 px-2 py-1">
                     Đà Nẵng SmartTourism Shield
                 </span>
-                <a href="javascript:;" class="text-pink fw-bold font-12 text-decoration-none" @click="focusP1">
+                <a href="javascript:;" class="text-pure-black fw-bold font-12 text-decoration-none" @click="focusP1">
                     Mở Vụ Án Cấp Thiết <i class="bx bx-right-arrow-alt align-middle font-16"></i>
                 </a>
             </div>
@@ -58,10 +58,10 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-center font-11 mt-2">
                                 <span class="text-muted">Tồn đọng trong ngày: 3</span>
-                                <span class="text-pink fw-bold cursor-pointer" @click="filterTab = 'pending'">Ưu tiên xử lý</span>
+                                <span class="text-pure-black fw-bold cursor-pointer" @click="filterTab = 'pending'">Ưu tiên xử lý</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box bg-pink-subtle text-pink">
+                        <div class="kpi-icon-box bg-pure-white text-pure-black border">
                             <i class="bx bx-error-alt font-22"></i>
                         </div>
                     </div>
@@ -121,15 +121,15 @@
                         <div>
                             <span class="kpi-label">BỒI HOÀN KÝ QUỸ SÀN</span>
                             <div class="d-flex align-items-baseline gap-1 mb-1">
-                                <h2 class="kpi-value text-pink mb-0 font-20">14.850.000</h2>
-                                <span class="text-pink font-14 fw-bold">đ</span>
+                                <h2 class="kpi-value text-dark mb-0 font-20">14.850.000</h2>
+                                <span class="text-dark font-14 fw-bold">đ</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center font-11 mt-2">
                                 <span class="text-muted">Từ quỹ ký quỹ vi phạm</span>
-                                <span class="badge bg-pink text-white rounded-pill font-10">Bảo hộ 100%</span>
+                                <span class="badge bg-pure-black text-pure-white rounded-pill font-10">Bảo hộ 100%</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box bg-pink text-white">
+                        <div class="kpi-icon-box bg-pure-black text-pure-white">
                             <i class="bx bx-wallet font-22"></i>
                         </div>
                     </div>
@@ -613,7 +613,7 @@
         <div class="modal fade" id="modalSla" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content border-0 rounded-4 shadow">
-                    <div class="modal-header bg-pink text-white rounded-top-4">
+                    <div class="modal-header bg-pure-black text-pure-white rounded-top-4">
                         <h5 class="modal-title fw-bold font-16">Khung Tiêu Chuẩn Thời Gian Phản Hồi (SLA Commitments)</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -662,7 +662,7 @@
         <div class="modal fade" id="modalBot" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 rounded-4 shadow">
-                    <div class="modal-header bg-pink text-white rounded-top-4">
+                    <div class="modal-header bg-pure-black text-pure-white rounded-top-4">
                         <h5 class="modal-title fw-bold font-16">Cấu Hình AI Bot Phân Loại Sự Cố & Khiếu Nại</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -784,23 +784,23 @@ export default {
 
 /* 1. Top Alert Banner */
 .sla-alert-banner {
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(36, 36, 36, 0.15);
 }
 .red-pulse-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #e11d48;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.25);
+    background-color: #242424;
+    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.2);
     display: inline-block;
 }
 
 /* 2. Header */
 .badge-hub-pink {
-    background: #fff1f2;
-    color: #e11d48;
-    border: 1px solid #fecdd3;
+    background: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     font-size: 0.72rem;
     font-weight: 700;
     padding: 4px 12px;
@@ -811,7 +811,7 @@ export default {
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #242424;
     letter-spacing: -0.3px;
 }
 .header-desc {
@@ -821,43 +821,46 @@ export default {
 
 /* Buttons */
 .btn-soft-purple {
-    background-color: #f5f3ff;
-    color: #6366f1;
-    border: 1px solid #e0e7ff;
+    background-color: #E7E9EB;
+    color: #242424;
+    border: 1px solid rgba(36, 36, 36, 0.15);
     transition: all 0.2s;
 }
 .btn-soft-purple:hover {
-    background-color: #ede9fe;
-    color: #4f46e5;
+    background-color: #dcdfe3;
+    color: #000000;
 }
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-    border: none;
-    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB;
+    border: 1px solid #242424;
+    box-shadow: 0 3px 10px rgba(36, 36, 36, 0.22);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .btn-pink-gradient:hover {
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(225, 29, 72, 0.35);
+    background: #383838;
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(36, 36, 36, 0.32);
 }
 .btn-outline-purple {
-    color: #7e22ce;
-    border-color: #d8b4fe;
+    color: #242424;
+    border-color: rgba(36, 36, 36, 0.25);
     background-color: #ffffff;
 }
 .btn-outline-purple:hover {
-    background-color: #faf5ff;
-    color: #6b21a8;
+    background-color: #E7E9EB;
+    color: #000000;
 }
 
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.text-purple { color: #9333ea !important; }
-.bg-purple { background-color: #9333ea !important; }
+.text-pink { color: #242424 !important; }
+.bg-pink { background-color: #242424 !important; color: #E7E9EB !important; }
+.text-purple { color: #242424 !important; }
+.bg-purple { background-color: #242424 !important; color: #E7E9EB !important; }
 
 /* 3. KPI Cards */
 .kpi-card {
-    border-color: #f1f5f9 !important;
+    border-color: rgba(36, 36, 36, 0.08) !important;
     transition: transform 0.2s;
 }
 .kpi-card:hover {
@@ -876,6 +879,7 @@ export default {
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.5px;
+    color: #242424;
 }
 .kpi-icon-box {
     width: 44px;
@@ -886,16 +890,16 @@ export default {
     justify-content: center;
     flex-shrink: 0;
 }
-.bg-pink-subtle { background-color: #fff1f2; }
-.bg-purple-subtle { background-color: #faf5ff; }
-.bg-primary-subtle { background-color: #eff6ff; }
-.bg-danger-subtle { background-color: #fef2f2; }
+.bg-pink-subtle { background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.1); }
+.bg-purple-subtle { background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.1); }
+.bg-primary-subtle { background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.1); }
+.bg-danger-subtle { background-color: #fef2f2; color: #dc2626; }
 
 /* 4. Filter Tabs */
 .filter-tab-pill {
-    border: 1px solid #f1f5f9;
+    border: 1px solid rgba(36, 36, 36, 0.12);
     background-color: #ffffff;
-    color: #64748b;
+    color: #475569;
     font-size: 0.78rem;
     font-weight: 600;
     padding: 6px 14px;
@@ -903,9 +907,9 @@ export default {
     transition: all 0.15s ease;
 }
 .filter-tab-pill.active {
-    background-color: #e11d48;
-    color: #ffffff;
-    border-color: #e11d48;
+    background-color: #242424;
+    color: #E7E9EB;
+    border-color: #242424;
 }
 
 .badge-priority {
@@ -918,22 +922,24 @@ export default {
     transition: all 0.15s;
 }
 .p1-btn {
-    background-color: #fff1f2;
-    color: #e11d48;
-    border-color: #fecdd3;
+    background-color: #E7E9EB;
+    color: #242424;
+    border-color: rgba(36, 36, 36, 0.15);
 }
 .p1-btn.active {
-    background-color: #e11d48;
-    color: #ffffff;
+    background-color: #242424;
+    color: #E7E9EB;
+    border-color: #242424;
 }
 .p2-btn {
-    background-color: #faf5ff;
-    color: #7e22ce;
-    border-color: #f3e8ff;
+    background-color: #E7E9EB;
+    color: #242424;
+    border-color: rgba(36, 36, 36, 0.15);
 }
 .p2-btn.active {
-    background-color: #7e22ce;
-    color: #ffffff;
+    background-color: #242424;
+    color: #E7E9EB;
+    border-color: #242424;
 }
 .p3-btn {
     background-color: #f8fafc;
@@ -999,8 +1005,8 @@ export default {
     margin: 0 2px;
 }
 .custom-pagination .page-item.active .page-link {
-    background-color: #e11d48;
-    color: #ffffff;
+    background-color: #242424;
+    color: #E7E9EB;
 }
 
 /* Right Column Cards */
@@ -1008,20 +1014,21 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #ef4444;
+    background-color: #242424;
     display: inline-block;
 }
 .hotspot-map-container {
     height: 140px;
-    background-color: #bae6fd;
+    background-color: #E7E9EB;
 }
 .hotspot-badge-overlay {
     position: absolute;
     bottom: 8px;
     left: 8px;
     right: 8px;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(36, 36, 36, 0.88);
     backdrop-filter: blur(2px);
+    color: #E7E9EB;
 }
 .trust-fund-icon-circle {
     width: 34px;
@@ -1032,18 +1039,20 @@ export default {
     justify-content: center;
     font-size: 1.15rem;
     flex-shrink: 0;
+    background-color: #E7E9EB;
+    color: #242424;
 }
 .rule-box {
-    background-color: #fffbeb;
-    border: 1px solid #fef3c7;
+    background-color: #F4F5F7;
+    border: 1px solid rgba(36, 36, 36, 0.12);
 }
 .line-height-sm {
     line-height: 1.45;
 }
 
 .check-pink:checked {
-    background-color: #e11d48;
-    border-color: #e11d48;
+    background-color: #242424;
+    border-color: #242424;
 }
 
 .cursor-pointer { cursor: pointer; }

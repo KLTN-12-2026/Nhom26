@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">UGC & REVIEWS QUALITY CONTROL</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">UGC & REVIEWS QUALITY CONTROL</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Kiểm Duyệt Đánh Giá & Nhận Xét Của Du Khách</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -36,10 +36,10 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-message-alt-error font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-message-alt-error font-20" style="color: #242424;"></i>
                         </div>
-                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                             +12 nghi vấn
                         </span>
                     </div>
@@ -47,7 +47,7 @@
                         <div class="font-28 fw-bold text-dark mt-1">28</div>
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">REVIEW MỚI CHỜ DUYỆT</div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 pt-2 border-top font-11" style="color: #E11D48;">
+                    <div class="d-flex align-items-center gap-1 pt-2 border-top font-11" style="color: #242424;">
                         <i class="bx bx-error-circle font-14"></i>
                         <span>11 bài chứa từ nhạy cảm / spam</span>
                     </div>
@@ -108,10 +108,10 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFE4E6; width: 42px; height: 42px;">
-                            <i class="bx bx-bot font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-bot font-20" style="color: #242424;"></i>
                         </div>
-                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FFF1F2; color: #E11D48;">
+                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                             AI Guardian Chặn
                         </span>
                     </div>
@@ -186,27 +186,27 @@
             <!-- Tab Pills Group -->
             <div class="d-flex align-items-center gap-2 flex-wrap pt-3 mt-3 border-top">
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-bold transition-all"
-                    :style="currentTab === 'all' ? 'background: #E11D48; color: #FFFFFF;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
+                    :style="currentTab === 'all' ? 'background: #242424; color: #E7E9EB;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
                     @click="currentTab = 'all'">
-                    Tất cả review <span class="badge bg-white text-pink rounded-pill ms-1 font-10">28</span>
+                    Tất cả review <span class="badge rounded-pill ms-1 font-10" :style="currentTab === 'all' ? 'background: #E7E9EB; color: #242424;' : 'background: #E7E9EB; color: #242424;'">28</span>
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-bold transition-all"
-                    :style="currentTab === 'violations' ? 'background: #E11D48; color: #FFFFFF;' : 'background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3;'"
+                    :style="currentTab === 'violations' ? 'background: #242424; color: #E7E9EB;' : 'background: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);'"
                     @click="currentTab = 'violations'">
-                    <i class="bx bx-error font-12 me-1"></i> Nghi vấn vi phạm <span class="badge rounded-pill ms-1 font-10" :style="currentTab === 'violations' ? 'background: #FFFFFF; color: #E11D48;' : 'background: #E11D48; color: #FFFFFF;'">11</span>
+                    <i class="bx bx-error font-12 me-1"></i> Nghi vấn vi phạm <span class="badge rounded-pill ms-1 font-10" :style="currentTab === 'violations' ? 'background: #E7E9EB; color: #242424;' : 'background: #242424; color: #E7E9EB;'">11</span>
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-semibold transition-all"
-                    :style="currentTab === 'pending' ? 'background: #E11D48; color: #FFFFFF;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
+                    :style="currentTab === 'pending' ? 'background: #242424; color: #E7E9EB;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
                     @click="currentTab = 'pending'">
                     Chờ duyệt (Khách hàng) <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1 font-10">17</span>
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-semibold transition-all"
-                    :style="currentTab === 'approved' ? 'background: #E11D48; color: #FFFFFF;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
+                    :style="currentTab === 'approved' ? 'background: #242424; color: #E7E9EB;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
                     @click="currentTab = 'approved'">
                     Đã phê duyệt <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1 font-10">2.450</span>
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-semibold transition-all"
-                    :style="currentTab === 'rejected' ? 'background: #E11D48; color: #FFFFFF;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
+                    :style="currentTab === 'rejected' ? 'background: #242424; color: #E7E9EB;' : 'background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0;'"
                     @click="currentTab = 'rejected'">
                     Đã ẩn / Từ chối <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1 font-10">142</span>
                 </button>
@@ -220,11 +220,11 @@
                 <!-- Section Header -->
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
-                        <i class="bx bx-list-ul font-20" style="color: #E11D48;"></i>
+                        <i class="bx bx-list-ul font-20" style="color: #242424;"></i>
                         <h5 class="fw-bold text-dark mb-0 font-16">Hàng Đợi Kiểm Duyệt Trọng Yếu</h5>
                     </div>
                     <div class="font-11 text-muted">
-                        Sắp xếp theo: <span class="text-pink fw-bold cursor-pointer">Mức độ rủi ro AI cao nhất ▾</span>
+                        Sắp xếp theo: <span class="text-pure-black fw-bold cursor-pointer">Mức độ rủi ro AI cao nhất ▾</span>
                     </div>
                 </div>
 
@@ -233,9 +233,9 @@
                     
                     <!-- ================= ITEM 1: HIGH RISK / VI PHẠM TIÊU CHUẨN ================= -->
                     <div v-if="showItem(1)" class="card border-0 rounded-4 p-3-5 bg-white shadow-xs position-relative overflow-hidden"
-                        style="border: 1px solid #FECDD3 !important;">
+                        style="border: 1px solid rgba(36, 36, 36, 0.15) !important;">
                         <!-- Top Accent Line -->
-                        <div class="position-absolute top-0 start-0 end-0" style="height: 3px; background: #E11D48;"></div>
+                        <div class="position-absolute top-0 start-0 end-0" style="height: 3px; background: #242424;"></div>
 
                         <!-- User Info Header -->
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
@@ -1034,34 +1034,36 @@ export default {
 .gap-2-5 { gap: 10px; }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
+    box-shadow: 0 2px 6px rgba(36, 36, 36, 0.22);
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    background: #383838;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.32);
     transform: translateY(-1px);
 }
 
-.text-pink { color: #E11D48 !important; }
-.border-pink-subtle { border-color: #FCE7F3 !important; }
+.text-pink { color: #242424 !important; }
+.border-pink-subtle { border-color: rgba(36, 36, 36, 0.15) !important; }
 
 .pulse-dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .shadow-xs { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }

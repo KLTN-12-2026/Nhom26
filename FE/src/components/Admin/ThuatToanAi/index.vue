@@ -3,14 +3,14 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15);">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">CORE ENGINE V4.2 - SMART ITINERARY OPTIMIZER</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">CORE ENGINE V4.2 - SMART ITINERARY OPTIMIZER</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Cấu Hình Tham Số Thuật Toán AI & Tối Ưu Lộ Trình</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 860px;">
                     Tinh chỉnh siêu tham số giải thuật 
-                    <span class="fw-bold" style="color: #E11D48;">Genetic Algorithm</span> & 
+                    <span class="fw-bold" style="color: #242424;">Genetic Algorithm</span> & 
                     <span class="fw-bold" style="color: #7C3AED;">Dijkstra</span> kết hợp ma trận OSRM tính toán quãng đường ngắn nhất, tiết kiệm năng lượng và tối đa hóa độ thỏa mãn sở thích du khách tại trung tâm Đà Nẵng.
                 </p>
             </div>
@@ -42,7 +42,7 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">THỜI GIAN GIẢI TRUNG BÌNH</div>
                             <div class="d-flex align-items-baseline gap-2 mt-2">
                                 <span class="font-28 fw-bold text-dark">{{ avgSolveTime }}</span>
-                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">ms</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">ms</span>
                             </div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E0F2FE; width: 42px; height: 42px;">
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 pt-2 border-top">
-                        <span class="fw-bold" style="color: #E11D48;">▼ -14ms</span>
+                        <span class="fw-bold" style="color: #242424;">▼ -14ms</span>
                         <span class="text-muted">So với phiên bản trước (Tour 3N2Đ)</span>
                     </div>
                 </div>
@@ -63,11 +63,11 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỐI ƯU QUÃNG ĐƯỜNG</div>
                             <div class="d-flex align-items-baseline gap-2 mt-2">
-                                <span class="font-28 fw-bold" style="color: #E11D48;">{{ distanceReduction }}%</span>
+                                <span class="font-28 fw-bold" style="color: #242424;">{{ distanceReduction }}%</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-transfer-alt font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-transfer-alt font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 pt-2 border-top text-muted">
@@ -92,7 +92,7 @@
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 pt-2 border-top text-muted">
-                        <i class="bx bxs-heart font-12" style="color: #E11D48;"></i>
+                        <i class="bx bxs-heart font-12" style="color: #242424;"></i>
                         <span>Độ khớp cao với sở thích du khách</span>
                     </div>
                 </div>
@@ -108,12 +108,12 @@
                                 <span class="font-18 fw-bold text-dark">{{ currentAiModel }}</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFE4E6; width: 42px; height: 42px;">
-                            <i class="bx bx-brain font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-brain font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 pt-2 border-top">
-                        <span class="badge rounded-pill text-white px-2 py-0-5 font-10 fw-bold" style="background-color: #E11D48;">V4.2 - PROD</span>
+                        <span class="badge rounded-pill px-2 py-0-5 font-10 fw-bold" style="background-color: #242424; color: #E7E9EB;">V4.2 - PROD</span>
                         <span class="badge rounded-pill px-2 py-0-5 font-10 fw-semibold" style="background-color: #F1F5F9; color: #475569;">Ổn định 99.98%</span>
                     </div>
                 </div>
@@ -129,10 +129,10 @@
                         <!-- Header -->
                         <div class="d-flex justify-content-between align-items-start mb-1">
                             <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-slider-alt font-18" style="color: #E11D48;"></i>
+                                <i class="bx bx-slider-alt font-18" style="color: #242424;"></i>
                                 <h5 class="fw-bold text-dark mb-0 font-16">Trọng Số Hàm Thích Nghi (Fitness Function)</h5>
                             </div>
-                            <span class="badge rounded-pill text-white font-11 fw-bold px-2 py-1" :style="{ backgroundColor: totalWeights === 100 ? '#E11D48' : '#F59E0B' }">
+                            <span class="badge rounded-pill font-11 fw-bold px-2 py-1" :style="{ backgroundColor: totalWeights === 100 ? '#242424' : '#F59E0B', color: totalWeights === 100 ? '#E7E9EB' : '#FFFFFF' }">
                                 Tổng: {{ totalWeights }}%
                             </span>
                         </div>
@@ -150,8 +150,8 @@
                                         <!-- Background Circle -->
                                         <circle cx="50" cy="50" r="38" fill="none" stroke="#F1F5F9" stroke-width="12" />
                                         
-                                        <!-- Segment 1: Preference (Pink) -->
-                                        <circle cx="50" cy="50" r="38" fill="none" stroke="#E11D48" stroke-width="12"
+                                        <!-- Segment 1: Preference (Pure Black) -->
+                                        <circle cx="50" cy="50" r="38" fill="none" stroke="#242424" stroke-width="12"
                                             :stroke-dasharray="`${(weights.preference / 100) * 238.76} 238.76`"
                                             stroke-dashoffset="0" stroke-linecap="round" />
                                         
@@ -183,7 +183,7 @@
                                 <div class="mt-3 w-100">
                                     <div class="row g-1 font-11">
                                         <div class="col-6 d-flex align-items-center gap-1">
-                                            <span class="legend-dot" style="background-color: #E11D48;"></span>
+                                            <span class="legend-dot" style="background-color: #242424;"></span>
                                             <span class="text-muted">Sở thích ({{ weights.preference }}%)</span>
                                         </div>
                                         <div class="col-6 d-flex align-items-center gap-1">
@@ -208,10 +208,10 @@
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                         <div class="d-flex align-items-center gap-1 font-12 fw-bold text-dark">
-                                            <i class="bx bx-heart font-14" style="color: #E11D48;"></i>
+                                            <i class="bx bx-heart font-14" style="color: #242424;"></i>
                                             <span>W_preference (Sở thích)</span>
                                         </div>
-                                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                                        <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                                             {{ weights.preference }}%
                                         </span>
                                     </div>
@@ -276,12 +276,12 @@
                     </div>
 
                     <!-- Footer Note -->
-                    <div class="d-flex flex-wrap justify-content-between align-items-center p-2 px-3 rounded-3 mt-2" style="background-color: #FFF1F2; border: 1px dashed #FECDD3;">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center p-2 px-3 rounded-3 mt-2" style="background-color: #E7E9EB; border: 1px dashed rgba(36, 36, 36, 0.2);">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bx bx-info-circle font-16" style="color: #E11D48;"></i>
+                            <i class="bx bx-info-circle font-16" style="color: #242424;"></i>
                             <span class="font-11 text-dark">Hệ thống tự động chuẩn hóa vector trọng số w_i về tổng 100% khi chạy sinh hành trình.</span>
                         </div>
-                        <a href="javascript:void(0)" class="font-11 fw-bold text-decoration-underline ms-auto" style="color: #E11D48;" @click="openModalToanGiai">
+                        <a href="javascript:void(0)" class="font-11 fw-bold text-decoration-underline ms-auto" style="color: #242424;" @click="openModalToanGiai">
                             Chi tiết toán giải
                         </a>
                     </div>
@@ -337,7 +337,7 @@
                                     <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
                                         <input type="number" step="0.01" min="0" max="1" v-model.number="ga.crossoverRate" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
                                     </div>
-                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #E7E9EB; color: #242424;">
                                         {{ Math.round(ga.crossoverRate * 100) }}%
                                     </span>
                                 </div>
@@ -353,7 +353,7 @@
                                     <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
                                         <input type="number" step="0.01" min="0" max="1" v-model.number="ga.mutationRate" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
                                     </div>
-                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #E7E9EB; color: #242424;">
                                         {{ Math.round(ga.mutationRate * 100) }}%
                                     </span>
                                 </div>
@@ -378,7 +378,7 @@
                     <div class="d-flex justify-content-between align-items-center pt-2">
                         <div class="font-12 fw-bold text-dark">Bảo toàn cá thể tốt nhất (Elitism)</div>
                         <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                            :style="{ backgroundColor: ga.elitism ? '#EDE9FE' : '#F1F5F9', color: ga.elitism ? '#6D28D9' : '#64748B' }"
+                            :style="{ backgroundColor: ga.elitism ? '#242424' : '#F1F5F9', color: ga.elitism ? '#E7E9EB' : '#64748B' }"
                             @click="ga.elitism = !ga.elitism">
                             {{ ga.elitism ? 'Bật (Top 2 Chromosomes)' : 'Tắt (Không lưu)' }}
                         </button>
@@ -392,8 +392,8 @@
             <!-- Header -->
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 36px; height: 36px;">
-                        <i class="bx bx-atom font-20" style="color: #E11D48;"></i>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 36px; height: 36px;">
+                        <i class="bx bx-atom font-20" style="color: #242424;"></i>
                     </div>
                     <div>
                         <h5 class="fw-bold text-dark mb-0 font-16">Phòng Thí Nghiệm Giả Lập Trực Tiếp (Live Sandbox)</h5>
@@ -413,7 +413,7 @@
                 <!-- Header inside box -->
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-1">
-                        <i class="bx bx-id-card font-16" style="color: #E11D48;"></i>
+                        <i class="bx bx-id-card font-16" style="color: #242424;"></i>
                         <span class="fw-bold text-dark font-13">Hồ Sơ Mẫu: Khách Du Lịch Trải Nghiệm Gia Đình</span>
                     </div>
                     <span class="badge rounded-pill font-11 px-3 py-1" style="background-color: #EDE9FE; color: #6D28D9;">
@@ -483,16 +483,16 @@
 
             <!-- Simulation Result Banner -->
             <div class="p-3 rounded-4 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-3"
-                style="background-color: #FFF1F2; border: 1px solid #FECDD3;">
+                style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15);">
                 <div class="d-flex align-items-start gap-2">
                     <div class="rounded-circle d-flex align-items-center justify-content-center text-white mt-1"
-                        style="background-color: #E11D48; width: 24px; height: 24px; min-width: 24px;">
-                        <i class="bx bx-check font-16"></i>
+                        style="background-color: #242424; width: 24px; height: 24px; min-width: 24px;">
+                        <i class="bx bx-check font-16" style="color: #E7E9EB;"></i>
                     </div>
                     <div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="fw-bold text-dark font-14">Hội Tụ Tối Ưu Toàn Cục Thành Công!</span>
-                            <span class="badge rounded-pill text-white font-10 px-2 py-0-5" style="background-color: #E11D48;">{{ simResult.runTimeMs }}ms</span>
+                            <span class="badge rounded-pill font-10 px-2 py-0-5" style="background-color: #242424; color: #E7E9EB;">{{ simResult.runTimeMs }}ms</span>
                         </div>
                         <p class="text-muted font-11 mb-0 mt-0-5">
                             Hành trình {{ simResult.stopsCount }} điểm dừng liên tục không bị ngược chiều đường, giảm {{ simResult.reducedKm }} km di chuyển.
@@ -503,9 +503,9 @@
                 <div class="d-flex align-items-center gap-4 ms-auto">
                     <div>
                         <div class="font-10 text-muted fw-bold text-uppercase">ĐIỂM THÍCH NGHI:</div>
-                        <div class="font-20 fw-bold" style="color: #E11D48;">{{ simResult.fitnessScore }} / 100</div>
+                        <div class="font-20 fw-bold" style="color: #242424;">{{ simResult.fitnessScore }} / 100</div>
                     </div>
-                    <div class="border-start ps-3">
+                    <div class="border-start ps-3" style="border-color: rgba(36, 36, 36, 0.15) !important;">
                         <div class="font-10 text-muted fw-bold text-uppercase">TỔNG CHI PHÍ VÉ:</div>
                         <div class="font-20 fw-bold text-dark">{{ simResult.totalCostFormatted }} đ</div>
                     </div>
@@ -520,7 +520,7 @@
                         <span class="font-11 fw-bold text-muted text-uppercase tracking-wider">
                             CHUỖI LỘ TRÌNH ĐƯỢC CHỌN (CHROMOSOME OUTPUT)
                         </span>
-                        <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #FDF2F8; color: #E11D48;">
+                        <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #E7E9EB; color: #242424;">
                             Tổng: 24.6 km | 0 ngõ cụt
                         </span>
                     </div>
@@ -540,7 +540,7 @@
                                 <div>
                                     <div class="fw-bold text-dark font-13">{{ stop.name }}</div>
                                     <div class="font-11 text-muted">
-                                        <span v-if="stop.tagMatch" class="text-pink fw-semibold">{{ stop.tagMatch }} • </span>
+                                        <span v-if="stop.tagMatch" class="fw-semibold" style="color: #242424;">{{ stop.tagMatch }} • </span>
                                         <span>{{ stop.description }}</span>
                                     </div>
                                 </div>
@@ -573,8 +573,8 @@
                                     <stop offset="100%" stop-color="#7DD3FC" />
                                 </linearGradient>
                                 <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#E11D48" />
-                                    <stop offset="100%" stop-color="#BE123C" />
+                                    <stop offset="0%" stop-color="#242424" />
+                                    <stop offset="100%" stop-color="#383838" />
                                 </linearGradient>
                                 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                                     <feGaussianBlur stdDeviation="3" result="blur" />
@@ -623,18 +623,18 @@
                             <text x="315" y="180" font-size="9" font-weight="bold" fill="#94A3B8">SƠN TRÀ</text>
                             <text x="310" y="320" font-size="9" font-weight="bold" fill="#94A3B8">NGŨ HÀNH SƠN</text>
 
-                            <!-- Optimized Dijkstra Route Pink Glowing Curve -->
+                            <!-- Optimized Dijkstra Route Pure Black Glowing Curve -->
                             <!-- Stop 1 (345, 175) -> Stop 2 (280, 185) -> Stop 3 (255, 220) -> Stop 4 (255, 290) -> Stop 5 (275, 305) -> Stop 6 (270, 208) -->
                             <path d="M 345 175 C 320 178, 295 180, 280 185 C 265 190, 255 205, 255 220 C 255 250, 250 270, 255 290 C 260 300, 268 303, 275 305 C 285 307, 288 250, 278 220 C 275 212, 272 210, 270 208"
-                                fill="none" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+                                fill="none" stroke="#242424" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
                             <path d="M 345 175 C 320 178, 295 180, 280 185 C 265 190, 255 205, 255 220 C 255 250, 250 270, 255 290 C 260 300, 268 303, 275 305 C 285 307, 288 250, 278 220 C 275 212, 272 210, 270 208"
-                                fill="none" stroke="#FFF1F2" stroke-width="2" stroke-dasharray="6,4" stroke-linecap="round" />
+                                fill="none" stroke="#F4F5F7" stroke-width="2" stroke-dasharray="6,4" stroke-linecap="round" />
 
                             <!-- Waypoint Markers 1 to 6 -->
                             <!-- Waypoint 1: Mỹ Khê -->
                             <g transform="translate(345, 175)" class="cursor-pointer">
-                                <circle r="12" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.5" />
-                                <text text-anchor="middle" dy="4" fill="#FFFFFF" font-size="10" font-weight="bold">1</text>
+                                <circle r="12" fill="#242424" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text text-anchor="middle" dy="4" fill="#E7E9EB" font-size="10" font-weight="bold">1</text>
                             </g>
 
                             <!-- Waypoint 2: Quán Bà Mua -->
@@ -651,8 +651,8 @@
 
                             <!-- Waypoint 4: Asia Park -->
                             <g transform="translate(255, 290)" class="cursor-pointer">
-                                <circle r="12" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.5" />
-                                <text text-anchor="middle" dy="4" fill="#FFFFFF" font-size="10" font-weight="bold">4</text>
+                                <circle r="12" fill="#242424" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text text-anchor="middle" dy="4" fill="#E7E9EB" font-size="10" font-weight="bold">4</text>
                             </g>
 
                             <!-- Waypoint 5: Chợ Đêm Helio -->
@@ -671,7 +671,7 @@
                         <!-- Floating Card at Top: Central Coordinates -->
                         <div class="position-absolute top-0 start-50 translate-middle-x mt-2 z-2">
                             <div class="bg-white rounded-pill px-3 py-1 shadow-sm border d-flex align-items-center gap-1">
-                                <i class="bx bx-map-pin font-14" style="color: #E11D48;"></i>
+                                <i class="bx bx-map-pin font-14" style="color: #242424;"></i>
                                 <span class="font-11 fw-semibold text-dark">Tọa độ trung tâm: 16.0544° N, 108.2022° E</span>
                             </div>
                         </div>
@@ -686,8 +686,8 @@
                         <div class="position-absolute bottom-0 start-0 end-0 m-2 z-2">
                             <div class="bg-white rounded-4 p-2 px-3 shadow-md border d-flex align-items-center justify-content-between gap-2">
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold font-10"
-                                        style="background: linear-gradient(135deg, #E11D48, #7C3AED); width: 28px; height: 28px; min-width: 28px;">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold font-10"
+                                        style="background: #242424; color: #E7E9EB; width: 28px; height: 28px; min-width: 28px;">
                                         AI
                                     </div>
                                     <div>
@@ -788,8 +788,8 @@
             <div class="modal-dialog-custom bg-white rounded-4 shadow-lg p-4" style="max-width: 650px; width: 90%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 36px; height: 36px;">
-                            <i class="bx bx-math font-20" style="color: #E11D48;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 36px; height: 36px;">
+                            <i class="bx bx-math font-20" style="color: #242424;"></i>
                         </div>
                         <h5 class="fw-bold text-dark mb-0 font-16">Công Thức Hàm Thích Nghi (Fitness Function)</h5>
                     </div>
@@ -801,7 +801,7 @@
 
                 <div class="p-3 rounded-3 mb-3 font-monospace font-12" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                     <div class="fw-bold text-dark mb-2">Hàm Mục Tiêu Tối Ưu Đa Tiêu Chí (Multi-Objective Optimization):</div>
-                    <div class="text-pink fw-bold mb-1">
+                    <div class="fw-bold mb-1" style="color: #242424;">
                         Maximize F(C) = w_p * P(C) + w_d * D(C) + w_c * C_cost(C) + w_r * R(C)
                     </div>
                     <div class="text-muted font-11">
@@ -829,8 +829,8 @@
             <div class="modal-dialog-custom bg-white rounded-4 shadow-lg p-4" style="max-width: 850px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 36px; height: 36px;">
-                            <i class="bx bx-map font-20" style="color: #E11D48;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 36px; height: 36px;">
+                            <i class="bx bx-map font-20" style="color: #242424;"></i>
                         </div>
                         <h5 class="fw-bold text-dark mb-0 font-16">Ma Trận OSRM & Tuyến Lộ Trình Chi Tiết</h5>
                     </div>
@@ -854,7 +854,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="fw-bold text-pink">1 → 2</td>
+                                <td class="fw-bold" style="color: #242424;">1 → 2</td>
                                 <td>Bãi Tắm Mỹ Khê</td>
                                 <td>Bánh Tráng Bà Mua</td>
                                 <td>3.2 km</td>
@@ -862,7 +862,7 @@
                                 <td>Võ Nguyên Giáp → Cầu Sông Hàn</td>
                             </tr>
                             <tr>
-                                <td class="fw-bold text-pink">2 → 3</td>
+                                <td class="fw-bold" style="color: #242424;">2 → 3</td>
                                 <td>Bánh Tráng Bà Mua</td>
                                 <td>Bảo Tàng Chăm</td>
                                 <td>1.8 km</td>
@@ -870,7 +870,7 @@
                                 <td>Bạch Đằng → 2 Tháng 9</td>
                             </tr>
                             <tr>
-                                <td class="fw-bold text-pink">3 → 4</td>
+                                <td class="fw-bold" style="color: #242424;">3 → 4</td>
                                 <td>Bảo Tàng Chăm</td>
                                 <td>Asia Park Sun World</td>
                                 <td>4.1 km</td>
@@ -878,7 +878,7 @@
                                 <td>Đường 2 Tháng 9 ven sông Hàn</td>
                             </tr>
                             <tr>
-                                <td class="fw-bold text-pink">4 → 5</td>
+                                <td class="fw-bold" style="color: #242424;">4 → 5</td>
                                 <td>Asia Park Sun World</td>
                                 <td>Chợ Đêm Helio</td>
                                 <td>0.2 km</td>
@@ -886,7 +886,7 @@
                                 <td>Đi bộ trong khuôn viên</td>
                             </tr>
                             <tr>
-                                <td class="fw-bold text-pink">5 → 6</td>
+                                <td class="fw-bold" style="color: #242424;">5 → 6</td>
                                 <td>Chợ Đêm Helio</td>
                                 <td>Cầu Rồng Đà Nẵng</td>
                                 <td>3.6 km</td>
@@ -1141,34 +1141,36 @@ export default {
 .mt-0-5 { margin-top: 2px; }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+    background: linear-gradient(135deg, #242424 0%, #383838 100%) !important;
+    border: 1px solid #242424 !important;
+    color: #E7E9EB !important;
+    box-shadow: 0 2px 6px rgba(36, 36, 36, 0.25);
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    background: #1a1a1a !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.35);
     transform: translateY(-1px);
 }
 
-.text-pink { color: #E11D48 !important; }
-.border-pink-subtle { border-color: #FCE7F3 !important; }
+.text-pink { color: #242424 !important; }
+.border-pink-subtle { border-color: rgba(36, 36, 36, 0.15) !important; }
 
 .pulse-dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .pulse-dot-blue {
@@ -1211,8 +1213,8 @@ export default {
     outline: none;
 }
 .range-pink::-webkit-slider-thumb {
-    background-color: #E11D48;
-    box-shadow: 0 0 6px rgba(225, 29, 72, 0.4);
+    background-color: #242424;
+    box-shadow: 0 0 6px rgba(36, 36, 36, 0.4);
     cursor: pointer;
 }
 .range-blue::-webkit-slider-thumb {
@@ -1241,8 +1243,8 @@ export default {
     transform: translateX(2px);
 }
 .stop-item-card.active-stop {
-    background-color: #FFF1F2 !important;
-    border-color: #FECDD3 !important;
+    background-color: #E7E9EB !important;
+    border-color: #242424 !important;
 }
 
 .step-circle {

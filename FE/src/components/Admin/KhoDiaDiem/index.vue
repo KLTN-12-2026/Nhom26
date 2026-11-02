@@ -3,14 +3,14 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">POI MASTER DATABASE & GIS</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">POI MASTER DATABASE & GIS</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Kho Dữ Liệu Địa Điểm Du Lịch Đà Nẵng</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
                     Hệ thống quản lý, giám sát và chuẩn hóa hơn 
-                    <span class="fw-bold" style="color: #E11D48;">450+ tọa độ điểm đến</span>, 
+                    <span class="fw-bold" style="color: #242424;">450+ tọa độ điểm đến</span>, 
                     di tích, danh lam thắng cảnh và ẩm thực phục vụ công cụ gợi ý lịch trình AI và bản đồ OpenStreetMap TP Đà Nẵng.
                 </p>
             </div>
@@ -21,7 +21,7 @@
                     <i class="bx bx-download text-primary font-16"></i>
                     <span>Xuất GeoJSON / Excel</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2 text-purple" style="background-color: #EDE9FE; border: 1px solid #DDD6FE; color: #7C3AED;" @click="dongBoOsm">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15); color: #242424;" @click="dongBoOsm">
                     <i class="bx bx-sync font-16" :class="{ 'bx-spin': isSyncingOsm }"></i>
                     <span>Đồng Bộ Tọa Độ OSM</span>
                 </button>
@@ -45,8 +45,8 @@
                                 <span class="text-muted font-12 fw-medium">/ 452 tổng</span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-expand-alt font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-expand-alt font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
@@ -123,7 +123,7 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">PHÂN LOẠI PHÍ THAM QUAN</div>
                             <div class="d-flex align-items-baseline gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">244</span>
-                                <span class="font-11 fw-bold" style="color: #E11D48;">Mở Cửa Miễn Phí</span>
+                                <span class="font-11 fw-bold" style="color: #242424;">Mở Cửa Miễn Phí</span>
                             </div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F8FAFC; width: 42px; height: 42px; border: 1px solid #E2E8F0;">
@@ -242,7 +242,7 @@
                     Chọn tất cả {{ pagedPois.length }} điểm trên trang
                 </span>
                 <span class="text-muted font-12">|</span>
-                <span class="font-12 fw-bold" style="color: #E11D48;">
+                <span class="font-12 fw-bold" style="color: #242424;">
                     Đã chọn: {{ selectedPoiIds.length }} địa điểm
                 </span>
             </div>
@@ -858,33 +858,40 @@ export default {
 .text-pink {
     color: #E11D48 !important;
 }
+.text-pink {
+    color: #242424 !important;
+}
 .bg-pink {
-    background-color: #E11D48 !important;
+    background-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 .bg-pink-subtle {
-    background-color: #FFF1F2 !important;
+    background-color: #E7E9EB !important;
+    color: #242424 !important;
 }
 .border-pink-subtle {
-    border-color: #FCE7F3 !important;
+    border-color: rgba(36, 36, 36, 0.15) !important;
 }
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #383838;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 .pulse-dot-pink {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    box-shadow: 0 0 0 2px rgba(36, 36, 36, 0.2);
 }
 .dot-green {
     width: 6px;
@@ -908,14 +915,14 @@ export default {
 .poi-code-pill {
     padding: 3px 8px;
     border-radius: 9999px;
-    color: #E11D48;
-    background-color: #FFF1F2;
-    border: 1px dashed #FDA4AF;
+    color: #242424;
+    background-color: #E7E9EB;
+    border: 1px dashed rgba(36, 36, 36, 0.25);
     letter-spacing: 0.5px;
     display: inline-block;
 }
 .bg-pink-subtle-selected {
-    background-color: #FFF5F7 !important;
+    background-color: #E7E9EB !important;
 }
 
 .badge-360 {
@@ -943,9 +950,9 @@ export default {
     background-color: #FFFFFF;
 }
 .pagination-circle-btn.active {
-    background-color: #E11D48 !important;
-    border-color: #E11D48 !important;
-    color: #FFFFFF !important;
+    background-color: #242424 !important;
+    border-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 
 .btn-icon-round {

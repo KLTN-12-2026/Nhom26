@@ -100,8 +100,13 @@
                             </router-link>
                         </li>
                         <li>
+                            <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/admin/chuc-vu">
+                                <i class="bx bx-id-card text-muted"></i> Quản Lý Chức Vụ
+                            </router-link>
+                        </li>
+                        <li>
                             <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/admin/phan-quyen">
-                                <i class="bx bx-shield-quarter text-muted"></i> Phân Quyền &amp; Chức Vụ
+                                <i class="bx bx-shield-quarter text-muted"></i> Phân Quyền Hệ Thống
                             </router-link>
                         </li>
                         <li><hr class="dropdown-divider my-1"></li>

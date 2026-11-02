@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">AI Vector Engine v3.4</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">AI Vector Engine v3.4</span>
                     <span class="text-muted font-11 ms-1">Database Entities: the_so_thich • dia_diem_the • so_thich_du_khach</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Thẻ Sở Thích (Tags) & Trọng Số Thuật Toán AI</h2>
@@ -20,7 +20,7 @@
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Thêm Thẻ Mới</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold text-white shadow-xs d-flex align-items-center gap-2" style="background-color: #7C3AED;" @click="toiUuHoaTfIdf">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="toiUuHoaTfIdf">
                     <i class="bx bx-slider-alt font-16" :class="{ 'bx-spin': isOptimizing }"></i>
                     <span>Tối Ưu Hóa TF-IDF</span>
                 </button>
@@ -46,8 +46,8 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-purchase-tag font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                            <i class="bx bx-purchase-tag font-22" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -109,14 +109,14 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỘ CHUẨN AI</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #E11D48;">94.2%</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="font-28 fw-bold" style="color: #242424;">94.2%</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E7E9EB; color: #242424;">
                                     Fit Score
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-badge-check font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                            <i class="bx bx-badge-check font-22" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -131,7 +131,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <i class="bx bx-cloud font-20" style="color: #E11D48;"></i>
+                        <i class="bx bx-cloud font-20" style="color: #242424;"></i>
                         <h6 class="fw-bold text-dark font-15 mb-0">Đám Mây Thẻ Sở Thích Đà Nẵng (Live Frequency Cloud)</h6>
                     </div>
                     <small class="text-muted font-11">Quy mô hiển thị dựa trên tần suất tương tác thực tế từ khách du lịch và địa điểm du lịch</small>
@@ -610,30 +610,34 @@ export default {
 
 /* Colors & Buttons */
 .text-pink {
-    color: #E11D48 !important;
+    color: #242424 !important;
 }
 .bg-pink {
-    background-color: #E11D48 !important;
+    background-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 .bg-pink-subtle {
-    background-color: #FFF1F2 !important;
+    background-color: #E7E9EB !important;
+    color: #242424 !important;
 }
 .border-pink-subtle {
-    border-color: #FCE7F3 !important;
+    border-color: rgba(36, 36, 36, 0.15) !important;
 }
 .border-pink {
-    border-color: #E11D48 !important;
+    border-color: #242424 !important;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #383838;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 /* Dots */
@@ -641,9 +645,9 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    box-shadow: 0 0 0 2px rgba(36, 36, 36, 0.2);
 }
 .dot-sm {
     width: 7px;
@@ -697,9 +701,9 @@ export default {
     background-color: #FFFFFF;
 }
 .pagination-circle-btn.active {
-    background-color: #E11D48 !important;
-    border-color: #E11D48 !important;
-    color: #FFFFFF !important;
+    background-color: #242424 !important;
+    border-color: #242424 !important;
+    color: #E7E9EB !important;
 }
 
 .btn-icon-round {

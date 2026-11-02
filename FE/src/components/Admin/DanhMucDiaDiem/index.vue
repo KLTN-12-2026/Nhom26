@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">HỆ THỐNG PHÂN LOẠI POI 2025</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">HỆ THỐNG PHÂN LOẠI POI 2025</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Cây Danh Mục Địa Điểm Du Lịch Đà Nẵng</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -19,7 +19,7 @@
                     <i class="bx bx-download text-primary font-16"></i>
                     <span>Xuất Cây Phân Loại</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #EDE9FE; border: 1px solid #DDD6FE; color: #7C3AED;" @click="openModalSapXep">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15); color: #242424;" @click="openModalSapXep">
                     <i class="bx bx-sort-alt-2 font-16"></i>
                     <span>Sắp Xếp Thứ Tự Hiển Thị</span>
                 </button>
@@ -42,8 +42,8 @@
                             <span class="font-12 fw-semibold" style="color: #0284C7;">Danh mục</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                        <i class="bx bx-git-branch font-22" style="color: #E11D48;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                        <i class="bx bx-git-branch font-22" style="color: #242424;"></i>
                     </div>
                 </div>
             </div>
@@ -87,11 +87,11 @@
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỘ CHUẨN HÓA AI</div>
                         <div class="d-flex align-items-baseline gap-2 mt-1">
                             <span class="font-28 fw-bold text-dark">98%</span>
-                            <span class="font-12 fw-semibold" style="color: #E11D48;">Sẵn sàng AI</span>
+                            <span class="font-12 fw-semibold" style="color: #242424;">Sẵn sàng AI</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                        <i class="bx bx-sparkles font-22" style="color: #E11D48;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
+                        <i class="bx bx-sparkles font-22" style="color: #242424;"></i>
                     </div>
                 </div>
             </div>
@@ -144,7 +144,7 @@
                                 <!-- Parent Node Row -->
                                 <div 
                                     class="p-2-5 d-flex align-items-center justify-content-between cursor-pointer rounded-3"
-                                    :style="selectedCategory.id === cat.id ? 'background-color: #FFF1F2; border: 1px solid #FECDD3;' : 'background-color: #FAF5FF; border: 1px solid #F3E8FF;'"
+                                    :style="selectedCategory.id === cat.id ? 'background-color: #E7E9EB; border: 1.5px solid #242424;' : 'background-color: #FFFFFF; border: 1px solid #E2E8F0;'"
                                     @click="selectCategory(cat)"
                                 >
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 overflow-hidden">
@@ -170,7 +170,7 @@
                                         <div class="overflow-hidden">
                                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                                 <span class="fw-bold font-13 text-dark text-truncate">{{ cat.ten_danh_muc }}</span>
-                                                <span v-if="cat.status === 'active'" class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">Active</span>
+                                                <span v-if="cat.status === 'active'" class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);">Active</span>
                                                 <span class="font-11 fw-bold text-dark">{{ cat.total_poi }} <span class="font-10 text-muted fw-normal">POI</span></span>
                                             </div>
                                             <div class="font-10 text-muted">Mã: <span class="fw-semibold text-secondary font-mono">{{ cat.ma_danh_muc }}</span></div>
@@ -179,7 +179,7 @@
 
                                     <!-- Right Handle or Chevron -->
                                     <div class="d-flex align-items-center gap-1 flex-shrink-0 ms-2">
-                                        <i v-if="selectedCategory.id === cat.id" class="bx bx-chevron-right font-18 text-pink fw-bold"></i>
+                                        <i v-if="selectedCategory.id === cat.id" class="bx bx-chevron-right font-18 text-pure-black fw-bold"></i>
                                         <i v-else class="bx bx-dots-vertical-rounded text-muted font-16 cursor-grab" title="Kéo thả sắp xếp"></i>
                                     </div>
                                 </div>
@@ -1053,31 +1053,31 @@ export default {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #E11D48 !important; }
-.text-purple { color: #7C3AED !important; }
-.text-cyan { color: #0284C7 !important; }
+.text-pink { color: #242424 !important; }
+.text-purple { color: #242424 !important; }
+.text-cyan { color: #242424 !important; }
 
 .pulse-dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .dot-cyan {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #0284C7;
+    background-color: #242424;
     display: inline-block;
 }
 
@@ -1089,33 +1089,36 @@ export default {
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    opacity: 0.92;
+    background: #383838;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 .cursor-pointer { cursor: pointer; }
 .cursor-grab { cursor: grab; }
 
 .selected-node {
-    border-color: #FDA4AF !important;
+    border-color: #242424 !important;
 }
 
 .tree-bullet-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
 }
 
 .sub-tree-container {
-    border-left: 2px dashed #FECDD3;
+    border-left: 2px dashed rgba(36, 36, 36, 0.2);
     margin-left: 24px;
 }
 
@@ -1124,20 +1127,20 @@ export default {
 }
 
 .sub-tree-node:hover {
-    background-color: #FFF1F2;
+    background-color: #E7E9EB;
 }
 
 .sub-selected {
-    background-color: #FFF1F2;
+    background-color: #E7E9EB;
     font-weight: 600;
 }
 
 .custom-pink-range {
-    accent-color: #E11D48;
+    accent-color: #242424;
 }
 
 .custom-pink-range::-webkit-slider-thumb {
-    background-color: #E11D48;
+    background-color: #242424;
 }
 
 .poi-preview-card:hover {

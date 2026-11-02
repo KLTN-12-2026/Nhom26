@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">B2B PARTNER ONBOARDING & COMPLIANCE</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">B2B PARTNER ONBOARDING & COMPLIANCE</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Xét Duyệt & Kiểm Soát Đối Tác Doanh Nghiệp Lữ Hành</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -39,14 +39,14 @@
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
                                 <span class="font-28 fw-bold text-dark">18</span>
-                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424;">
                                     +6 mới 24h
                                 </span>
                             </div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HỒ SƠ CHỜ THẨM ĐỊNH</div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-file font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-file font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -235,7 +235,7 @@
                             </div>
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);">
                                         HỒ SƠ CẦN THẨM ĐỊNH
                                     </span>
                                     <span class="font-11 text-muted font-mono">MÃ: {{ selectedPartner.code }}</span>
@@ -664,34 +664,34 @@ export default {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #E11D48 !important; }
-.text-purple { color: #7C3AED !important; }
-.text-cyan { color: #0284C7 !important; }
+.text-pink { color: #242424 !important; }
+.text-purple { color: #242424 !important; }
+.text-cyan { color: #242424 !important; }
 
-.bg-pink-subtle { background-color: #FFF1F2 !important; }
-.border-pink-subtle { border-color: #FECDD3 !important; }
+.bg-pink-subtle { background-color: #E7E9EB !important; color: #242424 !important; }
+.border-pink-subtle { border-color: rgba(36, 36, 36, 0.15) !important; }
 
 .pulse-dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .dot-pink-sm {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
 }
 
@@ -700,15 +700,17 @@ export default {
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%);
+    color: #E7E9EB !important;
+    border: 1px solid #242424;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #383838;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 .shadow-xs { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
@@ -718,9 +720,9 @@ export default {
 
 /* Left Queue Cards */
 .active-partner-card {
-    background-color: #FFF1F2 !important;
-    border-color: #FECDD3 !important;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08) !important;
+    background-color: #E7E9EB !important;
+    border-color: #242424 !important;
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.08) !important;
 }
 
 .hover-shadow:hover {

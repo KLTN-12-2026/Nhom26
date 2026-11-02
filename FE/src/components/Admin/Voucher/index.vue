@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15);">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">PLATFORM PROMOTIONS & SUBSIDY CAMPAIGNS</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">PLATFORM PROMOTIONS & SUBSIDY CAMPAIGNS</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Chiến Dịch Voucher Sàn Du Lịch Đà Nẵng</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -42,17 +42,17 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">NGÂN SÁCH TÀI TRỢ ĐÃ DUYỆT</div>
                             <div class="font-22 fw-bold text-dark mt-1">2.500.000.000 đ</div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 42px; height: 42px;">
-                            <i class="bx bx-coin-stack font-20" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 42px; height: 42px;">
+                            <i class="bx bx-coin-stack font-20" style="color: #242424;"></i>
                         </div>
                     </div>
                     <div>
                         <div class="d-flex justify-content-between align-items-center font-11 mb-1">
                             <span class="text-muted">Đã giải ngân: <b>1.620.000.000 đ</b></span>
-                            <span class="fw-bold" style="color: #E11D48;">64.8%</span>
+                            <span class="fw-bold" style="color: #242424;">64.8%</span>
                         </div>
                         <div class="progress rounded-pill" style="height: 6px;">
-                            <div class="progress-bar" style="width: 64.8%; background-color: #E11D48;"></div>
+                            <div class="progress-bar" style="width: 64.8%; background-color: #242424;"></div>
                         </div>
                     </div>
                 </div>
@@ -203,7 +203,7 @@
                 <h5 class="fw-bold text-dark mb-0 font-16">Chiến Dịch Voucher Toàn Sàn Đang Kích Hoạt</h5>
                 <span class="text-muted font-12 fst-italic d-none d-md-inline">(Tự động cập nhật thời gian thực từ cơ sở dữ liệu `voucher_tour`)</span>
             </div>
-            <span class="font-11 text-pink fw-semibold cursor-pointer d-flex align-items-center gap-1" @click="lamMoiDuLieu">
+            <span class="font-11 fw-semibold cursor-pointer d-flex align-items-center gap-1" style="color: #242424;" @click="lamMoiDuLieu">
                 <i class="bx bx-refresh font-14" :class="{ 'bx-spin': isRefreshing }"></i> Cập nhật: 2 phút trước
             </span>
         </div>
@@ -217,12 +217,12 @@
                         <!-- Top Header -->
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2-5">
-                                <div class="voucher-icon-circle rounded-circle d-flex align-items-center justify-content-center text-pink font-16 fw-bold" style="background-color: #FDF2F8; width: 40px; height: 40px;">
+                                <div class="voucher-icon-circle rounded-circle d-flex align-items-center justify-content-center font-16 fw-bold" style="background-color: #E7E9EB; width: 40px; height: 40px; color: #242424;">
                                     %
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center gap-1">
-                                        <span class="font-14 fw-bold text-pink font-mono">DANANG_DIFF25</span>
+                                        <span class="font-14 fw-bold font-mono" style="color: #242424;">DANANG_DIFF25</span>
                                         <i class="bx bx-copy text-muted cursor-pointer font-13" title="Sao chép mã" @click="copyCode('DANANG_DIFF25')"></i>
                                     </div>
                                     <h6 class="font-13 fw-bold text-dark mb-0">Đại Tiệc Pháo Hoa Quốc Tế DIFF 2025</h6>
@@ -237,7 +237,7 @@
                         <div class="p-2-5 rounded-3 bg-light d-flex justify-content-between align-items-center mb-2">
                             <div>
                                 <span class="font-10 text-muted d-block text-uppercase">MỨC GIẢM ƯU ĐÃI</span>
-                                <span class="font-13 fw-bold text-pink">Giảm 20% (Tối đa 300.000 đ)</span>
+                                <span class="font-13 fw-bold" style="color: #242424;">Giảm 20% (Tối đa 300.000 đ)</span>
                             </div>
                             <div class="text-end">
                                 <span class="font-10 text-muted d-block text-uppercase">ĐƠN TỐI THIỂU</span>
@@ -254,10 +254,10 @@
                         <div class="mb-3">
                             <div class="d-flex justify-content-between align-items-center font-11 mb-1">
                                 <span class="text-muted">Ngân sách đã dùng: <b>78.4%</b> (627.2M / 800M đ)</span>
-                                <span class="fw-bold text-pink">3.920 / 5.000 mã</span>
+                                <span class="fw-bold" style="color: #242424;">3.920 / 5.000 mã</span>
                             </div>
                             <div class="progress rounded-pill" style="height: 6px;">
-                                <div class="progress-bar" style="width: 78.4%; background-color: #E11D48;"></div>
+                                <div class="progress-bar" style="width: 78.4%; background-color: #242424;"></div>
                             </div>
                         </div>
                     </div>
@@ -424,12 +424,12 @@
                         <!-- Top Header -->
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2-5">
-                                <div class="voucher-icon-circle rounded-circle d-flex align-items-center justify-content-center text-pink font-16 fw-bold" style="background-color: #FDF2F8; width: 40px; height: 40px;">
+                                <div class="voucher-icon-circle rounded-circle d-flex align-items-center justify-content-center font-16 fw-bold" style="background-color: #E7E9EB; width: 40px; height: 40px; color: #242424;">
                                     %
                                 </div>
                                 <div>
                                     <div class="d-flex align-items-center gap-1">
-                                        <span class="font-14 fw-bold text-pink font-mono">SONTRA_SUNSET</span>
+                                        <span class="font-14 fw-bold font-mono" style="color: #242424;">SONTRA_SUNSET</span>
                                         <i class="bx bx-copy text-muted cursor-pointer font-13" title="Sao chép mã" @click="copyCode('SONTRA_SUNSET')"></i>
                                     </div>
                                     <h6 class="font-13 fw-bold text-dark mb-0">Hoàng Hôn Bán Đảo Sơn Trà & Chèo SUP</h6>
@@ -444,7 +444,7 @@
                         <div class="p-2-5 rounded-3 bg-light d-flex justify-content-between align-items-center mb-2">
                             <div>
                                 <span class="font-10 text-muted d-block text-uppercase">MỨC GIẢM ƯU ĐÃI</span>
-                                <span class="font-13 fw-bold text-pink">Giảm 15% Tour Biển</span>
+                                <span class="font-13 fw-bold" style="color: #242424;">Giảm 15% Tour Biển</span>
                             </div>
                             <div class="text-end">
                                 <span class="font-10 text-muted d-block text-uppercase">ĐƠN TỐI THIỂU</span>
@@ -461,10 +461,10 @@
                         <div class="mb-3">
                             <div class="d-flex justify-content-between align-items-center font-11 mb-1">
                                 <span class="text-muted">Tiến độ tiêu thụ: <b>80.0%</b></span>
-                                <span class="fw-bold text-pink">640 / 800 mã</span>
+                                <span class="fw-bold" style="color: #242424;">640 / 800 mã</span>
                             </div>
                             <div class="progress rounded-pill" style="height: 6px;">
-                                <div class="progress-bar" style="width: 80%; background-color: #E11D48;"></div>
+                                <div class="progress-bar" style="width: 80%; background-color: #242424;"></div>
                             </div>
                         </div>
                     </div>
@@ -520,18 +520,18 @@
                         <tr>
                             <td class="ps-4 py-3">
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #E7E9EB; color: #242424;">
                                         DANANG_DIFF25
                                     </span>
                                     <span class="fw-bold text-dark">DIFF 2025 Quốc Tế</span>
                                 </div>
                             </td>
                             <td class="py-3">
-                                <span class="fw-semibold text-pink">20% (Tối đa 300K)</span>
+                                <span class="fw-semibold" style="color: #242424;">20% (Tối đa 300K)</span>
                             </td>
                             <td class="py-3 fw-bold text-dark">800.000.000 đ</td>
                             <td class="py-3">
-                                <span class="fw-bold text-pink">3.920 / 5.000 (78.4%)</span>
+                                <span class="fw-bold" style="color: #242424;">3.920 / 5.000 (78.4%)</span>
                             </td>
                             <td class="py-3 text-muted">01/05 - 30/06/2025</td>
                             <td class="py-3">
@@ -610,18 +610,18 @@
                         <tr>
                             <td class="ps-4 py-3">
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #FDF2F8; color: #E11D48;">
+                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #E7E9EB; color: #242424;">
                                         SONTRA_SUNSET
                                     </span>
                                     <span class="fw-bold text-dark">Khám Phá Sơn Trà SUP</span>
                                 </div>
                             </td>
                             <td class="py-3">
-                                <span class="fw-semibold text-pink">15% (Tối đa 150K)</span>
+                                <span class="fw-semibold" style="color: #242424;">15% (Tối đa 150K)</span>
                             </td>
                             <td class="py-3 fw-bold text-dark">120.000.000 đ</td>
                             <td class="py-3">
-                                <span class="fw-bold text-pink">640 / 800 (80.0%)</span>
+                                <span class="fw-bold" style="color: #242424;">640 / 800 (80.0%)</span>
                             </td>
                             <td class="py-3 text-muted">01/06 - 31/07/2025</td>
                             <td class="py-3">
@@ -645,7 +645,7 @@
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 600px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
-                        <i class="bx bx-gift text-pink"></i> Tạo Chiến Dịch Voucher Kích Cầu Mới
+                        <i class="bx bx-gift" style="color: #242424;"></i> Tạo Chiến Dịch Voucher Kích Cầu Mới
                     </h5>
                     <button class="btn btn-sm btn-light rounded-circle p-1" @click="showModalThem = false">
                         <i class="bx bx-x font-18"></i>
@@ -824,7 +824,7 @@ export default {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #E11D48 !important; }
+.text-pink { color: #242424 !important; }
 .text-purple { color: #7C3AED !important; }
 .text-cyan { color: #0284C7 !important; }
 
@@ -832,23 +832,23 @@ export default {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
 }
 
 .dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #242424;
     display: inline-block;
 }
 
@@ -861,15 +861,17 @@ export default {
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #242424 0%, #383838 100%) !important;
+    border: 1px solid #242424 !important;
+    color: #E7E9EB !important;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #1a1a1a !important;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
 }
 
 .shadow-xs { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
