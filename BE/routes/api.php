@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\TaiKhoanAdminController;
 use App\Http\Controllers\ChucVuController;
 use App\Http\Controllers\ChucNangController;
 use App\Http\Controllers\KhachHangController;
@@ -27,19 +27,23 @@ Route::post('/dang-xuat', [KhachHangController::class, 'dangXuat']);
 Route::prefix('admin')->group(function () {
     // 1. Quản lý tài khoản admin
     Route::prefix('tai-khoan-admin')->group(function () {
-        Route::get('/get-data', [AdminController::class, 'getData']);
-        Route::post('/store', [AdminController::class, 'store']);
-        Route::post('/update', [AdminController::class, 'update']);
-        Route::post('/delete', [AdminController::class, 'destroy']);
-        Route::post('/change-status', [AdminController::class, 'changeStatus']);
+        Route::get('/get-data', [TaiKhoanAdminController::class, 'getData']);
+        Route::post('/store', [TaiKhoanAdminController::class, 'store']);
+        Route::post('/create', [TaiKhoanAdminController::class, 'store']);
+        Route::post('/update', [TaiKhoanAdminController::class, 'update']);
+        Route::post('/delete', [TaiKhoanAdminController::class, 'destroy']);
+        Route::post('/destroy', [TaiKhoanAdminController::class, 'destroy']);
+        Route::post('/change-status', [TaiKhoanAdminController::class, 'changeStatus']);
     });
 
     // 2. Quản lý chức vụ
     Route::prefix('chuc-vu')->group(function () {
         Route::get('/get-data', [ChucVuController::class, 'getData']);
         Route::post('/store', [ChucVuController::class, 'store']);
+        Route::post('/create', [ChucVuController::class, 'store']);
         Route::post('/update', [ChucVuController::class, 'update']);
         Route::post('/delete', [ChucVuController::class, 'destroy']);
+        Route::post('/destroy', [ChucVuController::class, 'destroy']);
         Route::post('/change-status', [ChucVuController::class, 'changeStatus']);
     });
 

@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
         DB::table('nhat_ky_nghiep_vus')->truncate();
+        DB::table('admins')->truncate();
         DB::table('thong_baos')->truncate();
         DB::table('cau_hinh_he_thongs')->truncate();
         DB::table('bao_cao_vi_phams')->truncate();
@@ -94,6 +95,7 @@ class DatabaseSeeder extends Seeder
             CauHinhHeThongSeeder::class,
             ThongBaoSeeder::class,
             NhatKyNghiepVuSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }
