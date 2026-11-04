@@ -12,7 +12,7 @@ class XacThucNguoiDung extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'xac_thuc_nguoi_dung';
+    protected $table = 'xac_thuc_nguoi_dungs';
 
     protected $primaryKey = 'ma_xac_thuc';
 

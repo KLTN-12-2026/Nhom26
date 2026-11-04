@@ -15,43 +15,44 @@ class DatabaseSeeder extends Seeder
         // 1. Tắt Foreign Key Checks để truncate an toàn
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        DB::table('nhat_ky_nghiep_vu')->truncate();
-        DB::table('thong_bao')->truncate();
-        DB::table('cau_hinh_he_thong')->truncate();
-        DB::table('bao_cao_vi_pham')->truncate();
-        DB::table('hinh_anh')->truncate();
-        DB::table('danh_gia')->truncate();
-        DB::table('khach_tham_gia_tour')->truncate();
-        DB::table('lich_su_giao_dich')->truncate();
-        DB::table('chi_tiet_hoa_don')->truncate();
-        DB::table('hoa_don')->truncate();
-        DB::table('dat_tour')->truncate();
-        DB::table('voucher_tour')->truncate();
-        DB::table('voucher')->truncate();
-        DB::table('chinh_sach_huy_tour')->truncate();
-        DB::table('lich_khoi_hanh')->truncate();
-        DB::table('tuyen_diem_tour')->truncate();
-        DB::table('tour_du_lich')->truncate();
-        DB::table('chi_tiet_lich_trinh')->truncate();
-        DB::table('lich_trinh')->truncate();
-        DB::table('ma_tran_khoang_cach')->truncate();
-        DB::table('dia_diem_yeu_thich')->truncate();
-        DB::table('so_thich_du_khach')->truncate();
-        DB::table('dia_diem_the')->truncate();
-        DB::table('dia_diem')->truncate();
-        DB::table('the_so_thich')->truncate();
-        DB::table('danh_muc_dia_diem')->truncate();
-        DB::table('xa_phuong')->truncate();
-        DB::table('quan_huyen')->truncate();
-        DB::table('tinh_thanh')->truncate();
-        DB::table('phien_dang_nhap')->truncate();
-        DB::table('xac_thuc_nguoi_dung')->truncate();
-        DB::table('ho_so_doi_tac')->truncate();
-        DB::table('phan_quyen')->truncate();
-        DB::table('chuc_vu_chuc_nang')->truncate();
-        DB::table('chuc_nang')->truncate();
-        DB::table('chuc_vu')->truncate();
-        DB::table('nguoi_dung')->truncate();
+        DB::table('nhat_ky_nghiep_vus')->truncate();
+        DB::table('admins')->truncate();
+        DB::table('thong_baos')->truncate();
+        DB::table('cau_hinh_he_thongs')->truncate();
+        DB::table('bao_cao_vi_phams')->truncate();
+        DB::table('hinh_anhs')->truncate();
+        DB::table('danh_gias')->truncate();
+        DB::table('khach_tham_gia_tours')->truncate();
+        DB::table('lich_su_giao_dichs')->truncate();
+        DB::table('chi_tiet_hoa_dons')->truncate();
+        DB::table('hoa_dons')->truncate();
+        DB::table('dat_tours')->truncate();
+        DB::table('voucher_tours')->truncate();
+        DB::table('vouchers')->truncate();
+        DB::table('chinh_sach_huy_tours')->truncate();
+        DB::table('lich_khoi_hanhs')->truncate();
+        DB::table('tuyen_diem_tours')->truncate();
+        DB::table('tour_du_lichs')->truncate();
+        DB::table('chi_tiet_lich_trinhs')->truncate();
+        DB::table('lich_trinhs')->truncate();
+        DB::table('ma_tran_khoang_cachs')->truncate();
+        DB::table('dia_diem_yeu_thichs')->truncate();
+        DB::table('so_thich_du_khachs')->truncate();
+        DB::table('dia_diem_thes')->truncate();
+        DB::table('dia_diems')->truncate();
+        DB::table('the_so_thichs')->truncate();
+        DB::table('danh_muc_dia_diems')->truncate();
+        DB::table('xa_phuongs')->truncate();
+        DB::table('quan_huyens')->truncate();
+        DB::table('tinh_thanhs')->truncate();
+        DB::table('phien_dang_nhaps')->truncate();
+        DB::table('xac_thuc_nguoi_dungs')->truncate();
+        DB::table('ho_so_doi_tacs')->truncate();
+        DB::table('phan_quyens')->truncate();
+        DB::table('chuc_vu_chuc_nangs')->truncate();
+        DB::table('chuc_nangs')->truncate();
+        DB::table('chuc_vus')->truncate();
+        DB::table('nguoi_dungs')->truncate();
 
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
@@ -94,6 +95,7 @@ class DatabaseSeeder extends Seeder
             CauHinhHeThongSeeder::class,
             ThongBaoSeeder::class,
             NhatKyNghiepVuSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }

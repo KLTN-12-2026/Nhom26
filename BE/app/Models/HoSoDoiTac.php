@@ -12,7 +12,7 @@ class HoSoDoiTac extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'ho_so_doi_tac';
+    protected $table = 'ho_so_doi_tacs';
 
     protected $primaryKey = 'ma_doi_tac';
 

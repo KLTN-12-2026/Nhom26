@@ -11,8 +11,9 @@ class PhanQuyenSeeder extends Seeder
     {
         $records = [];
         $id = 1;
-        // User 1 (Admin)
-        for ($i = 1; $i <= 10; $i++) {
+
+        // User 1 (Admin Super)
+        for ($i = 1; $i <= 12; $i++) {
             $records[] = [
                 'ma_phan_quyen' => $id++,
                 'ma_nguoi_dung' => 1,
@@ -20,25 +21,30 @@ class PhanQuyenSeeder extends Seeder
                 'ma_chuc_nang'  => $i,
             ];
         }
-        // User 2 (Đối tác Viet Discovery)
-        foreach ([4, 6, 8, 9] as $cn) {
+
+        // User 11 (Kiểm duyệt viên admin)
+        foreach ([3, 5, 7, 11] as $cn) {
             $records[] = [
                 'ma_phan_quyen' => $id++,
-                'ma_nguoi_dung' => 2,
-                'ma_chuc_vu'    => 2,
-                'ma_chuc_nang'  => $cn,
-            ];
-        }
-        // User 3 (Đối tác Saigon Tourist Partner)
-        foreach ([4, 6, 8, 9] as $cn) {
-            $records[] = [
-                'ma_phan_quyen' => $id++,
-                'ma_nguoi_dung' => 3,
-                'ma_chuc_vu'    => 2,
+                'ma_nguoi_dung' => 11,
+                'ma_chuc_vu'    => 4,
                 'ma_chuc_nang'  => $cn,
             ];
         }
 
-        DB::table('phan_quyen')->insert($records);
+        // Đối tác lữ hành (Users 2, 3, 6, 7, 13, 14, 15)
+        $partnerUsers = [2, 3, 6, 7, 13, 14, 15];
+        foreach ($partnerUsers as $uId) {
+            foreach ([4, 6, 8, 9, 12] as $cn) {
+                $records[] = [
+                    'ma_phan_quyen' => $id++,
+                    'ma_nguoi_dung' => $uId,
+                    'ma_chuc_vu'    => 2,
+                    'ma_chuc_nang'  => $cn,
+                ];
+            }
+        }
+
+        DB::table('phan_quyens')->insert($records);
     }
 }

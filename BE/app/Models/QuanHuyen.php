@@ -12,7 +12,7 @@ class QuanHuyen extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'quan_huyen';
+    protected $table = 'quan_huyens';
 
     protected $primaryKey = 'ma_huyen';
     protected $keyType = 'string';

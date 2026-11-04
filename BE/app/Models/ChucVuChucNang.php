@@ -12,7 +12,7 @@ class ChucVuChucNang extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'chuc_vu_chuc_nang';
+    protected $table = 'chuc_vu_chuc_nangs';
 
     protected $primaryKey = ['ma_chuc_vu', 'ma_chuc_nang'];
     public $incrementing = false;

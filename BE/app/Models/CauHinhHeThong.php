@@ -12,7 +12,7 @@ class CauHinhHeThong extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'cau_hinh_he_thong';
+    protected $table = 'cau_hinh_he_thongs';
 
     protected $primaryKey = 'khoa_cau_hinh';
     protected $keyType = 'string';

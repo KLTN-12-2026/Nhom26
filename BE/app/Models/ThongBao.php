@@ -12,7 +12,7 @@ class ThongBao extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'thong_bao';
+    protected $table = 'thong_baos';
 
     protected $primaryKey = 'ma_thong_bao';
 
