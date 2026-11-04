@@ -12,7 +12,7 @@ class NhatKyNghiepVu extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'nhat_ky_nghiep_vu';
+    protected $table = 'nhat_ky_nghiep_vus';
 
     protected $primaryKey = 'ma_nhat_ky';
 

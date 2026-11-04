@@ -12,7 +12,7 @@ class BaoCaoViPham extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'bao_cao_vi_pham';
+    protected $table = 'bao_cao_vi_phams';
 
     protected $primaryKey = 'ma_bao_cao';
 

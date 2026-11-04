@@ -12,7 +12,7 @@ class SoThichDuKhach extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'so_thich_du_khach';
+    protected $table = 'so_thich_du_khachs';
 
     protected $primaryKey = ['ma_nguoi_dung', 'ma_the'];
     public $incrementing = false;

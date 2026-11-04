@@ -12,7 +12,7 @@ class DanhGia extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'danh_gia';
+    protected $table = 'danh_gias';
 
     protected $primaryKey = 'ma_danh_gia';
 

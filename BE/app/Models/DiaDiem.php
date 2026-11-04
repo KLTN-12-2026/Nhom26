@@ -13,7 +13,7 @@ class DiaDiem extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'dia_diem';
+    protected $table = 'dia_diems';
 
     protected $primaryKey = 'ma_dia_diem';
 

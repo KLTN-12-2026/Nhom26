@@ -15,7 +15,7 @@ class NguoiDung extends Authenticatable
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'nguoi_dung';
+    protected $table = 'nguoi_dungs';
 
     protected $primaryKey = 'ma_nguoi_dung';
 

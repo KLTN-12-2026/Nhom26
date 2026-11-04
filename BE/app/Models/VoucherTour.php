@@ -12,7 +12,7 @@ class VoucherTour extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'voucher_tour';
+    protected $table = 'voucher_tours';
 
     protected $primaryKey = ['ma_voucher', 'ma_tour'];
     public $incrementing = false;

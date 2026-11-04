@@ -12,7 +12,7 @@ class PhienDangNhap extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'phien_dang_nhap';
+    protected $table = 'phien_dang_nhaps';
 
     protected $primaryKey = 'ma_phien';
 

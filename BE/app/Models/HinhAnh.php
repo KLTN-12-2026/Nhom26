@@ -12,7 +12,7 @@ class HinhAnh extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'hinh_anh';
+    protected $table = 'hinh_anhs';
 
     protected $primaryKey = 'ma_hinh_anh';
 

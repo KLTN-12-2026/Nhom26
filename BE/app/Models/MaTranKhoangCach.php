@@ -12,7 +12,7 @@ class MaTranKhoangCach extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'ma_tran_khoang_cach';
+    protected $table = 'ma_tran_khoang_cachs';
 
     protected $primaryKey = 'ma_khoang_cach';
 

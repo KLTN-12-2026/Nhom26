@@ -12,7 +12,7 @@ class LichSuGiaoDich extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'lich_su_giao_dich';
+    protected $table = 'lich_su_giao_dichs';
 
     protected $primaryKey = 'ma_giao_dich_noi_bo';
 
