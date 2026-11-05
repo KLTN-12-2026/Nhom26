@@ -187,6 +187,7 @@ Route::prefix('admin')->group(function () {
         Route::post('/cap-quyen',        [PhanQuyenController::class, 'capQuyen'])->middleware('checkLogin:72,1');
         Route::post('/xoa-quyen',        [PhanQuyenController::class, 'xoaQuyen'])->middleware('checkLogin:73,1');
         Route::post('/sao-chep',         [PhanQuyenController::class, 'saoChepQuyen'])->middleware('checkLogin:72,1');
+        Route::post('/khoi-phuc-mac-dinh', [PhanQuyenController::class, 'khoiPhucMacDinh'])->middleware('checkLogin:72,1');
     });
 
 });

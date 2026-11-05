@@ -15,7 +15,7 @@ class UpdateNguoiDungRequest extends FormRequest
     {
         $id = $this->id ?? $this->ma_nguoi_dung;
         return [
-            'id'            => 'required',
+            'id'            => 'required|exists:nguoi_dungs,ma_nguoi_dung',
             'ho_va_ten'     => 'required|string|max:255',
             'email'         => 'required|email|max:255|unique:nguoi_dungs,email,' . $id . ',ma_nguoi_dung',
             'so_dien_thoai' => 'nullable|string|max:20',
@@ -29,12 +29,14 @@ class UpdateNguoiDungRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'required' => ':attribute không được để trống.',
-            'string'   => ':attribute phải là chuỗi ký tự.',
-            'max'      => ':attribute không được vượt quá :max ký tự.',
-            'email'    => ':attribute không đúng định dạng email.',
-            'unique'   => ':attribute đã tồn tại trên hệ thống.',
-            'integer'  => ':attribute phải là số nguyên.',
+            'id.required' => 'Mã người dùng không được để trống.',
+            'id.exists'   => 'Người dùng không tồn tại trên hệ thống.',
+            'required'    => ':attribute không được để trống.',
+            'string'      => ':attribute phải là chuỗi ký tự.',
+            'max'         => ':attribute không được vượt quá :max ký tự.',
+            'email'       => ':attribute không đúng định dạng email.',
+            'unique'      => ':attribute đã tồn tại trên hệ thống.',
+            'integer'     => ':attribute phải là số nguyên.',
         ];
     }
 
@@ -52,4 +54,3 @@ class UpdateNguoiDungRequest extends FormRequest
         ];
     }
 }
-

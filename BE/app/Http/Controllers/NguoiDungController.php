@@ -2,13 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ChangeStatusNguoiDungRequest;
-use App\Http\Requests\CreateNguoiDungRequest;
+use App\Http\Requests\ThemMoiNguoiDungRequest;
+use App\Http\Requests\UpdateNguoiDungRequest;
 use App\Http\Requests\DangKyRequest;
 use App\Http\Requests\DangNhapRequest;
-use App\Http\Requests\DeleteNguoiDungRequest;
-use App\Http\Requests\UpdateNguoiDungRequest;
-use App\Http\Requests\UpdateNguoiDungController;
 use App\Jobs\sendMailJob;
 use App\Models\NguoiDung;
 use App\Models\Admin;
@@ -80,7 +77,7 @@ class NguoiDungController extends Controller
     /**
      * Thêm mới người dùng từ trang quản trị
      */
-    public function create(CreateNguoiDungRequest $request)
+    public function create(ThemMoiNguoiDungRequest $request)
     {
         NguoiDung::create([
             'ho_va_ten'     => $request->ho_va_ten,
@@ -101,7 +98,7 @@ class NguoiDungController extends Controller
         ], 200);
     }
 
-    public function store(CreateNguoiDungRequest $request)
+    public function store(ThemMoiNguoiDungRequest $request)
     {
         return $this->create($request);
     }
@@ -143,7 +140,7 @@ class NguoiDungController extends Controller
     /**
      * Xóa người dùng (Soft Delete)
      */
-    public function destroy(DeleteNguoiDungRequest $request)
+    public function destroy(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
         NguoiDung::where('ma_nguoi_dung', $id)->delete();
@@ -157,7 +154,7 @@ class NguoiDungController extends Controller
     /**
      * Bật / tắt trạng thái hoạt động của người dùng
      */
-    public function doiTrangThai(ChangeStatusNguoiDungRequest $request)
+    public function doiTrangThai(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
         $nguoiDung = NguoiDung::where('ma_nguoi_dung', $id)->first();
@@ -179,7 +176,7 @@ class NguoiDungController extends Controller
         ]);
     }
 
-    public function changeStatus(ChangeStatusNguoiDungRequest $request)
+    public function changeStatus(Request $request)
     {
         return $this->doiTrangThai($request);
     }

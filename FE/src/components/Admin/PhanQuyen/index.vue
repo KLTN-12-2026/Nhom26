@@ -572,17 +572,19 @@ export default {
         },
         // Danh sách ID các chức năng đã cấp
         assignedIds() {
-            return this.list_quyen_da_cap.map(item => Number(item.ma_chuc_nang || item.id_chuc_nang));
+            return this.list_quyen_da_cap.map(item => Number(item.ma_chuc_nang || item.id_chuc_nang || item.id));
         },
         // Danh sách chức năng đã cấp
         assignedList() {
             return this.list_quyen_da_cap.map(item => {
-                const fullInfo = this.list_chuc_nang.find(cn => (cn.ma_chuc_nang || cn.id) == (item.ma_chuc_nang || item.id_chuc_nang));
+                const targetId = Number(item.ma_chuc_nang || item.id_chuc_nang || item.id);
+                const fullInfo = this.list_chuc_nang.find(cn => Number(cn.ma_chuc_nang || cn.id) === targetId);
                 return {
                     ...item,
+                    ma_chuc_nang: targetId,
                     ten_chuc_nang: item.ten_chuc_nang || (fullInfo ? fullInfo.ten_chuc_nang : ''),
                     nhom_chuc_nang: item.nhom_chuc_nang || (fullInfo ? fullInfo.nhom_chuc_nang : ''),
-                    mo_ta: item.mo_ta_chuc_nang || (fullInfo ? fullInfo.mo_ta : '')
+                    mo_ta: item.mo_ta_chuc_nang || item.mo_ta || (fullInfo ? fullInfo.mo_ta : '')
                 };
             });
         },
@@ -928,16 +930,14 @@ export default {
                 });
         },
         khoiPhucMacDinh() {
-            if (confirm(`Bạn có chắc muốn khôi phục phân quyền toàn bộ chức năng cho vai trò "${this.currentRole.ten_chuc_vu}"?`)) {
-                const allIds = this.list_chuc_nang.map(c => c.ma_chuc_nang || c.id);
+            if (confirm(`Bạn có chắc muốn khôi phục phân quyền mặc định từ Seeder cho vai trò "${this.currentRole.ten_chuc_vu}"?`)) {
                 const payload = {
-                    id_chuc_vu: this.selectedRoleId,
-                    list_chuc_nang: allIds
+                    id_chuc_vu: this.selectedRoleId
                 };
-                api.post('/api/admin/phan-quyen/cap-quyen', payload)
+                api.post('/api/admin/phan-quyen/khoi-phuc-mac-dinh', payload)
                     .then(res => {
                         if (res.data.status) {
-                            this.showToast('Đã cấp đầy đủ quyền cho vai trò!', 'success');
+                            this.showToast(res.data.message || 'Đã khôi phục phân quyền mặc định thành công!', 'success');
                             this.loadQuyenDaCap(this.selectedRoleId);
                         } else {
                             this.showToast(res.data.message || 'Khôi phục thất bại!', 'error');
@@ -945,7 +945,7 @@ export default {
                     })
                     .catch(err => {
                         console.error(err);
-                        this.showToast('Lỗi khi khôi phục quyền!', 'error');
+                        this.showToast('Lỗi khi khôi phục quyền mặc định!', 'error');
                     });
             }
         }
