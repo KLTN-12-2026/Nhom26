@@ -198,8 +198,8 @@
                                 <td class="py-3 align-middle">
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="badge rounded-pill font-11 fw-bold px-3 py-1-5 d-inline-flex align-items-center gap-1 shadow-xs"
-                                            :style="getFuncBadgeStyle(chucNang.ten_chuc_nang)">
-                                            <i class="bx bx-code-curly font-13"></i> {{ chucNang.ten_chuc_nang }}
+                                            :style="getFuncBadgeStyle(chucNang.nhom_chuc_nang)">
+                                             {{ chucNang.ten_chuc_nang }}
                                         </span>
                                     </div>
                                 </td>
@@ -597,29 +597,42 @@ export default {
             return map[mod] || mod;
         },
         getModuleBadgeStyle(mod) {
+            const modKey = String(mod || '').toLowerCase().trim();
             const styles = {
-                'nguoi_dung': { backgroundColor: '#EDE9FE', color: '#6D28D9' },
-                'tour': { backgroundColor: '#F5F3FF', color: '#7C3AED' },
-                'dia_diem': { backgroundColor: '#E0F2FE', color: '#0284C7' },
-                'voucher': { backgroundColor: '#FEF3C7', color: '#B45309' },
-                'danh_gia': { backgroundColor: '#FCE7F3', color: '#BE185D' },
-                'bao_cao': { backgroundColor: '#EEF2FF', color: '#4338CA' },
-                'he_thong': { backgroundColor: '#DCFCE7', color: '#15803D' }
+                'nguoi_dung': { backgroundColor: '#EDE9FE', color: '#6D28D9', border: '1px solid #DDD6FE' },
+                'tour':       { backgroundColor: '#E0F2FE', color: '#0369A1', border: '1px solid #BAE6FD' },
+                'dia_diem':   { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' },
+                'voucher':    { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' },
+                'danh_gia':   { backgroundColor: '#FCE7F3', color: '#BE185D', border: '1px solid #FBCFE8' },
+                'bao_cao':    { backgroundColor: '#EEF2FF', color: '#4338CA', border: '1px solid #E0E7FF' },
+                'he_thong':   { backgroundColor: '#F1F5F9', color: '#334155', border: '1px solid #E2E8F0' }
             };
-            return styles[mod] || { backgroundColor: '#F1F5F9', color: '#475569' };
+            return styles[modKey] || { backgroundColor: '#F1F5F9', color: '#475569', border: '1px solid #E2E8F0' };
         },
-        getFuncBadgeStyle(funcName) {
-            if (!funcName) return { backgroundColor: '#64748B', color: '#FFFFFF' };
-            const colors = [
-                '#242424', '#7C3AED', '#0284C7', '#059669',
-                '#D97706', '#DC2626', '#DB2777', '#4F46E5',
-                '#0891B2', '#475569', '#16A34A', '#EA580C'
+        getFuncBadgeStyle(mod) {
+            const modKey = String(mod || '').toLowerCase().trim();
+            const solidColors = {
+                'nguoi_dung': { backgroundColor: '#6D28D9', color: '#FFFFFF' }, // Tím - Người dùng & Phân quyền
+                'tour':       { backgroundColor: '#0284C7', color: '#FFFFFF' }, // Xanh dương - Quản lý Tour
+                'dia_diem':   { backgroundColor: '#059669', color: '#FFFFFF' }, // Xanh lá - Địa điểm & POI
+                'voucher':    { backgroundColor: '#D97706', color: '#FFFFFF' }, // Vàng cam - Voucher khuyến mãi
+                'danh_gia':   { backgroundColor: '#DB2777', color: '#FFFFFF' }, // Hồng cánh sen - Đánh giá review
+                'bao_cao':    { backgroundColor: '#4F46E5', color: '#FFFFFF' }, // Xanh chàm - Báo cáo & Thống kê
+                'he_thong':   { backgroundColor: '#334155', color: '#FFFFFF' }  // Xám than - Cấu hình hệ thống
+            };
+            if (solidColors[modKey]) {
+                return solidColors[modKey];
+            }
+            // Fallback theo tên nhóm (cùng nhóm sẽ luôn cùng 1 màu)
+            const fallbackColors = [
+                '#6D28D9', '#0284C7', '#059669', '#D97706',
+                '#DB2777', '#4F46E5', '#0891B2', '#EA580C', '#334155'
             ];
             let hash = 0;
-            for (let i = 0; i < funcName.length; i++) {
-                hash = funcName.charCodeAt(i) + ((hash << 5) - hash);
+            for (let i = 0; i < modKey.length; i++) {
+                hash = modKey.charCodeAt(i) + ((hash << 5) - hash);
             }
-            const color = colors[Math.abs(hash) % colors.length];
+            const color = fallbackColors[Math.abs(hash) % fallbackColors.length];
             return { backgroundColor: color, color: '#FFFFFF' };
         },
         resetFilters() {
