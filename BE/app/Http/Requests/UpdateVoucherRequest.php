@@ -14,8 +14,8 @@ class UpdateVoucherRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id'            => 'nullable|integer|exists:vouchers,id',
-            'ma_voucher'    => 'required|string|max:50',
+            'id'            => 'nullable|integer',
+            'ma_voucher'    => 'nullable|string|max:50',
             'ma_doi_tac'    => 'nullable|string|max:50',
             'ten_voucher'   => 'required|string|max:255',
             'loai_giam_gia' => 'required|string|max:50',

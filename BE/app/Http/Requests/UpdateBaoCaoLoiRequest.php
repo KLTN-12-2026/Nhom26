@@ -14,7 +14,7 @@ class UpdateBaoCaoLoiRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id'             => 'required|integer|exists:phan_hois,id',
+            'id'             => 'required|integer',
             'trang_thai'     => 'required|string|max:50',
             'phan_hoi_admin' => 'nullable|string',
             'ma_admin_xu_ly' => 'nullable|string|max:50',

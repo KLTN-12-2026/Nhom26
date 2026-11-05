@@ -658,7 +658,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra khi tạo chức năng!';
+                    let msg = 'Có lỗi xảy ra khi tạo chức năng!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },
@@ -694,7 +703,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra!';
+                    let msg = 'Có lỗi xảy ra!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },
@@ -722,7 +740,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra!';
+                    let msg = 'Có lỗi xảy ra!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },

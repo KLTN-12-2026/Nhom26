@@ -16,8 +16,8 @@ class UpdateDoiTacRequest extends FormRequest
         $id = $this->ma_doi_tac ?? $this->id;
 
         return [
-            'ma_doi_tac'         => 'nullable|string',
-            'id'                 => 'nullable|string',
+            'ma_doi_tac'         => 'nullable|integer',
+            'id'                 => 'nullable|integer',
             'ten_doi_tac'        => 'required|string|max:255',
             'ma_so_thue'         => 'nullable|string|max:50',
             'ten_nguoi_dai_dien' => 'nullable|string|max:255',

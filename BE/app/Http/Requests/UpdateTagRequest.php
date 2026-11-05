@@ -14,7 +14,8 @@ class UpdateTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_tag'  => 'required|string|max:50|exists:tags,ma_tag',
+            'ma_tag'  => 'nullable|string|max:50',
+            'id'      => 'nullable|string|max:50',
             'ten_tag' => 'required|string|max:255',
             'mo_ta'   => 'nullable|string',
         ];

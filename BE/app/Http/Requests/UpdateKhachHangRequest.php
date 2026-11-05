@@ -16,8 +16,8 @@ class UpdateKhachHangRequest extends FormRequest
         $id = $this->ma_khach_hang ?? $this->id;
 
         return [
-            'ma_khach_hang' => 'nullable|string',
-            'id'            => 'nullable|string',
+            'ma_khach_hang' => 'nullable|integer',
+            'id'            => 'nullable|integer',
             'ho_va_ten'     => 'required|string|max:255',
             'email'         => 'required|email|unique:khach_hangs,email,' . $id . ',ma_khach_hang',
             'mat_khau'      => 'nullable|string|min:6',

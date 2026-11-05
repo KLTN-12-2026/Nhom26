@@ -14,9 +14,9 @@ class UpdateTourRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_tour'             => 'nullable|string',
-            'id'                  => 'nullable|string',
-            'ma_doi_tac'          => 'required|string|exists:doi_tacs,ma_doi_tac',
+            'ma_tour'             => 'nullable|integer',
+            'id'                  => 'nullable|integer',
+            'ma_doi_tac'          => 'required|integer',
             'ten_tour'            => 'required|string|max:255',
             'gia_tour'            => 'nullable|numeric|min:0',
             'gia_khoi_hanh'       => 'nullable|numeric|min:0',

@@ -24,7 +24,7 @@ class ThemMoiDoiTacRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_doi_tac'         => 'nullable|string|max:50|unique:doi_tacs,ma_doi_tac',
+            'ma_doi_tac'         => 'nullable|integer|unique:doi_tacs,ma_doi_tac',
             'ten_doi_tac'        => 'required|string|max:255',
             'ma_so_thue'         => 'nullable|string|max:50',
             'ten_nguoi_dai_dien' => 'nullable|string|max:255',

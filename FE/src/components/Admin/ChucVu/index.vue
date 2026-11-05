@@ -176,7 +176,7 @@
                                 <th class="py-3" style="width: 25%;">TÊN CHỨC VỤ</th>
                                 <th class="py-3" style="width: 20%;">MÔ TẢ</th>
                                 <th class="py-3 text-center" style="width: 10%;">TRẠNG THÁI</th>
-                                <th class="py-3 pe-4" style="width: 12%;">ACTION</th>
+                                <th class="py-3 pe-4 text-center" style="width: 12%;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -563,7 +563,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra khi tạo chức vụ!';
+                    let msg = 'Có lỗi xảy ra khi tạo chức vụ!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },
@@ -597,7 +606,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra!';
+                    let msg = 'Có lỗi xảy ra!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },
@@ -629,7 +647,16 @@ export default {
                 })
                 .catch(error => {
                     console.error(error);
-                    const msg = (error.response && error.response.data && error.response.data.message) ? error.response.data.message : 'Có lỗi xảy ra!';
+                    let msg = 'Có lỗi xảy ra!';
+                    if (error.response && error.response.data) {
+                        if (error.response.data.errors) {
+                            const errs = error.response.data.errors;
+                            const firstKey = Object.keys(errs)[0];
+                            msg = errs[firstKey][0];
+                        } else if (error.response.data.message) {
+                            msg = error.response.data.message;
+                        }
+                    }
                     this.showToast(msg, 'error');
                 });
         },

@@ -24,7 +24,7 @@ class ThemMoiKhachHangRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_khach_hang' => 'nullable|string|max:50|unique:khach_hangs,ma_khach_hang',
+            'ma_khach_hang' => 'nullable|integer|unique:khach_hangs,ma_khach_hang',
             'ho_va_ten'     => 'required|string|max:255',
             'email'         => 'required|email|unique:khach_hangs,email',
             'mat_khau'      => 'nullable|string|min:6',
