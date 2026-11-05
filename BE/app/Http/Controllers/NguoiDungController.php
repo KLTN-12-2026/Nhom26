@@ -318,26 +318,36 @@ class NguoiDungController extends Controller
             $isDoiTac = true;
         }
 
+        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1;
+        $danhSachChucNang = \Illuminate\Support\Facades\DB::table('chuc_vu_chuc_nangs')
+            ->where('ma_chuc_vu', $maChucVuResolved)
+            ->pluck('ma_chuc_nang')
+            ->map(fn($id) => (int) $id)
+            ->toArray();
+
         return response()->json([
-            'status'     => 1,
-            'message'    => $isAdmin ? 'Đăng nhập thành công với vai trò Quản trị viên!' : 'Đăng nhập thành công!',
-            'token'      => $token,
-            'vai_tro'    => $vaiTro,
-            'is_admin'   => $isAdmin,
-            'is_doi_tac' => $isDoiTac,
-            'redirect'   => $redirectUrl,
+            'status'             => 1,
+            'message'            => $isAdmin ? 'Đăng nhập thành công với vai trò Quản trị viên!' : 'Đăng nhập thành công!',
+            'token'              => $token,
+            'vai_tro'            => $vaiTro,
+            'is_admin'           => $isAdmin,
+            'is_doi_tac'         => $isDoiTac,
+            'redirect'           => $redirectUrl,
+            'danh_sach_chuc_nang' => $danhSachChucNang,
+            'permissions'        => $danhSachChucNang,
             'nguoi_dung' => [
-                'id'            => $user->ma_nguoi_dung,
-                'ma_nguoi_dung' => $user->ma_nguoi_dung,
-                'ho_va_ten'     => $user->ho_va_ten ?? $user->ho_ten,
-                'ho_ten'        => $user->ho_ten ?? $user->ho_va_ten,
-                'email'         => $user->email,
-                'vai_tro'       => $vaiTro,
-                'is_admin'      => $isAdmin,
-                'is_doi_tac'    => $isDoiTac,
-                'id_chuc_vu'    => $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1,
-                'ma_chuc_vu'    => $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1,
-                'anh_dai_dien'  => $user->anh_dai_dien,
+                'id'                 => $user->ma_nguoi_dung,
+                'ma_nguoi_dung'      => $user->ma_nguoi_dung,
+                'ho_va_ten'          => $user->ho_va_ten ?? $user->ho_ten,
+                'ho_ten'             => $user->ho_ten ?? $user->ho_va_ten,
+                'email'              => $user->email,
+                'vai_tro'            => $vaiTro,
+                'is_admin'           => $isAdmin,
+                'is_doi_tac'         => $isDoiTac,
+                'id_chuc_vu'         => $maChucVuResolved,
+                'ma_chuc_vu'         => $maChucVuResolved,
+                'anh_dai_dien'       => $user->anh_dai_dien,
+                'danh_sach_chuc_nang' => $danhSachChucNang,
             ],
             'admin' => $adminLinked ? [
                 'ma_admin'      => $adminLinked->ma_admin,
@@ -399,24 +409,34 @@ class NguoiDungController extends Controller
             $isDoiTac = true;
         }
 
+        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1;
+        $danhSachChucNang = \Illuminate\Support\Facades\DB::table('chuc_vu_chuc_nangs')
+            ->where('ma_chuc_vu', $maChucVuResolved)
+            ->pluck('ma_chuc_nang')
+            ->map(fn($id) => (int) $id)
+            ->toArray();
+
         return response()->json([
-            'status'     => 1,
-            'message'    => 'Đã đăng nhập.',
-            'vai_tro'    => $vaiTro,
-            'is_admin'   => $isAdmin,
-            'is_doi_tac' => $isDoiTac,
+            'status'             => 1,
+            'message'            => 'Đã đăng nhập.',
+            'vai_tro'            => $vaiTro,
+            'is_admin'           => $isAdmin,
+            'is_doi_tac'         => $isDoiTac,
+            'danh_sach_chuc_nang' => $danhSachChucNang,
+            'permissions'        => $danhSachChucNang,
             'nguoi_dung' => [
-                'id'            => $user->ma_nguoi_dung,
-                'ma_nguoi_dung' => $user->ma_nguoi_dung,
-                'ho_va_ten'     => $user->ho_va_ten ?? $user->ho_ten,
-                'ho_ten'        => $user->ho_ten ?? $user->ho_va_ten,
-                'email'         => $user->email,
-                'vai_tro'       => $vaiTro,
-                'is_admin'      => $isAdmin,
-                'is_doi_tac'    => $isDoiTac,
-                'id_chuc_vu'    => $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1,
-                'ma_chuc_vu'    => $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1,
-                'anh_dai_dien'  => $user->anh_dai_dien,
+                'id'                 => $user->ma_nguoi_dung,
+                'ma_nguoi_dung'      => $user->ma_nguoi_dung,
+                'ho_va_ten'          => $user->ho_va_ten ?? $user->ho_ten,
+                'ho_ten'             => $user->ho_ten ?? $user->ho_va_ten,
+                'email'              => $user->email,
+                'vai_tro'            => $vaiTro,
+                'is_admin'           => $isAdmin,
+                'is_doi_tac'         => $isDoiTac,
+                'id_chuc_vu'         => $maChucVuResolved,
+                'ma_chuc_vu'         => $maChucVuResolved,
+                'anh_dai_dien'       => $user->anh_dai_dien,
+                'danh_sach_chuc_nang' => $danhSachChucNang,
             ],
             'admin' => $adminLinked ? [
                 'ma_admin'      => $adminLinked->ma_admin,

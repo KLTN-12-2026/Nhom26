@@ -74,7 +74,9 @@ class checkLoginMiddleWare
             $maChucVu = (int) $user->ma_chuc_vu;
         } elseif ($user instanceof NguoiDung) {
             // Tìm tài khoản Admin liên kết với người dùng này nếu có
-            $adminLinked = Admin::where('ma_nguoi_dung', $user->ma_nguoi_dung)->first();
+            $adminLinked = Admin::where('ma_nguoi_dung', $user->ma_nguoi_dung)
+                ->orWhere('email', $user->email)
+                ->first();
             if ($adminLinked) {
                 if ($adminLinked->tinh_trang === Admin::TRANG_THAI_TAM_TAT) {
                     return response()->json([
@@ -90,12 +92,7 @@ class checkLoginMiddleWare
             $maChucVu = (int) $user->ma_chuc_vu;
         }
 
-        // 5. Quản Trị Viên Tối Cao (ma_chuc_vu = 1: quan_tri_vien hoặc ma_admin = 1 hoặc email admin) -> Toàn quyền truy cập
-        if ($maChucVu === 1 || (isset($user->ma_admin) && $user->ma_admin === 1) || (isset($user->email) && str_contains(strtolower($user->email), 'admin'))) {
-            return $next($request);
-        }
-
-        // 6. Chuẩn hóa danh sách mã chức năng yêu cầu (int)
+        // 5. Chuẩn hóa danh sách mã chức năng yêu cầu (int 1..12 theo ChucNangSeeder)
         $requiredIds = [];
         foreach ($id_chuc_nang as $item) {
             if (is_string($item) && str_contains($item, ',')) {
@@ -113,26 +110,24 @@ class checkLoginMiddleWare
             return $next($request);
         }
 
-        // 7. Kiểm tra quyền hạn RBAC dựa trên các Model
+        // 6. Kiểm tra quyền hạn RBAC dựa trên các Model (Không có bypass đặc quyền - Phân quyền nào thực hiện đúng quyền đó)
         $hasPermission = false;
 
-        // 7.1. Kiểm tra quyền theo chức vụ qua Model ChucVuChucNang
+        // 6.1. Kiểm tra quyền theo chức vụ qua Model ChucVuChucNang (Bảng RBAC chính của hệ thống)
         if ($maChucVu) {
             $hasPermission = ChucVuChucNang::where('ma_chuc_vu', $maChucVu)
                 ->whereIn('ma_chuc_nang', $requiredIds)
                 ->exists();
         }
 
-        // 7.2. Kiểm tra quyền được cấp riêng cho người dùng/chức vụ qua Model PhanQuyen
-        if (!$hasPermission) {
+        // 6.2. Kiểm tra bổ sung quyền trong bảng PhanQuyen nếu bảng ChucVuChucNang chưa có
+        if (!$hasPermission && \Illuminate\Support\Facades\Schema::hasTable('phan_quyens')) {
             $maNguoiDung = $user->ma_nguoi_dung ?? (isset($user->ma_admin) ? $user->ma_admin : null);
             $query = PhanQuyen::whereIn('ma_chuc_nang', $requiredIds);
 
             if ($maChucVu && $maNguoiDung) {
-                $query->where(function ($q) use ($maChucVu, $maNguoiDung) {
-                    $q->where('ma_chuc_vu', $maChucVu)
-                      ->orWhere('ma_nguoi_dung', $maNguoiDung);
-                });
+                $query->where('ma_chuc_vu', $maChucVu)
+                      ->where('ma_nguoi_dung', $maNguoiDung);
             } elseif ($maChucVu) {
                 $query->where('ma_chuc_vu', $maChucVu);
             } elseif ($maNguoiDung) {
@@ -142,7 +137,7 @@ class checkLoginMiddleWare
             $hasPermission = $query->exists();
         }
 
-        // 8. Nếu không có quyền -> Trả về thông báo từ chối truy cập
+        // 7. Nếu không có quyền -> Trả về thông báo từ chối truy cập
         if (!$hasPermission) {
             return response()->json([
                 'status'  => 0,

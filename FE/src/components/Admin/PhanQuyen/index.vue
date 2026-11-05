@@ -24,14 +24,6 @@
                     <i class="bx bx-id-card font-16"></i>
                     <span>Quản Lý Danh Mục Chức Vụ</span>
                 </router-link>
-                <button class="btn btn-outline-secondary rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="openModalSaoChep">
-                    <i class="bx bx-copy font-16"></i>
-                    <span>Sao Chép Quyền...</span>
-                </button>
-                <button class="btn btn-outline-secondary rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #FFFFFF; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="khoiPhucMacDinh">
-                    <i class="bx bx-history font-16"></i>
-                    <span>Khôi Phục Mặc Định</span>
-                </button>
                 <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1.5" @click="loadData">
                     <i class="bx bx-refresh font-16" :class="{ 'bx-spin': is_loading }"></i>
                     <span>Làm Mới Dữ Liệu</span>
@@ -445,82 +437,6 @@
                     <div class="p-2.5 px-3 border-top bg-light font-11 text-muted d-flex justify-content-between align-items-center">
                         <span>Click <b>[🗑️]</b> để hủy quyền và trả về bảng chức năng hệ thống</span>
                         <span class="fw-semibold text-dark">{{ list_quyen_da_cap.length }} mục đang hoạt động</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- 3. Bottom Security & Audit Notice Bar -->
-        <div class="card border-0 rounded-4 shadow-xs bg-white p-3 p-lg-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style="background-color: #242424; width: 40px; height: 40px;">
-                        <i class="bx bx-shield-check font-22"></i>
-                    </div>
-                    <div>
-                        <h6 class="fw-bold text-dark font-13 mb-0.5">Cơ chế Kiểm soát Truy cập Dựa trên Vai trò (RBAC Đà Nẵng IOC)</h6>
-                        <small class="text-muted font-11">
-                            Mọi thay đổi chuyển giao quyền được đồng bộ trực tiếp vào cơ sở dữ liệu <code>phan_quyens</code> và <code>chuc_vu_chuc_nangs</code> trong thời gian thực.
-                        </small>
-                    </div>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-                    <router-link to="/admin/tai-khoan-admin" class="btn btn-light border rounded-pill px-3 py-1.5 font-12 fw-semibold">
-                        <i class="bx bx-user-check me-1"></i> Xem Cán Bộ Trực Thuộc
-                    </router-link>
-                    <button class="btn btn-pink-gradient text-white rounded-pill px-4 py-1.5 font-12 fw-bold shadow-xs" @click="loadData">
-                        <i class="bx bx-check me-1"></i> Đã Đồng Bộ Tức Thì
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MODAL: SAO CHÉP QUYỀN TỪ CHỨC VỤ KHÁC -->
-        <div class="modal fade" id="modalSaoChepQuyen" tabindex="-1" aria-hidden="true" ref="modalSaoChepQuyen">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content rounded-4 border-0 shadow">
-                    <div class="modal-header border-bottom p-3 px-4">
-                        <div class="d-flex align-items-center gap-2">
-                            <div class="icon-round bg-pink-subtle text-pink">
-                                <i class="bx bx-copy font-20"></i>
-                            </div>
-                            <div>
-                                <h5 class="modal-title fw-bold text-dark font-16 mb-0">Sao Chép Phân Quyền</h5>
-                                <small class="text-muted font-11">Sao chép nhanh quyền từ vai trò nguồn sang vai trò hiện tại</small>
-                            </div>
-                        </div>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body p-4 font-13">
-                        <div class="mb-3">
-                            <label class="fw-bold mb-1">Chức Vụ Nguồn (Cần sao chép)</label>
-                            <select class="form-select rounded-3 font-13" v-model="sao_chep.id_chuc_vu_nguon">
-                                <option value="">-- Chọn vai trò nguồn --</option>
-                                <option 
-                                    v-for="r in list_chuc_vu.filter(c => (c.ma_chuc_vu || c.id) !== selectedRoleId)" 
-                                    :key="r.ma_chuc_vu || r.id" 
-                                    :value="r.ma_chuc_vu || r.id"
-                                >
-                                    {{ r.ten_chuc_vu }}
-                                </option>
-                            </select>
-                        </div>
-                        <div class="p-3 bg-light rounded-3 border mb-3">
-                            <div class="font-12 text-muted mb-1">Chức vụ đích tiếp nhận quyền:</div>
-                            <div class="fw-bold text-dark font-14">{{ currentRole.ten_chuc_vu }}</div>
-                        </div>
-                        <div class="alert alert-info font-12 mb-0 d-flex align-items-center gap-2">
-                            <i class="bx bx-info-circle font-18 text-primary flex-shrink-0"></i>
-                            <span>Tất cả các quyền của vai trò nguồn sẽ được gán thêm cho chức vụ hiện tại. Các quyền đã có từ trước sẽ được giữ nguyên.</span>
-                        </div>
-                    </div>
-                    <div class="modal-footer border-top p-3 px-4">
-                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal">Hủy bỏ</button>
-                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-13 fw-bold shadow-sm" @click="thucHienSaoChep">
-                            Xác Nhận Sao Chép
-                        </button>
                     </div>
                 </div>
             </div>

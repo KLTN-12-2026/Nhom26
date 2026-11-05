@@ -277,6 +277,11 @@ export default {
             localStorage.setItem('nguoi_dung', JSON.stringify(res.data.nguoi_dung));
           }
 
+          if (res.data.danh_sach_chuc_nang) {
+            localStorage.setItem('danh_sach_chuc_nang', JSON.stringify(res.data.danh_sach_chuc_nang));
+            localStorage.setItem('permissions', JSON.stringify(res.data.danh_sach_chuc_nang));
+          }
+
           // Xác định trang chuyển hướng theo vai trò (Role-based Redirect)
           let targetPath = this.$route.query.redirect;
           if (!targetPath || targetPath === '/login' || targetPath === '/dang-nhap' || targetPath === '/dashboard') {
