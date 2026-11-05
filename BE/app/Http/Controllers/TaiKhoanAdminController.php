@@ -227,6 +227,93 @@ class TaiKhoanAdminController extends Controller
         ]);
     }
 
+    /**
+     * Xuất danh sách nhân sự quản trị viên ra file CSV chuẩn UTF-8 (Excel tương thích)
+     * Chỉ dùng tính năng thuần PHP và Laravel StreamedResponse
+     */
+    public function xuatDanhSach(Request $request)
+    {
+        $fileName = 'danh_sach_nhan_su_admin_' . date('Y_m_d_His') . '.csv';
+
+        $query = Admin::leftJoin('chuc_vus', 'admins.ma_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
+            ->select(
+                'admins.ma_admin',
+                'admins.ho_ten',
+                'admins.email',
+                'admins.so_dien_thoai',
+                'chuc_vus.ten_chuc_vu',
+                'admins.tinh_trang',
+                'admins.created_at'
+            );
+
+        // Lọc theo từ khóa tìm kiếm nếu có
+        if ($request->filled('key_search')) {
+            $key = '%' . trim($request->key_search) . '%';
+            $query->where(function ($q) use ($key) {
+                $q->where('admins.ho_ten', 'like', $key)
+                    ->orWhere('admins.email', 'like', $key)
+                    ->orWhere('admins.so_dien_thoai', 'like', $key)
+                    ->orWhere('chuc_vus.ten_chuc_vu', 'like', $key);
+            });
+        }
+
+        // Lọc theo chức vụ nếu có
+        if ($request->filled('id_chuc_vu')) {
+            $chucVu = $request->id_chuc_vu;
+            $query->where(function ($q) use ($chucVu) {
+                $q->where('admins.ma_chuc_vu', $chucVu)
+                    ->orWhere('chuc_vus.ten_chuc_vu', $chucVu);
+            });
+        }
+
+        $listAdmin = $query->orderBy('admins.ma_admin', 'asc')->get();
+
+        $headers = [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            'Pragma'              => 'no-cache',
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires'             => '0',
+        ];
+
+        $callback = function () use ($listAdmin) {
+            $handle = fopen('php://output', 'w');
+
+            // Ghi UTF-8 BOM để Excel hiển thị tiếng Việt có dấu chuẩn không bị vỡ font
+            fputs($handle, "\xEF\xBB\xBF");
+
+            // Tiêu đề các cột
+            fputcsv($handle, [
+                'STT',
+                'Mã Quản Trị Viên',
+                'Họ và Tên',
+                'Chức Vụ Đảm Nhiệm',
+                'Email Công Vụ',
+                'Số Điện Thoại',
+                'Trạng Thái Hoạt Động',
+                'Ngày Khởi Tạo'
+            ]);
+
+            // Dữ liệu từng dòng
+            foreach ($listAdmin as $index => $admin) {
+                fputcsv($handle, [
+                    $index + 1,
+                    'AD' . str_pad($admin->ma_admin, 3, '0', STR_PAD_LEFT),
+                    $admin->ho_ten,
+                    $admin->ten_chuc_vu ?? 'Quản trị viên',
+                    $admin->email,
+                    $admin->so_dien_thoai ? "'" . $admin->so_dien_thoai : '',
+                    $admin->tinh_trang == 1 ? 'Đang hoạt động' : 'Tạm khóa',
+                    $admin->created_at ? date('d/m/Y H:i', strtotime($admin->created_at)) : ''
+                ]);
+            }
+
+            fclose($handle);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
     // Alias cho changeStatus
     public function doiTrangThai(Request $request)
     {

@@ -28,11 +28,10 @@ Route::prefix('admin')->group(function () {
     // 1. Quản lý tài khoản admin
     Route::prefix('tai-khoan-admin')->group(function () {
         Route::get('/get-data', [TaiKhoanAdminController::class, 'getData']);
+        Route::get('/xuat-danh-sach', [TaiKhoanAdminController::class, 'xuatDanhSach']);
         Route::post('/store', [TaiKhoanAdminController::class, 'store']);
-        Route::post('/create', [TaiKhoanAdminController::class, 'store']);
         Route::post('/update', [TaiKhoanAdminController::class, 'update']);
         Route::post('/delete', [TaiKhoanAdminController::class, 'destroy']);
-        Route::post('/destroy', [TaiKhoanAdminController::class, 'destroy']);
         Route::post('/change-status', [TaiKhoanAdminController::class, 'changeStatus']);
     });
 
@@ -40,10 +39,8 @@ Route::prefix('admin')->group(function () {
     Route::prefix('chuc-vu')->group(function () {
         Route::get('/get-data', [ChucVuController::class, 'getData']);
         Route::post('/store', [ChucVuController::class, 'store']);
-        Route::post('/create', [ChucVuController::class, 'store']);
         Route::post('/update', [ChucVuController::class, 'update']);
         Route::post('/delete', [ChucVuController::class, 'destroy']);
-        Route::post('/destroy', [ChucVuController::class, 'destroy']);
         Route::post('/change-status', [ChucVuController::class, 'changeStatus']);
     });
 
@@ -105,8 +102,8 @@ Route::prefix('admin')->group(function () {
     // 9. Quản lý Đánh giá
     Route::prefix('danh-gia')->group(function () {
         Route::get('/get-data', [DanhGiaController::class, 'getData']);
-        Route::post('/change-status', [DanhGiaController::class, 'changeStatus']);
         Route::post('/delete', [DanhGiaController::class, 'destroy']);
+        Route::post('/change-status', [DanhGiaController::class, 'changeStatus']);
     });
 
     // 10. Quản lý Báo cáo lỗi
@@ -121,6 +118,10 @@ Route::prefix('admin')->group(function () {
     // 11. Quản lý Tài chính & Đối soát
     Route::prefix('tai-chinh')->group(function () {
         Route::get('/get-data', [TaiChinhController::class, 'getData']);
+        Route::post('/duyet-chi-tra', [TaiChinhController::class, 'approvePayout']);
+        Route::post('/huy-chi-tra', [TaiChinhController::class, 'cancelPayout']);
+        Route::post('/chay-doi-soat', [TaiChinhController::class, 'runSettlement']);
+        // Alias tương thích
         Route::post('/approve-payout', [TaiChinhController::class, 'approvePayout']);
         Route::post('/cancel-payout', [TaiChinhController::class, 'cancelPayout']);
         Route::post('/run-settlement', [TaiChinhController::class, 'runSettlement']);
@@ -140,7 +141,7 @@ Route::prefix('admin')->group(function () {
     Route::prefix('kiem-duyet-dia-diem')->group(function () {
         Route::get('/get-data', [DiaDiemController::class, 'getData']);
         Route::post('/duyet', [DiaDiemController::class, 'duyetDiaDiem']);
-        Route::post('/change-status', [DiaDiemController::class, 'changeStatus']);
         Route::post('/delete', [DiaDiemController::class, 'destroy']);
+        Route::post('/change-status', [DiaDiemController::class, 'changeStatus']);
     });
 });
