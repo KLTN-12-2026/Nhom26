@@ -241,7 +241,7 @@
                                 <!-- Col 7: Action (Sửa / Xóa) -->
                                 <td class="py-3 pe-4 text-center align-middle">
                                     <div class="d-inline-flex align-items-center gap-1.5">
-                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs me-2"
                                             @click="openModalSuaAdmin(admin)" title="Chỉnh sửa thông tin quản trị viên">
                                             <i class="bx bx-edit font-13"></i>
                                             <span>Sửa</span>
