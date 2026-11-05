@@ -168,175 +168,108 @@
             </div>
         </div>
 
-        <!-- 2 Columns Main Layout -->
-        <div class="row g-4">
-            <!-- Left Column: Master Staff Table -->
-            <div class="col-12 col-xl-8">
-                <div class="card border-0 rounded-4 shadow-xs bg-white h-100 overflow-hidden d-flex flex-column justify-content-between">
+        <!-- 1 Bảng Duy Nhất: Master Staff Table (Full Width) -->
+        <div class="card border-0 rounded-4 shadow-xs bg-white overflow-hidden d-flex flex-column justify-content-between mb-4">
+            <div>
+                <!-- Table Header Bar -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 px-4 border-bottom bg-white">
                     <div>
-                        <!-- Table Header Bar -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 px-4 border-bottom bg-white">
-                            <div>
-                                <h6 class="fw-bold text-dark font-14 mb-0.5">Danh Sách Nhân Viên Quản Trị Hệ Thống</h6>
-                                <small class="text-muted font-11">Nhấp vào dòng để xem chi tiết quyền hạn RBAC và thông tin tài khoản</small>
-                            </div>
-                        </div>
-
-                        <!-- Table -->
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
-                                    <tr class="font-11 text-muted text-uppercase tracking-wider">
-                                        <th class="ps-4 py-3 text-center" style="width: 60px;">STT</th>
-                                        <th class="py-3" style="min-width: 200px;">HỌ VÀ TÊN</th>
-                                        <th class="py-3" style="min-width: 160px;">CHỨC VỤ ĐẢM NHIỆM</th>
-                                        <th class="py-3 text-center" style="min-width: 130px;">EMAIL</th>
-                                        <th class="py-3 text-center" style="min-width: 120px;">SỐ ĐIỆN THOẠI</th>
-                                        <th class="py-3 pe-4 text-center" style="min-width: 100px;">TRẠNG THÁI</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr v-for="(admin, index) in list_admin_loc" :key="admin.id"
-                                        :class="{ 'bg-active-row':chon_Admin && (selectedAdmin.ma_admin === admin.ma_admin ||chon_Admin.id === admin.id) }"
-                                        class="cursor-pointer" @click="selectAdmin(admin)">
-                                        <!-- Col 1: STT -->
-                                        <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
-                                            {{ index + 1 }}
-                                        </td>
-
-                                        <!-- Col 2: Họ và tên -->
-                                        <td class="py-3 align-middle">
-                                            <span class="fw-bold text-dark font-13">{{ admin.ho_ten }}</span>
-                                        </td>
-
-                                        <!-- Col 3: Chức vụ đảm nhiệm (Màu tự động theo chức vụ) -->
-                                        <td class="py-3 align-middle">
-                                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1-5 d-inline-flex align-items-center gap-1 shadow-xs"
-                                                :style="getRoleBadgeStyle(admin.ten_chuc_vu)">
-                                                <i class="bx bx-shield font-13"></i> {{ admin.ten_chuc_vu || 'Quản trị viên' }}
-                                            </span>
-                                        </td>
-
-                                        <!-- Col 4: Email -->
-                                        <td class="py-3 align-middle text-center">
-                                            <span class="font-12 text-secondary">{{ admin.email }}</span>
-                                        </td>
-
-                                        <!-- Col 5: Số điện thoại -->
-                                        <td class="py-3 align-middle text-center">
-                                            <span class="font-12 fw-semibold text-dark">{{ admin.so_dien_thoai || 'Chưa cập nhật' }}</span>
-                                        </td>
-
-                                        <!-- Col 6: Trạng thái (Nút bấm đổi trạng thái) -->
-                                        <td class="py-3 pe-4 text-center align-middle">
-                                            <button v-on:click.stop="changeStatus(admin)" v-if="admin.tinh_trang == 1"
-                                                class="btn btn-sm btn-success rounded-pill px-3 font-11 fw-semibold">
-                                                Hoạt động
-                                            </button>
-                                            <button v-on:click.stop="changeStatus(admin)" v-else
-                                                class="btn btn-sm btn-secondary rounded-pill px-3 font-11 fw-semibold">
-                                                Tạm ngưng
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr v-if="list_admin_loc.length === 0">
-                                        <td colspan="6" class="text-center py-4 text-muted">
-                                            <i class='bx bx-search-alt fs-2 d-block mb-2'></i>
-                                            Không tìm thấy quản trị viên nào phù hợp với điều kiện tìm kiếm!
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                        <h6 class="fw-bold text-dark font-14 mb-0.5">Danh Sách Nhân Viên Quản Trị Hệ Thống</h6>
+                        <small class="text-muted font-11">Quản lý cơ cấu nhân sự điều hành, phân quyền vai trò RBAC và trạng thái làm việc</small>
                     </div>
+                </div>
 
-                    <!-- Table Bottom Pagination -->
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
-                        <div class="text-muted">
-                            Hiển thị <b>{{ list_admin_loc.length }}</b> trên tổng số <b>{{ list_admin.length }}</b> nhân sự quản trị
-                        </div>
-                    </div>
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+                            <tr class="font-11 text-muted text-uppercase tracking-wider">
+                                <th class="ps-4 py-3 text-center" style="width: 60px;">STT</th>
+                                <th class="py-3" style="min-width: 180px;">HỌ VÀ TÊN</th>
+                                <th class="py-3" style="min-width: 160px;">CHỨC VỤ ĐẢM NHIỆM</th>
+                                <th class="py-3 text-center" style="min-width: 180px;">EMAIL CÔNG VỤ</th>
+                                <th class="py-3 text-center" style="min-width: 130px;">SỐ ĐIỆN THOẠI</th>
+                                <th class="py-3 text-center" style="min-width: 120px;">TRẠNG THÁI</th>
+                                <th class="py-3 pe-4 text-center" style="min-width: 150px;">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(admin, index) in list_admin_loc" :key="admin.id">
+                                <!-- Col 1: STT -->
+                                <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
+                                    {{ index + 1 }}
+                                </td>
+
+                                <!-- Col 2: Họ và tên -->
+                                <td class="py-3 align-middle">
+                                    <span class="fw-bold text-dark font-13">{{ admin.ho_ten }}</span>
+                                    <span v-if="admin.ma_admin == 1" class="badge rounded-pill font-9 fw-bold px-2 py-0.5 ms-1.5 text-white" style="background-color: #242424;">
+                                        SUPER ADMIN
+                                    </span>
+                                </td>
+
+                                <!-- Col 3: Chức vụ đảm nhiệm (Màu tự động theo chức vụ) -->
+                                <td class="py-3 align-middle">
+                                    <span class="badge rounded-pill font-11 fw-bold px-3 py-1-5 d-inline-flex align-items-center gap-1 shadow-xs"
+                                        :style="getRoleBadgeStyle(admin.ten_chuc_vu)">
+                                        <i class="bx bx-shield font-13"></i> {{ admin.ten_chuc_vu || 'Quản trị viên' }}
+                                    </span>
+                                </td>
+
+                                <!-- Col 4: Email -->
+                                <td class="py-3 align-middle text-center">
+                                    <span class="font-12 text-secondary">{{ admin.email }}</span>
+                                </td>
+
+                                <!-- Col 5: Số điện thoại -->
+                                <td class="py-3 align-middle text-center">
+                                    <span class="font-12 fw-semibold text-dark">{{ admin.so_dien_thoai || 'Chưa cập nhật' }}</span>
+                                </td>
+
+                                <!-- Col 6: Trạng thái (Nút bấm đổi trạng thái) -->
+                                <td class="py-3 text-center align-middle">
+                                    <button @click="changeStatus(admin)" v-if="admin.tinh_trang == 1"
+                                        class="btn btn-sm btn-success rounded-pill px-3 font-11 fw-semibold shadow-2xs">
+                                        Hoạt động
+                                    </button>
+                                    <button @click="changeStatus(admin)" v-else
+                                        class="btn btn-sm btn-secondary rounded-pill px-3 font-11 fw-semibold shadow-2xs">
+                                        Tạm ngưng
+                                    </button>
+                                </td>
+
+                                <!-- Col 7: Action (Sửa / Xóa) -->
+                                <td class="py-3 pe-4 text-center align-middle">
+                                    <div class="d-inline-flex align-items-center gap-1.5">
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                            @click="openModalSuaAdmin(admin)" title="Chỉnh sửa thông tin quản trị viên">
+                                            <i class="bx bx-edit font-13"></i>
+                                            <span>Sửa</span>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                            @click="openModalXoaAdmin(admin)" title="Xóa tài khoản"
+                                            :disabled="admin.ma_admin == 1">
+                                            <i class="bx bx-trash font-13"></i>
+                                            <span>Xóa</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr v-if="list_admin_loc.length === 0">
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    <i class='bx bx-search-alt fs-2 d-block mb-2'></i>
+                                    Không tìm thấy quản trị viên nào phù hợp với điều kiện tìm kiếm!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
-            <!-- Right Column: Detail Profile & Audit Logs -->
-            <div class="col-12 col-xl-4">
-                <div class="d-flex flex-column gap-3">
-                    <!-- Profile Card -->
-                    <div class="card border-0 rounded-4 shadow-xs bg-white p-3 p-lg-4" v-if="selectedAdmin">
-                        <!-- Top Avatar & Name -->
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="d-flex align-items-center gap-3">
-                                <div>
-                                    <div class="d-flex align-items-center gap-1.5">
-                                        <h5 class="fw-bold text-dark font-15 mb-0">{{chon_Admin.ho_ten }}</h5>
-                                        <span class="badge rounded-pill font-10 fw-bold px-2 py-0.5 text-white" style="background-color: #E11D48;">
-                                            {{chon_Admin.ma_admin ? ('ADM-' + String(selectedAdmin.ma_admin).padStart(3, '0')) : 'ROOT' }}
-                                        </span>
-                                    </div>
-                                    <small class="text-muted font-11 d-block mt-0.5">
-                                        {{chon_Admin.ten_chuc_vu || 'Kỹ thuật & Vận hành' }}
-                                    </small>
-                                    <span class="font-11 fw-semibold d-inline-flex align-items-center gap-1 mt-1"
-                                        :style="{ color:chon_Admin.tinh_trang == 1 ? '#0284C7' : '#DC2626' }">
-                                        <span class="dot-sm" :style="{ backgroundColor:chon_Admin.tinh_trang == 1 ? '#0284C7' : '#DC2626' }"></span>
-                                        {{chon_Admin.tinh_trang == 1 ? 'Đang hoạt động trên hệ thống' : 'Tài khoản đang bị tạm khóa' }}
-                                    </span>
-                                </div>
-                            </div>
-                            <button class="btn btn-sm btn-icon-round text-muted" @click="moCuaSoChiTiet(selectedAdmin)" title="Mở toàn màn hình">
-                                <i class="bx bx-export font-18"></i>
-                            </button>
-                        </div>
-
-                        <!-- Phân Nhóm Quyền Hạn (RBAC) -->
-                        <div class="mb-3 pt-3 border-top">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="font-11 text-muted fw-bold text-uppercase tracking-wider">Chức Vụ Đảm Nhiệm</span>
-                                <span class="font-11 fw-bold" :style="{ color: '#242424' }">
-                                    {{chon_Admin.ten_chuc_vu || 'Chưa gán' }}
-                                </span>
-                            </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge rounded-pill font-11 fw-medium px-2-5 py-1"
-                                    :style="getRoleBadgeStyle(selectedAdmin.ten_chuc_vu)">
-                                    <i class="bx bx-shield-quarter me-1"></i> {{chon_Admin.ten_chuc_vu || 'Quản trị' }}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Bảo mật xác thực Details -->
-                        <div class="mb-3 pt-3 border-top font-12">
-                            <div class="d-flex justify-content-between align-items-center py-1">
-                                <span class="text-muted">Email công vụ:</span>
-                                <span class="fw-semibold text-dark font-11">{{chon_Admin.email }}</span>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center py-1">
-                                <span class="text-muted">Số điện thoại:</span>
-                                <span class="fw-semibold text-dark font-11">{{chon_Admin.so_dien_thoai || 'Chưa cập nhật' }}</span>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center py-1">
-                                <span class="text-muted">Địa chỉ IP:</span>
-                                <span class="fw-bold text-dark font-11">{{chon_Admin.ip_address || '127.0.0.1' }}</span>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center py-1">
-                                <span class="text-muted">Phiên đăng nhập:</span>
-                                <span class="fw-semibold text-dark font-11">{{chon_Admin.thoi_gian_dang_nhap || 'Chưa có phiên' }}</span>
-                            </div>
-                        </div>
-
-                        <!-- Profile Action Buttons -->
-                        <div class="d-flex gap-2 pt-2 border-top">
-                            <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-bold text-white flex-grow-1"
-                                style="background-color: #7C3AED;" @click="openModalDoiChucVu">
-                                <i class="bx bx-transfer-alt me-1"></i> Đổi Chức Vụ
-                            </button>
-                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1-5 font-12 fw-semibold bg-white flex-grow-1"
-                                @click="openModalCapLaiMatKhau">
-                                <i class="bx bx-key me-1"></i> Cấp Lại Mật Khẩu
-                            </button>
-                        </div>
-                    </div>
+            <!-- Table Bottom Pagination -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
+                <div class="text-muted">
+                    Hiển thị <b>{{ list_admin_loc.length }}</b> trên tổng số <b>{{ list_admin.length }}</b> nhân sự quản trị
                 </div>
             </div>
         </div>
@@ -403,33 +336,101 @@
             </div>
         </div>
 
-        <!-- MODAL: ĐỔI CHỨC VỤ RBAC -->
-        <div class="modal fade" id="modalDoiChucVu" tabindex="-1" aria-hidden="true" ref="modalDoiChucVu">
-            <div class="modal-dialog modal-dialog-centered">
+        <!-- MODAL: CẬP NHẬT / SỬA QUẢN TRỊ VIÊN -->
+        <div class="modal fade" id="modalSuaAdmin" tabindex="-1" aria-hidden="true" ref="modalSuaAdmin">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow">
-                    <div class="modal-header border-bottom p-3">
-                        <h6 class="modal-title fw-bold text-dark font-14">Cập Nhật Chức Vụ Phân Quyền</h6>
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="icon-round bg-primary-subtle text-primary">
+                                <i class="bx bx-edit font-20"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-16 mb-0">Cập Nhật Thông Tin Quản Trị Viên</h5>
+                                <small class="text-muted font-11">Chỉnh sửa thông tin nhân sự điều hành và phân quyền RBAC</small>
+                            </div>
+                        </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body p-4 font-13">
-                        <p class="text-muted mb-3" v-if="chon_Admin">
-                            Thay đổi vai trò RBAC cho nhân sự: <b>{{ chon_Admin.ho_ten }}</b>.
-                        </p>
-                        <label class="fw-bold mb-1">Chọn vai trò mới:</label>
-                        <select class="form-select rounded-3 font-13 mb-3" v-model="tempNewRole">
-                            <option value="">-- Chọn Chức Vụ --</option>
-                            <option v-for="cv in list_chuc_vu_filter" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
-                                {{ cv.ten_chuc_vu }}
-                            </option>
-                        </select>
-                        <div class="alert alert-warning font-12 mb-0">
-                            <i class="bx bx-info-circle me-1"></i> Quyền hạn API và Menu Admin của nhân sự sẽ tự động cập nhật ngay lập tức sau khi lưu.
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Họ Và Tên <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3 font-13" v-model="update_admin.ho_ten" placeholder="Nhập họ và tên..." />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Email Công Vụ <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control rounded-3 font-13" v-model="update_admin.email" placeholder="example@smarttrip.danang.gov.vn" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Số Điện Thoại</label>
+                                <input type="text" class="form-control rounded-3 font-13" v-model="update_admin.so_dien_thoai" placeholder="0905.xxx.xxx" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Mật Khẩu Mới (Tùy chọn)</label>
+                                <input type="password" class="form-control rounded-3 font-13" v-model="update_admin.mat_khau" placeholder="Để trống nếu không đổi..." />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Chức Vụ Đảm Nhiệm <span class="text-danger">*</span></label>
+                                <select class="form-select rounded-3 font-13" v-model="update_admin.ma_chuc_vu">
+                                    <option value="">-- Chọn Chức Vụ --</option>
+                                    <option v-for="cv in list_chuc_vu_filter" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
+                                        {{ cv.ten_chuc_vu }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold mb-1">Trạng Thái Hoạt Động</label>
+                                <select class="form-select rounded-3 font-13" v-model="update_admin.tinh_trang">
+                                    <option :value="1">Hoạt động</option>
+                                    <option :value="0">Tạm ngưng</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                    <div class="modal-footer border-top p-3">
-                        <button type="button" class="btn btn-light rounded-pill px-3 font-12" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-12 fw-bold" @click="confirmDoiChucVu">
+                    <div class="modal-footer border-top p-3 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-13 fw-bold shadow-sm" @click="capNhatAdmin">
                             Lưu Thay Đổi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: XÁC NHẬN XÓA QUẢN TRỊ VIÊN -->
+        <div class="modal fade" id="modalXoaAdmin" tabindex="-1" aria-hidden="true" ref="modalXoaAdmin">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="icon-round bg-danger-subtle text-danger">
+                                <i class="bx bx-trash font-20"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-16 mb-0">Xác Nhận Xóa Quản Trị Viên</h5>
+                                <small class="text-muted font-11">Chuyển tài khoản sang trạng thái lưu trữ xóa mềm</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4 font-13">
+                        <p class="text-muted mb-2">
+                            Bạn có chắc chắn muốn xóa tài khoản quản trị viên sau khỏi danh sách quản lý?
+                        </p>
+                        <div class="p-3 bg-light rounded-3 mb-3 border">
+                            <div class="fw-bold text-dark font-14">{{ delete_admin.ho_ten }}</div>
+                            <div class="text-muted font-12">{{ delete_admin.email }}</div>
+                        </div>
+                        <div class="alert alert-warning font-12 mb-0 d-flex align-items-center gap-2">
+                            <i class="bx bx-error font-18 text-warning flex-shrink-0"></i>
+                            <span>Tài khoản sẽ bị hủy toàn bộ phiên làm việc hiện tại và thu hồi quyền đăng nhập quản trị.</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top p-3 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="button" class="btn btn-danger rounded-pill px-4 font-13 fw-bold shadow-sm" @click="xoaAdmin">
+                            Xác Nhận Xóa
                         </button>
                     </div>
                 </div>
@@ -439,7 +440,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import api from '@/axios';
 
 export default {
     name: 'TaiKhoanAdminComponent',
@@ -449,8 +450,6 @@ export default {
             key_search: '',
             id_chuc_vu_filter: '',
             list_admin: [],
-            chon_Admin: null,
-            tempNewRole: '',
             create_admin: {
                 ho_ten: '',
                 email: '',
@@ -461,6 +460,7 @@ export default {
             },
             update_admin: {
                 id: '',
+                ma_admin: '',
                 ho_ten: '',
                 email: '',
                 so_dien_thoai: '',
@@ -470,15 +470,14 @@ export default {
             },
             delete_admin: {
                 id: '',
+                ma_admin: '',
                 ho_ten: '',
-            },
-            change_status: {
-                id: '',
-                tinh_trang: '',
+                email: ''
             },
 
             modalThemInstance: null,
-            modalDoiChucVuInstance: null
+            modalSuaInstance: null,
+            modalXoaInstance: null
         };
     },
     computed: {
@@ -531,14 +530,17 @@ export default {
             if (this.$refs.modalThemAdmin) {
                 this.modalThemInstance = new window.bootstrap.Modal(this.$refs.modalThemAdmin);
             }
-            if (this.$refs.modalDoiChucVu) {
-                this.modalDoiChucVuInstance = new window.bootstrap.Modal(this.$refs.modalDoiChucVu);
+            if (this.$refs.modalSuaAdmin) {
+                this.modalSuaInstance = new window.bootstrap.Modal(this.$refs.modalSuaAdmin);
+            }
+            if (this.$refs.modalXoaAdmin) {
+                this.modalXoaInstance = new window.bootstrap.Modal(this.$refs.modalXoaAdmin);
             }
         }
     },
     methods: {
         loadData() {
-            axios.get('http://127.0.0.1:8000/api/admin/tai-khoan-admin/get-data')
+            api.get('/api/admin/tai-khoan-admin/get-data')
                 .then(response => {
                     const items = response.data.data || [];
                     // Đồng bộ object chuc_vu dự phòng để đảm bảo tính an toàn
@@ -551,16 +553,6 @@ export default {
                         }
                     });
                     this.list_admin = items;
-                    if (this.list_admin.length > 0 && !this.selectedAdmin) {
-                        this.selectedAdmin = this.list_admin[0];
-                        this.chon_Admin = this.list_admin[0];
-                    } else if (this.selectedAdmin) {
-                        const found = this.list_admin.find(s => (s.ma_admin || s.id) === (this.selectedAdmin.ma_admin || this.selectedAdmin.id));
-                        if (found) {
-                            this.selectedAdmin = found;
-                            this.chon_Admin = found;
-                        }
-                    }
                 })
                 .catch(error => {
                     console.error('Lỗi khi tải danh sách admin:', error);
@@ -603,13 +595,8 @@ export default {
                 color: '#FFFFFF'
             };
         },
-        selectAdmin(admin) {
-            this.selectedAdmin = admin;
-            this.chon_Admin = admin;
-            this.tempNewRole = admin.ma_chuc_vu || '';
-        },
         changeStatus(admin) {
-            axios.post('http://127.0.0.1:8000/api/admin/tai-khoan-admin/change-status', { id: admin.ma_admin || admin.id })
+            api.post('/api/admin/tai-khoan-admin/change-status', { id: admin.ma_admin || admin.id })
                 .then(res => {
                     if (res.data.status) {
                         if (this.$toast) {
@@ -630,8 +617,19 @@ export default {
                     }
                 });
         },
+        openModalThemAdmin() {
+            this.create_admin = {
+                ho_ten: '',
+                email: '',
+                so_dien_thoai: '',
+                mat_khau: '',
+                ma_chuc_vu: '',
+                tinh_trang: 1
+            };
+            if (this.modalThemInstance) this.modalThemInstance.show();
+        },
         themMoiAdmin() {
-            axios.post('http://127.0.0.1:8000/api/admin/tai-khoan-admin/store', this.create_admin)
+            api.post('/api/admin/tai-khoan-admin/store', this.create_admin)
                 .then(res => {
                     if (res.data.status) {
                         if (this.$toast) {
@@ -661,14 +659,30 @@ export default {
                     }
                 });
         },
+        openModalSuaAdmin(admin) {
+            this.update_admin = {
+                id: admin.ma_admin || admin.id,
+                ma_admin: admin.ma_admin || admin.id,
+                ho_ten: admin.ho_ten,
+                email: admin.email,
+                so_dien_thoai: admin.so_dien_thoai || '',
+                mat_khau: '',
+                ma_chuc_vu: admin.ma_chuc_vu || (admin.chuc_vu ? admin.chuc_vu.ma_chuc_vu : ''),
+                tinh_trang: admin.tinh_trang ?? 1
+            };
+            if (this.modalSuaInstance) {
+                this.modalSuaInstance.show();
+            }
+        },
         capNhatAdmin() {
-            axios.post('http://127.0.0.1:8000/api/admin/tai-khoan-admin/update', this.update_admin)
+            api.post('/api/admin/tai-khoan-admin/update', this.update_admin)
                 .then(res => {
                     if (res.data.status) {
                         if (this.$toast) {
                             this.$toast.success(res.data.message || 'Cập nhật tài khoản thành công!');
                         }
                         this.loadData();
+                        if (this.modalSuaInstance) this.modalSuaInstance.hide();
                     } else {
                         if (this.$toast) {
                             this.$toast.error(res.data.message || 'Cập nhật thất bại!');
@@ -683,14 +697,32 @@ export default {
                     }
                 });
         },
+        openModalXoaAdmin(admin) {
+            if (admin.ma_admin == 1) {
+                if (this.$toast) {
+                    this.$toast.warning('Không thể xóa tài khoản Quản trị viên tối cao (Super Admin)!');
+                }
+                return;
+            }
+            this.delete_admin = {
+                id: admin.ma_admin || admin.id,
+                ma_admin: admin.ma_admin || admin.id,
+                ho_ten: admin.ho_ten,
+                email: admin.email
+            };
+            if (this.modalXoaInstance) {
+                this.modalXoaInstance.show();
+            }
+        },
         xoaAdmin() {
-            axios.post('http://127.0.0.1:8000/api/admin/tai-khoan-admin/delete', this.delete_admin)
+            api.post('/api/admin/tai-khoan-admin/delete', this.delete_admin)
                 .then(res => {
                     if (res.data.status) {
                         if (this.$toast) {
                             this.$toast.success(res.data.message || 'Xóa tài khoản thành công!');
                         }
                         this.loadData();
+                        if (this.modalXoaInstance) this.modalXoaInstance.hide();
                     } else {
                         if (this.$toast) {
                             this.$toast.error(res.data.message || 'Xóa thất bại!');
@@ -704,61 +736,6 @@ export default {
                         this.$toast.error(msg);
                     }
                 });
-        },
-        openModalThemAdmin() {
-            this.create_admin = {
-                ho_ten: '',
-                email: '',
-                so_dien_thoai: '',
-                mat_khau: '',
-                ma_chuc_vu: '',
-                tinh_trang: 1
-            };
-            if (this.modalThemInstance) this.modalThemInstance.show();
-        },
-        openModalDoiChucVu() {
-            if (this.selectedAdmin) {
-                this.tempNewRole = this.selectedAdmin.ma_chuc_vu || '';
-                if (this.modalDoiChucVuInstance) this.modalDoiChucVuInstance.show();
-            }
-        },
-        confirmDoiChucVu() {
-            if (this.selectedAdmin) {
-                axios.post('http://127.0.0.1:8000/api/admin/tai-khoan-admin/update', {
-                    id: this.selectedAdmin.ma_admin || this.selectedAdmin.id,
-                    ho_ten: this.selectedAdmin.ho_ten,
-                    email: this.selectedAdmin.email,
-                    so_dien_thoai: this.selectedAdmin.so_dien_thoai,
-                    ma_chuc_vu: this.tempNewRole,
-                    tinh_trang: this.selectedAdmin.tinh_trang
-                })
-                    .then(res => {
-                        if (res.data.status) {
-                            if (this.$toast) {
-                                this.$toast.success(res.data.message || 'Đổi chức vụ thành công!');
-                            }
-                            this.loadData();
-                            if (this.modalDoiChucVuInstance) this.modalDoiChucVuInstance.hide();
-                        } else {
-                            if (this.$toast) {
-                                this.$toast.error(res.data.message || 'Đổi chức vụ thất bại!');
-                            }
-                        }
-                    })
-                    .catch(error => {
-                        console.error(error);
-                        if (this.$toast) {
-                            this.$toast.error('Không thể kết nối đến máy chủ!');
-                        }
-                    });
-            }
-        },
-        openModalCapLaiMatKhau() {
-            if (this.selectedAdmin) {
-                if (this.$toast) {
-                    this.$toast.success(`Đã gửi yêu cầu cấp lại mật khẩu và liên kết bảo mật đến email ${this.selectedAdmin.email}!`);
-                }
-            }
         },
         xuatDanhSach() {
             this.is_exporting = true;
@@ -774,7 +751,7 @@ export default {
                 params.id_chuc_vu = this.id_chuc_vu_filter;
             }
 
-            axios.get('http://127.0.0.1:8000/api/admin/tai-khoan-admin/xuat-danh-sach', {
+            api.get('/api/admin/tai-khoan-admin/xuat-danh-sach', {
                 params: params,
                 responseType: 'blob'
             })
