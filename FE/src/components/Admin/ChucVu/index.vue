@@ -221,30 +221,27 @@
                                     </button>
                                 </td>
 
-                                <!-- Col 5: THAO TÁC -->
-                                <td class="py-3 pe-4 text-end align-middle">
+                                <!-- Col 5: THAO TÁC (Chỉ icon theo yêu cầu) -->
+                                <td class="py-3 pe-4 text-end align-middle text-nowrap">
                                     <div class="d-inline-flex align-items-center justify-content-end gap-1.5">
                                         <!-- Phân Quyền (Link tới trang phân quyền) -->
                                         <router-link :to="{ path: '/admin/phan-quyen', query: { id_quyen: chucVu.ma_chuc_vu || chucVu.id } }"
-                                            class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                            class="btn btn-sm btn-outline-secondary rounded-pill btn-action-pill shadow-2xs"
                                             title="Phân quyền cho chức vụ này">
-                                            <i class="bx bx-shield-quarter font-13"></i>
-                                            <span class="d-none d-md-inline">Quyền</span>
+                                            <i class="bx bx-shield-quarter font-14"></i>
                                         </router-link>
 
                                         <!-- Sửa -->
-                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
                                             @click="openModalSuaChucVu(chucVu)" title="Chỉnh sửa chức vụ">
-                                            <i class="bx bx-edit font-13"></i>
-                                            <span>Sửa</span>
+                                            <i class="bx bx-edit font-14"></i>
                                         </button>
 
                                         <!-- Xóa -->
-                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill btn-action-pill shadow-2xs"
                                             @click="openModalXoaChucVu(chucVu)" title="Xóa chức vụ"
                                             :disabled="chucVu.ma_chuc_vu == 1">
-                                            <i class="bx bx-trash font-13"></i>
-                                            <span>Xóa</span>
+                                            <i class="bx bx-trash font-14"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -761,6 +758,23 @@ export default {
 }
 .table-row-hover:hover {
     background-color: #F8FAFC;
+}
+
+.btn-action-pill {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+}
+.btn-action-pill:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+.btn-action-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .btn-icon-round {
