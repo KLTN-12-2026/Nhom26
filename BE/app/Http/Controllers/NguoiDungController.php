@@ -12,6 +12,7 @@ use App\Models\Admin;
 use App\Models\HoSoDoiTac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -20,11 +21,26 @@ use Laravel\Sanctum\PersonalAccessToken;
 class NguoiDungController extends Controller
 {
     /**
-     * Lấy danh sách toàn bộ người dùng (kèm chức vụ)
+     * Lấy danh sách toàn bộ người dùng (kèm chức vụ & thống kê chi tiêu xếp hạng thành viên)
      */
     public function getData()
     {
+        $datTourStats = DB::table('dat_tours')
+            ->select(
+                'ma_nguoi_dung',
+                DB::raw('COALESCE(SUM(thanh_tien), 0) as tong_chi_tieu'),
+                DB::raw('COUNT(ma_dat_tour) as so_don_dat')
+            )
+            ->where(function ($q) {
+                $q->whereNull('ngay_huy')
+                  ->where('trang_thai', '<>', 'da_huy');
+            })
+            ->groupBy('ma_nguoi_dung');
+
         $data = NguoiDung::leftJoin('chuc_vus', 'nguoi_dungs.id_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
+            ->leftJoinSub($datTourStats, 'stats', function ($join) {
+                $join->on('nguoi_dungs.ma_nguoi_dung', '=', 'stats.ma_nguoi_dung');
+            })
             ->select(
                 'nguoi_dungs.ma_nguoi_dung as id',
                 'nguoi_dungs.ma_nguoi_dung',
@@ -37,10 +53,55 @@ class NguoiDungController extends Controller
                 'nguoi_dungs.is_xac_thuc',
                 'nguoi_dungs.trang_thai',
                 'chuc_vus.ten_chuc_vu',
-                'nguoi_dungs.id_chuc_vu'
+                'nguoi_dungs.id_chuc_vu',
+                DB::raw('COALESCE(stats.tong_chi_tieu, 0) as tong_chi_tieu'),
+                DB::raw('COALESCE(stats.so_don_dat, 0) as so_don_dat')
             )
             ->orderBy('nguoi_dungs.ma_nguoi_dung', 'desc')
             ->get();
+
+        $data->transform(function ($item) {
+            $spent = (float) $item->tong_chi_tieu;
+            $item->tong_chi_tieu = $spent;
+            $item->so_don_dat = (int) $item->so_don_dat;
+
+            // Xếp hạng thành viên dựa trên tổng chi tiêu tích lũy thực tế
+            if ($spent >= 30000000) {
+                $item->hang_thanh_vien = 'diamond';
+                $item->ten_hang = 'Kim Cương';
+                $item->icon_hang = 'bx bxs-diamond';
+                $item->color_hang = '#6D28D9';
+                $item->bg_hang = '#EDE9FE';
+                $item->border_hang = '#DDD6FE';
+                $item->mo_ta_hang = 'Chi tiêu ≥ 30.000.000đ';
+            } elseif ($spent >= 10000000) {
+                $item->hang_thanh_vien = 'gold';
+                $item->ten_hang = 'Vàng';
+                $item->icon_hang = 'bx bxs-crown';
+                $item->color_hang = '#B45309';
+                $item->bg_hang = '#FEF3C7';
+                $item->border_hang = '#FDE68A';
+                $item->mo_ta_hang = 'Chi tiêu 10.000.000đ - 30.000.000đ';
+            } elseif ($spent >= 2000000) {
+                $item->hang_thanh_vien = 'silver';
+                $item->ten_hang = 'Bạc';
+                $item->icon_hang = 'bx bxs-medal';
+                $item->color_hang = '#475569';
+                $item->bg_hang = '#F1F5F9';
+                $item->border_hang = '#CBD5E1';
+                $item->mo_ta_hang = 'Chi tiêu 2.000.000đ - 10.000.000đ';
+            } else {
+                $item->hang_thanh_vien = 'bronze';
+                $item->ten_hang = 'Đồng';
+                $item->icon_hang = 'bx bx-award';
+                $item->color_hang = '#C2410C';
+                $item->bg_hang = '#FFEDD5';
+                $item->border_hang = '#FED7AA';
+                $item->mo_ta_hang = 'Chi tiêu dưới 2.000.000đ';
+            }
+
+            return $item;
+        });
 
         return response()->json([
             'status'  => 1,
@@ -79,22 +140,24 @@ class NguoiDungController extends Controller
      */
     public function create(ThemMoiNguoiDungRequest $request)
     {
-        NguoiDung::create([
-            'ho_va_ten'     => $request->ho_va_ten,
-            'ho_ten'        => $request->ho_va_ten,
+        $hoTen = $request->ho_va_ten ?? $request->ho_ten;
+        $user = NguoiDung::create([
+            'ho_va_ten'     => $hoTen,
+            'ho_ten'        => $hoTen,
             'email'         => $request->email,
             'so_dien_thoai' => $request->so_dien_thoai,
             'dia_chi'       => $request->dia_chi,
             'mat_khau'      => Hash::make($request->mat_khau),
             'anh_dai_dien'  => $request->anh_dai_dien,
-            'trang_thai'    => $request->trang_thai ?? 1,
-            'id_chuc_vu'    => $request->id_chuc_vu ?? 1,
+            'trang_thai'    => $request->filled('trang_thai') ? (int)$request->trang_thai : 1,
+            'id_chuc_vu'    => $request->filled('id_chuc_vu') ? (int)$request->id_chuc_vu : 1,
             'is_xac_thuc'   => 1,
         ]);
 
         return response()->json([
             'status'  => 1,
             'message' => 'Tạo người dùng thành công',
+            'data'    => $user
         ], 200);
     }
 
@@ -109,27 +172,46 @@ class NguoiDungController extends Controller
     public function capNhat(UpdateNguoiDungRequest $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
+        $user = NguoiDung::find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Người dùng không tồn tại!',
+            ], 200);
+        }
+
+        $hoTen = $request->ho_va_ten ?? $request->ho_ten;
         $updateData = [
-            'ho_va_ten'     => $request->ho_va_ten,
-            'ho_ten'        => $request->ho_va_ten,
+            'ho_va_ten'     => $hoTen,
+            'ho_ten'        => $hoTen,
             'email'         => $request->email,
             'so_dien_thoai' => $request->so_dien_thoai,
             'dia_chi'       => $request->dia_chi,
-            'anh_dai_dien'  => $request->anh_dai_dien,
-            'trang_thai'    => $request->trang_thai ?? 1,
-            'id_chuc_vu'    => $request->id_chuc_vu ?? 1,
         ];
+
+        if ($request->has('trang_thai')) {
+            $updateData['trang_thai'] = (int)$request->trang_thai;
+        }
+
+        if ($request->filled('id_chuc_vu')) {
+            $updateData['id_chuc_vu'] = (int)$request->id_chuc_vu;
+        }
+
+        if ($request->filled('anh_dai_dien')) {
+            $updateData['anh_dai_dien'] = $request->anh_dai_dien;
+        }
 
         if ($request->filled('mat_khau')) {
             $updateData['mat_khau'] = Hash::make($request->mat_khau);
         }
 
-        NguoiDung::where('ma_nguoi_dung', $id)->update($updateData);
+        $user->update($updateData);
 
         return response()->json([
             'status'  => 1,
             'message' => 'Cập nhật người dùng thành công',
-        ]);
+        ], 200);
     }
 
     public function update(UpdateNguoiDungRequest $request)
@@ -143,12 +225,21 @@ class NguoiDungController extends Controller
     public function destroy(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
-        NguoiDung::where('ma_nguoi_dung', $id)->delete();
+        $user = NguoiDung::find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Người dùng không tồn tại hoặc đã bị xóa!',
+            ], 200);
+        }
+
+        $user->delete();
 
         return response()->json([
             'status'  => 1,
             'message' => 'Xóa người dùng thành công'
-        ]);
+        ], 200);
     }
 
     /**
@@ -157,13 +248,13 @@ class NguoiDungController extends Controller
     public function doiTrangThai(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
-        $nguoiDung = NguoiDung::where('ma_nguoi_dung', $id)->first();
+        $nguoiDung = NguoiDung::find($id);
 
         if (!$nguoiDung) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Không tìm thấy người dùng!',
-            ]);
+            ], 200);
         }
 
         $currentStatus = ($nguoiDung->trang_thai == 1 || $nguoiDung->trang_thai === 'hoat_dong') ? 1 : 0;
@@ -173,7 +264,7 @@ class NguoiDungController extends Controller
         return response()->json([
             'status'  => 1,
             'message' => 'Đổi trạng thái thành công'
-        ]);
+        ], 200);
     }
 
     public function changeStatus(Request $request)
