@@ -236,19 +236,17 @@
                                     </button>
                                 </td>
 
-                                <!-- Col 7: Action (Sửa / Xóa) -->
+                                <!-- Col 7: Action (Sửa / Xóa - Chỉ Icon tròn chuẩn chống méo) -->
                                 <td class="py-3 pe-4 text-center align-middle">
-                                    <div class="d-inline-flex align-items-center gap-1.5">
-                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs me-2"
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2">
+                                        <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalSuaAdmin(admin)" title="Chỉnh sửa thông tin quản trị viên">
-                                            <i class="bx bx-edit font-13"></i>
-                                            <span>Sửa</span>
+                                            <i class="bx bx-edit font-14"></i>
                                         </button>
-                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-2.5 py-1 font-11 fw-semibold d-inline-flex align-items-center gap-1 shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalXoaAdmin(admin)" title="Xóa tài khoản"
                                             :disabled="admin.ma_admin == 1">
-                                            <i class="bx bx-trash font-13"></i>
-                                            <span>Xóa</span>
+                                            <i class="bx bx-trash font-14"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -1005,5 +1003,31 @@ export default {
 
 .shadow-xs {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-2xs {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.btn-action-pill {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: all 0.15s ease-in-out;
+}
+.btn-action-pill:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+.btn-action-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 </style>

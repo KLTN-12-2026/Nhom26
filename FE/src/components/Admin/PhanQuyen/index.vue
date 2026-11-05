@@ -246,7 +246,7 @@
                                     <!-- Quick Grant Button (Icon Only) -->
                                     <td class="pe-3 text-end" @click.stop>
                                         <button 
-                                            class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
+                                            class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
                                             @click="capQuyenMotMuc(item)"
                                             title="Cấp quyền này cho chức vụ"
                                         >
@@ -416,7 +416,7 @@
                                     <!-- Quick Revoke Button (Icon Only) -->
                                     <td class="pe-3 text-end" @click.stop>
                                         <button 
-                                            class="btn btn-sm btn-outline-danger rounded-pill btn-action-pill shadow-2xs"
+                                            class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
                                             @click="thuHoiQuyenMotMuc(item)"
                                             title="Thu hồi quyền này khỏi chức vụ"
                                         >
@@ -1023,11 +1023,16 @@ export default {
 
 .btn-action-pill {
     width: 32px;
-    height: 28px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50% !important;
+    line-height: 1;
+    flex-shrink: 0;
     transition: all 0.15s ease-in-out;
 }
 .btn-action-pill:hover:not(:disabled) {

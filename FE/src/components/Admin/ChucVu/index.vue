@@ -225,19 +225,19 @@
                                     <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                         <!-- Phân Quyền (Link tới trang phân quyền) -->
                                         <router-link :to="{ path: '/admin/phan-quyen', query: { id_quyen: chucVu.ma_chuc_vu || chucVu.id } }"
-                                            class="btn btn-sm btn-outline-secondary rounded-pill btn-action-pill shadow-2xs"
+                                            class="btn btn-sm btn-outline-secondary rounded-circle btn-action-pill shadow-2xs"
                                             title="Phân quyền cho chức vụ này">
                                             <i class="bx bx-shield-quarter font-14"></i>
                                         </router-link>
 
                                         <!-- Sửa -->
-                                        <button class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalSuaChucVu(chucVu)" title="Chỉnh sửa chức vụ">
                                             <i class="bx bx-edit font-14"></i>
                                         </button>
 
                                         <!-- Xóa -->
-                                        <button class="btn btn-sm btn-outline-danger rounded-pill btn-action-pill shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalXoaChucVu(chucVu)" title="Xóa chức vụ"
                                             :disabled="chucVu.ma_chuc_vu == 1">
                                             <i class="bx bx-trash font-14"></i>
@@ -761,11 +761,16 @@ export default {
 
 .btn-action-pill {
     width: 32px;
-    height: 28px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50% !important;
+    line-height: 1;
+    flex-shrink: 0;
     transition: all 0.15s ease-in-out;
 }
 .btn-action-pill:hover:not(:disabled) {

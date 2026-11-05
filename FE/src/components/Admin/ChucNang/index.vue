@@ -242,13 +242,13 @@
                                 <td class="py-3 pe-4 text-end align-middle text-nowrap">
                                     <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                         <!-- Sửa -->
-                                        <button class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalSuaChucNang(chucNang)" title="Chỉnh sửa chức năng">
                                             <i class="bx bx-edit font-14"></i>
                                         </button>
 
                                         <!-- Xóa -->
-                                        <button class="btn btn-sm btn-outline-danger rounded-pill btn-action-pill shadow-2xs"
+                                        <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalXoaChucNang(chucNang)" title="Xóa chức năng">
                                             <i class="bx bx-trash font-14"></i>
                                         </button>
@@ -844,11 +844,16 @@ export default {
 
 .btn-action-pill {
     width: 32px;
-    height: 28px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50% !important;
+    line-height: 1;
+    flex-shrink: 0;
     transition: all 0.15s ease-in-out;
 }
 .btn-action-pill:hover:not(:disabled) {
