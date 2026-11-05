@@ -15,7 +15,7 @@ class DangKyRequest extends FormRequest
     {
         return [
             'ho_va_ten'     => 'required|string|max:255',
-            'email'         => 'required|email|max:255|unique:khach_hangs,email',
+            'email'         => 'required|email|max:255|unique:nguoi_dungs,email',
             'so_dien_thoai' => 'nullable|string|max:20',
             'mat_khau'      => 'required|string|min:6',
             'xac_nhan_mk'   => 'nullable|same:mat_khau',

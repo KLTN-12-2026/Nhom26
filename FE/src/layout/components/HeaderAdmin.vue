@@ -80,14 +80,14 @@
                 <div class="dropdown">
                     <a class="admin-profile-trigger" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <img 
-                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" 
-                            alt="Trần Hoàng Long" 
+                            :src="adminUser.anh_dai_dien || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" 
+                            :alt="adminUser.ho_ten || adminUser.ho_va_ten || 'Trần Hoàng Long'" 
                             class="admin-avatar-img rounded-circle"
                         />
                         <div class="admin-info-box d-none d-sm-flex">
-                            <span class="admin-user-name">Trần Hoàng Long</span>
+                            <span class="admin-user-name">{{ adminUser.ho_ten || adminUser.ho_va_ten || 'Trần Hoàng Long' }}</span>
                             <span class="badge bg-pure-black text-pure-white rounded-pill px-2 py-0-5 font-9 fw-bold">
-                                SUPER ADMIN
+                                {{ adminUser.vai_tro ? adminUser.vai_tro.toUpperCase() : 'SUPER ADMIN' }}
                             </span>
                         </div>
                         <i class="bx bx-chevron-down dropdown-arrow d-none d-sm-inline"></i>
@@ -126,8 +126,17 @@
 export default {
     name: 'HeaderAdmin',
     data() {
+        let user = null;
+        try {
+            user = JSON.parse(localStorage.getItem('admin') || localStorage.getItem('nguoi_dung') || 'null');
+        } catch (e) {}
+
         return {
-            searchQuery: ''
+            searchQuery: '',
+            adminUser: user || {
+                ho_ten: 'Trần Hoàng Long (Super Admin)',
+                vai_tro: 'SUPER ADMIN'
+            }
         };
     },
     methods: {
@@ -140,7 +149,12 @@ export default {
             if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị viên Admin Portal?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_admin');
-                this.$router.push('/admin/dashboard');
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('nguoi_dung_token');
+                localStorage.removeItem('token');
+                localStorage.removeItem('admin');
+                localStorage.removeItem('nguoi_dung');
+                this.$router.push('/dang-nhap');
             }
         }
     }

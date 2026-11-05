@@ -7,19 +7,19 @@ const routes = [
     {
         path: '/login',
         name: 'Login',
-        component: () => import('../components/login/dangky-dangnhap/index.vue'),
+        component: () => import('../components/login/dang-nhap/index.vue'),
         meta: { layout: 'blank' }
     },
     {
         path: '/dang-nhap',
         name: 'DangNhap',
-        component: () => import('../components/login/dangky-dangnhap/index.vue'),
+        component: () => import('../components/login/dang-nhap/index.vue'),
         meta: { layout: 'blank' }
     },
     {
         path: '/dang-ky',
         name: 'DangKy',
-        component: () => import('../components/login/dangky-dangnhap/index.vue'),
+        component: () => import('../components/login/dang-ky/index.vue'),
         meta: { layout: 'blank' }
     },
     {
@@ -271,6 +271,7 @@ const routes = [
     // =========================================================
     // 3. TÁC NHÂN: ADMIN (QUẢN TRỊ VIÊN) — Layout 'admin'
     // =========================================================
+    { path: '/dashboard', redirect: '/admin/thong-ke' },
     { path: '/admin', redirect: '/admin/thong-ke' },
     { path: '/admin/dashboard', redirect: '/admin/thong-ke' },
 

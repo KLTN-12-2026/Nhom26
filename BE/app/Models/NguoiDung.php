@@ -25,14 +25,20 @@ class NguoiDung extends Authenticatable
 
     protected $fillable = [
         'ho_ten',
+        'ho_va_ten',
         'email',
         'mat_khau',
         'so_dien_thoai',
+        'dia_chi',
         'anh_dai_dien',
         'trang_thai',
+        'id_chuc_vu',
+        'is_xac_thuc',
+        'ma_xac_thuc',
         'ngay_tao',
         'ngay_cap_nhat',
     ];
+
     protected $hidden = [
         'mat_khau',
     ];
@@ -40,5 +46,32 @@ class NguoiDung extends Authenticatable
     public function getAuthPassword()
     {
         return $this->mat_khau;
+    }
+
+    /**
+     * Tự động đồng bộ ho_va_ten và ho_ten khi gán
+     */
+    public function setHoVaTenAttribute($value)
+    {
+        $this->attributes['ho_va_ten'] = $value;
+        if (empty($this->attributes['ho_ten'])) {
+            $this->attributes['ho_ten'] = $value;
+        }
+    }
+
+    public function setHoTenAttribute($value)
+    {
+        $this->attributes['ho_ten'] = $value;
+        if (empty($this->attributes['ho_va_ten'])) {
+            $this->attributes['ho_va_ten'] = $value;
+        }
+    }
+
+    /**
+     * Alias id <-> ma_nguoi_dung
+     */
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_nguoi_dung'] ?? null;
     }
 }
