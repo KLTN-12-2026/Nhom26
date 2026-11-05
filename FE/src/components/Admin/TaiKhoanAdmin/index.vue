@@ -5,8 +5,6 @@
             <div>
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">Super Admin Console</span>
-                    <span class="text-muted font-11 ms-1">Cập nhật 2 phút trước</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Tài Khoản Quản Trị Viên (Admin)</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 860px;">

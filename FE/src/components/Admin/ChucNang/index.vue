@@ -6,7 +6,6 @@
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
                     <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">FUNCTION & PERMISSION CATALOG</span>
-                    <span class="text-muted font-11 ms-1">Đồng bộ RBAC</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">
                     Quản Lý Danh Mục Chức Năng Hệ Thống
@@ -241,7 +240,7 @@
 
                                 <!-- Col 6: ACTION (Chỉ icon theo chuẩn yêu cầu) -->
                                 <td class="py-3 pe-4 text-end align-middle text-nowrap">
-                                    <div class="d-inline-flex align-items-center justify-content-end gap-1.5">
+                                    <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                         <!-- Sửa -->
                                         <button class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
                                             @click="openModalSuaChucNang(chucNang)" title="Chỉnh sửa chức năng">

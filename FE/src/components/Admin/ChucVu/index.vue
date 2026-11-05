@@ -6,7 +6,6 @@
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
                     <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">ROLE & HIERARCHY MANAGEMENT</span>
-                    <span class="text-muted font-11 ms-1">Đồng bộ RBAC</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">
                     Quản Lý Vai Trò &amp; Chức Vụ Hệ Thống
@@ -172,12 +171,12 @@
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0 chuc-vu-table">
                         <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
-                            <tr class="font-11 text-muted text-uppercase tracking-wider">
-                                <th class="ps-4 py-3" style="width: 15%;">#</th>
+                            <tr class="font-11 text-muted text-uppercase tracking-wide">
+                                <th class="ps-4 py-3" style="width: 10%;">#</th>
                                 <th class="py-3" style="width: 25%;">TÊN CHỨC VỤ</th>
                                 <th class="py-3" style="width: 20%;">MÔ TẢ</th>
                                 <th class="py-3 text-center" style="width: 10%;">TRẠNG THÁI</th>
-                                <th class="py-3 pe-4 text-end" style="width: 12%;">THAO TÁC</th>
+                                <th class="py-3 pe-4" style="width: 12%;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -223,7 +222,7 @@
 
                                 <!-- Col 5: THAO TÁC (Chỉ icon theo yêu cầu) -->
                                 <td class="py-3 pe-4 text-end align-middle text-nowrap">
-                                    <div class="d-inline-flex align-items-center justify-content-end gap-1.5">
+                                    <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                         <!-- Phân Quyền (Link tới trang phân quyền) -->
                                         <router-link :to="{ path: '/admin/phan-quyen', query: { id_quyen: chucVu.ma_chuc_vu || chucVu.id } }"
                                             class="btn btn-sm btn-outline-secondary rounded-pill btn-action-pill shadow-2xs"

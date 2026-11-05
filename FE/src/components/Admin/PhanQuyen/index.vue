@@ -6,6 +6,7 @@
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
                     <span class="pulse-dot-pink"></span>
                     <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">DYNAMIC RBAC TRANSFER WORKFLOW</span>
+                    <span class="text-muted font-11 ms-1">Đồng bộ RBAC</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">
                     Phân Quyền Chức Năng Theo Chức Vụ
@@ -23,7 +24,7 @@
                     <i class="bx bx-id-card font-16"></i>
                     <span>Quản Lý Danh Mục Chức Vụ</span>
                 </router-link>
-                <button class="btn btn-outline-secondary rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="saoChepQuyen">
+                <button class="btn btn-outline-secondary rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);" @click="openModalSaoChep">
                     <i class="bx bx-copy font-16"></i>
                     <span>Sao Chép Quyền...</span>
                 </button>
@@ -31,9 +32,9 @@
                     <i class="bx bx-history font-16"></i>
                     <span>Khôi Phục Mặc Định</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1.5" @click="luuCauHinhPhanQuyen">
-                    <i class="bx bx-save font-16"></i>
-                    <span>Lưu Cấu Hình Phân Quyền</span>
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1.5" @click="loadData">
+                    <i class="bx bx-refresh font-16" :class="{ 'bx-spin': is_loading }"></i>
+                    <span>Làm Mới Dữ Liệu</span>
                 </button>
             </div>
         </div>
@@ -54,8 +55,8 @@
                             v-model="selectedRoleId"
                             @change="onRoleChange"
                         >
-                            <option v-for="role in roles" :key="role.id" :value="role.id">
-                                {{ role.name }} ({{ role.level }})
+                            <option v-for="role in list_chuc_vu" :key="role.ma_chuc_vu || role.id" :value="role.ma_chuc_vu || role.id">
+                                {{ role.ten_chuc_vu }}
                             </option>
                         </select>
                     </div>
@@ -64,23 +65,25 @@
                 <!-- Role Info Details & Meta -->
                 <div class="col-12 col-md-7 col-lg-5">
                     <div class="d-flex align-items-center gap-3 p-2.5 rounded-3 border" style="background-color: #FAFAFA;">
-                        <div class="role-icon-box rounded-circle d-flex align-items-center justify-content-center shadow-xs flex-shrink-0" :style="{ backgroundColor: currentRole.iconBg, color: currentRole.iconColor }">
-                            <i :class="currentRole.icon" class="font-20"></i>
+                        <div class="role-icon-box rounded-circle d-flex align-items-center justify-content-center shadow-xs flex-shrink-0"
+                            :style="getRoleBadgeStyle(currentRole.ten_chuc_vu)">
+                            <i class="bx bx-shield-quarter font-20"></i>
                         </div>
                         <div class="flex-grow-1 overflow-hidden">
                             <div class="d-flex align-items-center gap-2 mb-0.5">
-                                <span class="fw-bold font-13 text-dark text-truncate">{{ currentRole.name }}</span>
-                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0.5" :style="{ backgroundColor: currentRole.levelBg, color: currentRole.levelColor }">
-                                    {{ currentRole.level }}
+                                <span class="fw-bold font-13 text-dark text-truncate">{{ currentRole.ten_chuc_vu || 'Chưa chọn chức vụ' }}</span>
+                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0.5" 
+                                    :style="currentRole.trang_thai == 1 ? { backgroundColor: '#DCFCE7', color: '#16A34A' } : { backgroundColor: '#FEE2E2', color: '#DC2626' }">
+                                    {{ currentRole.trang_thai == 1 ? 'Đang hoạt động' : 'Tạm ngưng' }}
                                 </span>
                             </div>
                             <small class="text-muted font-11 d-block text-truncate">
-                                {{ currentRole.desc }}
+                                {{ currentRole.mo_ta || 'Không có mô tả cho chức vụ này' }}
                             </small>
                         </div>
                         <div class="text-end flex-shrink-0 d-none d-sm-block">
                             <span class="badge rounded-pill bg-light text-dark border font-11">
-                                <i class="bx bx-user me-1 text-muted"></i>{{ currentRole.userCount }} nhân sự
+                                <i class="bx bx-user me-1 text-muted"></i>{{ currentRole.so_nhan_su || 0 }} nhân sự
                             </span>
                         </div>
                     </div>
@@ -90,7 +93,7 @@
                 <div class="col-12 col-lg-3 text-lg-end">
                     <div class="d-inline-flex flex-column align-items-lg-end">
                         <div class="font-11 text-muted fw-semibold mb-1">
-                            Quyền hạn hiện tại: <b style="color: #242424;">{{ assignedList.length }} / {{ allFunctions.length }} Chức năng</b>
+                            Quyền hạn hiện tại: <b style="color: #242424;">{{ list_quyen_da_cap.length }} / {{ list_chuc_nang.length }} Chức năng</b>
                         </div>
                         <div class="progress rounded-pill" style="height: 8px; width: 180px; background-color: #E2E8F0;">
                             <div 
@@ -99,7 +102,7 @@
                                 :style="{ width: percentAssigned + '%', backgroundColor: '#242424' }"
                             ></div>
                         </div>
-                        <small class="font-10 text-muted mt-1">Đạt {{ percentAssigned }}% độ phủ nghiệp vụ</small>
+                        <small class="font-10 text-muted mt-1">Đạt {{ percentAssigned }}% độ phủ chức năng</small>
                     </div>
                 </div>
             </div>
@@ -139,7 +142,7 @@
                                     <input 
                                         type="text" 
                                         class="form-control border-start-0 rounded-end-pill font-12 bg-white" 
-                                        placeholder="Tìm tên hoặc mã chức năng..."
+                                        placeholder="Tìm tên hoặc mô tả chức năng..."
                                         v-model="searchAvailable"
                                     />
                                 </div>
@@ -148,8 +151,8 @@
                             <!-- Module Group Filter -->
                             <div class="col-12 col-sm-6">
                                 <select class="form-select form-select-sm rounded-pill font-12 bg-white border" v-model="filterGroupAvailable">
-                                    <option value="">Tất cả nhóm nghiệp vụ</option>
-                                    <option v-for="g in moduleGroups" :key="g" :value="g">{{ g }}</option>
+                                    <option value="">Tất cả nhóm module</option>
+                                    <option v-for="g in moduleGroups" :key="g" :value="g">{{ formatModuleName(g) }}</option>
                                 </select>
                             </div>
                         </div>
@@ -165,14 +168,14 @@
                                     @change="toggleSelectAllAvailable"
                                 />
                                 <label class="form-check-label cursor-pointer fw-semibold" for="selectAllAvailable">
-                                    Chọn tất cả ({{ selectedAvailableCodes.length }} đã chọn)
+                                    Chọn tất cả ({{ selectedAvailableIds.length }} đã chọn)
                                 </label>
                             </div>
 
                             <div class="d-flex align-items-center gap-1.5">
                                 <button 
                                     class="btn btn-sm btn-outline-dark rounded-pill px-2.5 py-1 font-11 fw-bold d-flex align-items-center gap-1"
-                                    :disabled="selectedAvailableCodes.length === 0"
+                                    :disabled="selectedAvailableIds.length === 0"
                                     @click="capQuyenDaChon"
                                     title="Cấp các quyền đang tích chọn sang bảng bên phải"
                                 >
@@ -199,50 +202,54 @@
                             <thead class="sticky-top bg-light" style="border-bottom: 1px solid #E2E8F0; z-index: 2;">
                                 <tr class="font-11 text-muted text-uppercase tracking-wider">
                                     <th style="width: 40px;" class="ps-3 text-center"></th>
-                                    <th>CHỨC NĂNG & MÃ QUYỀN</th>
-                                    <th style="width: 130px;">NHÓM MODULE</th>
-                                    <th style="width: 100px;" class="pe-3 text-end">CẤP QUYỀN</th>
+                                    <th>CHỨC NĂNG HỆ THỐNG</th>
+                                    <th style="width: 140px;">NHÓM MODULE</th>
+                                    <th style="width: 90px;" class="pe-3 text-end">CẤP</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr 
                                     v-for="item in availableListFiltered" 
-                                    :key="item.code" 
+                                    :key="item.ma_chuc_nang || item.id" 
                                     class="transfer-row cursor-pointer"
-                                    :class="{ 'row-selected': selectedAvailableCodes.includes(item.code) }"
-                                    @click="toggleSelectAvailable(item.code)"
+                                    :class="{ 'row-selected': selectedAvailableIds.includes(item.ma_chuc_nang || item.id) }"
+                                    @click="toggleSelectAvailable(item.ma_chuc_nang || item.id)"
                                 >
                                     <!-- Checkbox -->
                                     <td class="ps-3 text-center" @click.stop>
                                         <input 
                                             class="form-check-input mt-0" 
                                             type="checkbox" 
-                                            :value="item.code" 
-                                            v-model="selectedAvailableCodes" 
+                                            :value="item.ma_chuc_nang || item.id" 
+                                            v-model="selectedAvailableIds" 
                                         />
                                     </td>
 
-                                    <!-- Name & Code -->
+                                    <!-- Name & Description -->
                                     <td>
-                                        <div class="fw-bold text-dark font-12 mb-0.5">{{ item.name }}</div>
-                                        <code class="font-10 text-muted font-monospace">{{ item.code }}</code>
+                                        <div class="fw-bold text-dark font-12 mb-0.5">
+                                            <i class="bx bx-code-curly me-1 text-primary"></i>{{ item.ten_chuc_nang }}
+                                        </div>
+                                        <div class="font-11 text-muted text-truncate" style="max-width: 260px;" :title="item.mo_ta">
+                                            {{ item.mo_ta || 'Chưa có mô tả' }}
+                                        </div>
                                     </td>
 
                                     <!-- Module Tag -->
                                     <td>
-                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0.5" :style="{ backgroundColor: getModuleBadgeBg(item.group), color: getModuleBadgeColor(item.group) }">
-                                            {{ item.group }}
+                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0.5" 
+                                            :style="getModuleBadgeStyle(item.nhom_chuc_nang)">
+                                            {{ formatModuleName(item.nhom_chuc_nang) }}
                                         </span>
                                     </td>
 
-                                    <!-- Quick Grant Button -->
+                                    <!-- Quick Grant Button (Icon Only) -->
                                     <td class="pe-3 text-end" @click.stop>
                                         <button 
-                                            class="btn btn-sm btn-pink-gradient text-white rounded-pill px-2.5 py-1 font-11 fw-bold shadow-xs d-inline-flex align-items-center gap-1"
+                                            class="btn btn-sm btn-outline-primary rounded-pill btn-action-pill shadow-2xs"
                                             @click="capQuyenMotMuc(item)"
-                                            title="Cấp quyền này ngay lập tức"
+                                            title="Cấp quyền này cho chức vụ"
                                         >
-                                            <span>+ Cấp</span>
                                             <i class="bx bx-right-arrow-alt font-14"></i>
                                         </button>
                                     </td>
@@ -266,7 +273,7 @@
 
                     <!-- Table 1 Footer -->
                     <div class="p-2.5 px-3 border-top bg-light font-11 text-muted d-flex justify-content-between align-items-center">
-                        <span>Click dòng để chọn nhiều • Click <b>+ Cấp</b> để chuyển nhanh sang bảng đã cấp</span>
+                        <span>Click dòng để chọn nhiều • Click <b>[→]</b> để chuyển sang bảng đã cấp</span>
                         <span class="fw-semibold">{{ availableList.length }} mục chưa cấp</span>
                     </div>
                 </div>
@@ -283,7 +290,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold text-dark font-14 mb-0">
-                                    Chức Năng Đã Cấp Cho: <span style="color: #242424;">{{ currentRole.name }}</span>
+                                    Chức Năng Đã Cấp: <span style="color: #242424;">{{ currentRole.ten_chuc_vu }}</span>
                                 </h6>
                                 <small class="text-muted font-11">Danh mục quyền hạn người dùng này được phép thao tác</small>
                             </div>
@@ -314,8 +321,8 @@
                             <!-- Module Group Filter -->
                             <div class="col-12 col-sm-6">
                                 <select class="form-select form-select-sm rounded-pill font-12 bg-white border" v-model="filterGroupAssigned">
-                                    <option value="">Tất cả nhóm nghiệp vụ</option>
-                                    <option v-for="g in moduleGroups" :key="g" :value="g">{{ g }}</option>
+                                    <option value="">Tất cả nhóm module</option>
+                                    <option v-for="g in moduleGroups" :key="g" :value="g">{{ formatModuleName(g) }}</option>
                                 </select>
                             </div>
                         </div>
@@ -331,14 +338,14 @@
                                     @change="toggleSelectAllAssigned"
                                 />
                                 <label class="form-check-label cursor-pointer fw-semibold" for="selectAllAssigned">
-                                    Chọn tất cả ({{ selectedAssignedCodes.length }} đã chọn)
+                                    Chọn tất cả ({{ selectedAssignedIds.length }} đã chọn)
                                 </label>
                             </div>
 
                             <div class="d-flex align-items-center gap-1.5">
                                 <button 
                                     class="btn btn-sm btn-outline-danger rounded-pill px-2.5 py-1 font-11 fw-bold d-flex align-items-center gap-1"
-                                    :disabled="selectedAssignedCodes.length === 0"
+                                    :disabled="selectedAssignedIds.length === 0"
                                     @click="thuHoiQuyenDaChon"
                                     title="Thu hồi các quyền đang tích chọn về bảng bên trái"
                                 >
@@ -365,53 +372,55 @@
                                 <tr class="font-11 text-muted text-uppercase tracking-wider">
                                     <th style="width: 40px;" class="ps-3 text-center"></th>
                                     <th>CHỨC NĂNG ĐÃ CẤP</th>
-                                    <th style="width: 130px;">NHÓM MODULE</th>
-                                    <th style="width: 100px;" class="pe-3 text-end">THU HỒI</th>
+                                    <th style="width: 140px;">NHÓM MODULE</th>
+                                    <th style="width: 90px;" class="pe-3 text-end">THU HỒI</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr 
                                     v-for="item in assignedListFiltered" 
-                                    :key="item.code" 
+                                    :key="item.ma_chuc_nang || item.id" 
                                     class="transfer-row cursor-pointer"
-                                    :class="{ 'row-selected-danger': selectedAssignedCodes.includes(item.code) }"
-                                    @click="toggleSelectAssigned(item.code)"
+                                    :class="{ 'row-selected-danger': selectedAssignedIds.includes(item.ma_chuc_nang || item.id) }"
+                                    @click="toggleSelectAssigned(item.ma_chuc_nang || item.id)"
                                 >
                                     <!-- Checkbox -->
                                     <td class="ps-3 text-center" @click.stop>
                                         <input 
                                             class="form-check-input mt-0" 
                                             type="checkbox" 
-                                            :value="item.code" 
-                                            v-model="selectedAssignedCodes" 
+                                            :value="item.ma_chuc_nang || item.id" 
+                                            v-model="selectedAssignedIds" 
                                         />
                                     </td>
 
-                                    <!-- Name & Code -->
+                                    <!-- Name & Description -->
                                     <td>
                                         <div class="fw-bold text-dark font-12 mb-0.5">
                                             <i class="bx bx-check-circle text-success me-1"></i>
-                                            {{ item.name }}
+                                            {{ item.ten_chuc_nang }}
                                         </div>
-                                        <code class="font-10 text-muted font-monospace">{{ item.code }}</code>
+                                        <div class="font-11 text-muted text-truncate" style="max-width: 260px;" :title="item.mo_ta || item.mo_ta_chuc_nang">
+                                            {{ item.mo_ta || item.mo_ta_chuc_nang || 'Chưa có mô tả' }}
+                                        </div>
                                     </td>
 
                                     <!-- Module Tag -->
                                     <td>
-                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0.5" :style="{ backgroundColor: getModuleBadgeBg(item.group), color: getModuleBadgeColor(item.group) }">
-                                            {{ item.group }}
+                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0.5" 
+                                            :style="getModuleBadgeStyle(item.nhom_chuc_nang)">
+                                            {{ formatModuleName(item.nhom_chuc_nang) }}
                                         </span>
                                     </td>
 
-                                    <!-- Quick Revoke Button -->
+                                    <!-- Quick Revoke Button (Icon Only) -->
                                     <td class="pe-3 text-end" @click.stop>
                                         <button 
-                                            class="btn btn-sm btn-light border text-danger rounded-pill px-2.5 py-1 font-11 fw-bold shadow-xs d-inline-flex align-items-center gap-1"
+                                            class="btn btn-sm btn-outline-danger rounded-pill btn-action-pill shadow-2xs"
                                             @click="thuHoiQuyenMotMuc(item)"
                                             title="Thu hồi quyền này khỏi chức vụ"
                                         >
-                                            <i class="bx bx-left-arrow-alt font-14"></i>
-                                            <span>Thu hồi</span>
+                                            <i class="bx bx-trash font-14"></i>
                                         </button>
                                     </td>
                                 </tr>
@@ -420,8 +429,8 @@
                                 <tr v-if="assignedListFiltered.length === 0">
                                     <td colspan="4" class="text-center py-5 text-muted font-12">
                                         <i class="bx bx-shield-x font-32 d-block mb-2 text-warning"></i>
-                                        <span v-if="assignedList.length === 0">
-                                            Chức vụ này chưa được cấp bất kỳ quyền hạn nào! Hãy chọn chức năng ở bảng bên trái và bấm <b>+ Cấp</b>.
+                                        <span v-if="list_quyen_da_cap.length === 0">
+                                            Chức vụ này chưa được cấp bất kỳ quyền hạn nào! Hãy chọn chức năng ở bảng bên trái và bấm <b>[→]</b>.
                                         </span>
                                         <span v-else>
                                             Không có chức năng đã cấp nào khớp với bộ lọc tìm kiếm.
@@ -434,8 +443,8 @@
 
                     <!-- Table 2 Footer -->
                     <div class="p-2.5 px-3 border-top bg-light font-11 text-muted d-flex justify-content-between align-items-center">
-                        <span>Click <b>Thu hồi</b> để hủy quyền và trả về bảng chức năng hệ thống</span>
-                        <span class="fw-semibold text-dark">{{ assignedList.length }} mục đang hoạt động</span>
+                        <span>Click <b>[🗑️]</b> để hủy quyền và trả về bảng chức năng hệ thống</span>
+                        <span class="fw-semibold text-dark">{{ list_quyen_da_cap.length }} mục đang hoạt động</span>
                     </div>
                 </div>
             </div>
@@ -452,19 +461,67 @@
                     <div>
                         <h6 class="fw-bold text-dark font-13 mb-0.5">Cơ chế Kiểm soát Truy cập Dựa trên Vai trò (RBAC Đà Nẵng IOC)</h6>
                         <small class="text-muted font-11">
-                            Mọi thay đổi chuyển giao quyền sẽ được tự động đồng bộ vào bảng mapping thực thể <code>chuc_vu_chuc_nang</code> 
-                            và có hiệu lực tại phiên đăng nhập tiếp theo của quản trị viên.
+                            Mọi thay đổi chuyển giao quyền được đồng bộ trực tiếp vào cơ sở dữ liệu <code>phan_quyens</code> và <code>chuc_vu_chuc_nangs</code> trong thời gian thực.
                         </small>
                     </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
-                    <button class="btn btn-light border rounded-pill px-3 py-1.5 font-12 fw-semibold" @click="xemNhatKyAudit">
-                        <i class="bx bx-time-five me-1"></i> Tra Cứu Audit Logs
+                    <router-link to="/admin/tai-khoan-admin" class="btn btn-light border rounded-pill px-3 py-1.5 font-12 fw-semibold">
+                        <i class="bx bx-user-check me-1"></i> Xem Cán Bộ Trực Thuộc
+                    </router-link>
+                    <button class="btn btn-pink-gradient text-white rounded-pill px-4 py-1.5 font-12 fw-bold shadow-xs" @click="loadData">
+                        <i class="bx bx-check me-1"></i> Đã Đồng Bộ Tức Thì
                     </button>
-                    <button class="btn btn-pink-gradient text-white rounded-pill px-4 py-1.5 font-12 fw-bold shadow-xs" @click="luuCauHinhPhanQuyen">
-                        <i class="bx bx-check me-1"></i> Áp Dụng Ngay
-                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: SAO CHÉP QUYỀN TỪ CHỨC VỤ KHÁC -->
+        <div class="modal fade" id="modalSaoChepQuyen" tabindex="-1" aria-hidden="true" ref="modalSaoChepQuyen">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="icon-round bg-pink-subtle text-pink">
+                                <i class="bx bx-copy font-20"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-16 mb-0">Sao Chép Phân Quyền</h5>
+                                <small class="text-muted font-11">Sao chép nhanh quyền từ vai trò nguồn sang vai trò hiện tại</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4 font-13">
+                        <div class="mb-3">
+                            <label class="fw-bold mb-1">Chức Vụ Nguồn (Cần sao chép)</label>
+                            <select class="form-select rounded-3 font-13" v-model="sao_chep.id_chuc_vu_nguon">
+                                <option value="">-- Chọn vai trò nguồn --</option>
+                                <option 
+                                    v-for="r in list_chuc_vu.filter(c => (c.ma_chuc_vu || c.id) !== selectedRoleId)" 
+                                    :key="r.ma_chuc_vu || r.id" 
+                                    :value="r.ma_chuc_vu || r.id"
+                                >
+                                    {{ r.ten_chuc_vu }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="p-3 bg-light rounded-3 border mb-3">
+                            <div class="font-12 text-muted mb-1">Chức vụ đích tiếp nhận quyền:</div>
+                            <div class="fw-bold text-dark font-14">{{ currentRole.ten_chuc_vu }}</div>
+                        </div>
+                        <div class="alert alert-info font-12 mb-0 d-flex align-items-center gap-2">
+                            <i class="bx bx-info-circle font-18 text-primary flex-shrink-0"></i>
+                            <span>Tất cả các quyền của vai trò nguồn sẽ được gán thêm cho chức vụ hiện tại. Các quyền đã có từ trước sẽ được giữ nguyên.</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top p-3 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-13 fw-bold shadow-sm" @click="thucHienSaoChep">
+                            Xác Nhận Sao Chép
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -472,203 +529,74 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'PhanQuyenRbacComponent',
     data() {
         return {
-            // Danh sách chức vụ trong hệ thống
-            roles: [
-                {
-                    id: 1,
-                    code: 'ROLE_SUPER_ADMIN',
-                    name: 'Super Admin',
-                    level: 'LVL 01',
-                    levelBg: '#242424',
-                    levelColor: '#E7E9EB',
-                    icon: 'bx bx-shield-alt-2',
-                    iconBg: '#E7E9EB',
-                    iconColor: '#242424',
-                    desc: 'Toàn quyền kiểm soát hệ thống, quản trị hạ tầng số và phê duyệt cấu hình cổng IOC.',
-                    userCount: 12
-                },
-                {
-                    id: 2,
-                    code: 'ROLE_MOD_TOUR',
-                    name: 'Moderator Tour & Đối Tác',
-                    level: 'LVL 02',
-                    levelBg: '#E7E9EB',
-                    levelColor: '#242424',
-                    icon: 'bx bx-check-circle',
-                    iconBg: '#242424',
-                    iconColor: '#E7E9EB',
-                    desc: 'Thẩm định giấy phép lữ hành quốc tế (KYC), kiểm duyệt chương trình tour và lịch trình.',
-                    userCount: 8
-                },
-                {
-                    id: 3,
-                    code: 'ROLE_GIS_DATA',
-                    name: 'GIS & Data Moderator',
-                    level: 'LVL 03',
-                    levelBg: '#E0F2FE',
-                    levelColor: '#0284C7',
-                    icon: 'bx bx-map-pin',
-                    iconBg: '#E0F2FE',
-                    iconColor: '#0284C7',
-                    desc: 'Biên tập tọa độ điểm đến POI, ranh giới OpenStreetMap và kiểm duyệt đề xuất địa điểm.',
-                    userCount: 6
-                },
-                {
-                    id: 4,
-                    code: 'ROLE_FINANCE',
-                    name: 'Finance & Settlement',
-                    level: 'LVL 02',
-                    levelBg: '#F5F3FF',
-                    levelColor: '#7C3AED',
-                    icon: 'bx bx-credit-card',
-                    iconBg: '#F5F3FF',
-                    iconColor: '#7C3AED',
-                    desc: 'Đối soát ngân sách sàn, điều phối chiến dịch voucher kích cầu DIFF và quyết toán doanh thu.',
-                    userCount: 4
-                },
-                {
-                    id: 5,
-                    code: 'ROLE_SUPPORT',
-                    name: 'Support & Dispute Officer',
-                    level: 'LVL 04',
-                    levelBg: '#FEF2F2',
-                    levelColor: '#DC2626',
-                    icon: 'bx bx-support',
-                    iconBg: '#FEF2F2',
-                    iconColor: '#DC2626',
-                    desc: 'Tiếp nhận báo cáo phản ánh vi phạm, xử lý tranh chấp khiếu nại giữa du khách và nhà cung ứng.',
-                    userCount: 10
-                }
-            ],
+            is_loading: false,
+            list_chuc_vu: [],
+            list_chuc_nang: [],
+            list_quyen_da_cap: [],
 
-            // ID chức vụ đang chọn
-            selectedRoleId: 2, // Mặc định Moderator Tour & Đối Tác
-
-            // Toàn bộ danh mục 31 chức năng hệ thống
-            allFunctions: [
-                // AI Engine
-                { code: 'FUNC_AI_ROUTING', name: 'Thuật toán Tối ưu hóa lộ trình Genetic Algorithm', group: 'AI Engine' },
-                { code: 'FUNC_AI_GUARDIAN', name: 'Hệ thống Cảnh báo rủi ro an toàn du khách AI Guardian', group: 'AI Engine' },
-                { code: 'FUNC_AI_TAG_PREDICTION', name: 'Dự đoán xu hướng du lịch & Đề xuất sở thích AI', group: 'AI Engine' },
-                { code: 'FUNC_AI_CHATBOT', name: 'Trợ lý tư vấn du lịch thông minh SmartTrip Assistant', group: 'AI Engine' },
-
-                // Quản lý Tour
-                { code: 'FUNC_TOUR_VIEW', name: 'Tra cứu & Xem danh mục gói tour du lịch lữ hành', group: 'Quản lý Tour' },
-                { code: 'FUNC_TOUR_CREATE', name: 'Thêm mới & Soạn thảo chương trình tour du lịch', group: 'Quản lý Tour' },
-                { code: 'FUNC_TOUR_APPROVE', name: 'Thẩm định & Phê duyệt nội dung tour lữ hành', group: 'Quản lý Tour' },
-                { code: 'FUNC_TOUR_PRICE', name: 'Kiểm duyệt bảng giá & Lịch khởi hành tour', group: 'Quản lý Tour' },
-                { code: 'FUNC_TOUR_LOCK', name: 'Tạm dừng kinh doanh & Đình chỉ mở bán tour vi phạm', group: 'Quản lý Tour' },
-
-                // Đối tác Lữ hành
-                { code: 'FUNC_PARTNER_KYC', name: 'Xét duyệt hồ sơ pháp nhân đối tác du lịch mới (KYC)', group: 'Đối tác' },
-                { code: 'FUNC_PARTNER_LICENCE', name: 'Thẩm định giấy phép kinh doanh lữ hành quốc tế', group: 'Đối tác' },
-                { code: 'FUNC_PARTNER_LOCK', name: 'Tạm khóa tài khoản doanh nghiệp vi phạm quy chế', group: 'Đối tác' },
-                { code: 'FUNC_PARTNER_RATING', name: 'Đánh giá & Phân hạng mức độ uy tín đối tác B2B', group: 'Đối tác' },
-
-                // Dữ liệu Địa điểm & GIS
-                { code: 'FUNC_POI_CREATE', name: 'Khai báo & Thêm mới địa điểm du lịch POI chính thống', group: 'POI & GIS' },
-                { code: 'FUNC_POI_APPROVE', name: 'Kiểm duyệt địa điểm đề xuất từ cộng đồng du khách', group: 'POI & GIS' },
-                { code: 'FUNC_POI_OSM', name: 'Hiệu chỉnh tọa độ định vị & Boundary OpenStreetMap', group: 'POI & GIS' },
-                { code: 'FUNC_CATEGORY_MANAGE', name: 'Quản lý danh mục loại hình điểm đến du lịch', group: 'POI & GIS' },
-                { code: 'FUNC_TAG_MANAGE', name: 'Quản lý hệ thống Thẻ sở thích & Phân loại AI Tags', group: 'POI & GIS' },
-
-                // Tài chính & Voucher
-                { code: 'FUNC_VOUCHER_CREATE', name: 'Tạo mới & Cấu hình chiến dịch voucher kích cầu DIFF', group: 'Tài chính' },
-                { code: 'FUNC_VOUCHER_APPROVE', name: 'Phê duyệt giải ngân hạn mức ngân sách voucher sàn', group: 'Tài chính' },
-                { code: 'FUNC_SETTLEMENT', name: 'Đối soát & Quyết toán doanh thu bán tour với đối tác', group: 'Tài chính' },
-                { code: 'FUNC_ESCROW_FUND', name: 'Quản lý quỹ ký quỹ bồi thường rủi ro lữ hành', group: 'Tài chính' },
-
-                // Tài khoản & Quản trị hệ thống
-                { code: 'FUNC_USER_MANAGE', name: 'Quản lý hồ sơ tài khoản du khách toàn hệ thống', group: 'Tài khoản' },
-                { code: 'FUNC_ADMIN_MANAGE', name: 'Quản lý danh sách cán bộ quản trị viên Đà Nẵng IOC', group: 'Tài khoản' },
-                { code: 'FUNC_ROLE_MANAGE', name: 'Quản lý danh mục chức vụ & Vai trò quản trị', group: 'Tài khoản' },
-                { code: 'FUNC_PERMISSION_CONFIG', name: 'Cấu hình phân quyền động RBAC', group: 'Tài khoản' },
-                { code: 'FUNC_MODULE_CONFIG', name: 'Khai báo & Quản lý danh mục chức năng nghiệp vụ', group: 'Tài khoản' },
-
-                // Giám sát & Báo cáo
-                { code: 'FUNC_REVIEW_MODERATION', name: 'Kiểm duyệt đánh giá UGC & Xử lý bình luận spam', group: 'Giám sát' },
-                { code: 'FUNC_DISPUTE_SOLVE', name: 'Tiếp nhận & Điều phối giải quyết báo cáo vi phạm', group: 'Giám sát' },
-                { code: 'FUNC_STATISTICS_VIEW', name: 'Tra cứu & Xuất báo cáo thống kê doanh thu toàn sàn', group: 'Giám sát' },
-                { code: 'FUNC_LOG_AUDIT', name: 'Tra cứu lịch sử truy cập & Nhật ký bảo mật Audit Logs', group: 'Giám sát' }
-            ],
-
-            // Mapping danh sách quyền đã cấp cho từng Role (Role ID -> Array of function codes)
-            rolePermissionsMap: {
-                // 1: Super Admin -> Có tất cả
-                1: [
-                    'FUNC_AI_ROUTING', 'FUNC_AI_GUARDIAN', 'FUNC_AI_TAG_PREDICTION', 'FUNC_AI_CHATBOT',
-                    'FUNC_TOUR_VIEW', 'FUNC_TOUR_CREATE', 'FUNC_TOUR_APPROVE', 'FUNC_TOUR_PRICE', 'FUNC_TOUR_LOCK',
-                    'FUNC_PARTNER_KYC', 'FUNC_PARTNER_LICENCE', 'FUNC_PARTNER_LOCK', 'FUNC_PARTNER_RATING',
-                    'FUNC_POI_CREATE', 'FUNC_POI_APPROVE', 'FUNC_POI_OSM', 'FUNC_CATEGORY_MANAGE', 'FUNC_TAG_MANAGE',
-                    'FUNC_VOUCHER_CREATE', 'FUNC_VOUCHER_APPROVE', 'FUNC_SETTLEMENT', 'FUNC_ESCROW_FUND',
-                    'FUNC_USER_MANAGE', 'FUNC_ADMIN_MANAGE', 'FUNC_ROLE_MANAGE', 'FUNC_PERMISSION_CONFIG', 'FUNC_MODULE_CONFIG',
-                    'FUNC_REVIEW_MODERATION', 'FUNC_DISPUTE_SOLVE', 'FUNC_STATISTICS_VIEW', 'FUNC_LOG_AUDIT'
-                ],
-                // 2: Moderator Tour & Đối Tác
-                2: [
-                    'FUNC_TOUR_VIEW', 'FUNC_TOUR_CREATE', 'FUNC_TOUR_APPROVE', 'FUNC_TOUR_PRICE', 'FUNC_TOUR_LOCK',
-                    'FUNC_PARTNER_KYC', 'FUNC_PARTNER_LICENCE', 'FUNC_PARTNER_LOCK', 'FUNC_PARTNER_RATING',
-                    'FUNC_POI_CREATE', 'FUNC_POI_APPROVE',
-                    'FUNC_REVIEW_MODERATION', 'FUNC_DISPUTE_SOLVE', 'FUNC_STATISTICS_VIEW'
-                ],
-                // 3: GIS & Data Moderator
-                3: [
-                    'FUNC_POI_CREATE', 'FUNC_POI_APPROVE', 'FUNC_POI_OSM', 
-                    'FUNC_CATEGORY_MANAGE', 'FUNC_TAG_MANAGE',
-                    'FUNC_AI_ROUTING', 'FUNC_AI_TAG_PREDICTION', 'FUNC_TOUR_VIEW'
-                ],
-                // 4: Finance & Settlement
-                4: [
-                    'FUNC_VOUCHER_CREATE', 'FUNC_VOUCHER_APPROVE', 'FUNC_SETTLEMENT', 'FUNC_ESCROW_FUND',
-                    'FUNC_STATISTICS_VIEW', 'FUNC_TOUR_VIEW'
-                ],
-                // 5: Support & Dispute Officer
-                5: [
-                    'FUNC_DISPUTE_SOLVE', 'FUNC_REVIEW_MODERATION', 'FUNC_AI_GUARDIAN',
-                    'FUNC_USER_MANAGE', 'FUNC_TOUR_VIEW'
-                ]
-            },
+            selectedRoleId: null,
 
             // Filter & Search states cho Bảng 1 (Khả dụng)
             searchAvailable: '',
             filterGroupAvailable: '',
-            selectedAvailableCodes: [],
+            selectedAvailableIds: [],
 
             // Filter & Search states cho Bảng 2 (Đã cấp)
             searchAssigned: '',
             filterGroupAssigned: '',
-            selectedAssignedCodes: []
+            selectedAssignedIds: [],
+
+            sao_chep: {
+                id_chuc_vu_nguon: ''
+            },
+            modalSaoChepInstance: null
         };
     },
     computed: {
         currentRole() {
-            return this.roles.find(r => r.id === Number(this.selectedRoleId)) || this.roles[0];
+            if (!this.selectedRoleId) return {};
+            return this.list_chuc_vu.find(r => (r.ma_chuc_vu || r.id) == this.selectedRoleId) || {};
         },
         moduleGroups() {
-            return ['AI Engine', 'Quản lý Tour', 'Đối tác', 'POI & GIS', 'Tài chính', 'Tài khoản', 'Giám sát'];
+            const groups = new Set();
+            this.list_chuc_nang.forEach(fn => {
+                if (fn.nhom_chuc_nang) groups.add(fn.nhom_chuc_nang);
+            });
+            return Array.from(groups);
         },
-        assignedCodes() {
-            return this.rolePermissionsMap[this.selectedRoleId] || [];
+        // Danh sách ID các chức năng đã cấp
+        assignedIds() {
+            return this.list_quyen_da_cap.map(item => Number(item.ma_chuc_nang || item.id_chuc_nang));
         },
-        // Danh sách các chức năng đã cấp cho role hiện tại
+        // Danh sách chức năng đã cấp
         assignedList() {
-            return this.allFunctions.filter(fn => this.assignedCodes.includes(fn.code));
+            return this.list_quyen_da_cap.map(item => {
+                const fullInfo = this.list_chuc_nang.find(cn => (cn.ma_chuc_nang || cn.id) == (item.ma_chuc_nang || item.id_chuc_nang));
+                return {
+                    ...item,
+                    ten_chuc_nang: item.ten_chuc_nang || (fullInfo ? fullInfo.ten_chuc_nang : ''),
+                    nhom_chuc_nang: item.nhom_chuc_nang || (fullInfo ? fullInfo.nhom_chuc_nang : ''),
+                    mo_ta: item.mo_ta_chuc_nang || (fullInfo ? fullInfo.mo_ta : '')
+                };
+            });
         },
-        // Danh sách các chức năng chưa cấp (khả dụng) cho role hiện tại
+        // Danh sách chức năng chưa cấp (Khả dụng)
         availableList() {
-            return this.allFunctions.filter(fn => !this.assignedCodes.includes(fn.code));
+            return this.list_chuc_nang.filter(fn => !this.assignedIds.includes(Number(fn.ma_chuc_nang || fn.id)));
         },
         // Lọc cho Bảng 1 (Khả dụng)
         availableListFiltered() {
             return this.availableList.filter(fn => {
                 const matchSearch = !this.searchAvailable || 
-                    fn.name.toLowerCase().includes(this.searchAvailable.toLowerCase()) ||
-                    fn.code.toLowerCase().includes(this.searchAvailable.toLowerCase());
-                const matchGroup = !this.filterGroupAvailable || fn.group === this.filterGroupAvailable;
+                    (fn.ten_chuc_nang && fn.ten_chuc_nang.toLowerCase().includes(this.searchAvailable.toLowerCase())) ||
+                    (fn.mo_ta && fn.mo_ta.toLowerCase().includes(this.searchAvailable.toLowerCase()));
+                const matchGroup = !this.filterGroupAvailable || fn.nhom_chuc_nang === this.filterGroupAvailable;
                 return matchSearch && matchGroup;
             });
         },
@@ -676,196 +604,350 @@ export default {
         assignedListFiltered() {
             return this.assignedList.filter(fn => {
                 const matchSearch = !this.searchAssigned || 
-                    fn.name.toLowerCase().includes(this.searchAssigned.toLowerCase()) ||
-                    fn.code.toLowerCase().includes(this.searchAssigned.toLowerCase());
-                const matchGroup = !this.filterGroupAssigned || fn.group === this.filterGroupAssigned;
+                    (fn.ten_chuc_nang && fn.ten_chuc_nang.toLowerCase().includes(this.searchAssigned.toLowerCase())) ||
+                    (fn.mo_ta && fn.mo_ta.toLowerCase().includes(this.searchAssigned.toLowerCase()));
+                const matchGroup = !this.filterGroupAssigned || fn.nhom_chuc_nang === this.filterGroupAssigned;
                 return matchSearch && matchGroup;
             });
         },
         percentAssigned() {
-            if (this.allFunctions.length === 0) return 0;
-            return Math.round((this.assignedList.length / this.allFunctions.length) * 100);
+            if (this.list_chuc_nang.length === 0) return 0;
+            return Math.round((this.list_quyen_da_cap.length / this.list_chuc_nang.length) * 100);
         },
         isAllAvailableSelected() {
             if (this.availableListFiltered.length === 0) return false;
-            return this.availableListFiltered.every(fn => this.selectedAvailableCodes.includes(fn.code));
+            return this.availableListFiltered.every(fn => this.selectedAvailableIds.includes(fn.ma_chuc_nang || fn.id));
         },
         isAllAssignedSelected() {
             if (this.assignedListFiltered.length === 0) return false;
-            return this.assignedListFiltered.every(fn => this.selectedAssignedCodes.includes(fn.code));
+            return this.assignedListFiltered.every(fn => this.selectedAssignedIds.includes(fn.ma_chuc_nang || fn.id));
         }
     },
-    created() {
-        // Nhận param query từ URL nếu người dùng đến từ trang Quản lý chức vụ (?role_id=...)
-        if (this.$route.query.role_id) {
-            const roleId = Number(this.$route.query.role_id);
-            if (this.roles.some(r => r.id === roleId)) {
-                this.selectedRoleId = roleId;
-            }
+    mounted() {
+        this.loadData();
+
+        if (window.bootstrap && this.$refs.modalSaoChepQuyen) {
+            this.modalSaoChepInstance = new window.bootstrap.Modal(this.$refs.modalSaoChepQuyen);
         }
     },
     methods: {
+        showToast(message, type = 'info') {
+            if (this.$toast) {
+                if (type === 'success') this.$toast.success(message);
+                else if (type === 'error') this.$toast.error(message);
+                else if (type === 'warning') this.$toast.warning(message);
+                else this.$toast.info(message);
+            }
+        },
+        formatModuleName(mod) {
+            if (!mod) return 'Hệ thống';
+            const map = {
+                'nguoi_dung': 'Người Dùng & Phân Quyền',
+                'tour': 'Quản Lý Tour',
+                'dia_diem': 'Địa Điểm & POI',
+                'voucher': 'Voucher Khuyến Mãi',
+                'danh_gia': 'Đánh Giá Review',
+                'bao_cao': 'Báo Cáo & Thống Kê',
+                'he_thong': 'Cấu Hình Hệ Thống'
+            };
+            return map[mod] || mod;
+        },
+        getModuleBadgeStyle(mod) {
+            const styles = {
+                'nguoi_dung': { backgroundColor: '#EDE9FE', color: '#6D28D9' },
+                'tour': { backgroundColor: '#F5F3FF', color: '#7C3AED' },
+                'dia_diem': { backgroundColor: '#E0F2FE', color: '#0284C7' },
+                'voucher': { backgroundColor: '#FEF3C7', color: '#B45309' },
+                'danh_gia': { backgroundColor: '#FCE7F3', color: '#BE185D' },
+                'bao_cao': { backgroundColor: '#EEF2FF', color: '#4338CA' },
+                'he_thong': { backgroundColor: '#DCFCE7', color: '#15803D' }
+            };
+            return styles[mod] || { backgroundColor: '#F1F5F9', color: '#475569' };
+        },
+        getRoleBadgeStyle(roleName) {
+            if (!roleName) return { backgroundColor: '#64748B', color: '#FFFFFF' };
+            const colors = [
+                '#242424', '#7C3AED', '#0284C7', '#059669',
+                '#D97706', '#DC2626', '#DB2777', '#4F46E5',
+                '#0891B2', '#475569', '#16A34A', '#EA580C'
+            ];
+            let hash = 0;
+            for (let i = 0; i < roleName.length; i++) {
+                hash = roleName.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const color = colors[Math.abs(hash) % colors.length];
+            return { backgroundColor: color, color: '#FFFFFF' };
+        },
+        loadData() {
+            this.is_loading = true;
+
+            // 1. Tải danh sách Chức Vụ
+            const pRoles = api.get('/api/admin/chuc-vu/get-data');
+            // 2. Tải danh sách Chức Năng
+            const pFuncs = api.get('/api/admin/chuc-nang/get-data');
+
+            Promise.all([pRoles, pFuncs])
+                .then(([resRoles, resFuncs]) => {
+                    if (resRoles.data && resRoles.data.status) {
+                        this.list_chuc_vu = resRoles.data.data || [];
+                    }
+                    if (resFuncs.data && resFuncs.data.status) {
+                        this.list_chuc_nang = resFuncs.data.data || [];
+                    }
+
+                    // Xác định vai trò được chọn từ URL param hoặc mặc định là role đầu tiên
+                    const queryRoleId = this.$route.query.id_quyen || this.$route.query.role_id || this.$route.query.id_chuc_vu;
+                    if (queryRoleId && this.list_chuc_vu.some(r => (r.ma_chuc_vu || r.id) == queryRoleId)) {
+                        this.selectedRoleId = Number(queryRoleId);
+                    } else if (this.list_chuc_vu.length > 0 && !this.selectedRoleId) {
+                        this.selectedRoleId = Number(this.list_chuc_vu[0].ma_chuc_vu || this.list_chuc_vu[0].id);
+                    }
+
+                    if (this.selectedRoleId) {
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi khi tải dữ liệu phân quyền:', err);
+                    this.showToast('Không thể kết nối đến máy chủ để tải dữ liệu!', 'error');
+                })
+                .finally(() => {
+                    this.is_loading = false;
+                });
+        },
+        loadQuyenDaCap(roleId) {
+            if (!roleId) return;
+            api.get(`/api/admin/phan-quyen/danh-sach-da-cap?id_chuc_vu=${roleId}`)
+                .then(res => {
+                    if (res.data && res.data.status) {
+                        this.list_quyen_da_cap = res.data.data || [];
+                    } else {
+                        this.list_quyen_da_cap = [];
+                    }
+                    this.selectedAvailableIds = [];
+                    this.selectedAssignedIds = [];
+                })
+                .catch(err => {
+                    console.error('Lỗi khi tải quyền đã cấp:', err);
+                    this.list_quyen_da_cap = [];
+                });
+        },
         onRoleChange() {
-            // Xóa các lựa chọn checkbox tạm thời khi đổi chức vụ
-            this.selectedAvailableCodes = [];
-            this.selectedAssignedCodes = [];
-        },
-        getModuleBadgeBg(group) {
-            switch (group) {
-                case 'AI Engine': return '#F5F3FF';
-                case 'Quản lý Tour': return '#E7E9EB';
-                case 'Đối tác': return '#E0F2FE';
-                case 'POI & GIS': return '#FEF3C7';
-                case 'Tài chính': return '#DCFCE7';
-                case 'Tài khoản': return '#F1F5F9';
-                case 'Giám sát': return '#FEE2E2';
-                default: return '#F1F5F9';
-            }
-        },
-        getModuleBadgeColor(group) {
-            switch (group) {
-                case 'AI Engine': return '#7C3AED';
-                case 'Quản lý Tour': return '#242424';
-                case 'Đối tác': return '#0284C7';
-                case 'POI & GIS': return '#D97706';
-                case 'Tài chính': return '#16A34A';
-                case 'Tài khoản': return '#475569';
-                case 'Giám sát': return '#DC2626';
-                default: return '#475569';
-            }
+            this.selectedAvailableIds = [];
+            this.selectedAssignedIds = [];
+            this.loadQuyenDaCap(this.selectedRoleId);
         },
 
         // --- TƯƠNG TÁC BẢNG 1: CHỨC NĂNG KHẢ DỤNG ---
-        toggleSelectAvailable(code) {
-            const idx = this.selectedAvailableCodes.indexOf(code);
+        toggleSelectAvailable(id) {
+            const idx = this.selectedAvailableIds.indexOf(id);
             if (idx === -1) {
-                this.selectedAvailableCodes.push(code);
+                this.selectedAvailableIds.push(id);
             } else {
-                this.selectedAvailableCodes.splice(idx, 1);
+                this.selectedAvailableIds.splice(idx, 1);
             }
         },
         toggleSelectAllAvailable(e) {
             if (e.target.checked) {
-                this.selectedAvailableCodes = this.availableListFiltered.map(fn => fn.code);
+                this.selectedAvailableIds = this.availableListFiltered.map(fn => fn.ma_chuc_nang || fn.id);
             } else {
-                this.selectedAvailableCodes = [];
+                this.selectedAvailableIds = [];
             }
         },
         capQuyenMotMuc(item) {
-            // Chuyển chức năng từ Khả dụng sang Đã cấp ngay lập tức
-            if (!this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = [];
-            }
-            if (!this.rolePermissionsMap[this.selectedRoleId].includes(item.code)) {
-                this.rolePermissionsMap[this.selectedRoleId].push(item.code);
-            }
-            // Loại bỏ khỏi danh sách tích chọn nếu có
-            this.selectedAvailableCodes = this.selectedAvailableCodes.filter(c => c !== item.code);
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                id_chuc_nang: item.ma_chuc_nang || item.id
+            };
+            api.post('/api/admin/phan-quyen/cap-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(`Đã cấp quyền "${item.ten_chuc_nang}"!`, 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Cấp quyền thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi máy chủ khi cấp quyền!', 'error');
+                });
         },
         capQuyenDaChon() {
-            if (this.selectedAvailableCodes.length === 0) return;
-            if (!this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = [];
-            }
-            this.selectedAvailableCodes.forEach(code => {
-                if (!this.rolePermissionsMap[this.selectedRoleId].includes(code)) {
-                    this.rolePermissionsMap[this.selectedRoleId].push(code);
-                }
-            });
-            this.selectedAvailableCodes = [];
+            if (this.selectedAvailableIds.length === 0) return;
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                list_chuc_nang: this.selectedAvailableIds
+            };
+            api.post('/api/admin/phan-quyen/cap-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(res.data.message || 'Cấp quyền thành công!', 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Cấp quyền thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi khi cấp các quyền đã chọn!', 'error');
+                });
         },
         capTatCa() {
             if (this.availableListFiltered.length === 0) return;
-            if (!this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = [];
-            }
-            this.availableListFiltered.forEach(fn => {
-                if (!this.rolePermissionsMap[this.selectedRoleId].includes(fn.code)) {
-                    this.rolePermissionsMap[this.selectedRoleId].push(fn.code);
-                }
-            });
-            this.selectedAvailableCodes = [];
+            const allIds = this.availableListFiltered.map(fn => fn.ma_chuc_nang || fn.id);
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                list_chuc_nang: allIds
+            };
+            api.post('/api/admin/phan-quyen/cap-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(`Đã cấp tất cả ${allIds.length} chức năng!`, 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Cấp tất cả thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi khi cấp tất cả quyền!', 'error');
+                });
         },
 
         // --- TƯƠNG TÁC BẢNG 2: CHỨC NĂNG ĐÃ ĐƯỢC CẤP ---
-        toggleSelectAssigned(code) {
-            const idx = this.selectedAssignedCodes.indexOf(code);
+        toggleSelectAssigned(id) {
+            const idx = this.selectedAssignedIds.indexOf(id);
             if (idx === -1) {
-                this.selectedAssignedCodes.push(code);
+                this.selectedAssignedIds.push(id);
             } else {
-                this.selectedAssignedCodes.splice(idx, 1);
+                this.selectedAssignedIds.splice(idx, 1);
             }
         },
         toggleSelectAllAssigned(e) {
             if (e.target.checked) {
-                this.selectedAssignedCodes = this.assignedListFiltered.map(fn => fn.code);
+                this.selectedAssignedIds = this.assignedListFiltered.map(fn => fn.ma_chuc_nang || fn.id);
             } else {
-                this.selectedAssignedCodes = [];
+                this.selectedAssignedIds = [];
             }
         },
         thuHoiQuyenMotMuc(item) {
-            // Chuyển chức năng từ Đã cấp quay trở lại Khả dụng ngay lập tức
-            if (this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = this.rolePermissionsMap[this.selectedRoleId].filter(c => c !== item.code);
-            }
-            // Loại bỏ khỏi danh sách tích chọn nếu có
-            this.selectedAssignedCodes = this.selectedAssignedCodes.filter(c => c !== item.code);
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                id_chuc_nang: item.ma_chuc_nang || item.id_chuc_nang || item.id
+            };
+            api.post('/api/admin/phan-quyen/xoa-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(`Đã thu hồi quyền "${item.ten_chuc_nang}"!`, 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Thu hồi quyền thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi máy chủ khi thu hồi quyền!', 'error');
+                });
         },
         thuHoiQuyenDaChon() {
-            if (this.selectedAssignedCodes.length === 0) return;
-            if (this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = this.rolePermissionsMap[this.selectedRoleId].filter(c => !this.selectedAssignedCodes.includes(c));
-            }
-            this.selectedAssignedCodes = [];
+            if (this.selectedAssignedIds.length === 0) return;
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                list_chuc_nang: this.selectedAssignedIds
+            };
+            api.post('/api/admin/phan-quyen/xoa-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(res.data.message || 'Thu hồi quyền thành công!', 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Thu hồi quyền thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi khi thu hồi các quyền đã chọn!', 'error');
+                });
         },
         thuHoiTatCa() {
             if (this.assignedListFiltered.length === 0) return;
-            const codesToRemove = this.assignedListFiltered.map(fn => fn.code);
-            if (this.rolePermissionsMap[this.selectedRoleId]) {
-                this.rolePermissionsMap[this.selectedRoleId] = this.rolePermissionsMap[this.selectedRoleId].filter(c => !codesToRemove.includes(c));
-            }
-            this.selectedAssignedCodes = [];
+            const allIds = this.assignedListFiltered.map(fn => fn.ma_chuc_nang || fn.id);
+            const payload = {
+                id_chuc_vu: this.selectedRoleId,
+                list_chuc_nang: allIds
+            };
+            api.post('/api/admin/phan-quyen/xoa-quyen', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(`Đã thu hồi tất cả ${allIds.length} chức năng!`, 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                    } else {
+                        this.showToast(res.data.message || 'Thu hồi tất cả thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi khi thu hồi toàn bộ quyền!', 'error');
+                });
         },
 
         // --- CÁC THAO TÁC CẤU HÌNH & HỆ THỐNG ---
-        luuCauHinhPhanQuyen() {
-            alert(`Lưu thành công cấu hình phân quyền cho chức vụ "${this.currentRole.name}"!\nĐã gán ${this.assignedList.length} chức năng nghiệp vụ vào thực thể chuc_vu_chuc_nang.`);
+        openModalSaoChep() {
+            this.sao_chep = {
+                id_chuc_vu_nguon: ''
+            };
+            if (this.modalSaoChepInstance) {
+                this.modalSaoChepInstance.show();
+            }
+        },
+        thucHienSaoChep() {
+            if (!this.sao_chep.id_chuc_vu_nguon) {
+                this.showToast('Vui lòng chọn chức vụ nguồn cần sao chép!', 'warning');
+                return;
+            }
+
+            const payload = {
+                id_chuc_vu_nguon: this.sao_chep.id_chuc_vu_nguon,
+                id_chuc_vu_dich: this.selectedRoleId
+            };
+
+            api.post('/api/admin/phan-quyen/sao-chep', payload)
+                .then(res => {
+                    if (res.data.status) {
+                        this.showToast(res.data.message || 'Sao chép quyền thành công!', 'success');
+                        this.loadQuyenDaCap(this.selectedRoleId);
+                        if (this.modalSaoChepInstance) this.modalSaoChepInstance.hide();
+                    } else {
+                        this.showToast(res.data.message || 'Sao chép quyền thất bại!', 'error');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    this.showToast('Lỗi máy chủ khi sao chép quyền!', 'error');
+                });
         },
         khoiPhucMacDinh() {
-            if (confirm(`Bạn có muốn khôi phục phân quyền mặc định ban đầu cho chức vụ "${this.currentRole.name}"?`)) {
-                if (this.currentRole.id === 1) {
-                    this.rolePermissionsMap[1] = this.allFunctions.map(f => f.code);
-                } else if (this.currentRole.id === 2) {
-                    this.rolePermissionsMap[2] = [
-                        'FUNC_TOUR_VIEW', 'FUNC_TOUR_CREATE', 'FUNC_TOUR_APPROVE', 'FUNC_TOUR_PRICE', 'FUNC_TOUR_LOCK',
-                        'FUNC_PARTNER_KYC', 'FUNC_PARTNER_LICENCE', 'FUNC_PARTNER_LOCK', 'FUNC_PARTNER_RATING',
-                        'FUNC_POI_CREATE', 'FUNC_POI_APPROVE',
-                        'FUNC_REVIEW_MODERATION', 'FUNC_DISPUTE_SOLVE', 'FUNC_STATISTICS_VIEW'
-                    ];
-                } else {
-                    this.rolePermissionsMap[this.selectedRoleId] = ['FUNC_TOUR_VIEW', 'FUNC_POI_CREATE'];
-                }
-                this.selectedAvailableCodes = [];
-                this.selectedAssignedCodes = [];
-                alert('Đã khôi phục phân quyền mặc định thành công!');
+            if (confirm(`Bạn có chắc muốn khôi phục phân quyền toàn bộ chức năng cho vai trò "${this.currentRole.ten_chuc_vu}"?`)) {
+                const allIds = this.list_chuc_nang.map(c => c.ma_chuc_nang || c.id);
+                const payload = {
+                    id_chuc_vu: this.selectedRoleId,
+                    list_chuc_nang: allIds
+                };
+                api.post('/api/admin/phan-quyen/cap-quyen', payload)
+                    .then(res => {
+                        if (res.data.status) {
+                            this.showToast('Đã cấp đầy đủ quyền cho vai trò!', 'success');
+                            this.loadQuyenDaCap(this.selectedRoleId);
+                        } else {
+                            this.showToast(res.data.message || 'Khôi phục thất bại!', 'error');
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        this.showToast('Lỗi khi khôi phục quyền!', 'error');
+                    });
             }
-        },
-        saoChepQuyen() {
-            const sourceRoleName = prompt('Nhập tên vai trò mẫu bạn muốn sao chép phân quyền (VD: Super Admin):', 'Super Admin');
-            if (sourceRoleName) {
-                const src = this.roles.find(r => r.name.toLowerCase().includes(sourceRoleName.toLowerCase()));
-                if (src) {
-                    this.rolePermissionsMap[this.selectedRoleId] = [...(this.rolePermissionsMap[src.id] || [])];
-                    this.selectedAvailableCodes = [];
-                    this.selectedAssignedCodes = [];
-                    alert(`Đã sao chép toàn bộ ${this.rolePermissionsMap[this.selectedRoleId].length} quyền từ "${src.name}" sang "${this.currentRole.name}"!`);
-                } else {
-                    alert('Không tìm thấy chức vụ nguồn phù hợp!');
-                }
-            }
-        },
-        xemNhatKyAudit() {
-            alert('Đang tải nhật ký kiểm soát truy cập và phân quyền (RBAC Audit Logs) của Trung tâm IOC Đà Nẵng...');
         }
     }
 };
@@ -880,6 +962,15 @@ export default {
 /* Colors in Pure Black (#242424) & Pure White (#E7E9EB) */
 .border-pink-subtle {
     border-color: rgba(36, 36, 36, 0.15) !important;
+}
+
+.text-pink {
+    color: #242424 !important;
+}
+
+.bg-pink-subtle {
+    background-color: #E7E9EB !important;
+    color: #242424 !important;
 }
 
 .btn-pink-gradient {
@@ -930,12 +1021,41 @@ export default {
     background-color: #FEF2F2 !important;
 }
 
+.btn-action-pill {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+}
+.btn-action-pill:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+.btn-action-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.icon-round {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .cursor-pointer {
     cursor: pointer;
 }
 
 .shadow-xs {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.shadow-2xs {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .font-10 { font-size: 10px; }
