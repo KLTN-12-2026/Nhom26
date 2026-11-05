@@ -1,35 +1,40 @@
-import axios from "axios";
-import { useToast } from "vue-toastification";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+import api from "@/axios";
 
 export default function checkLogin(to, from, next) {
-    const toast = useToast();
-    const token = localStorage.getItem("xs") || localStorage.getItem("nguoi_dung_token");
+    const token = localStorage.getItem("xs")
+        || localStorage.getItem("token_admin")
+        || localStorage.getItem("admin_token")
+        || localStorage.getItem("nguoi_dung_token")
+        || localStorage.getItem("token");
 
     if (!token) {
-        toast.error("Bạn chưa đăng nhập hệ thống!");
         next("/dang-nhap");
-    } else {
-        axios.get(`${API_BASE_URL}/api/kiem-tra-dang-nhap`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        }).then((res) => {
+        return;
+    }
+
+    api.get("/api/kiem-tra-dang-nhap")
+        .then((res) => {
             if (res.data.status == 1) {
                 next();
             } else {
-                toast.error(res.data.message || "Bạn chưa đăng nhập hệ thống!");
                 localStorage.removeItem("xs");
+                localStorage.removeItem("token_admin");
+                localStorage.removeItem("admin_token");
                 localStorage.removeItem("nguoi_dung_token");
+                localStorage.removeItem("token");
                 localStorage.removeItem("nguoi_dung");
+                localStorage.removeItem("admin");
                 next("/dang-nhap");
             }
-        }).catch(() => {
+        })
+        .catch(() => {
             localStorage.removeItem("xs");
+            localStorage.removeItem("token_admin");
+            localStorage.removeItem("admin_token");
             localStorage.removeItem("nguoi_dung_token");
+            localStorage.removeItem("token");
             localStorage.removeItem("nguoi_dung");
+            localStorage.removeItem("admin");
             next("/dang-nhap");
         });
-    }
 }

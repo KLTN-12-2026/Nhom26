@@ -9,6 +9,8 @@ class ChucVuChucNangSeeder extends Seeder
 {
     public function run(): void
     {
+        DB::table('chuc_vu_chuc_nangs')->delete();
+
         $records = [];
         // 1. Quản trị viên (full quyền 1..12)
         for ($i = 1; $i <= 12; $i++) {

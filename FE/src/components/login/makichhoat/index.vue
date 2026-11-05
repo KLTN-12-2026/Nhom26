@@ -1,104 +1,109 @@
 <template>
   <div class="activation-page-wrapper">
     <!-- Nút quay lại Đăng nhập -->
-    <router-link to="/login" class="back-link" title="Quay lại Đăng nhập">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <router-link to="/dang-nhap" class="back-home-pill" title="Quay lại Đăng nhập">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      <span>Đăng nhập</span>
+      <span>Về Đăng Nhập</span>
     </router-link>
 
-    <!-- Hộp Card Kích Hoạt -->
+    <!-- Hộp Card Kích Hoạt Trắng Bo Tròn -->
     <div class="activation-card">
-      <!-- Icon biểu tượng phong bì / bảo mật -->
-      <div class="badge-icon-wrap">
-        <div class="badge-icon">
-          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
+      <!-- Header Badges -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="badge-pill-pink">
+          <span class="pulse-dot-pink"></span>
+          <span>XÁC THỰC BẢO MẬT • PHIÊN BẢN 4.0</span>
+        </div>
+        <div class="badge-pill-blue">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Mã hoá đa tầng SSL 256-Bit</span>
+        </div>
+      </div>
+
+      <!-- Icon Logo Gradient -->
+      <div class="text-center">
+        <div class="brand-icon-circle">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
         </div>
       </div>
 
-      <!-- Tiêu đề & Hướng dẫn -->
-      <h1 class="card-title">Kích Hoạt Tài Khoản</h1>
-      <p class="card-subtitle">
-        Mã xác thực gồm 6 chữ số đã được gửi đến địa chỉ email:
-      </p>
-
-      <!-- Địa chỉ email -->
-      <div class="email-badge">
-        <span class="email-text">{{ email || 'user@example.com' }}</span>
-        <button class="btn-change-email" @click="promptChangeEmail" title="Đổi email nhận mã">
-          Thay đổi
-        </button>
-      </div>
-
-      <!-- Form nhập mã 6 số OTP -->
-      <form @submit.prevent="handleVerifyOtp" class="otp-form">
-        <div class="otp-inputs-row" @paste="handlePaste">
-          <input
-            v-for="(digit, index) in 6"
-            :key="index"
-            :ref="el => otpInputs[index] = el"
-            type="text"
-            maxlength="1"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            v-model="otpDigits[index]"
-            @input="onDigitInput(index, $event)"
-            @keydown="onDigitKeydown(index, $event)"
-            class="otp-digit-box"
-            :class="{ 'filled': otpDigits[index] !== '' }"
-            autocomplete="off"
-          />
-        </div>
-
-        <p class="tip-text">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          Kiểm tra kỹ cả thư mục Thư rác (Spam) hoặc Quảng cáo nếu chưa thấy mã.
+      <!-- Tiêu Đề Chính -->
+      <div class="text-center mb-3">
+        <h2 class="auth-heading fw-bold mb-1">
+          Xác Thực <span class="text-gradient-pink">Tài Khoản</span>
+        </h2>
+        <p class="auth-subtitle text-muted mx-auto">
+          Mã xác thực đã được gửi đến địa chỉ email của bạn. Vui lòng kiểm tra hộp thư (hoặc thư mục Spam) và nhập mã để kích hoạt tài khoản.
         </p>
+      </div>
 
-        <!-- Nút Xác Nhận -->
-        <button type="submit" class="btn-submit" :disabled="loading || !isOtpComplete">
-          <span v-if="loading" class="spinner-border-sm me-2"></span>
-          {{ loading ? 'ĐANG XÁC THỰC...' : 'XÁC NHẬN KÍCH HOẠT' }}
+      <!-- Hiển thị Email nếu có -->
+      <div v-if="email" class="email-badge-box text-center mb-4">
+        <span class="font-12 text-muted">Email xác thực: </span>
+        <span class="fw-bold text-dark font-13">{{ email }}</span>
+      </div>
+
+      <!-- Form Xác Thực Mã -->
+      <form @submit.prevent="xacThucTaiKhoan()" class="auth-form">
+        <!-- Input Mã Xác Thực -->
+        <div class="mb-4 text-start">
+          <label class="form-label-custom">MÃ XÁC THỰC</label>
+          <div class="input-pill-box">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-2-2l2 2m0 0l-7 7m7-7v4m0-4h-4"></path>
+                <circle cx="7.5" cy="15.5" r="5.5"></circle>
+              </svg>
+            </span>
+            <input
+              v-model="ma_xac_thuc"
+              type="text"
+              class="form-control-pill"
+              placeholder="Dán mã xác thực từ email vào đây..."
+              required
+            />
+          </div>
+          <small class="text-muted font-11 mt-1 d-block ps-2">
+            * Nhập mã kích hoạt 6 chữ số hoặc mã UUID gửi qua email.
+          </small>
+        </div>
+
+        <!-- Nút Xác Thực -->
+        <button type="submit" class="btn-submit-pink w-100 mb-3" :disabled="loading || !ma_xac_thuc">
+          <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          <span>XÁC THỰC TÀI KHOẢN</span>
+          <svg class="ms-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
         </button>
 
-        <!-- Đếm ngược gửi lại mã -->
-        <div class="resend-block">
-          <span class="resend-text">Chưa nhận được mã kích hoạt?</span>
-          <button
-            type="button"
-            class="btn-resend"
-            :disabled="countdown > 0 || resending"
-            @click="handleResendCode"
-          >
-            {{ countdown > 0 ? `Gửi lại sau (${countdown}s)` : (resending ? 'Đang gửi...' : 'Gửi lại mã ngay') }}
-          </button>
+        <!-- Gửi lại mã & Quay lại -->
+        <div class="text-center font-12 text-muted">
+          <span>Chưa nhận được mã? </span>
+          <a href="#" class="forgot-link fw-semibold" @click.prevent="guiLaiMa()">Gửi lại mã</a>
         </div>
       </form>
-    </div>
 
-    <!-- Footer bản quyền -->
-    <div class="activation-footer text-center mt-3">
-      <small style="color: #64748b; font-size: 12px;">
-        © 2026 <strong>Đà Nẵng Smart Travel</strong>
-      </small>
-    </div>
-
-    <!-- Toast thông báo -->
-    <transition name="toast-fade">
-      <div v-if="toast.show" :class="['custom-toast', toast.type]">
-        <span class="toast-icon">{{ toast.type === 'success' ? '✓' : 'ℹ' }}</span>
-        <span>{{ toast.message }}</span>
+      <!-- Footer Khối Thẻ Card -->
+      <div class="auth-card-footer pt-3 mt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <router-link to="/dang-nhap" class="text-muted font-11 text-decoration-none">
+          ← Quay lại đăng nhập
+        </router-link>
+        <div class="d-flex align-items-center gap-2 font-11 text-muted">
+          <span class="text-success fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+        </div>
       </div>
-    </transition>
+    </div>
   </div>
 </template>
 
@@ -106,126 +111,25 @@
 import api from '@/axios';
 
 export default {
-  name: 'MaKichHoat',
+  name: "XacThucTaiKhoan",
   data() {
     return {
-      email: '',
-      otpDigits: ['', '', '', '', '', ''],
-      otpInputs: [],
       loading: false,
-      resending: false,
-      countdown: 60,
-      timer: null,
-      toast: {
-        show: false,
-        message: '',
-        type: 'info'
-      },
-      toastTimer: null
+      email: '',
+      ma_xac_thuc: '',
     };
   },
-  computed: {
-    isOtpComplete() {
-      return this.otpDigits.every(d => d !== '');
-    },
-    fullOtpCode() {
-      return this.otpDigits.join('');
-    }
-  },
   mounted() {
-    // Nhận email từ Query String nếu có (vd: /kich-hoat?email=test@gmail.com)
-    if (this.$route && this.$route.query && this.$route.query.email) {
-      this.email = this.$route.query.email;
-    } else {
-      this.email = '';
-    }
-
-    this.startCountdown();
-
-    // Focus vào ô đầu tiên
-    this.$nextTick(() => {
-      if (this.otpInputs[0]) {
-        this.otpInputs[0].focus();
+    if (this.$route && this.$route.query) {
+      if (this.$route.query.email) {
+        this.email = this.$route.query.email;
       }
-    });
-  },
-  beforeUnmount() {
-    if (this.timer) clearInterval(this.timer);
-    if (this.toastTimer) clearTimeout(this.toastTimer);
+      if (this.$route.query.ma) {
+        this.ma_xac_thuc = this.$route.query.ma;
+      }
+    }
   },
   methods: {
-    startCountdown() {
-      this.countdown = 60;
-      if (this.timer) clearInterval(this.timer);
-      this.timer = setInterval(() => {
-        if (this.countdown > 0) {
-          this.countdown--;
-        } else {
-          clearInterval(this.timer);
-        }
-      }, 1000);
-    },
-    onDigitInput(index, event) {
-      const val = event.data || event.target.value;
-      if (!val) {
-        this.otpDigits[index] = '';
-        return;
-      }
-
-      // Chỉ lấy ký tự số cuối cùng
-      const lastChar = val.replace(/[^0-9]/g, '').slice(-1);
-      this.otpDigits[index] = lastChar;
-
-      if (lastChar && index < 5) {
-        this.$nextTick(() => {
-          if (this.otpInputs[index + 1]) {
-            this.otpInputs[index + 1].focus();
-          }
-        });
-      }
-    },
-    onDigitKeydown(index, event) {
-      // Khi nhấn Backspace và ô hiện tại đang trống -> quay lại ô trước
-      if (event.key === 'Backspace' && !this.otpDigits[index] && index > 0) {
-        this.otpDigits[index - 1] = '';
-        if (this.otpInputs[index - 1]) {
-          this.otpInputs[index - 1].focus();
-        }
-      } else if (event.key === 'ArrowLeft' && index > 0) {
-        if (this.otpInputs[index - 1]) {
-          this.otpInputs[index - 1].focus();
-        }
-      } else if (event.key === 'ArrowRight' && index < 5) {
-        if (this.otpInputs[index + 1]) {
-          this.otpInputs[index + 1].focus();
-        }
-      }
-    },
-    handlePaste(event) {
-      event.preventDefault();
-      const pasteText = (event.clipboardData || window.clipboardData).getData('text');
-      const numbers = pasteText.replace(/[^0-9]/g, '').slice(0, 6);
-      if (!numbers) return;
-
-      for (let i = 0; i < 6; i++) {
-        this.otpDigits[i] = numbers[i] || '';
-      }
-
-      const focusIdx = Math.min(numbers.length, 5);
-      this.$nextTick(() => {
-        if (this.otpInputs[focusIdx]) {
-          this.otpInputs[focusIdx].focus();
-        }
-      });
-    },
-    promptChangeEmail() {
-      const newEmail = prompt('Nhập địa chỉ email mới để nhận mã:', this.email);
-      if (newEmail && newEmail.trim() !== '') {
-        this.email = newEmail.trim();
-        this.showToast(`Đã đổi sang email: ${this.email}. Vui lòng nhấn gửi lại mã!`, 'info');
-        this.countdown = 0;
-      }
-    },
     showToast(message, type = 'info') {
       if (this.$toast) {
         if (type === 'success') this.$toast.success(message);
@@ -233,381 +137,321 @@ export default {
         else if (type === 'warning') this.$toast.warning(message);
         else this.$toast.info(message);
       }
-      if (this.toastTimer) clearTimeout(this.toastTimer);
-      this.toast = { show: true, message, type };
-      this.toastTimer = setTimeout(() => {
-        this.toast.show = false;
-      }, 3500);
     },
-    handleVerifyOtp() {
-      if (!this.isOtpComplete) {
-        this.showToast('Vui lòng nhập đủ 6 chữ số mã kích hoạt!', 'warning');
+    xacThucTaiKhoan() {
+      if (!this.ma_xac_thuc || !this.ma_xac_thuc.trim()) {
+        this.showToast('Vui lòng nhập mã xác thực!', 'warning');
         return;
       }
 
       this.loading = true;
+
       api.post('/api/xac-thuc', {
-        ma_xac_thuc: this.fullOtpCode,
+        ma_xac_thuc: this.ma_xac_thuc.trim(),
         email: this.email ? this.email.trim() : null
       })
-      .then(res => {
+      .then((res) => {
         if (res.data.status == 1) {
-          this.showToast(res.data.message || 'Kích hoạt tài khoản thành công!', 'success');
+          this.showToast(res.data.message || 'Xác thực tài khoản thành công! Bạn có thể đăng nhập ngay.', 'success');
           setTimeout(() => {
-            this.$router.push('/login');
-          }, 1500);
+            this.$router.push('/dang-nhap');
+          }, 1200);
         } else {
-          this.showToast(res.data.message || 'Mã xác thực không đúng!', 'error');
+          this.showToast(res.data.message || 'Mã xác thực không hợp lệ hoặc đã hết hạn.', 'error');
         }
       })
-      .catch(err => {
-        const msg = (err.response && err.response.data && err.response.data.message) || 'Có lỗi xảy ra khi xác thực!';
-        this.showToast(msg, 'error');
+      .catch((error) => {
+        if (error.response && error.response.data && error.response.data.message) {
+          this.showToast(error.response.data.message, 'error');
+        } else {
+          this.showToast('Có lỗi xảy ra. Vui lòng thử lại!', 'error');
+        }
       })
       .finally(() => {
         this.loading = false;
       });
     },
-    handleResendCode() {
-      if (this.countdown > 0) return;
+    // Alias hỗ trợ
+    handleVerifyOtp() {
+      this.xacThucTaiKhoan();
+    },
+    guiLaiMa() {
       if (!this.email) {
-        this.showToast('Vui lòng nhập email trước khi gửi lại mã!', 'warning');
-        return;
+        const inputEmail = prompt('Vui lòng nhập email nhận lại mã:', '');
+        if (inputEmail && inputEmail.trim()) {
+          this.email = inputEmail.trim();
+        } else {
+          return;
+        }
       }
 
-      this.resending = true;
-      api.post('/api/gui-lai-ma', {
-        email: this.email.trim()
-      })
-      .then(res => {
-        if (res.data.status == 1) {
-          this.showToast(res.data.message || `Mã kích hoạt mới đã được gửi tới ${this.email}`, 'success');
-          this.startCountdown();
-        } else {
-          this.showToast(res.data.message || 'Không thể gửi lại mã!', 'error');
-        }
-      })
-      .catch(err => {
-        const msg = (err.response && err.response.data && err.response.data.message) || 'Có lỗi xảy ra!';
-        this.showToast(msg, 'error');
-      })
-      .finally(() => {
-        this.resending = false;
-      });
+      this.showToast(`Đang gửi lại mã xác thực tới ${this.email}...`, 'info');
+      api.post('/api/gui-lai-ma', { email: this.email })
+        .then(res => {
+          if (res.data.status == 1) {
+            this.showToast(res.data.message || 'Đã gửi lại mã xác thực thành công!', 'success');
+          } else {
+            this.showToast(res.data.message || 'Không thể gửi lại mã!', 'error');
+          }
+        })
+        .catch(() => {
+          this.showToast('Có lỗi xảy ra khi gửi lại mã.', 'error');
+        });
     }
   }
 };
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-* {
-  box-sizing: border-box;
-}
-
-/* Nền trang: Màu xanh da trời đồng bộ với trang Đăng nhập / Đăng ký */
 .activation-page-wrapper {
-  background: radial-gradient(circle at center, #e0f2fe 0%, #bae6fd 45%, #7dd3fc 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
-  padding: 24px;
-  font-family: 'Montserrat', sans-serif;
+  background: radial-gradient(circle at 10% 15%, #F7EEFA 0%, #FAF2F8 40%, #EFF4FE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
   position: relative;
-  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
 }
 
-/* Nút quay lại */
-.back-link {
+/* Nút Về Trang Chủ */
+.back-home-pill {
   position: absolute;
   top: 24px;
-  left: 28px;
-  display: flex;
+  left: 24px;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  color: #0284c7;
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 600;
   padding: 8px 18px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15);
-  transition: all 0.25s ease;
-  z-index: 10;
+  background: #FFFFFF;
+  border: 1px solid rgba(220, 205, 240, 0.6);
+  border-radius: 50px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+.back-home-pill:hover {
+  color: #DB2777;
+  transform: translateX(-2px);
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.15);
 }
 
-.back-link:hover {
-  background: #ffffff;
-  color: #0369a1;
-  transform: translateX(-3px);
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
-}
-
-/* Card Kích Hoạt */
+/* Card Chính */
 .activation-card {
-  background: #ffffff;
-  border-radius: 28px;
-  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.2), 0 8px 20px rgba(0, 0, 0, 0.08);
-  width: 520px;
-  max-width: 100%;
-  padding: 45px 40px;
-  text-align: center;
+  background: #FFFFFF;
+  border-radius: 32px;
+  box-shadow: 0 25px 65px rgba(135, 75, 185, 0.08), 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(235, 225, 248, 0.85);
+  max-width: 520px;
+  width: 100%;
+  padding: 38px 46px;
   position: relative;
   transition: all 0.3s ease;
 }
 
-/* Biểu tượng phong bì */
-.badge-icon-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
+@media (max-width: 576px) {
+  .activation-card {
+    padding: 26px 20px;
+    border-radius: 24px;
+  }
 }
 
-.badge-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-  color: #0284c7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-}
-
-/* Tiêu đề & phụ đề */
-.card-title {
-  font-size: 27px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 8px 0;
-  letter-spacing: -0.5px;
-}
-
-.card-subtitle {
-  font-size: 13.5px;
-  color: #64748b;
-  margin: 0 0 14px 0;
-  line-height: 20px;
-}
-
-/* Khối hiển thị email */
-.email-badge {
+/* Badges Header */
+.badge-pill-pink {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #f1f5f9;
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 26px;
-  border: 1px solid #e2e8f0;
-}
-
-.email-text {
-  font-size: 13.5px;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #FDF2F8;
+  border: 1px solid #FCE7F3;
+  border-radius: 50px;
+  color: #DB2777;
+  font-size: 10.5px;
   font-weight: 700;
-  color: #0369a1;
+  letter-spacing: 0.4px;
 }
 
-.btn-change-email {
-  background: transparent;
-  border: none;
-  color: #64748b;
-  font-size: 11.5px;
+.pulse-dot-pink {
+  width: 7px;
+  height: 7px;
+  background-color: #DB2777;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.4);
+  animation: pulse-pink 2s infinite;
+}
+
+@keyframes pulse-pink {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0);
+  }
+}
+
+.badge-pill-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  border-radius: 50px;
+  color: #0284C7;
+  font-size: 11px;
   font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-  padding: 0;
-  transition: color 0.2s;
 }
 
-.btn-change-email:hover {
-  color: #0284c7;
-}
-
-/* Các ô nhập mã OTP */
-.otp-inputs-row {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.otp-digit-box {
-  width: 52px;
+/* Icon Logo Tròn Gradient */
+.brand-icon-circle {
+  width: 58px;
   height: 58px;
-  border-radius: 12px;
-  border: 2px solid #e2e8f0;
-  background-color: #f8fafc;
-  text-align: center;
-  font-size: 24px;
-  font-weight: 800;
-  color: #0f172a;
-  outline: none;
-  font-family: inherit;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EC4899 0%, #D946EF 50%, #A855F7 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 14px;
+  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.35);
+  transition: transform 0.3s ease;
+}
+.brand-icon-circle:hover {
+  transform: rotate(-10deg) scale(1.05);
+}
+
+/* Heading & Typography */
+.auth-heading {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  color: #1E293B;
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, #DB2777 0%, #9333EA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-subtitle {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #64748B;
+}
+
+.email-badge-box {
+  background: #F8FAFC;
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid #E2E8F0;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+/* Form Styles */
+.form-label-custom {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.input-pill-box {
+  display: flex;
+  align-items: center;
+  background: #F7F5F9;
+  border: 1px solid #ECE7F2;
+  border-radius: 50px;
+  padding: 5px 18px;
   transition: all 0.2s ease;
 }
 
-.otp-digit-box:focus {
-  border-color: #0284c7;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
-  transform: translateY(-2px);
+.input-pill-box:focus-within {
+  background: #FFFFFF;
+  border-color: #DB2777;
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
 }
 
-.otp-digit-box.filled {
-  border-color: #38bdf8;
-  background-color: #f0f9ff;
-}
-
-/* Dòng lưu ý */
-.tip-text {
+.input-icon {
+  color: #94A3B8;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #94a3b8;
-  margin-bottom: 24px;
-  line-height: 18px;
+  margin-right: 10px;
 }
 
-/* Nút Submit chính */
-.btn-submit {
-  width: 100%;
-  border-radius: 10px;
+.form-control-pill {
+  flex: 1;
   border: none;
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 700;
-  padding: 13px 20px;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  transition: all 0.25s ease;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
-  margin-bottom: 22px;
-}
-
-.btn-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
-}
-
-.btn-submit:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* Khối gửi lại mã */
-.resend-block {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 13px;
-}
-
-.resend-text {
-  color: #64748b;
-}
-
-.btn-resend {
   background: transparent;
-  border: none;
-  color: #0284c7;
-  font-weight: 700;
-  cursor: pointer;
+  padding: 9px 0;
   font-size: 13px;
-  padding: 0;
-  transition: all 0.2s;
+  color: #1E293B;
+  outline: none;
 }
 
-.btn-resend:hover:not(:disabled) {
-  color: #0369a1;
+.form-control-pill::placeholder {
+  color: #94A3B8;
+  font-size: 12.5px;
+}
+
+.forgot-link {
+  color: #DB2777;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.forgot-link:hover {
+  color: #BE185D;
   text-decoration: underline;
 }
 
-.btn-resend:disabled {
-  color: #94a3b8;
+/* Nút Submit Chính */
+.btn-submit-pink {
+  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(219, 39, 119, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-submit-pink:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.48);
+}
+
+.btn-submit-pink:disabled {
+  opacity: 0.75;
   cursor: not-allowed;
 }
 
-/* Toast */
-.custom-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 11px 24px;
-  border-radius: 50px;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 999;
+/* Footer Card */
+.auth-card-footer {
+  border-top: 1px solid #F1EDF8 !important;
 }
 
-.custom-toast.success {
-  background: #0284c7;
-}
-
-.custom-toast.warning {
-  background: #d97706;
-}
-
-.custom-toast.info {
-  background: #0369a1;
-}
-
-.toast-icon {
-  font-weight: bold;
-}
-
-.toast-fade-enter-active,
-.toast-fade-leave-active {
-  transition: all 0.3s ease;
-}
-
-.toast-fade-enter-from,
-.toast-fade-leave-to {
-  opacity: 0;
-  transform: translate(-50%, 15px);
-}
-
-/* Responsive */
-@media (max-width: 576px) {
-  .activation-card {
-    padding: 35px 22px;
-    border-radius: 22px;
-  }
-
-  .otp-digit-box {
-    width: 44px;
-    height: 50px;
-    font-size: 20px;
-    border-radius: 10px;
-  }
-
-  .otp-inputs-row {
-    gap: 6px;
-  }
-
-  .card-title {
-    font-size: 23px;
-  }
-}
+.font-10 { font-size: 10px; }
+.font-11 { font-size: 11px; }
+.font-12 { font-size: 12px; }
+.font-13 { font-size: 13px; }
 </style>

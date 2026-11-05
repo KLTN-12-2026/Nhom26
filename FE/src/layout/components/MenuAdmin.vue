@@ -276,7 +276,12 @@ export default {
             if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị viên Admin Portal?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_admin');
-                this.$router.push('/login');
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('nguoi_dung_token');
+                localStorage.removeItem('token');
+                localStorage.removeItem('admin');
+                localStorage.removeItem('nguoi_dung');
+                this.$router.push('/dang-nhap');
             }
         }
     }

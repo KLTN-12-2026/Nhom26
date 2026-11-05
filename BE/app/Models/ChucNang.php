@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ChucNang extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
@@ -16,13 +17,18 @@ class ChucNang extends Model
 
     protected $primaryKey = 'ma_chuc_nang';
 
-    public $timestamps = false;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ten_chuc_nang',
         'nhom_chuc_nang',
         'mo_ta',
+        'duong_dan',
+        'trang_thai',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_chuc_nang'] ?? null;
+    }
 }

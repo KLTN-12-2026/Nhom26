@@ -1,0 +1,718 @@
+<template>
+  <div class="auth-page-wrapper">
+    <!-- Nút quay lại Trang chủ -->
+    <router-link to="/" class="back-home-pill" title="Quay lại Trang chủ">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Về Trang Chủ</span>
+    </router-link>
+
+    <!-- Hộp Card Đăng Nhập Trắng Bo Tròn -->
+    <div class="auth-card">
+      <!-- Header Badges: Phiên bản & Mã hoá SSL -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="badge-pill-pink">
+          <span class="pulse-dot-pink"></span>
+          <span>DA NANG SMARTTRIP AI • PHIÊN BẢN DU KHÁCH 4.0</span>
+        </div>
+        <div class="badge-pill-blue">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Mã hoá đa tầng SSL 256-Bit</span>
+        </div>
+      </div>
+
+      <!-- Icon Logo Máy Bay Giấy Gradient -->
+      <div class="text-center">
+        <div class="brand-icon-circle">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tiêu Đề Chính -->
+      <div class="text-center mb-3">
+        <h2 class="auth-heading fw-bold mb-1">
+          Chào Mừng Đến Với <span class="text-gradient-pink">Đà Nẵng SmartTrip</span><br>
+          <span class="text-gradient-blue">AI</span>
+        </h2>
+        <p class="auth-subtitle text-muted mx-auto">
+          Chào mừng trở lại! Vui lòng nhập thông tin tài khoản của bạn để tiếp tục trải nghiệm.
+        </p>
+      </div>
+
+      <!-- Tab Capsule: Đăng Nhập (Active) / Đăng Ký Mới (Link) -->
+      <div class="tab-capsule-wrapper mb-4 text-center">
+        <div class="tab-capsule">
+          <div class="tab-btn active">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span>Đăng Nhập</span>
+          </div>
+          <router-link to="/dang-ky" class="tab-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>Đăng Ký Mới</span>
+          </router-link>
+        </div>
+      </div>
+
+      <!-- Form Đăng Nhập -->
+      <form @submit.prevent="dangnhapTK()" class="auth-form">
+        <!-- Field 1: Email hoặc Số điện thoại -->
+        <div class="mb-3 text-start">
+          <label class="form-label-custom">ĐỊA CHỈ EMAIL</label>
+          <div class="input-pill-box">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+              </svg>
+            </span>
+            <input
+              type="text"
+              v-model="dangNhap.email"
+              class="form-control-pill"
+              placeholder="nhapemail@domain.com hoặc 0905 xxx xxx"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Field 2: Mật khẩu -->
+        <div class="mb-3 text-start">
+          <label class="form-label-custom">MẬT KHẨU</label>
+          <div class="input-pill-box">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              :type="hienMK ? 'text' : 'password'"
+              v-model="dangNhap.mat_khau"
+              class="form-control-pill"
+              placeholder="••••••••••••"
+              required
+            />
+            <button
+              type="button"
+              class="btn-eye-toggle"
+              @click="hienMK = !hienMK"
+              title="Ẩn / Hiện mật khẩu"
+            >
+              <svg v-if="!hienMK" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hàng Tiện Ích: Ghi nhớ phiên & Quên mật khẩu -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 font-12">
+          <label class="d-flex align-items-center gap-2 cursor-pointer mb-0 select-none text-muted">
+            <input type="checkbox" v-model="rememberMe" class="custom-checkbox" />
+            <span>Duy trì phiên đăng nhập <span class="code-badge">phien_dang_nhap</span></span>
+          </label>
+          <router-link to="/quen-mat-khau" class="forgot-link fw-semibold">
+            Quên mật khẩu? (Gửi OTP)
+          </router-link>
+        </div>
+
+        <!-- Nút Đăng Nhập Chính -->
+        <button type="submit" class="btn-submit-pink w-100" :disabled="loading">
+          <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          <span>ĐĂNG NHẬP HỆ THỐNG</span>
+          <svg class="ms-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Phân Cách: HOẶC KẾT NỐI TỨC THÌ -->
+      <div class="divider-box my-4">
+        <span>HOẶC KẾT NỐI TỨC THÌ</span>
+      </div>
+
+      <!-- 3 Nút Social Login -->
+      <div class="row g-2 mb-4">
+        <!-- Google -->
+        <div class="col-4">
+          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Google')">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.15z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.15C3.25 21.27 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.27C.46 8.2.0 10.04.0 12c0 1.96.46 3.8 1.27 5.42l4.01-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.73 1.27 6.58l4.01 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+        </div>
+
+        <!-- Facebook -->
+        <div class="col-4">
+          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Facebook')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span>Facebook</span>
+          </button>
+        </div>
+
+        <!-- Apple -->
+        <div class="col-4">
+          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Apple')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#000000">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.66-.82 1.11-1.96.99-3.1-.96.04-2.12.64-2.8 1.45-.6.7-1.13 1.85-1 2.96 1.07.08 2.16-.54 2.81-1.31z"/>
+            </svg>
+            <span>Apple</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Khối Thẻ Card: An Ninh & Trạng Thái Hệ Thống -->
+      <div class="auth-card-footer pt-3 mt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2 text-start">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <div>
+            <div class="fw-bold text-dark font-11">Trung Tâm Xác Thực & An Ninh Dữ Liệu</div>
+            <div class="text-muted font-10">Bảo mật bằng mã <code>xac_thuc_nguoi_dung</code> và token phiên duy nhất.</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 font-11 text-muted">
+          <span class="text-success fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+          <span>•</span>
+          <span>Đà Nẵng Smart City Gov API Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import api from '@/axios';
+
+export default {
+  name: 'DangNhap',
+  data() {
+    return {
+      loading: false,
+      hienMK: false,
+      rememberMe: true,
+      dangNhap: {
+        email: '',
+        mat_khau: ''
+      }
+    };
+  },
+  methods: {
+    showToast(message, type = 'info') {
+      if (this.$toast) {
+        if (type === 'success') this.$toast.success(message);
+        else if (type === 'error') this.$toast.error(message);
+        else if (type === 'warning') this.$toast.warning(message);
+        else this.$toast.info(message);
+      }
+    },
+    dangnhapTK() {
+      if (!this.dangNhap.email || !this.dangNhap.mat_khau) {
+        this.showToast('Vui lòng nhập đầy đủ địa chỉ email và mật khẩu!', 'warning');
+        return;
+      }
+      this.loading = true;
+
+      api.post('/api/dang-nhap', {
+        email: this.dangNhap.email.trim(),
+        mat_khau: this.dangNhap.mat_khau
+      })
+      .then(res => {
+        if (res.data.status == 1) {
+          this.showToast(res.data.message || 'Đăng nhập thành công! Chào mừng bạn trở lại.', 'success');
+
+          const token = res.data.token;
+          const isAdmin = Boolean(res.data.is_admin || res.data.vai_tro === 'admin' || (res.data.nguoi_dung && res.data.nguoi_dung.vai_tro === 'admin'));
+          const isDoiTac = Boolean(res.data.is_doi_tac || res.data.vai_tro === 'doitac' || (res.data.nguoi_dung && res.data.nguoi_dung.vai_tro === 'doitac'));
+
+          // Lưu token đồng bộ toàn hệ thống
+          localStorage.setItem('xs', token);
+          localStorage.setItem('nguoi_dung_token', token);
+          localStorage.setItem('token', token);
+
+          if (isAdmin) {
+            localStorage.setItem('token_admin', token);
+            localStorage.setItem('admin_token', token);
+            if (res.data.admin) {
+              localStorage.setItem('admin', JSON.stringify(res.data.admin));
+            }
+          } else if (isDoiTac) {
+            localStorage.setItem('token_partner', token);
+            localStorage.setItem('token_doitac', token);
+          } else {
+            localStorage.setItem('token_client', token);
+          }
+
+          if (res.data.nguoi_dung) {
+            localStorage.setItem('nguoi_dung', JSON.stringify(res.data.nguoi_dung));
+          }
+
+          if (res.data.danh_sach_chuc_nang) {
+            localStorage.setItem('danh_sach_chuc_nang', JSON.stringify(res.data.danh_sach_chuc_nang));
+            localStorage.setItem('permissions', JSON.stringify(res.data.danh_sach_chuc_nang));
+          }
+
+          // Xác định trang chuyển hướng theo vai trò (Role-based Redirect)
+          let targetPath = this.$route.query.redirect;
+          if (!targetPath || targetPath === '/login' || targetPath === '/dang-nhap' || targetPath === '/dashboard') {
+            if (res.data.redirect) {
+              targetPath = res.data.redirect;
+            } else if (isAdmin) {
+              targetPath = '/admin/thong-ke';
+            } else if (isDoiTac) {
+              targetPath = '/doitac/thong-ke';
+            } else {
+              targetPath = '/client/home';
+            }
+          }
+
+          setTimeout(() => {
+            this.$router.push(targetPath);
+          }, 600);
+        } else {
+          // Trường hợp tài khoản chưa xác thực qua email
+          if (res.data.not_verified) {
+            this.showToast(res.data.message || 'Tài khoản chưa được xác thực. Vui lòng kiểm tra email.', 'warning');
+            setTimeout(() => {
+              this.$router.push({
+                path: '/kich-hoat',
+                query: { email: res.data.email || this.dangNhap.email.trim() }
+              });
+            }, 1200);
+          } else {
+            this.showToast(res.data.message || 'Email hoặc mật khẩu không đúng.', 'error');
+          }
+        }
+      })
+      .catch(error => {
+        if (error.response && error.response.data) {
+          const errors = error.response.data.errors;
+          if (errors) {
+            const firstKey = Object.keys(errors)[0];
+            this.showToast(errors[firstKey][0], 'error');
+          } else {
+            this.showToast(error.response.data.message || 'Có lỗi xảy ra khi đăng nhập!', 'error');
+          }
+        } else {
+          this.showToast('Không thể kết nối đến máy chủ API!', 'error');
+        }
+      })
+      .finally(() => {
+        this.loading = false;
+      });
+    },
+    // Alias hỗ trợ
+    handleSignIn() {
+      this.dangnhapTK();
+    },
+    handleSocialLogin(provider) {
+      this.showToast(`Đang chuyển hướng kết nối cổng xác thực an toàn qua ${provider}...`, 'info');
+    }
+  }
+};
+</script>
+
+<style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.auth-page-wrapper {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 15%, #F7EEFA 0%, #FAF2F8 40%, #EFF4FE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  position: relative;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Nút Về Trang Chủ */
+.back-home-pill {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(220, 205, 240, 0.6);
+  border-radius: 50px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+.back-home-pill:hover {
+  color: #DB2777;
+  transform: translateX(-2px);
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.15);
+}
+
+/* Card Chính */
+.auth-card {
+  background: #FFFFFF;
+  border-radius: 32px;
+  box-shadow: 0 25px 65px rgba(135, 75, 185, 0.08), 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(235, 225, 248, 0.85);
+  max-width: 650px;
+  width: 100%;
+  padding: 38px 46px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+  .auth-card {
+    padding: 26px 20px;
+    border-radius: 24px;
+  }
+  .back-home-pill {
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
+
+/* Badges Header */
+.badge-pill-pink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #FDF2F8;
+  border: 1px solid #FCE7F3;
+  border-radius: 50px;
+  color: #DB2777;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.pulse-dot-pink {
+  width: 7px;
+  height: 7px;
+  background-color: #DB2777;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.4);
+  animation: pulse-pink 2s infinite;
+}
+
+@keyframes pulse-pink {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0);
+  }
+}
+
+.badge-pill-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  border-radius: 50px;
+  color: #0284C7;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Icon Logo Tròn Gradient */
+.brand-icon-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EC4899 0%, #D946EF 50%, #A855F7 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 14px;
+  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.35);
+  transition: transform 0.3s ease;
+}
+.brand-icon-circle:hover {
+  transform: rotate(-10deg) scale(1.05);
+}
+
+/* Heading & Typography */
+.auth-heading {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  color: #1E293B;
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, #DB2777 0%, #9333EA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-blue {
+  color: #0284C7;
+}
+
+.auth-subtitle {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #64748B;
+  max-width: 480px;
+}
+
+/* Tab Capsule Switcher */
+.tab-capsule {
+  display: inline-flex;
+  background: #F4F1F8;
+  border-radius: 50px;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 24px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
+}
+
+.tab-btn:not(.active):hover {
+  color: #DB2777;
+}
+
+/* Form Styles */
+.form-label-custom {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.input-pill-box {
+  display: flex;
+  align-items: center;
+  background: #F7F5F9;
+  border: 1px solid #ECE7F2;
+  border-radius: 50px;
+  padding: 5px 18px;
+  transition: all 0.2s ease;
+}
+
+.input-pill-box:focus-within {
+  background: #FFFFFF;
+  border-color: #DB2777;
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+}
+
+.input-icon {
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.form-control-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  font-size: 13px;
+  color: #1E293B;
+  outline: none;
+}
+
+.form-control-pill::placeholder {
+  color: #94A3B8;
+  font-size: 12.5px;
+}
+
+.btn-eye-toggle {
+  background: none;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+.btn-eye-toggle:hover {
+  color: #DB2777;
+}
+
+/* Tiện ích */
+.custom-checkbox {
+  width: 15px;
+  height: 15px;
+  accent-color: #DB2777;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.code-badge {
+  background: #F1EDF8;
+  color: #7C3AED;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.forgot-link {
+  color: #DB2777;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.forgot-link:hover {
+  color: #BE185D;
+  text-decoration: underline;
+}
+
+/* Nút Submit Chính */
+.btn-submit-pink {
+  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(219, 39, 119, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-submit-pink:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.48);
+}
+
+.btn-submit-pink:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.divider-box {
+  position: relative;
+  text-align: center;
+}
+.divider-box::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #EDE8F4;
+}
+.divider-box span {
+  position: relative;
+  background: #FFFFFF;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #94A3B8;
+}
+
+/* Social Buttons */
+.btn-social {
+  background: #F7F5F9;
+  border: 1px solid #ECE7F2;
+  border-radius: 50px;
+  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-social:hover {
+  background: #FFFFFF;
+  border-color: #DB2777;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Footer Card */
+.auth-card-footer {
+  border-top: 1px solid #F1EDF8 !important;
+}
+
+.font-10 {
+  font-size: 10px;
+}
+.font-11 {
+  font-size: 11px;
+}
+.font-12 {
+  font-size: 12px;
+}
+</style>
