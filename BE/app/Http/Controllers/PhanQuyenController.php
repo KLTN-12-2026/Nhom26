@@ -28,6 +28,7 @@ class PhanQuyenController extends Controller
                 'phan_quyens.ma_chuc_nang as id_chuc_nang',
                 'phan_quyens.ma_chuc_nang',
                 'chuc_nangs.ten_chuc_nang',
+                'chuc_nangs.nhom_chuc_nang',
                 'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                 'chuc_vus.ten_chuc_vu as ten_quyen',
                 'chuc_vus.ten_chuc_vu'
@@ -68,6 +69,7 @@ class PhanQuyenController extends Controller
                 'phan_quyens.ma_chuc_nang as id_chuc_nang',
                 'phan_quyens.ma_chuc_nang',
                 'chuc_nangs.ten_chuc_nang',
+                'chuc_nangs.nhom_chuc_nang',
                 'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                 'chuc_vus.ten_chuc_vu as ten_quyen',
                 'chuc_vus.ten_chuc_vu'
@@ -82,12 +84,12 @@ class PhanQuyenController extends Controller
     }
 
     /**
-     * Cấp quyền cho chức vụ
+     * Cấp quyền cho chức vụ (hỗ trợ đơn lẻ hoặc mảng nhiều chức năng)
      */
     public function capQuyen(Request $request)
     {
         $idChucVu = $request->ma_chuc_vu ?? $request->id_chuc_vu ?? $request->id_quyen;
-        $idChucNang = $request->ma_chuc_nang ?? $request->id_chuc_nang;
+        $idChucNang = $request->list_chuc_nang ?? $request->ma_chuc_nang ?? $request->id_chuc_nang;
         $idNguoiDung = $request->ma_nguoi_dung ?? $request->id_nguoi_dung ?? 1;
 
         if (!$idChucVu || !$idChucNang) {
@@ -97,36 +99,37 @@ class PhanQuyenController extends Controller
             ]);
         }
 
-        // Kiểm tra quyền này đã được cấp trước đó chưa
-        $quyen = PhanQuyen::where('ma_chuc_vu', $idChucVu)
-            ->where('ma_chuc_nang', $idChucNang)
-            ->first();
+        $listChucNang = is_array($idChucNang) ? $idChucNang : [$idChucNang];
+        $count = 0;
 
-        if ($quyen) {
-            return response()->json([
-                'status'  => 0,
-                'message' => 'Quyền này đã được cấp trước đó!',
-            ]);
-        }
+        foreach ($listChucNang as $cnId) {
+            $cnId = (int) $cnId;
+            if (!$cnId) continue;
 
-        // Tạo bản ghi trong bảng phan_quyens
-        PhanQuyen::create([
-            'ma_nguoi_dung' => $idNguoiDung,
-            'ma_chuc_vu'    => $idChucVu,
-            'ma_chuc_nang'  => $idChucNang,
-        ]);
+            $exists = PhanQuyen::where('ma_chuc_vu', $idChucVu)
+                ->where('ma_chuc_nang', $cnId)
+                ->exists();
 
-        // Đồng bộ dữ liệu sang bảng chuc_vu_chuc_nangs nếu tồn tại
-        if (Schema::hasTable('chuc_vu_chuc_nangs')) {
-            DB::table('chuc_vu_chuc_nangs')->updateOrInsert([
-                'ma_chuc_vu'   => $idChucVu,
-                'ma_chuc_nang' => $idChucNang,
-            ]);
+            if (!$exists) {
+                PhanQuyen::create([
+                    'ma_nguoi_dung' => $idNguoiDung,
+                    'ma_chuc_vu'    => $idChucVu,
+                    'ma_chuc_nang'  => $cnId,
+                ]);
+
+                if (Schema::hasTable('chuc_vu_chuc_nangs')) {
+                    DB::table('chuc_vu_chuc_nangs')->updateOrInsert([
+                        'ma_chuc_vu'   => $idChucVu,
+                        'ma_chuc_nang' => $cnId,
+                    ]);
+                }
+                $count++;
+            }
         }
 
         return response()->json([
             'status'  => 1,
-            'message' => 'Phân quyền thành công!',
+            'message' => $count > 0 ? "Phân quyền thành công cho {$count} chức năng!" : "Các quyền này đã được cấp trước đó!",
         ]);
     }
 
@@ -137,57 +140,53 @@ class PhanQuyenController extends Controller
     }
 
     /**
-     * Thu hồi quyền của chức vụ
+     * Thu hồi quyền của chức vụ (hỗ trợ đơn lẻ hoặc mảng nhiều chức năng)
      */
     public function xoaQuyen(Request $request)
     {
         $id = $request->ma_phan_quyen ?? $request->id;
 
-        // Xóa theo ID phân quyền
+        // Xóa theo ID phân quyền (đơn lẻ hoặc mảng)
         if (!empty($id)) {
-            $quyen = PhanQuyen::where('ma_phan_quyen', $id)->first();
-            if ($quyen) {
-                $maChucVu = $quyen->ma_chuc_vu;
-                $maChucNang = $quyen->ma_chuc_nang;
-
-                $quyen->delete();
-
+            $ids = is_array($id) ? $id : [$id];
+            $items = PhanQuyen::whereIn('ma_phan_quyen', $ids)->get();
+            foreach ($items as $item) {
                 if (Schema::hasTable('chuc_vu_chuc_nangs')) {
                     DB::table('chuc_vu_chuc_nangs')
-                        ->where('ma_chuc_vu', $maChucVu)
-                        ->where('ma_chuc_nang', $maChucNang)
+                        ->where('ma_chuc_vu', $item->ma_chuc_vu)
+                        ->where('ma_chuc_nang', $item->ma_chuc_nang)
                         ->delete();
                 }
-
-                return response()->json([
-                    'status'  => 1,
-                    'message' => 'Thu hồi quyền thành công!',
-                ]);
+                $item->delete();
             }
+            return response()->json([
+                'status'  => 1,
+                'message' => 'Thu hồi quyền thành công!',
+            ]);
         }
 
         // Xóa theo cặp (chức vụ, chức năng)
         $idChucVu = $request->ma_chuc_vu ?? $request->id_chuc_vu ?? $request->id_quyen;
-        $idChucNang = $request->ma_chuc_nang ?? $request->id_chuc_nang;
+        $idChucNang = $request->list_chuc_nang ?? $request->ma_chuc_nang ?? $request->id_chuc_nang;
 
         if ($idChucVu && $idChucNang) {
-            $deleted = PhanQuyen::where('ma_chuc_vu', $idChucVu)
-                ->where('ma_chuc_nang', $idChucNang)
+            $listChucNang = is_array($idChucNang) ? $idChucNang : [$idChucNang];
+
+            PhanQuyen::where('ma_chuc_vu', $idChucVu)
+                ->whereIn('ma_chuc_nang', $listChucNang)
                 ->delete();
 
             if (Schema::hasTable('chuc_vu_chuc_nangs')) {
                 DB::table('chuc_vu_chuc_nangs')
                     ->where('ma_chuc_vu', $idChucVu)
-                    ->where('ma_chuc_nang', $idChucNang)
+                    ->whereIn('ma_chuc_nang', $listChucNang)
                     ->delete();
             }
 
-            if ($deleted) {
-                return response()->json([
-                    'status'  => 1,
-                    'message' => 'Thu hồi quyền thành công!',
-                ]);
-            }
+            return response()->json([
+                'status'  => 1,
+                'message' => 'Thu hồi quyền thành công!',
+            ]);
         }
 
         return response()->json([
@@ -206,5 +205,47 @@ class PhanQuyenController extends Controller
     {
         return $this->xoaQuyen($request);
     }
-}
 
+    /**
+     * Sao chép toàn bộ quyền từ một chức vụ nguồn sang chức vụ đích
+     */
+    public function saoChepQuyen(Request $request)
+    {
+        $idChucVuNguon = $request->id_chuc_vu_nguon ?? $request->ma_chuc_vu_nguon;
+        $idChucVuDich = $request->id_chuc_vu_dich ?? $request->ma_chuc_vu_dich;
+        $idNguoiDung = $request->ma_nguoi_dung ?? 1;
+
+        if (!$idChucVuNguon || !$idChucVuDich) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng chọn chức vụ nguồn và chức vụ đích!',
+            ]);
+        }
+
+        $listQuyenNguon = PhanQuyen::where('ma_chuc_vu', $idChucVuNguon)->pluck('ma_chuc_nang')->toArray();
+        $count = 0;
+
+        foreach ($listQuyenNguon as $cnId) {
+            $exists = PhanQuyen::where('ma_chuc_vu', $idChucVuDich)->where('ma_chuc_nang', $cnId)->exists();
+            if (!$exists) {
+                PhanQuyen::create([
+                    'ma_nguoi_dung' => $idNguoiDung,
+                    'ma_chuc_vu'    => $idChucVuDich,
+                    'ma_chuc_nang'  => $cnId,
+                ]);
+                if (Schema::hasTable('chuc_vu_chuc_nangs')) {
+                    DB::table('chuc_vu_chuc_nangs')->updateOrInsert([
+                        'ma_chuc_vu'   => $idChucVuDich,
+                        'ma_chuc_nang' => $cnId,
+                    ]);
+                }
+                $count++;
+            }
+        }
+
+        return response()->json([
+            'status'  => 1,
+            'message' => "Sao chép thành công {$count} quyền hạn!",
+        ]);
+    }
+}
