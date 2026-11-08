@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string('tieu_de', 255);
             $table->text('noi_dung');
             $table->string('loai_thong_bao', 50)->nullable()->comment('he_thong, dat_tour, kiem_duyet, nhac_nho');
-            $table->string('duong_dan_lien_ket', 255)->nullable()->comment('Đường dẫn để chuyển hướng khi click vào thông báo (ví dụ: /tour/123)');
-            $table->boolean('da_doc')->default(false);
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->tinyInteger('trang_thai')->default(0)->comment('0: Chưa đọc, 1: Đã đọc');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

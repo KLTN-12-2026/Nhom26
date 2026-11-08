@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('khoa_cau_hinh', 100)->primary()->comment('VD: TRONG_SO_SO_THICH, TOC_DO_XE_MAY, GIO_AN_TRUA');
             $table->text('gia_tri');
             $table->string('mo_ta', 255)->nullable();
-            $table->timestamp('ngay_cap_nhat')->nullable();
+            $table->timestamps();
         });
     }
 

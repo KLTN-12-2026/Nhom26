@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('so_dien_thoai', 20)->nullable();
             $table->string('loai_khach', 20)->default('nguoi_lon')->comment('nguoi_lon, tre_em, em_be');
             $table->text('ghi_chu')->nullable();
+            $table->timestamps();
         });
     }
 

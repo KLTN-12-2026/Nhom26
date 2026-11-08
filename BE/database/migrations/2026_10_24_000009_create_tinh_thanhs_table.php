@@ -12,10 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tinh_thanhs', function (Blueprint $table) {
-            $table->string('ma_tinh', 10)->primary()->comment('Ma danh muc hanh chinh chinh thuc, giu dang chuoi');
+            $table->string('ma_tinh', 10)->primary()->comment('Mã tỉnh/thành phố');
             $table->string('ten_tinh', 150);
             $table->string('loai_don_vi', 30)->comment('tinh, thanh_pho');
-            $table->boolean('dang_hoat_dong')->default(true);
+            $table->tinyInteger('trang_thai')->default(1)->comment('1: Hoạt động, 0: Tạm tắt');
+            $table->timestamps();
         });
     }
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('so_luong')->default(1);
             $table->decimal('don_gia', 12, 2);
             $table->decimal('thanh_tien', 12, 2)->comment('Bằng so_luong * don_gia. Có thể mang giá trị âm nếu là khoản giảm trừ');
+            $table->timestamps();
         });
     }
 

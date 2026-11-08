@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('ma_tour');
             $table->unsignedBigInteger('ma_dia_diem');
             $table->integer('thu_tu')->comment('CHECK thu_tu > 0');
+            $table->timestamps();
 
             $table->unique(['ma_tour', 'thu_tu']);
             $table->unique(['ma_tour', 'ma_dia_diem']);

@@ -15,6 +15,9 @@ return new class extends Migration
             $table->increments('ma_chuc_vu');
             $table->string('ten_chuc_vu', 50)->unique()->comment('quan_tri_vien, doi_tac, du_khach');
             $table->string('mo_ta', 255)->nullable();
+            $table->tinyInteger('trang_thai')->default(1)->comment('1: Hoạt động, 0: Tạm tắt');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

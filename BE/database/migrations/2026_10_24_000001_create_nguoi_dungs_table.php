@@ -13,15 +13,18 @@ return new class extends Migration
     {
         Schema::create('nguoi_dungs', function (Blueprint $table) {
             $table->bigIncrements('ma_nguoi_dung');
-            $table->string('ho_ten', 255);
+            $table->string('ho_va_ten', 255);
             $table->string('email', 255)->unique();
             $table->string('mat_khau', 255);
             $table->string('so_dien_thoai', 20)->nullable();
+            $table->date('ngay_sinh')->nullable()->comment('Ngày tháng năm sinh');
+            $table->string('dia_chi', 255)->nullable();
             $table->string('anh_dai_dien', 255)->nullable();
-            $table->string('trang_thai', 20)->default('hoat_dong')->comment('hoat_dong, bi_khoa, cho_kich_hoat');
-            $table->timestamp('ngay_tao')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
-            $table->softDeletes('ngay_xoa');
+            $table->tinyInteger('trang_thai')->default(1)->comment('1: Hoạt động, 0: Tạm khóa / Ngưng');
+            $table->tinyInteger('is_kich_hoat')->default(1)->comment('1: Đã kích hoạt, 0: Chưa kích hoạt');
+            $table->string('ma_xac_thuc', 255)->nullable()->comment('Mã xác thực tài khoản qua email');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

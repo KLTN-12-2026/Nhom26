@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('dia_diem_yeu_thichs', function (Blueprint $table) {
             $table->unsignedBigInteger('ma_nguoi_dung');
             $table->unsignedBigInteger('ma_dia_diem');
-            $table->timestamp('ngay_luu')->nullable();
+            $table->timestamps();
 
             $table->primary(['ma_nguoi_dung', 'ma_dia_diem']);
         });

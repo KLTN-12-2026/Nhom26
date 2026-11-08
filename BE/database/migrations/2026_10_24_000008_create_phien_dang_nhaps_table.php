@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('ip_address', 45)->nullable();
             $table->timestamp('het_han_luc');
             $table->timestamp('ngay_thu_hoi')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
         });
     }
 

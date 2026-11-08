@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('voucher_tours', function (Blueprint $table) {
             $table->unsignedBigInteger('ma_voucher');
             $table->unsignedBigInteger('ma_tour');
+            $table->timestamps();
 
             $table->primary(['ma_voucher', 'ma_tour']);
         });

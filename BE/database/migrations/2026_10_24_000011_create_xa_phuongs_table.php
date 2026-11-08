@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('ten_xa', 150);
             $table->string('loai_don_vi', 30)->comment('xa, phuong, dac_khu');
             $table->boolean('dang_hoat_dong')->default(true);
+            $table->timestamps();
         });
     }
 

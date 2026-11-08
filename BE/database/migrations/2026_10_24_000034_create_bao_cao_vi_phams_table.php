@@ -23,8 +23,8 @@ return new class extends Migration
             $table->unsignedBigInteger('nguoi_xu_ly_id')->nullable();
             $table->text('ket_qua_xu_ly')->nullable();
             $table->timestamp('ngay_xu_ly')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

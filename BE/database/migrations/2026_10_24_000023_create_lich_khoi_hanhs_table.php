@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('tong_so_cho')->comment('CHECK > 0');
             $table->integer('so_cho_con_lai')->comment('Bo dem ton cho, cap nhat dong bo bang transaction/row lock, 0 <= con_lai <= tong_so_cho');
             $table->string('trang_thai', 20)->default('mo_ban')->comment('mo_ban, da_dong, da_huy');
+            $table->timestamps();
 
             $table->unique(['ma_tour', 'ngay_khoi_hanh', 'gio_khoi_hanh'], 'uq_lkh_tour_ngay_gio');
         });

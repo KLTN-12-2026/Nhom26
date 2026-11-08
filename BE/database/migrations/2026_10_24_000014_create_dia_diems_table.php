@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('ma_huyen_cu', 10)->nullable()->comment('Tuy chon; chi dung cho tra cuu dia danh quan/huyen truoc 01-07-2025');
             $table->unsignedBigInteger('nguoi_tao_id')->comment('Admin hoặc Đối tác đề xuất');
             $table->string('ten_dia_diem', 255);
+            $table->text('hinh_anh')->nullable()->comment('Hình ảnh đại diện của địa điểm');
             $table->text('mo_ta')->nullable();
             $table->string('dia_chi', 255);
             $table->decimal('vi_do', 10, 8);
@@ -30,9 +31,8 @@ return new class extends Migration
             $table->string('trang_thai_duyet', 20)->default('cho_duyet')->comment('cho_duyet, da_duyet, tu_choi');
             $table->unsignedBigInteger('nguoi_duyet_id')->nullable();
             $table->text('ly_do_tu_choi')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
-            $table->softDeletes('ngay_xoa');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

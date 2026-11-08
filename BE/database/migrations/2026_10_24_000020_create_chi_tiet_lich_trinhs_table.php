@@ -25,6 +25,7 @@ return new class extends Migration
             $table->decimal('chi_phi_du_kien', 12, 2)->default(0);
             $table->boolean('khoa_diem')->default(false)->comment('Khóa điểm cố định, không cho thuật toán đổi');
             $table->text('ghi_chu')->nullable();
+            $table->timestamps();
 
             $table->unique(['ma_lich_trinh', 'ngay_thu_may', 'thu_tu'], 'uq_lt_ngay_thu_tu');
         });

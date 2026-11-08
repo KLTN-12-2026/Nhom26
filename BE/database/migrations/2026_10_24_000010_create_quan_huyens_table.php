@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('ten_huyen', 150);
             $table->string('loai_don_vi', 30)->comment('quan, huyen, thi_xa, thanh_pho_thuoc_tinh, thanh_pho_thuoc_thanh_pho');
             $table->date('ngay_ngung_hoat_dong')->nullable()->comment('Ngay ket thuc tu cach don vi hanh chinh; nhap tu nguon chinh thuc');
+            $table->timestamps();
         });
     }
 

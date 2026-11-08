@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('ho_so_doi_tacs', function (Blueprint $table) {
             $table->bigIncrements('ma_doi_tac');
-            $table->unsignedBigInteger('ma_nguoi_dung')->unique();
+            $table->unsignedBigInteger('ma_nguoi_dai_dien')->nullable()->comment('Mã người đại diện pháp luật');
             $table->string('ten_cong_ty', 255);
             $table->string('ma_so_thue', 50)->unique();
             $table->string('giay_phep_kinh_doanh_url', 255)->nullable();
@@ -21,11 +21,12 @@ return new class extends Migration
             $table->string('email_lien_he', 255)->nullable();
             $table->string('so_dien_thoai', 20)->nullable();
             $table->string('trang_thai_duyet', 20)->default('cho_duyet')->comment('cho_duyet, da_duyet, tu_choi');
+            $table->tinyInteger('trang_thai')->default(1)->comment('Trạng thái hoạt động: 1: Hoạt động, 0: Tạm tắt');
             $table->timestamp('ngay_duyet')->nullable();
             $table->text('ly_do_tu_choi')->nullable();
             $table->unsignedBigInteger('nguoi_duyet_id')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
