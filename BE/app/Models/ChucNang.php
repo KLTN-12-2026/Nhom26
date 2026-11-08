@@ -21,7 +21,7 @@ class ChucNang extends Model
 
     protected $fillable = [
         'ten_chuc_nang',
-        'nhom_chuc_nang',
+        'ma_nhom_chuc_nang',
         'mo_ta',
         'duong_dan',
         'trang_thai',

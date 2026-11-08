@@ -16,9 +16,7 @@ class NhatKyNghiepVu extends Model
 
     protected $primaryKey = 'ma_nhat_ky';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_nguoi_thuc_hien',
@@ -31,7 +29,10 @@ class NhatKyNghiepVu extends Model
         'trang_thai_moi',
         'hanh_dong',
         'ly_do',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_nhat_ky'] ?? null;
+    }
 }

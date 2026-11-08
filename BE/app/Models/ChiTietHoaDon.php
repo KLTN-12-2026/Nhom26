@@ -16,7 +16,7 @@ class ChiTietHoaDon extends Model
 
     protected $primaryKey = 'ma_chi_tiet';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

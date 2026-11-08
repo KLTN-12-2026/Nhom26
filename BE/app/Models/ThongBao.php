@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ThongBao extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
@@ -16,18 +17,18 @@ class ThongBao extends Model
 
     protected $primaryKey = 'ma_thong_bao';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_nguoi_nhan',
         'tieu_de',
         'noi_dung',
         'loai_thong_bao',
-        'duong_dan_lien_ket',
-        'da_doc',
-        'ngay_tao',
+        'trang_thai',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_thong_bao'] ?? null;
+    }
 }

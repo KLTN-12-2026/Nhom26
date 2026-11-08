@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ChucNang;
+use App\Models\NhomChucNang;
 use App\Http\Requests\ThemMoiChucNangRequest;
 use App\Http\Requests\UpdateChucNangRequest;
 use Illuminate\Http\Request;
@@ -10,21 +11,25 @@ use Illuminate\Http\Request;
 class ChucNangController extends Controller
 {
     /**
-     * Lấy danh sách chức năng hệ thống
+     * Lấy danh sách chức năng hệ thống (kèm tên nhóm chức năng)
      */
     public function getData()
     {
-        $data = ChucNang::select(
-                'ma_chuc_nang',
-                'ma_chuc_nang as id',
-                'ten_chuc_nang',
-                'nhom_chuc_nang',
-                'mo_ta',
-                'duong_dan',
-                'trang_thai',
-                'created_at'
+        $data = ChucNang::leftJoin('nhom_chuc_nangs', 'chuc_nangs.ma_nhom_chuc_nang', '=', 'nhom_chuc_nangs.ma_nhom_chuc_nang')
+            ->select(
+                'chuc_nangs.ma_chuc_nang',
+                'chuc_nangs.ma_chuc_nang as id',
+                'chuc_nangs.ma_nhom_chuc_nang',
+                'nhom_chuc_nangs.ten_nhom_chuc_nang as nhom_chuc_nang',
+                'nhom_chuc_nangs.ten_nhom_chuc_nang',
+                'chuc_nangs.ten_chuc_nang',
+                'chuc_nangs.mo_ta',
+                'chuc_nangs.duong_dan',
+                'chuc_nangs.trang_thai',
+                'chuc_nangs.created_at',
+                'chuc_nangs.updated_at'
             )
-            ->orderBy('ma_chuc_nang', 'asc')
+            ->orderBy('chuc_nangs.ma_chuc_nang', 'asc')
             ->get();
 
         return response()->json([
@@ -47,12 +52,19 @@ class ChucNangController extends Controller
             ]);
         }
 
+        // Tìm mã nhóm chức năng nếu truyền mã hoặc chuỗi tên nhóm
+        $maNhom = $request->ma_nhom_chuc_nang;
+        if (!$maNhom && $request->filled('nhom_chuc_nang')) {
+            $nhom = NhomChucNang::where('ten_nhom_chuc_nang', $request->nhom_chuc_nang)->first();
+            $maNhom = $nhom ? $nhom->ma_nhom_chuc_nang : null;
+        }
+
         $dataCreate = [
-            'ten_chuc_nang'  => trim($request->ten_chuc_nang),
-            'nhom_chuc_nang' => trim($request->nhom_chuc_nang ?? 'he_thong'),
-            'duong_dan'      => $request->duong_dan ?? $request->path,
-            'mo_ta'          => $request->mo_ta,
-            'trang_thai'     => $request->has('trang_thai') ? (int) $request->trang_thai : 1,
+            'ten_chuc_nang'     => trim($request->ten_chuc_nang),
+            'ma_nhom_chuc_nang' => $maNhom,
+            'duong_dan'         => $request->duong_dan ?? $request->path,
+            'mo_ta'             => $request->mo_ta,
+            'trang_thai'        => $request->has('trang_thai') ? (int) $request->trang_thai : 1,
         ];
 
         if ($request->filled('ma_chuc_nang')) {
@@ -99,11 +111,19 @@ class ChucNangController extends Controller
             ]);
         }
 
+        $maNhom = $request->ma_nhom_chuc_nang ?? $chucNang->ma_nhom_chuc_nang;
+        if ($request->filled('nhom_chuc_nang') && !$request->filled('ma_nhom_chuc_nang')) {
+            $nhom = NhomChucNang::where('ten_nhom_chuc_nang', $request->nhom_chuc_nang)->first();
+            if ($nhom) {
+                $maNhom = $nhom->ma_nhom_chuc_nang;
+            }
+        }
+
         $dataUpdate = [
-            'ten_chuc_nang'  => trim($request->ten_chuc_nang),
-            'nhom_chuc_nang' => trim($request->nhom_chuc_nang ?? $chucNang->nhom_chuc_nang ?? 'he_thong'),
-            'duong_dan'      => $request->duong_dan ?? $request->path,
-            'mo_ta'          => $request->mo_ta,
+            'ten_chuc_nang'     => trim($request->ten_chuc_nang),
+            'ma_nhom_chuc_nang' => $maNhom,
+            'duong_dan'         => $request->duong_dan ?? $request->path ?? $chucNang->duong_dan,
+            'mo_ta'             => $request->mo_ta,
         ];
 
         if ($request->has('trang_thai')) {

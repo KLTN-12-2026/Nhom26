@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Voucher extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
@@ -16,9 +17,7 @@ class Voucher extends Model
 
     protected $primaryKey = 'ma_voucher';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'nguoi_tao_id',
@@ -33,7 +32,10 @@ class Voucher extends Model
         'gioi_han_su_dung',
         'so_lan_da_dung',
         'trang_thai_kich_hoat',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_voucher'] ?? null;
+    }
 }

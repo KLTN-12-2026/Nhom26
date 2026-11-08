@@ -16,7 +16,7 @@ class PhanQuyen extends Model
 
     protected $primaryKey = 'ma_phan_quyen';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

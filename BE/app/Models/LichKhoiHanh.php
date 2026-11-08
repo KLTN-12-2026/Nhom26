@@ -16,7 +16,7 @@ class LichKhoiHanh extends Model
 
     protected $primaryKey = 'ma_lich_khoi_hanh';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

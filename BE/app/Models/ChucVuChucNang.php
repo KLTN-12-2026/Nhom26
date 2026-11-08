@@ -17,7 +17,7 @@ class ChucVuChucNang extends Model
     protected $primaryKey = ['ma_chuc_vu', 'ma_chuc_nang'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

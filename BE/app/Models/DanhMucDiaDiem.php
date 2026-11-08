@@ -16,14 +16,15 @@ class DanhMucDiaDiem extends Model
 
     protected $primaryKey = 'ma_danh_muc';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ten_danh_muc',
         'bieu_tuong',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_danh_muc'] ?? null;
+    }
 }

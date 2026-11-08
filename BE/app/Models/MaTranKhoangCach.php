@@ -16,9 +16,7 @@ class MaTranKhoangCach extends Model
 
     protected $primaryKey = 'ma_khoang_cach';
 
-    const CREATED_AT = null;
-    const UPDATED_AT = 'ngay_cap_nhat';
-
+    public $timestamps = true;
 
     protected $fillable = [
         'dia_diem_xuat_phat_id',
@@ -27,7 +25,10 @@ class MaTranKhoangCach extends Model
         'thoi_gian_giay',
         'loai_phuong_tien',
         'nguon_du_lieu',
-        'ngay_cap_nhat',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_khoang_cach'] ?? null;
+    }
 }

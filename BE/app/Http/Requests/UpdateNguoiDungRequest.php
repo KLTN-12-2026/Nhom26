@@ -27,10 +27,12 @@ class UpdateNguoiDungRequest extends FormRequest
             'email'         => 'required|email|max:255|unique:nguoi_dungs,email,' . $id . ',ma_nguoi_dung',
             'so_dien_thoai' => 'nullable|string|max:20',
             'dia_chi'       => 'nullable|string|max:255',
+            'ngay_sinh'     => 'nullable|date',
             'mat_khau'      => 'nullable|string|min:6',
             'anh_dai_dien'  => 'nullable|string|max:500',
             'trang_thai'    => 'nullable',
-            'id_chuc_vu'    => 'nullable|integer',
+            'is_kich_hoat'  => 'nullable',
+            'is_xac_thuc'   => 'nullable',
         ];
     }
 
@@ -45,6 +47,7 @@ class UpdateNguoiDungRequest extends FormRequest
             'min'         => ':attribute phải có ít nhất :min ký tự.',
             'email'       => ':attribute không đúng định dạng email.',
             'unique'      => ':attribute đã tồn tại trên hệ thống.',
+            'date'        => ':attribute không đúng định dạng ngày tháng.',
             'integer'     => ':attribute phải là số nguyên.',
         ];
     }
@@ -57,10 +60,10 @@ class UpdateNguoiDungRequest extends FormRequest
             'email'         => 'Địa chỉ email',
             'so_dien_thoai' => 'Số điện thoại',
             'dia_chi'       => 'Địa chỉ',
+            'ngay_sinh'     => 'Ngày sinh',
             'mat_khau'      => 'Mật khẩu',
             'anh_dai_dien'  => 'Ảnh đại diện',
             'trang_thai'    => 'Trạng thái',
-            'id_chuc_vu'    => 'Mã chức vụ',
         ];
     }
 }
