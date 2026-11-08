@@ -13,7 +13,7 @@ class DatTourSeeder extends Seeder
             [
                 'ma_dat_tour'          => 1,
                 'ma_don_hang'          => 'ORD20261101001',
-                'ma_nguoi_dung'        => 4,
+                'ma_nguoi_dung'        => 21, // Nguyễn Văn An
                 'ma_lich_khoi_hanh'    => 1, // Tour 1
                 'ma_voucher'           => 1,
                 'ngay_ap_dung_voucher' => now()->subDays(10),
@@ -30,15 +30,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 2,
+                'nguoi_xu_ly_id'       => 11, // Đối tác 1 (Việt Discovery)
                 'ngay_xu_ly'           => now()->subDays(9),
-                'ngay_dat'             => now()->subDays(10),
-                'ngay_cap_nhat'        => now()->subDays(9),
+                'created_at'           => now()->subDays(10),
+                'updated_at'           => now()->subDays(9),
             ],
             [
                 'ma_dat_tour'          => 2,
                 'ma_don_hang'          => 'ORD20261101002',
-                'ma_nguoi_dung'        => 5,
+                'ma_nguoi_dung'        => 22, // Trần Thị Bình
                 'ma_lich_khoi_hanh'    => 3, // Tour 2
                 'ma_voucher'           => 3,
                 'ngay_ap_dung_voucher' => now()->subDays(9),
@@ -55,15 +55,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 3,
+                'nguoi_xu_ly_id'       => 12, // Đối tác 2 (Sài Gòn Tourist)
                 'ngay_xu_ly'           => now()->subDays(8),
-                'ngay_dat'             => now()->subDays(9),
-                'ngay_cap_nhat'        => now()->subDays(8),
+                'created_at'           => now()->subDays(9),
+                'updated_at'           => now()->subDays(8),
             ],
             [
                 'ma_dat_tour'          => 3,
                 'ma_don_hang'          => 'ORD20261101003',
-                'ma_nguoi_dung'        => 8,
+                'ma_nguoi_dung'        => 23, // Hoàng Thu Hà
                 'ma_lich_khoi_hanh'    => 4, // Tour 3
                 'ma_voucher'           => 4,
                 'ngay_ap_dung_voucher' => now()->subDays(8),
@@ -80,15 +80,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 6,
+                'nguoi_xu_ly_id'       => 13, // Đối tác 3 (Sun World)
                 'ngay_xu_ly'           => now()->subDays(7),
-                'ngay_dat'             => now()->subDays(8),
-                'ngay_cap_nhat'        => now()->subDays(7),
+                'created_at'           => now()->subDays(8),
+                'updated_at'           => now()->subDays(7),
             ],
             [
                 'ma_dat_tour'          => 4,
                 'ma_don_hang'          => 'ORD20261101004',
-                'ma_nguoi_dung'        => 9,
+                'ma_nguoi_dung'        => 24, // Đặng Quang Huy
                 'ma_lich_khoi_hanh'    => 5, // Tour 4
                 'ma_voucher'           => 5,
                 'ngay_ap_dung_voucher' => now()->subDays(7),
@@ -105,15 +105,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 7,
+                'nguoi_xu_ly_id'       => 14, // Đối tác 4 (Danang Cruise)
                 'ngay_xu_ly'           => now()->subDays(6),
-                'ngay_dat'             => now()->subDays(7),
-                'ngay_cap_nhat'        => now()->subDays(6),
+                'created_at'           => now()->subDays(7),
+                'updated_at'           => now()->subDays(6),
             ],
             [
                 'ma_dat_tour'          => 5,
                 'ma_don_hang'          => 'ORD20261101005',
-                'ma_nguoi_dung'        => 10,
+                'ma_nguoi_dung'        => 25, // Vũ Mai Phương
                 'ma_lich_khoi_hanh'    => 6, // Tour 5
                 'ma_voucher'           => 7,
                 'ngay_ap_dung_voucher' => now()->subDays(6),
@@ -130,15 +130,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 13,
+                'nguoi_xu_ly_id'       => 15, // Đối tác 5 (Heritage Routes)
                 'ngay_xu_ly'           => now()->subDays(5),
-                'ngay_dat'             => now()->subDays(6),
-                'ngay_cap_nhat'        => now()->subDays(5),
+                'created_at'           => now()->subDays(6),
+                'updated_at'           => now()->subDays(5),
             ],
             [
                 'ma_dat_tour'          => 6,
                 'ma_don_hang'          => 'ORD20261101006',
-                'ma_nguoi_dung'        => 12,
+                'ma_nguoi_dung'        => 26, // Trương Quốc Bảo
                 'ma_lich_khoi_hanh'    => 7, // Tour 6
                 'ma_voucher'           => 8,
                 'ngay_ap_dung_voucher' => now()->subDays(5),
@@ -155,15 +155,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 14,
+                'nguoi_xu_ly_id'       => 16, // Đối tác 6 (Miền Trung Explorer)
                 'ngay_xu_ly'           => now()->subDays(4),
-                'ngay_dat'             => now()->subDays(5),
-                'ngay_cap_nhat'        => now()->subDays(4),
+                'created_at'           => now()->subDays(5),
+                'updated_at'           => now()->subDays(4),
             ],
             [
                 'ma_dat_tour'          => 7,
                 'ma_don_hang'          => 'ORD20261101007',
-                'ma_nguoi_dung'        => 16,
+                'ma_nguoi_dung'        => 27, // Lê Thị Mai
                 'ma_lich_khoi_hanh'    => 8, // Tour 7
                 'ma_voucher'           => null,
                 'ngay_ap_dung_voucher' => null,
@@ -180,15 +180,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 15,
+                'nguoi_xu_ly_id'       => 17, // Đối tác 7 (Green Wildlife)
                 'ngay_xu_ly'           => now()->subDays(3),
-                'ngay_dat'             => now()->subDays(4),
-                'ngay_cap_nhat'        => now()->subDays(3),
+                'created_at'           => now()->subDays(4),
+                'updated_at'           => now()->subDays(3),
             ],
             [
                 'ma_dat_tour'          => 8,
                 'ma_don_hang'          => 'ORD20261101008',
-                'ma_nguoi_dung'        => 17,
+                'ma_nguoi_dung'        => 28, // Nguyễn Đức Thắng
                 'ma_lich_khoi_hanh'    => 9, // Tour 8
                 'ma_voucher'           => null,
                 'ngay_ap_dung_voucher' => null,
@@ -207,13 +207,13 @@ class DatTourSeeder extends Seeder
                 'so_tien_hoan_lai'     => 0.00,
                 'nguoi_xu_ly_id'       => null,
                 'ngay_xu_ly'           => null,
-                'ngay_dat'             => now()->subDays(2),
-                'ngay_cap_nhat'        => now()->subDays(2),
+                'created_at'           => now()->subDays(2),
+                'updated_at'           => now()->subDays(2),
             ],
             [
                 'ma_dat_tour'          => 9,
                 'ma_don_hang'          => 'ORD20261101009',
-                'ma_nguoi_dung'        => 18,
+                'ma_nguoi_dung'        => 29, // Phan Nhật Minh
                 'ma_lich_khoi_hanh'    => 10, // Tour 9
                 'ma_voucher'           => 9,
                 'ngay_ap_dung_voucher' => now()->subDay(),
@@ -230,15 +230,15 @@ class DatTourSeeder extends Seeder
                 'phien_ban_chinh_sach' => 1,
                 'ti_le_hoan_chot'      => null,
                 'so_tien_hoan_lai'     => 0.00,
-                'nguoi_xu_ly_id'       => 22,
+                'nguoi_xu_ly_id'       => 19, // Đối tác 9 (Hoian Eco)
                 'ngay_xu_ly'           => now()->subHours(12),
-                'ngay_dat'             => now()->subDay(),
-                'ngay_cap_nhat'        => now()->subHours(12),
+                'created_at'           => now()->subDay(),
+                'updated_at'           => now()->subHours(12),
             ],
             [
                 'ma_dat_tour'          => 10,
                 'ma_don_hang'          => 'ORD20261101010',
-                'ma_nguoi_dung'        => 19,
+                'ma_nguoi_dung'        => 21, // Nguyễn Văn An
                 'ma_lich_khoi_hanh'    => 1, // Tour 1
                 'ma_voucher'           => 6,
                 'ngay_ap_dung_voucher' => now(),
@@ -257,8 +257,8 @@ class DatTourSeeder extends Seeder
                 'so_tien_hoan_lai'     => 0.00,
                 'nguoi_xu_ly_id'       => null,
                 'ngay_xu_ly'           => null,
-                'ngay_dat'             => now(),
-                'ngay_cap_nhat'        => now(),
+                'created_at'           => now(),
+                'updated_at'           => now(),
             ],
         ]);
     }

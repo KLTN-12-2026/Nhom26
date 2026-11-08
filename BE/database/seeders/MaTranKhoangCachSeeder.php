@@ -18,7 +18,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 4200,
                 'loai_phuong_tien'      => 'o_to',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 2,
@@ -28,7 +29,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 1200,
                 'loai_phuong_tien'      => 'xe_may',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 3,
@@ -38,7 +40,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 360,
                 'loai_phuong_tien'      => 'xe_may',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 4,
@@ -48,7 +51,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 180,
                 'loai_phuong_tien'      => 'di_bo',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 5,
@@ -58,7 +62,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 150,
                 'loai_phuong_tien'      => 'xe_may',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 6,
@@ -68,7 +73,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 720,
                 'loai_phuong_tien'      => 'o_to',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 7,
@@ -78,7 +84,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 1800,
                 'loai_phuong_tien'      => 'o_to',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 8,
@@ -88,7 +95,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 480,
                 'loai_phuong_tien'      => 'xe_may',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 9,
@@ -98,7 +106,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 1500,
                 'loai_phuong_tien'      => 'o_to',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
             [
                 'ma_khoang_cach'        => 10,
@@ -108,7 +117,8 @@ class MaTranKhoangCachSeeder extends Seeder
                 'thoi_gian_giay'        => 840,
                 'loai_phuong_tien'      => 'o_to',
                 'nguon_du_lieu'         => 'OSRM',
-                'ngay_cap_nhat'         => now(),
+                'created_at'            => now(),
+                'updated_at'            => now(),
             ],
         ]);
     }

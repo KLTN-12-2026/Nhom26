@@ -10,32 +10,32 @@ class SoThichDuKhachSeeder extends Seeder
     public function run(): void
     {
         DB::table('so_thich_du_khachs')->insert([
-            // User 4 (Nam)
-            ['ma_nguoi_dung' => 4,  'ma_the' => 1,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 4,  'ma_the' => 4,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 4,  'ma_the' => 5,  'muc_do_uu_tien' => 4],
-            // User 5 (Bình)
-            ['ma_nguoi_dung' => 5,  'ma_the' => 2,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 5,  'ma_the' => 3,  'muc_do_uu_tien' => 4],
-            ['ma_nguoi_dung' => 5,  'ma_the' => 6,  'muc_do_uu_tien' => 5],
-            // User 8 (Hà)
-            ['ma_nguoi_dung' => 8,  'ma_the' => 3,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 8,  'ma_the' => 5,  'muc_do_uu_tien' => 5],
-            // User 9 (Huy)
-            ['ma_nguoi_dung' => 9,  'ma_the' => 7,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 9,  'ma_the' => 1,  'muc_do_uu_tien' => 4],
-            // User 10 (Phương)
-            ['ma_nguoi_dung' => 10, 'ma_the' => 4,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 10, 'ma_the' => 6,  'muc_do_uu_tien' => 4],
-            // User 12 (Linh)
-            ['ma_nguoi_dung' => 12, 'ma_the' => 6,  'muc_do_uu_tien' => 5],
-            ['ma_nguoi_dung' => 12, 'ma_the' => 9,  'muc_do_uu_tien' => 5],
-            // User 16 (Bảo)
-            ['ma_nguoi_dung' => 16, 'ma_the' => 10, 'muc_do_uu_tien' => 5],
-            // User 17 (Mai)
-            ['ma_nguoi_dung' => 17, 'ma_the' => 8,  'muc_do_uu_tien' => 5],
-            // User 18 (Thắng)
-            ['ma_nguoi_dung' => 18, 'ma_the' => 9,  'muc_do_uu_tien' => 4],
+            // Du khách 21 (Nguyễn Văn An)
+            ['ma_nguoi_dung' => 21, 'ma_the' => 1,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 21, 'ma_the' => 4,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 21, 'ma_the' => 5,  'muc_do_uu_tien' => 4],
+            // Du khách 22 (Trần Thị Bình)
+            ['ma_nguoi_dung' => 22, 'ma_the' => 2,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 22, 'ma_the' => 3,  'muc_do_uu_tien' => 4],
+            ['ma_nguoi_dung' => 22, 'ma_the' => 6,  'muc_do_uu_tien' => 5],
+            // Du khách 23 (Hoàng Thu Hà)
+            ['ma_nguoi_dung' => 23, 'ma_the' => 3,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 23, 'ma_the' => 5,  'muc_do_uu_tien' => 5],
+            // Du khách 24 (Đặng Quang Huy)
+            ['ma_nguoi_dung' => 24, 'ma_the' => 7,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 24, 'ma_the' => 1,  'muc_do_uu_tien' => 4],
+            // Du khách 25 (Vũ Mai Phương)
+            ['ma_nguoi_dung' => 25, 'ma_the' => 4,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 25, 'ma_the' => 6,  'muc_do_uu_tien' => 4],
+            // Du khách 26 (Trương Quốc Bảo)
+            ['ma_nguoi_dung' => 26, 'ma_the' => 6,  'muc_do_uu_tien' => 5],
+            ['ma_nguoi_dung' => 26, 'ma_the' => 9,  'muc_do_uu_tien' => 5],
+            // Du khách 27 (Lê Thị Mai)
+            ['ma_nguoi_dung' => 27, 'ma_the' => 10, 'muc_do_uu_tien' => 5],
+            // Du khách 28 (Nguyễn Đức Thắng)
+            ['ma_nguoi_dung' => 28, 'ma_the' => 8,  'muc_do_uu_tien' => 5],
+            // Du khách 29 (Phan Nhật Minh)
+            ['ma_nguoi_dung' => 29, 'ma_the' => 9,  'muc_do_uu_tien' => 4],
         ]);
     }
 }
