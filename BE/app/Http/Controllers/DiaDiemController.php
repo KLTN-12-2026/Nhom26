@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ThemMoiDiaDiemRequest;
+use App\Http\Requests\UpdateDiaDiemRequest;
 use App\Models\DiaDiem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -39,8 +41,8 @@ class DiaDiemController extends Controller
                 'dia_diems.created_at',
                 'dia_diems.updated_at',
                 'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
-                'ho_so_doi_tacs.so_dien_thoai_cong_ty as sdt_doi_tac',
-                'ho_so_doi_tacs.email_doanh_nghiep as email_doi_tac'
+                'ho_so_doi_tacs.so_dien_thoai as sdt_doi_tac',
+                'ho_so_doi_tacs.email_lien_he as email_doi_tac'
             );
 
         if ($request->has('trang_thai_duyet') && !empty($request->trang_thai_duyet)) {
@@ -100,6 +102,65 @@ class DiaDiemController extends Controller
         return response()->json([
             'status'  => true,
             'message' => "{$actionText} địa điểm {$diaDiem->ten_dia_diem} thành công!",
+            'data'    => $diaDiem,
+        ]);
+    }
+
+    /**
+     * Thêm mới địa điểm (POI)
+     */
+    public function store(ThemMoiDiaDiemRequest $request)
+    {
+        $diaDiem = DiaDiem::create([
+            'ten_dia_diem'         => $request->ten_dia_diem ?? $request->name ?? 'Điểm du lịch mới',
+            'ma_danh_muc'          => $request->ma_danh_muc ?? 1,
+            'ma_xa'                => $request->ma_xa ?? '20535',
+            'nguoi_tao_id'         => 1,
+            'hinh_anh'             => $request->hinh_anh ?? $request->image ?? 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+            'mo_ta'                => $request->mo_ta ?? $request->subTag ?? 'Địa điểm du lịch Đà Nẵng',
+            'dia_chi'              => $request->dia_chi ?? $request->address ?? 'Đà Nẵng',
+            'kinh_do'              => $request->kinh_do ?? 108.2230,
+            'vi_do'                => $request->vi_do ?? 16.0681,
+            'gio_mo_cua'           => $request->gio_mo_cua ?? '07:00:00',
+            'gio_dong_cua'         => $request->gio_dong_cua ?? '18:00:00',
+            'gia_tham_khao'        => $request->gia_tham_khao ?? $request->price ?? 0,
+            'thoi_luong_tham_quan' => $request->thoi_luong_tham_quan ?? 60,
+            'trang_thai_duyet'     => 'da_duyet',
+        ]);
+
+        return response()->json([
+            'status'  => 1,
+            'message' => 'Tạo mới địa điểm thành công!',
+            'data'    => $diaDiem,
+        ]);
+    }
+
+    /**
+     * Cập nhật địa điểm (POI)
+     */
+    public function update(UpdateDiaDiemRequest $request)
+    {
+        $id = $request->ma_dia_diem ?? $request->id;
+        $diaDiem = DiaDiem::where('ma_dia_diem', $id)->first();
+        if (!$diaDiem) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Không tìm thấy địa điểm để cập nhật!',
+            ]);
+        }
+
+        $diaDiem->update([
+            'ten_dia_diem'  => $request->ten_dia_diem ?? $request->name ?? $diaDiem->ten_dia_diem,
+            'dia_chi'       => $request->dia_chi ?? $request->address ?? $diaDiem->dia_chi,
+            'mo_ta'         => $request->mo_ta ?? $diaDiem->mo_ta,
+            'gia_tham_khao' => $request->gia_tham_khao ?? $diaDiem->gia_tham_khao,
+            'gio_mo_cua'    => $request->gio_mo_cua ?? $diaDiem->gio_mo_cua,
+            'gio_dong_cua'  => $request->gio_dong_cua ?? $diaDiem->gio_dong_cua,
+        ]);
+
+        return response()->json([
+            'status'  => 1,
+            'message' => 'Cập nhật thông tin địa điểm thành công!',
             'data'    => $diaDiem,
         ]);
     }

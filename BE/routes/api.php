@@ -5,17 +5,16 @@ use App\Http\Controllers\NguoiDungController;
 use App\Http\Controllers\TaiKhoanAdminController;
 use App\Http\Controllers\ChucVuController;
 use App\Http\Controllers\ChucNangController;
-use App\Http\Controllers\KhachHangController;
 use App\Http\Controllers\DoiTacController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\DanhGiaController;
 use App\Http\Controllers\BaoCaoLoiController;
-use App\Http\Controllers\TaiChinhController;
 use App\Http\Controllers\ThongKeController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiaDiemController;
+use App\Http\Controllers\DanhMucDiaDiemController;
+use App\Http\Controllers\CauHinhHeThongController;
 use App\Http\Controllers\PhanQuyenController;
 
 /*
@@ -40,7 +39,7 @@ use App\Http\Controllers\PhanQuyenController;
 // ─── AUTHENTICATION (Không cần middleware - Mục 3.1) ──────────
 Route::post('/dang-ky',             [NguoiDungController::class, 'dangKy']);
 Route::post('/xac-thuc',            [NguoiDungController::class, 'xacThuc']);
-Route::post('/gui-lai-ma',          [KhachHangController::class, 'guiLaiMa']);
+Route::post('/gui-lai-ma',          [NguoiDungController::class, 'guiLaiMa']);
 Route::post('/dang-nhap',           [NguoiDungController::class, 'dangNhap']);
 Route::get('/kiem-tra-dang-nhap',   [NguoiDungController::class, 'kiemTraDangNhap']);
 Route::post('/dang-xuat',           [NguoiDungController::class, 'dangXuat']);
@@ -69,15 +68,6 @@ Route::prefix('admin')->group(function () {
         Route::post('/update',          [NguoiDungController::class, 'update'])->middleware('checkLogin:1');
         Route::post('/change-status',   [NguoiDungController::class, 'changeStatus'])->middleware('checkLogin:1');
         Route::post('/doi-trang-thai',  [NguoiDungController::class, 'doiTrangThai'])->middleware('checkLogin:1');
-    });
-
-    // Chức năng 1: Quản lý Khách Hàng (quan_ly_nguoi_dung)
-    Route::prefix('khach-hang')->group(function () {
-        Route::get('/get-data',         [KhachHangController::class, 'getData'])->middleware('checkLogin:1');
-        Route::post('/store',           [KhachHangController::class, 'store'])->middleware('checkLogin:1');
-        Route::post('/delete',          [KhachHangController::class, 'destroy'])->middleware('checkLogin:1');
-        Route::post('/update',          [KhachHangController::class, 'update'])->middleware('checkLogin:1');
-        Route::post('/change-status',   [KhachHangController::class, 'changeStatus'])->middleware('checkLogin:1');
     });
 
     // Chức năng 2: Phân quyền Chức Vụ & Vai Trò (quan_ly_phan_quyen)
@@ -142,9 +132,27 @@ Route::prefix('admin')->group(function () {
     // Chức năng 6: Quản Lý Điểm Đến (quan_ly_dia_diem) & 7: Duyệt Điểm Đến (duyet_dia_diem)
     Route::prefix('kiem-duyet-dia-diem')->group(function () {
         Route::get('/get-data',         [DiaDiemController::class, 'getData'])->middleware('checkLogin:6,7');
+        Route::post('/store',           [DiaDiemController::class, 'store'])->middleware('checkLogin:6');
+        Route::post('/update',          [DiaDiemController::class, 'update'])->middleware('checkLogin:6');
         Route::post('/duyet',           [DiaDiemController::class, 'duyetDiaDiem'])->middleware('checkLogin:7');
         Route::post('/delete',          [DiaDiemController::class, 'destroy'])->middleware('checkLogin:6');
         Route::post('/change-status',   [DiaDiemController::class, 'changeStatus'])->middleware('checkLogin:6');
+    });
+
+    Route::prefix('dia-diem')->group(function () {
+        Route::get('/get-data',         [DiaDiemController::class, 'getData'])->middleware('checkLogin:6,7');
+        Route::post('/store',           [DiaDiemController::class, 'store'])->middleware('checkLogin:6');
+        Route::post('/update',          [DiaDiemController::class, 'update'])->middleware('checkLogin:6');
+        Route::post('/duyet',           [DiaDiemController::class, 'duyetDiaDiem'])->middleware('checkLogin:7');
+        Route::post('/delete',          [DiaDiemController::class, 'destroy'])->middleware('checkLogin:6');
+        Route::post('/change-status',   [DiaDiemController::class, 'changeStatus'])->middleware('checkLogin:6');
+    });
+
+    Route::prefix('danh-muc-dia-diem')->group(function () {
+        Route::get('/get-data',         [DanhMucDiaDiemController::class, 'getData'])->middleware('checkLogin:6');
+        Route::post('/store',           [DanhMucDiaDiemController::class, 'store'])->middleware('checkLogin:6');
+        Route::post('/update',          [DanhMucDiaDiemController::class, 'update'])->middleware('checkLogin:6');
+        Route::post('/delete',          [DanhMucDiaDiemController::class, 'destroy'])->middleware('checkLogin:6');
     });
 
     // Chức năng 8: Quản Lý Voucher (quan_ly_voucher)
@@ -154,11 +162,6 @@ Route::prefix('admin')->group(function () {
         Route::post('/delete',          [VoucherController::class, 'destroy'])->middleware('checkLogin:8');
         Route::post('/update',          [VoucherController::class, 'update'])->middleware('checkLogin:8');
         Route::post('/change-status',   [VoucherController::class, 'changeStatus'])->middleware('checkLogin:8');
-    });
-
-    // Chức năng 10: Cấu Hình Hệ Thống & Thuật Toán AI (cau_hinh_he_thong)
-    Route::prefix('cau-hinh-he-thong')->group(function () {
-        Route::get('/get-data',         [DashboardController::class, 'getData'])->middleware('checkLogin:10');
     });
 
     // Chức năng 11: Kiểm Duyệt Đánh Giá (kiem_duyet_danh_gia)
@@ -177,12 +180,12 @@ Route::prefix('admin')->group(function () {
         Route::post('/change-status',   [BaoCaoLoiController::class, 'changeStatus'])->middleware('checkLogin:11');
     });
 
-    // Chức năng 12: Thống Kê & Tài Chính (thong_ke_doanh_thu)
-    Route::prefix('tai-chinh')->group(function () {
-        Route::get('/get-data',         [TaiChinhController::class, 'getData'])->middleware('checkLogin:12');
-        Route::post('/duyet-chi-tra',   [TaiChinhController::class, 'approvePayout'])->middleware('checkLogin:12');
-        Route::post('/huy-chi-tra',     [TaiChinhController::class, 'cancelPayout'])->middleware('checkLogin:12');
-        Route::post('/chay-doi-soat',   [TaiChinhController::class, 'runSettlement'])->middleware('checkLogin:12');
+    Route::prefix('bao-cao-vi-pham')->group(function () {
+        Route::get('/get-data',         [BaoCaoLoiController::class, 'getData'])->middleware('checkLogin:11');
+        Route::post('/store',           [BaoCaoLoiController::class, 'store'])->middleware('checkLogin:11');
+        Route::post('/delete',          [BaoCaoLoiController::class, 'destroy'])->middleware('checkLogin:11');
+        Route::post('/update',          [BaoCaoLoiController::class, 'update'])->middleware('checkLogin:11');
+        Route::post('/change-status',   [BaoCaoLoiController::class, 'changeStatus'])->middleware('checkLogin:11');
     });
 
     // Chức năng 12: Thống Kê Doanh Thu (thong_ke_doanh_thu)
@@ -190,9 +193,16 @@ Route::prefix('admin')->group(function () {
         Route::get('/get-data',         [ThongKeController::class, 'getData'])->middleware('checkLogin:12');
     });
 
-    // Chức năng 12: Dashboard Tổng Quan (thong_ke_doanh_thu)
-    Route::prefix('dashboard')->group(function () {
-        Route::get('/get-data',         [DashboardController::class, 'getData'])->middleware('checkLogin:12');
+    // Cấu hình tham số AI & Hệ thống
+    Route::prefix('thuat-toan-ai')->group(function () {
+        Route::get('/get-data',         [CauHinhHeThongController::class, 'getData'])->middleware('checkLogin:1');
+        Route::post('/update',          [CauHinhHeThongController::class, 'update'])->middleware('checkLogin:1');
     });
+
+    Route::prefix('cau-hinh-he-thong')->group(function () {
+        Route::get('/get-data',         [CauHinhHeThongController::class, 'getData'])->middleware('checkLogin:1');
+        Route::post('/update',          [CauHinhHeThongController::class, 'update'])->middleware('checkLogin:1');
+    });
+
 
 });

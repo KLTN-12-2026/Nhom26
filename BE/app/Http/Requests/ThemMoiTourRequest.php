@@ -11,21 +11,43 @@ class ThemMoiTourRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if (!$this->filled('ten_tour') && $this->filled('name')) {
+            $this->merge(['ten_tour' => $this->name]);
+        }
+        if (!$this->filled('gia_nguoi_lon')) {
+            $gia = $this->gia_tour ?? $this->gia_khoi_hanh;
+            if ($gia !== null) {
+                $this->merge(['gia_nguoi_lon' => $gia]);
+            }
+        }
+        if (!$this->filled('hinh_anh') && $this->filled('hinh_anh_dai_dien')) {
+            $this->merge(['hinh_anh' => $this->hinh_anh_dai_dien]);
+        }
+        if (!$this->has('trang_thai') && $this->has('trang_thai_hien_thi')) {
+            $this->merge(['trang_thai' => $this->trang_thai_hien_thi]);
+        }
+    }
+
     public function rules(): array
     {
         return [
-            'ma_tour'             => 'nullable|integer',
-            'ma_doi_tac'          => 'required|integer',
-            'ten_tour'            => 'required|string|max:255',
-            'gia_tour'            => 'nullable|numeric|min:0',
-            'gia_khoi_hanh'       => 'nullable|numeric|min:0',
-            'mo_ta'               => 'nullable|string',
-            'hinh_anh_dai_dien'   => 'nullable|string',
-            'so_ngay'             => 'nullable|integer|min:1',
-            'so_nguoi_toi_da'     => 'nullable|integer|min:1',
-            'trang_thai_duyet'    => 'nullable|string|max:50',
-            'trang_thai_hien_thi' => 'nullable|integer',
-            'ly_do_tu_choi'       => 'nullable|string',
+            'ma_doi_tac'             => 'nullable|integer|exists:ho_so_doi_tacs,ma_doi_tac',
+            'ten_tour'               => 'required|string|max:255',
+            'hinh_anh'               => 'nullable|string',
+            'mo_ta'                  => 'nullable|string',
+            'so_ngay'                => 'nullable|integer|min:1',
+            'gia_nguoi_lon'          => 'nullable|numeric|min:0',
+            'gia_tre_em'             => 'nullable|numeric|min:0',
+            'gia_em_be'              => 'nullable|numeric|min:0',
+            'diem_tap_trung'         => 'nullable|string|max:255',
+            'vi_tri_cu_the'          => 'nullable|string|max:255',
+            'noi_dung_bao_gom'       => 'nullable|string',
+            'noi_dung_khong_bao_gom' => 'nullable|string',
+            'trang_thai_duyet'       => 'nullable|string|max:20',
+            'trang_thai'             => 'nullable|integer|in:0,1',
+            'ly_do_tu_choi'          => 'nullable|string',
         ];
     }
 
@@ -38,26 +60,29 @@ class ThemMoiTourRequest extends FormRequest
             'max'      => ':attribute không được vượt quá :max ký tự.',
             'min'      => ':attribute phải có giá trị tối thiểu là :min.',
             'integer'  => ':attribute phải là số nguyên.',
-            'unique'   => ':attribute đã tồn tại trong hệ thống.',
             'exists'   => ':attribute không tồn tại trong hệ thống.',
+            'in'       => ':attribute giá trị không hợp lệ.',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'ma_tour'             => 'Mã tour',
-            'ma_doi_tac'          => 'Đối tác',
-            'ten_tour'            => 'Tên tour',
-            'gia_tour'            => 'Giá khởi hành',
-            'gia_khoi_hanh'       => 'Giá khởi hành',
-            'mo_ta'               => 'Mô tả',
-            'hinh_anh_dai_dien'   => 'Hình ảnh đại diện',
-            'so_ngay'             => 'Số ngày',
-            'so_nguoi_toi_da'     => 'Số người tối đa',
-            'trang_thai_duyet'    => 'Trạng thái duyệt',
-            'trang_thai_hien_thi' => 'Trạng thái hiển thị',
-            'ly_do_tu_choi'       => 'Lý do từ chối',
+            'ma_doi_tac'             => 'Đối tác',
+            'ten_tour'               => 'Tên tour',
+            'hinh_anh'               => 'Hình ảnh đại diện',
+            'mo_ta'                  => 'Mô tả',
+            'so_ngay'                => 'Số ngày',
+            'gia_nguoi_lon'          => 'Giá người lớn',
+            'gia_tre_em'             => 'Giá trẻ em',
+            'gia_em_be'              => 'Giá em bé',
+            'diem_tap_trung'         => 'Điểm tập trung',
+            'vi_tri_cu_the'          => 'Vị trí cụ thể',
+            'noi_dung_bao_gom'       => 'Nội dung bao gồm',
+            'noi_dung_khong_bao_gom' => 'Nội dung không bao gồm',
+            'trang_thai_duyet'       => 'Trạng thái duyệt',
+            'trang_thai'             => 'Trạng thái hiển thị',
+            'ly_do_tu_choi'          => 'Lý do từ chối',
         ];
     }
 }

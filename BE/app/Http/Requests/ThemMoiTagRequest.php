@@ -13,17 +13,23 @@ class ThemMoiTagRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        if ($this->ma_tag === '' || $this->ma_tag === null) {
-            $this->request->remove('ma_tag');
+        if (!$this->filled('ten_the')) {
+            $ten = $this->ten_tag ?? $this->name;
+            if ($ten !== null) {
+                $this->merge(['ten_the' => $ten]);
+            }
+        }
+        if (!$this->filled('nhom_the') && $this->filled('category')) {
+            $this->merge(['nhom_the' => $this->category]);
         }
     }
 
     public function rules(): array
     {
         return [
-            'ma_tag'  => 'nullable|string|max:50|unique:tags,ma_tag',
-            'ten_tag' => 'required|string|max:255',
-            'mo_ta'   => 'nullable|string',
+            'ten_the'  => 'required|string|max:50|unique:the_so_thichs,ten_the',
+            'nhom_the' => 'nullable|string|max:50',
+            'mo_ta'    => 'nullable|string|max:255',
         ];
     }
 
@@ -40,9 +46,9 @@ class ThemMoiTagRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'ma_tag'  => 'Mã tag',
-            'ten_tag' => 'Tên tag',
-            'mo_ta'   => 'Mô tả tag',
+            'ten_the'  => 'Tên thẻ sở thích',
+            'nhom_the' => 'Nhóm thẻ',
+            'mo_ta'    => 'Mô tả thẻ',
         ];
     }
 }

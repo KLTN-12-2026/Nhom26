@@ -11,14 +11,30 @@ class ThemMoiBaoCaoLoiRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('loai') && !$this->has('loai_ly_do')) {
+            $this->merge(['loai_ly_do' => $this->loai]);
+        }
+        if ($this->has('trang_thai') && !$this->has('trang_thai_xu_ly')) {
+            $this->merge(['trang_thai_xu_ly' => $this->trang_thai]);
+        }
+        if ($this->has('phan_hoi_admin') && !$this->has('ket_qua_xu_ly')) {
+            $this->merge(['ket_qua_xu_ly' => $this->phan_hoi_admin]);
+        }
+    }
+
     public function rules(): array
     {
         return [
-            'ma_khach_hang'  => 'required|string|max:50',
-            'tieu_de'        => 'required|string|max:255',
-            'loai'           => 'required|string|max:100',
-            'mo_ta'          => 'required|string',
-            'trang_thai'     => 'nullable|string|max:50',
+            'nguoi_bao_cao_id' => 'nullable|integer|exists:nguoi_dungs,ma_nguoi_dung',
+            'ma_dia_diem'      => 'nullable|integer|exists:dia_diems,ma_dia_diem',
+            'ma_tour'          => 'nullable|integer|exists:tour_du_lichs,ma_tour',
+            'ma_danh_gia'      => 'nullable|integer|exists:danh_gias,ma_danh_gia',
+            'loai_ly_do'       => 'nullable|string|max:50',
+            'mo_ta'            => 'required|string',
+            'trang_thai_xu_ly' => 'nullable|string|max:20',
+            'ket_qua_xu_ly'    => 'nullable|string',
         ];
     }
 
@@ -27,18 +43,23 @@ class ThemMoiBaoCaoLoiRequest extends FormRequest
         return [
             'required' => ':attribute không được để trống.',
             'string'   => ':attribute phải là chuỗi ký tự.',
+            'integer'  => ':attribute phải là số nguyên.',
             'max'      => ':attribute không được vượt quá :max ký tự.',
+            'exists'   => ':attribute không tồn tại trong hệ thống.',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'ma_khach_hang'  => 'Mã khách hàng / Người gửi',
-            'tieu_de'        => 'Tiêu đề báo cáo lỗi',
-            'loai'           => 'Phân loại lỗi',
-            'mo_ta'          => 'Mô tả chi tiết sự cố',
-            'trang_thai'     => 'Trạng thái',
+            'nguoi_bao_cao_id' => 'Người báo cáo',
+            'ma_dia_diem'      => 'Địa điểm',
+            'ma_tour'          => 'Tour du lịch',
+            'ma_danh_gia'      => 'Đánh giá',
+            'loai_ly_do'       => 'Loại lý do vi phạm',
+            'mo_ta'            => 'Mô tả chi tiết vi phạm',
+            'trang_thai_xu_ly' => 'Trạng thái xử lý',
+            'ket_qua_xu_ly'    => 'Kết quả xử lý',
         ];
     }
 }

@@ -197,8 +197,28 @@ class NguoiDungController extends Controller
             $updateData['is_kich_hoat'] = (int)$request->is_xac_thuc;
         }
 
-        if ($request->filled('anh_dai_dien')) {
-            $updateData['anh_dai_dien'] = $request->anh_dai_dien;
+        if ($request->hasFile('anh_dai_dien')) {
+            $file = $request->file('anh_dai_dien');
+            $uploadDir = public_path('uploads/avatars');
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $fileName = 'avatar_' . $user->ma_nguoi_dung . '_' . time() . '_' . Str::random(6) . '.' . $ext;
+            $file->move($uploadDir, $fileName);
+
+            $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            $updateData['anh_dai_dien'] = $request->getSchemeAndHttpHost() . '/uploads/avatars/' . $fileName;
+        } elseif ($request->boolean('xoa_anh_dai_dien')) {
+            $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            $updateData['anh_dai_dien'] = null;
+        } elseif ($request->filled('anh_dai_dien')) {
+            $anhMoi = trim((string) $request->anh_dai_dien);
+            if ($anhMoi !== $user->anh_dai_dien) {
+                $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            }
+            $updateData['anh_dai_dien'] = $anhMoi;
         }
 
         if ($request->filled('mat_khau')) {
@@ -210,7 +230,34 @@ class NguoiDungController extends Controller
         return response()->json([
             'status'  => 1,
             'message' => 'Cập nhật người dùng thành công',
+            'data'    => $user->fresh(),
         ], 200);
+    }
+
+    /**
+     * Xóa tệp ảnh đại diện cục bộ cũ trong public/uploads/avatars nếu tồn tại
+     */
+    private function xoaAnhDaiDienCu(?string $duongDanAnh): void
+    {
+        if (!$duongDanAnh) {
+            return;
+        }
+
+        $path = parse_url($duongDanAnh, PHP_URL_PATH) ?: $duongDanAnh;
+        $prefix = '/uploads/avatars/';
+        if (!str_contains($path, $prefix)) {
+            return;
+        }
+
+        $tenTep = basename($path);
+        if (!$tenTep) {
+            return;
+        }
+
+        $duongDanThucTe = public_path('uploads/avatars' . DIRECTORY_SEPARATOR . $tenTep);
+        if (is_file($duongDanThucTe)) {
+            @unlink($duongDanThucTe);
+        }
     }
 
     public function update(UpdateNguoiDungRequest $request)
@@ -565,6 +612,56 @@ class NguoiDungController extends Controller
                 'email'         => $adminLinked->email,
                 'ma_chuc_vu'    => $adminLinked->ma_chuc_vu,
             ] : null,
+        ]);
+    }
+
+    // ─── GỬI LẠI MÃ XÁC THỰC ─────────────────────────────────────
+    public function guiLaiMa(Request $request)
+    {
+        $email = trim($request->email ?? '');
+        if (!$email) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng cung cấp địa chỉ email.',
+            ]);
+        }
+
+        $nguoiDung = NguoiDung::where('email', $email)->first();
+        if (!$nguoiDung) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Không tìm thấy tài khoản với email này.',
+            ]);
+        }
+
+        if ($nguoiDung->is_xac_thuc == 1) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Tài khoản này đã được xác thực hoàn tất trước đó.',
+            ]);
+        }
+
+        $newOtp = str_pad((string) rand(100000, 999999), 6, '0', STR_PAD_LEFT);
+        $nguoiDung->update(['ma_xac_thuc' => $newOtp]);
+
+        try {
+            sendMailJob::dispatch(
+                $nguoiDung->email,
+                'Gửi lại mã xác thực Smart Travel',
+                'mail.xac_thuc_tai_khoan',
+                [
+                    'ho_va_ten'   => $nguoiDung->ho_va_ten,
+                    'ma_xac_thuc' => $newOtp,
+                ]
+            );
+        } catch (\Throwable $e) {
+            Log::error('Lỗi gửi lại mail: ' . $e->getMessage());
+        }
+
+        return response()->json([
+            'status'      => 1,
+            'message'     => 'Đã gửi lại mã xác thực thành công. Vui lòng kiểm tra hộp thư!',
+            'ma_xac_thuc' => $newOtp,
         ]);
     }
 

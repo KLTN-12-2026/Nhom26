@@ -23,7 +23,6 @@ class DiaDiemYeuThich extends Model
     protected $fillable = [
         'ma_nguoi_dung',
         'ma_dia_diem',
-        'ngay_luu',
     ];
 
 }
