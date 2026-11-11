@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E6F4F8;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">HỆ THỐNG PHÂN LOẠI POI 2025</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">HỆ THỐNG PHÂN LOẠI POI 2025</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Cây Danh Mục Địa Điểm Du Lịch Đà Nẵng</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
@@ -16,10 +16,10 @@
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="xuatCayPhanLoai">
-                    <i class="bx bx-download text-primary font-16"></i>
+                    <i class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>Xuất Cây Phân Loại</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #E7E9EB; border: 1px solid rgba(36, 36, 36, 0.15); color: #242424;" @click="openModalSapXep">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #17BEBB; border: 1px solid #17BEBB; color: #172B4D;" @click="openModalSapXep">
                     <i class="bx bx-sort-alt-2 font-16"></i>
                     <span>Sắp Xếp Thứ Tự Hiển Thị</span>
                 </button>
@@ -38,12 +38,12 @@
                     <div>
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CÂY CẤP 1 (GỐC)</div>
                         <div class="d-flex align-items-baseline gap-2 mt-1">
-                            <span class="font-28 fw-bold text-dark">12</span>
-                            <span class="font-12 fw-semibold" style="color: #0284C7;">Danh mục</span>
+                            <span class="font-28 fw-bold text-dark">{{ list_danh_muc.length }}</span>
+                            <span class="font-12 fw-semibold" style="color: #126782;">Danh mục</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
-                        <i class="bx bx-git-branch font-22" style="color: #242424;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 44px; height: 44px;">
+                        <i class="bx bx-git-branch font-22" style="color: #126782;"></i>
                     </div>
                 </div>
             </div>
@@ -54,12 +54,12 @@
                     <div>
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CÂY PHÂN CẤP 2</div>
                         <div class="d-flex align-items-baseline gap-2 mt-1">
-                            <span class="font-28 fw-bold text-dark">36</span>
-                            <span class="font-12 fw-semibold" style="color: #7C3AED;">Tiểu mục phụ</span>
+                            <span class="font-28 fw-bold text-dark">{{ tongDanhMucCon }}</span>
+                            <span class="font-12 fw-semibold" style="color: #1D4ED8;">Tiểu mục phụ</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F5F3FF; width: 44px; height: 44px;">
-                        <i class="bx bx-folder font-22" style="color: #7C3AED;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DBEAFE; width: 44px; height: 44px;">
+                        <i class="bx bx-folder font-22" style="color: #1D4ED8;"></i>
                     </div>
                 </div>
             </div>
@@ -70,12 +70,12 @@
                     <div>
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">POI ĐÃ PHÂN LOẠI</div>
                         <div class="d-flex align-items-baseline gap-2 mt-1">
-                            <span class="font-28 fw-bold text-dark">428</span>
-                            <span class="font-12 fw-semibold" style="color: #0284C7;">Điểm đến</span>
+                            <span class="font-28 fw-bold text-dark">{{ thong_ke.total_poi || tongSoDiaDiem }}</span>
+                            <span class="font-12 fw-semibold" style="color: #126782;">Điểm đến</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E0F2FE; width: 44px; height: 44px;">
-                        <i class="bx bx-map-pin font-22" style="color: #0284C7;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #17BEBB; width: 44px; height: 44px;">
+                        <i class="bx bx-map-pin font-22" style="color: #172B4D;"></i>
                     </div>
                 </div>
             </div>
@@ -86,12 +86,12 @@
                     <div>
                         <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỘ CHUẨN HÓA AI</div>
                         <div class="d-flex align-items-baseline gap-2 mt-1">
-                            <span class="font-28 fw-bold text-dark">98%</span>
-                            <span class="font-12 fw-semibold" style="color: #242424;">Sẵn sàng AI</span>
+                            <span class="font-28 fw-bold text-dark">{{ thong_ke.standard_ai || 98 }}%</span>
+                            <span class="font-12 fw-semibold" style="color: #15803D;">Sẵn sàng AI</span>
                         </div>
                     </div>
-                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
-                        <i class="bx bx-sparkles font-22" style="color: #242424;"></i>
+                    <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 44px; height: 44px;">
+                        <i class="bx bx-sparkles font-22" style="color: #B45309;"></i>
                     </div>
                 </div>
             </div>
@@ -110,8 +110,8 @@
                                 <div class="text-muted font-11">Click chọn danh mục để tùy chỉnh thuộc tính chi tiết</div>
                             </div>
                             <div class="d-flex align-items-center gap-1">
-                                <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Mở rộng / Thu gọn toàn bộ" @click="toggleExpandAll">
-                                    <i class="bx" :class="isAllExpanded ? 'bx-collapse-vertical' : 'bx-expand-vertical'"></i>
+                                <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Mở rộng / Thu gọn toàn bộ" @click="batTatMoRongTatCa">
+                                    <i class="bx" :class="dang_mo_rong_tat_ca ? 'bx-collapse-vertical' : 'bx-expand-vertical'"></i>
                                 </button>
                                 <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Cài đặt cây" @click="openModalSapXep">
                                     <i class="bx bx-slider-alt"></i>
@@ -124,11 +124,11 @@
                             <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted font-15"></i>
                             <input 
                                 type="text" 
-                                v-model="filterKeyword" 
+                                v-model="key_search" 
                                 class="form-control form-control-sm rounded-pill ps-5 bg-light border-0 font-12"
                                 placeholder="Lọc nhanh danh mục theo tên hoặc mã..." 
                             />
-                            <button v-if="filterKeyword" class="btn btn-link btn-sm position-absolute top-50 end-0 translate-middle-y me-2 text-muted p-0" @click="filterKeyword = ''">
+                            <button v-if="key_search" class="btn btn-link btn-sm position-absolute top-50 end-0 translate-middle-y me-2 text-muted p-0" @click="key_search = ''">
                                 <i class="bx bx-x"></i>
                             </button>
                         </div>
@@ -136,31 +136,31 @@
                         <!-- Category Tree List -->
                         <div class="category-tree-list d-flex flex-column gap-2">
                             <div 
-                                v-for="(cat, idx) in filteredCategories" 
+                                v-for="(cat, idx) in list_danh_muc_loc" 
                                 :key="cat.id" 
                                 class="category-node-card rounded-3 transition-all"
-                                :class="{ 'selected-node': selectedCategory.id === cat.id }"
+                                :class="{ 'selected-node': danh_muc_chon.id === cat.id }"
                             >
                                 <!-- Parent Node Row -->
                                 <div 
                                     class="p-2-5 d-flex align-items-center justify-content-between cursor-pointer rounded-3"
-                                    :style="selectedCategory.id === cat.id ? 'background-color: #E7E9EB; border: 1.5px solid #242424;' : 'background-color: #FFFFFF; border: 1px solid #E2E8F0;'"
-                                    @click="selectCategory(cat)"
+                                    :style="danh_muc_chon.id === cat.id ? 'background-color: #E6F4F8; border: 1.5px solid #126782;' : 'background-color: #FFFFFF; border: 1px solid #E2E8F0;'"
+                                    @click="chonDanhMuc(cat)"
                                 >
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 overflow-hidden">
                                         <!-- Expand/Collapse Chevron -->
                                         <button 
                                             class="btn btn-sm p-0 text-muted border-0 d-flex align-items-center justify-content-center" 
                                             style="width: 20px;"
-                                            @click.stop="toggleExpand(cat)"
+                                            @click.stop="batTatMoRong(cat)"
                                         >
                                             <i class="bx font-16 transition-all" :class="cat.expanded ? 'bx-chevron-down text-dark' : 'bx-chevron-right'"></i>
                                         </button>
 
                                         <!-- Category Icon Box -->
                                         <div 
-                                            class="category-icon-square rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 text-white"
-                                            :style="{ backgroundColor: cat.color }"
+                                            class="category-icon-square rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                            :style="{ backgroundColor: cat.color, color: cat.textColor || '#FFFFFF' }"
                                             style="width: 34px; height: 34px;"
                                         >
                                             <i :class="cat.icon" class="font-18"></i>
@@ -170,7 +170,7 @@
                                         <div class="overflow-hidden">
                                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                                 <span class="fw-bold font-13 text-dark text-truncate">{{ cat.ten_danh_muc }}</span>
-                                                <span v-if="cat.status === 'active'" class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #E7E9EB; color: #242424; border: 1px solid rgba(36, 36, 36, 0.15);">Active</span>
+                                                <span v-if="cat.status === 'active'" class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">Active</span>
                                                 <span class="font-11 fw-bold text-dark">{{ cat.total_poi }} <span class="font-10 text-muted fw-normal">POI</span></span>
                                             </div>
                                             <div class="font-10 text-muted">Mã: <span class="fw-semibold text-secondary font-mono">{{ cat.ma_danh_muc }}</span></div>
@@ -179,7 +179,7 @@
 
                                     <!-- Right Handle or Chevron -->
                                     <div class="d-flex align-items-center gap-1 flex-shrink-0 ms-2">
-                                        <i v-if="selectedCategory.id === cat.id" class="bx bx-chevron-right font-18 text-pure-black fw-bold"></i>
+                                        <i v-if="danh_muc_chon.id === cat.id" class="bx bx-chevron-right font-18 fw-bold" style="color: #126782;"></i>
                                         <i v-else class="bx bx-dots-vertical-rounded text-muted font-16 cursor-grab" title="Kéo thả sắp xếp"></i>
                                     </div>
                                 </div>
@@ -190,8 +190,8 @@
                                         v-for="(sub, sIdx) in cat.children" 
                                         :key="sub.id"
                                         class="sub-tree-node d-flex align-items-center justify-content-between py-1-5 px-2 rounded-2 my-1 transition-all"
-                                        :class="{ 'sub-selected': selectedCategory.id === sub.id }"
-                                        @click.stop="selectCategory(sub, cat)"
+                                        :class="{ 'sub-selected': danh_muc_chon.id === sub.id }"
+                                        @click.stop="chonDanhMuc(sub, cat)"
                                     >
                                         <div class="d-flex align-items-center gap-2">
                                             <span class="tree-bullet-dot"></span>
@@ -205,37 +205,37 @@
                     </div>
 
                     <!-- Mini Bottom Panel: Tỷ trọng phân bổ danh mục POI -->
-                    <div class="p-3 border-top mx-3 mb-2 rounded-4" style="background-color: #F8FAFC;">
+                    <div class="p-3 border-top mx-3 mb-2 rounded-4" style="background-color: #F5FAFC; border: 1px solid #E2E8F0;">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <div class="d-flex align-items-center gap-1-5">
-                                <i class="bx bx-pie-chart-alt-2 font-15" style="color: #E11D48;"></i>
+                                <i class="bx bx-pie-chart-alt-2 font-15" style="color: #126782;"></i>
                                 <span class="font-11 fw-bold text-uppercase tracking-wider text-dark">TỶ TRỌNG PHÂN BỔ DANH MỤC POI</span>
                             </div>
-                            <a href="javascript:void(0)" class="font-11 text-primary text-decoration-none fw-semibold" @click="xemBaoCaoTyTrong">Xem báo cáo</a>
+                            <a href="javascript:void(0)" class="font-11 text-decoration-none fw-semibold" style="color: #126782;" @click="xemBaoCaoTyTrong">Xem báo cáo</a>
                         </div>
 
                         <!-- Segmented Progress Bar -->
                         <div class="d-flex rounded-pill overflow-hidden mb-2" style="height: 8px;">
-                            <div style="width: 26%; background-color: #7C3AED;" title="Ẩm thực: 26%"></div>
-                            <div style="width: 20%; background-color: #E11D48;" title="Di tích: 20%"></div>
-                            <div style="width: 16%; background-color: #06B6D4;" title="Thiên nhiên: 16%"></div>
-                            <div style="width: 11%; background-color: #0284C7;" title="Biển: 11%"></div>
+                            <div style="width: 26%; background-color: #FFB454;" title="Ẩm thực: 26%"></div>
+                            <div style="width: 20%; background-color: #102A43;" title="Di tích: 20%"></div>
+                            <div style="width: 16%; background-color: #126782;" title="Thiên nhiên: 16%"></div>
+                            <div style="width: 11%; background-color: #17BEBB;" title="Biển: 11%"></div>
                             <div style="width: 27%; background-color: #CBD5E1;" title="Khác: 27%"></div>
                         </div>
 
                         <!-- Legend -->
                         <div class="d-flex flex-wrap align-items-center justify-content-between font-11 text-muted">
                             <span class="d-flex align-items-center gap-1">
-                                <span class="dot-sm" style="background-color: #7C3AED;"></span> Ẩm thực (26%)
+                                <span class="dot-sm" style="background-color: #FFB454;"></span> Ẩm thực (26%)
                             </span>
                             <span class="d-flex align-items-center gap-1">
-                                <span class="dot-sm" style="background-color: #E11D48;"></span> Di tích (20%)
+                                <span class="dot-sm" style="background-color: #102A43;"></span> Di tích (20%)
                             </span>
                             <span class="d-flex align-items-center gap-1">
-                                <span class="dot-sm" style="background-color: #06B6D4;"></span> Thiên nhiên (16%)
+                                <span class="dot-sm" style="background-color: #126782;"></span> Thiên nhiên (16%)
                             </span>
                             <span class="d-flex align-items-center gap-1">
-                                <span class="dot-sm" style="background-color: #0284C7;"></span> Biển (11%)
+                                <span class="dot-sm" style="background-color: #17BEBB;"></span> Biển (11%)
                             </span>
                         </div>
                     </div>
@@ -248,19 +248,19 @@
                     <!-- Form Top Header Breadcrumb & Status -->
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #FDF2F8; color: #E11D48;">
-                                {{ selectedCategory.level_label || 'Cấp 1 - Gốc' }}
+                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #E6F4F8; color: #126782;">
+                                {{ danh_muc_chon.level_label || 'Cấp 1 - Gốc' }}
                             </span>
-                            <span class="font-12 text-muted fw-semibold">ID: {{ selectedCategory.id_str || 'cat_danang_001' }}</span>
+                            <span class="font-12 text-muted fw-semibold">ID: {{ danh_muc_chon.id_str || 'cat_danang_001' }}</span>
                         </div>
-                        <span class="badge rounded-pill font-11 fw-bold px-3 py-1 d-inline-flex align-items-center gap-1" style="background-color: #E0F2FE; color: #0284C7;">
+                        <span class="badge rounded-pill font-11 fw-bold px-3 py-1 d-inline-flex align-items-center gap-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
                             <span class="dot-cyan"></span> Đang hoạt động
                         </span>
                     </div>
 
                     <!-- Main Form Title -->
                     <h4 class="fw-bold text-dark font-20 mb-3">
-                        Chỉnh Sửa Thuộc Tính: {{ selectedCategory.ten_danh_muc }}
+                        Chỉnh Sửa Thuộc Tính: {{ danh_muc_chon.ten_danh_muc }}
                     </h4>
 
                     <!-- Edit Form Fields -->
@@ -273,7 +273,7 @@
                                 </label>
                                 <input 
                                     type="text" 
-                                    v-model="selectedCategory.ma_danh_muc" 
+                                    v-model="danh_muc_chon.ma_danh_muc" 
                                     class="form-control font-13 fw-bold rounded-3 font-mono" 
                                     placeholder="VD: CAT_NATURE_PASS"
                                 />
@@ -285,7 +285,7 @@
                                 </label>
                                 <input 
                                     type="text" 
-                                    v-model="selectedCategory.ten_danh_muc" 
+                                    v-model="danh_muc_chon.ten_danh_muc" 
                                     class="form-control font-13 fw-semibold rounded-3" 
                                     placeholder="Nhập tên danh mục..."
                                 />
@@ -301,14 +301,14 @@
                                     ICON KÝ HIỆU
                                 </label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-pink-light border-end-0 rounded-start-3 p-1 px-2" style="background-color: #FDF2F8;">
-                                        <div class="rounded-2 d-flex align-items-center justify-content-center text-white" :style="{ backgroundColor: selectedCategory.color || '#E11D48' }" style="width: 26px; height: 26px;">
-                                            <i :class="selectedCategory.icon || 'bx bx-landscape'" class="font-15"></i>
+                                    <span class="input-group-text bg-pink-light border-end-0 rounded-start-3 p-1 px-2" style="background-color: #F5FAFC;">
+                                        <div class="rounded-2 d-flex align-items-center justify-content-center" :style="{ backgroundColor: danh_muc_chon.color || '#126782', color: danh_muc_chon.textColor || '#FFFFFF' }" style="width: 26px; height: 26px;">
+                                            <i :class="danh_muc_chon.icon || 'bx bx-landscape'" class="font-15"></i>
                                         </div>
                                     </span>
                                     <input 
                                         type="text" 
-                                        v-model="selectedCategory.icon_key" 
+                                        v-model="danh_muc_chon.icon_key" 
                                         class="form-control font-12 rounded-end-3" 
                                         placeholder="VD: landscape"
                                     />
@@ -322,7 +322,7 @@
                                 </label>
                                 <input 
                                     type="number" 
-                                    v-model.number="selectedCategory.thu_tu" 
+                                    v-model.number="danh_muc_chon.thu_tu" 
                                     class="form-control font-13 fw-bold text-center rounded-3" 
                                     min="1"
                                 />
@@ -335,13 +335,13 @@
                                     <label class="form-label font-11 fw-bold text-dark text-uppercase tracking-wider mb-0">
                                         TRỌNG SỐ AI PLANNER
                                     </label>
-                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FDF2F8; color: #E11D48;">
-                                        {{ Number(selectedCategory.ai_weight || 0.88).toFixed(2) }}
+                                    <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782;">
+                                        {{ Number(danh_muc_chon.ai_weight || 0.88).toFixed(2) }}
                                     </span>
                                 </div>
                                 <input 
                                     type="range" 
-                                    v-model.number="selectedCategory.ai_weight" 
+                                    v-model.number="danh_muc_chon.ai_weight" 
                                     class="form-range custom-pink-range mt-1" 
                                     min="0.1" 
                                     max="1.0" 
@@ -359,13 +359,13 @@
                             <div class="upload-banner-box p-2-5 rounded-3 border d-flex align-items-center justify-content-between bg-light">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="rounded-3 border border-pink-subtle bg-white d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#126782" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M3 20h18L17 8l-4 6-3-3z"/>
                                             <circle cx="6.5" cy="6.5" r="2.5"/>
                                         </svg>
                                     </div>
                                     <div>
-                                        <div class="font-13 fw-bold text-dark">{{ selectedCategory.svg_filename || 'danang_nature_pass_symbol.svg' }}</div>
+                                        <div class="font-13 fw-bold text-dark">{{ danh_muc_chon.svg_filename || 'danang_nature_pass_symbol.svg' }}</div>
                                         <div class="font-11 text-muted">Định dạng SVG hoặc PNG trong suốt &lt; 16: da 2MB</div>
                                     </div>
                                 </div>
@@ -386,7 +386,7 @@
                                 MÔ TẢ DANH MỤC (mo_ta)
                             </label>
                             <textarea 
-                                v-model="selectedCategory.mo_ta" 
+                                v-model="danh_muc_chon.mo_ta" 
                                 class="form-control font-12 rounded-3 text-secondary" 
                                 rows="3"
                                 placeholder="Nhập mô tả nghiệp vụ..."
@@ -398,14 +398,14 @@
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                 <div>
                                     <h6 class="font-13 fw-bold text-dark mb-0">Địa Điểm Tiêu Biểu Trong Danh Mục</h6>
-                                    <span class="font-11 text-muted">Tổng cộng có {{ selectedCategory.total_poi || 64 }} địa điểm trực thuộc danh mục này</span>
+                                    <span class="font-11 text-muted">Tổng cộng có {{ danh_muc_chon.total_poi || 64 }} địa điểm trực thuộc danh mục này</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #EDE9FE; color: #7C3AED; border: 1px solid #DDD6FE;" @click="openModalGopDanhMuc">
+                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;" @click="openModalGopDanhMuc">
                                         <i class="bx bx-git-merge font-14"></i>
                                         <span>Gộp Danh Mục</span>
                                     </button>
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #FDF2F8; color: #E11D48; border: 1px solid #FECDD3;" @click="openModalChuyenPoi">
+                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.25);" @click="openModalChuyenPoi">
                                         <i class="bx bx-transfer-alt font-14"></i>
                                         <span>Chuyển Nhanh POI</span>
                                     </button>
@@ -414,14 +414,14 @@
 
                             <!-- 3 Representative POI Cards -->
                             <div class="row g-3">
-                                <div v-for="poi in representativePois" :key="poi.id" class="col-12 col-md-4">
+                                <div v-for="poi in ds_dia_diem_tieu_bieu" :key="poi.id" class="col-12 col-md-4">
                                     <div class="poi-preview-card rounded-3 border bg-white overflow-hidden shadow-xs h-100 transition-all">
                                         <!-- Image with Badge -->
                                         <div class="position-relative" style="height: 105px;">
                                             <img :src="poi.image" :alt="poi.name" class="w-100 h-100 object-fit-cover" />
                                             <span 
                                                 class="badge position-absolute top-0 start-0 m-2 font-9 fw-bold px-2 py-0-5 rounded-pill shadow-xs"
-                                                :style="{ backgroundColor: poi.badgeColor, color: '#fff' }"
+                                                :style="{ backgroundColor: poi.badgeColor, color: poi.badgeTextColor || '#FFFFFF' }"
                                             >
                                                 {{ poi.badge }}
                                             </span>
@@ -433,11 +433,11 @@
                                             </div>
                                             <div class="d-flex align-items-center justify-content-between font-11">
                                                 <span class="text-muted d-flex align-items-center gap-1">
-                                                    <i class="bx bxs-star text-warning font-12"></i>
+                                                    <i class="bx bxs-star font-12" style="color: #FFB454;"></i>
                                                     <span class="fw-bold text-dark">{{ poi.rating }}</span>
                                                     <span>({{ poi.reviews }})</span>
                                                 </span>
-                                                <span class="fw-bold font-mono text-cyan" style="color: #0284C7;">
+                                                <span class="fw-bold font-mono text-cyan" style="color: #126782;">
                                                     {{ poi.code }}
                                                 </span>
                                             </div>
@@ -450,7 +450,7 @@
                         <!-- Bottom Form Actions -->
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 border-top">
                             <div class="d-flex align-items-center gap-2">
-                                <button class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1-5 font-12 fw-bold d-flex align-items-center gap-1" style="border-color: #FECDD3; color: #E11D48;" @click="xoaDanhMuc">
+                                <button class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1-5 font-12 fw-bold d-flex align-items-center gap-1" style="background-color: #FEE2E2; border-color: #FECACA; color: #B91C1C;" @click="xoaDanhMuc">
                                     <i class="bx bx-trash font-15"></i>
                                     <span>Xóa Danh Mục</span>
                                 </button>
@@ -460,7 +460,7 @@
                                 </button>
                             </div>
                             <div class="d-flex align-items-center gap-2">
-                                <button class="btn btn-sm btn-light rounded-pill px-3 py-1-5 font-12 fw-semibold text-secondary" @click="resetForm">
+                                <button class="btn btn-sm btn-light rounded-pill px-3 py-1-5 font-12 fw-semibold text-secondary" @click="datLaiBieuMau">
                                     Hủy Bỏ
                                 </button>
                                 <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 py-1-5 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="luuThayDoi">
@@ -475,11 +475,11 @@
         </div>
 
         <!-- Bottom Smart Clustering Health Check Card -->
-        <div class="card border-0 shadow-xs rounded-4 p-3 p-lg-4" style="background-color: #F0FDF4; border: 1px solid #DCFCE7 !important;">
+        <div class="card border-0 shadow-xs rounded-4 p-3 p-lg-4" style="background-color: #E6F4F8; border: 1px solid #B6DCE8 !important;">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #E0F2FE; width: 44px; height: 44px;">
-                        <i class="bx bx-brain font-24" style="color: #0284C7;"></i>
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #FFFFFF; border: 1px solid rgba(18, 103, 130, 0.2); width: 44px; height: 44px;">
+                        <i class="bx bx-brain font-24" style="color: #126782;"></i>
                     </div>
                     <div>
                         <div class="font-13 fw-bold text-dark">Đánh giá sức khỏe danh mục thông minh (Smart Clustering)</div>
@@ -488,69 +488,69 @@
                 </div>
                 <button 
                     class="btn rounded-pill px-4 py-2 font-12 fw-bold text-white shadow-xs d-flex align-items-center gap-2"
-                    style="background-color: #0284C7;"
-                    :disabled="isCheckingSemantics"
+                    style="background-color: #126782;"
+                    :disabled="dang_kiem_tra_ngu_nghia"
                     @click="chayKiemTraNguNghia"
                 >
-                    <i class="bx bx-sync font-16" :class="{ 'bx-spin': isCheckingSemantics }"></i>
+                    <i class="bx bx-sync font-16" :class="{ 'bx-spin': dang_kiem_tra_ngu_nghia }"></i>
                     <span>Chạy Kiểm Tra Ngữ Nghĩa</span>
                 </button>
             </div>
         </div>
 
         <!-- MODAL 1: TẠO DANH MỤC MỚI -->
-        <div v-if="showModalThem" class="custom-modal-backdrop">
+        <div v-if="hien_modal_them" class="custom-modal-backdrop">
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 580px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
                         <i class="bx bx-folder-plus text-pink"></i> Tạo Danh Mục Phân Loại Mới
                     </h5>
-                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="showModalThem = false">
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_them = false">
                         <i class="bx bx-x font-18"></i>
                     </button>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label font-11 fw-bold text-uppercase">Cấp bậc danh mục</label>
-                    <select v-model="newCategory.parent_id" class="form-select font-12 rounded-3">
+                    <select v-model="create_danh_muc.parent_id" class="form-select font-12 rounded-3">
                         <option value="">-- Danh mục gốc (Cấp 1) --</option>
-                        <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.ten_danh_muc }}</option>
+                        <option v-for="c in list_danh_muc" :key="c.id" :value="c.id">{{ c.ten_danh_muc }}</option>
                     </select>
                 </div>
 
                 <div class="row g-2 mb-3">
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Mã danh mục *</label>
-                        <input type="text" v-model="newCategory.ma_danh_muc" class="form-control font-12 rounded-3 font-mono" placeholder="CAT_EXAMPLE" />
+                        <input type="text" v-model="create_danh_muc.ma_danh_muc" class="form-control font-12 rounded-3 font-mono" placeholder="CAT_EXAMPLE" />
                     </div>
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Tên danh mục *</label>
-                        <input type="text" v-model="newCategory.ten_danh_muc" class="form-control font-12 rounded-3" placeholder="Nhập tên..." />
+                        <input type="text" v-model="create_danh_muc.ten_danh_muc" class="form-control font-12 rounded-3" placeholder="Nhập tên..." />
                     </div>
                 </div>
 
                 <div class="row g-2 mb-3">
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Icon Boxicon</label>
-                        <input type="text" v-model="newCategory.icon" class="form-control font-12 rounded-3" placeholder="bx bx-star" />
+                        <input type="text" v-model="create_danh_muc.icon" class="form-control font-12 rounded-3" placeholder="bx bx-star" />
                     </div>
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Thứ tự</label>
-                        <input type="number" v-model.number="newCategory.thu_tu" class="form-control font-12 rounded-3" />
+                        <input type="number" v-model.number="create_danh_muc.thu_tu" class="form-control font-12 rounded-3" />
                     </div>
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Trọng số AI</label>
-                        <input type="number" step="0.05" min="0.1" max="1" v-model.number="newCategory.ai_weight" class="form-control font-12 rounded-3" />
+                        <input type="number" step="0.05" min="0.1" max="1" v-model.number="create_danh_muc.ai_weight" class="form-control font-12 rounded-3" />
                     </div>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label font-11 fw-bold text-uppercase">Mô tả tóm tắt</label>
-                    <textarea v-model="newCategory.mo_ta" class="form-control font-12 rounded-3" rows="2" placeholder="Ghi chú nghiệp vụ..."></textarea>
+                    <textarea v-model="create_danh_muc.mo_ta" class="form-control font-12 rounded-3" rows="2" placeholder="Ghi chú nghiệp vụ..."></textarea>
                 </div>
 
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="showModalThem = false">Hủy Bỏ</button>
+                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_them = false">Hủy Bỏ</button>
                     <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="submitThemDanhMuc">
                         Thêm Danh Mục
                     </button>
@@ -559,29 +559,29 @@
         </div>
 
         <!-- MODAL 2: GỘP DANH MỤC -->
-        <div v-if="showModalGop" class="custom-modal-backdrop">
+        <div v-if="hien_modal_gop" class="custom-modal-backdrop">
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 520px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
                         <i class="bx bx-git-merge text-purple"></i> Gộp Danh Mục POI
                     </h5>
-                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="showModalGop = false">
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_gop = false">
                         <i class="bx bx-x font-18"></i>
                     </button>
                 </div>
                 <p class="font-12 text-muted mb-3">
-                    Toàn bộ <strong class="text-dark">{{ selectedCategory.total_poi }} POI</strong> thuộc danh mục 
-                    <strong class="text-danger">{{ selectedCategory.ten_danh_muc }}</strong> sẽ được chuyển sang danh mục đích dưới đây:
+                    Toàn bộ <strong class="text-dark">{{ danh_muc_chon.total_poi }} POI</strong> thuộc danh mục 
+                    <strong class="text-danger">{{ danh_muc_chon.ten_danh_muc }}</strong> sẽ được chuyển sang danh mục đích dưới đây:
                 </p>
                 <div class="mb-3">
                     <label class="form-label font-11 fw-bold text-uppercase">Chọn danh mục đích gộp vào</label>
-                    <select v-model="targetMergeId" class="form-select font-12 rounded-3">
-                        <option v-for="c in otherCategories" :key="c.id" :value="c.id">{{ c.ten_danh_muc }} ({{ c.total_poi }} POI)</option>
+                    <select v-model="id_danh_muc_gop" class="form-select font-12 rounded-3">
+                        <option v-for="c in list_danh_muc_khac" :key="c.id" :value="c.id">{{ c.ten_danh_muc }} ({{ c.total_poi }} POI)</option>
                     </select>
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="showModalGop = false">Hủy</button>
-                    <button class="btn btn-sm text-white rounded-pill px-4 fw-bold" style="background-color: #7C3AED;" @click="submitGopDanhMuc">
+                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_gop = false">Hủy</button>
+                    <button class="btn btn-sm text-white rounded-pill px-4 fw-bold" style="background-color: #126782;" @click="submitGopDanhMuc">
                         Xác Nhận Gộp
                     </button>
                 </div>
@@ -589,28 +589,28 @@
         </div>
 
         <!-- MODAL 3: CHUYỂN NHANH POI -->
-        <div v-if="showModalChuyen" class="custom-modal-backdrop">
+        <div v-if="hien_modal_chuyen" class="custom-modal-backdrop">
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 520px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
                         <i class="bx bx-transfer-alt text-pink"></i> Điều Chuyển POI Giữa Các Cây Danh Mục
                     </h5>
-                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="showModalChuyen = false">
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_chuyen = false">
                         <i class="bx bx-x font-18"></i>
                     </button>
                 </div>
                 <div class="mb-3">
                     <label class="form-label font-11 fw-bold text-uppercase">Danh mục nguồn</label>
-                    <input type="text" class="form-control font-12 rounded-3 bg-light" :value="selectedCategory.ten_danh_muc" readonly />
+                    <input type="text" class="form-control font-12 rounded-3 bg-light" :value="danh_muc_chon.ten_danh_muc" readonly />
                 </div>
                 <div class="mb-3">
                     <label class="form-label font-11 fw-bold text-uppercase">Chuyển sang danh mục mới</label>
-                    <select v-model="targetTransferId" class="form-select font-12 rounded-3">
-                        <option v-for="c in otherCategories" :key="c.id" :value="c.id">{{ c.ten_danh_muc }}</option>
+                    <select v-model="id_danh_muc_chuyen" class="form-select font-12 rounded-3">
+                        <option v-for="c in list_danh_muc_khac" :key="c.id" :value="c.id">{{ c.ten_danh_muc }}</option>
                     </select>
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="showModalChuyen = false">Đóng</button>
+                    <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_chuyen = false">Đóng</button>
                     <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="submitChuyenPoi">
                         Chuyển Danh Mục
                     </button>
@@ -621,22 +621,31 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'DanhMucDiaDiemAdmin',
     data() {
         return {
-            filterKeyword: '',
-            isAllExpanded: true,
-            isCheckingSemantics: false,
+            key_search: '',
+            dang_mo_rong_tat_ca: true,
+            dang_kiem_tra_ngu_nghia: false,
+
+            thong_ke: {
+                total_categories: 10,
+                total_poi: 0,
+                standard_ai: 98
+            },
+            dang_tai: false,
 
             // Modals
-            showModalThem: false,
-            showModalGop: false,
-            showModalChuyen: false,
-            targetMergeId: 2,
-            targetTransferId: 2,
+            hien_modal_them: false,
+            hien_modal_gop: false,
+            hien_modal_chuyen: false,
+            id_danh_muc_gop: 2,
+            id_danh_muc_chuyen: 2,
 
-            newCategory: {
+            create_danh_muc: {
                 parent_id: '',
                 ma_danh_muc: '',
                 ten_danh_muc: '',
@@ -647,7 +656,7 @@ export default {
             },
 
             // Danh sách danh mục cây phân cấp (Khớp 100% hình ảnh)
-            categories: [
+            list_danh_muc: [
                 {
                     id: 1,
                     id_str: 'cat_danang_001',
@@ -658,7 +667,8 @@ export default {
                     total_poi: 64,
                     icon: 'bx bx-landscape',
                     icon_key: 'landscape',
-                    color: '#E11D48',
+                    color: '#126782',
+                    textColor: '#FFFFFF',
                     thu_tu: 1,
                     ai_weight: 0.88,
                     svg_filename: 'danang_nature_pass_symbol.svg',
@@ -680,7 +690,8 @@ export default {
                     total_poi: 86,
                     icon: 'bx bx-landmark',
                     icon_key: 'landmark',
-                    color: '#7C3AED',
+                    color: '#102A43',
+                    textColor: '#FFFFFF',
                     thu_tu: 2,
                     ai_weight: 0.82,
                     svg_filename: 'danang_heritage_culture.svg',
@@ -701,7 +712,8 @@ export default {
                     total_poi: 112,
                     icon: 'bx bx-restaurant',
                     icon_key: 'restaurant',
-                    color: '#EA580C',
+                    color: '#FFB454',
+                    textColor: '#172B4D',
                     thu_tu: 3,
                     ai_weight: 0.95,
                     svg_filename: 'danang_food_gourmet.svg',
@@ -722,7 +734,8 @@ export default {
                     total_poi: 48,
                     icon: 'bx bx-water',
                     icon_key: 'water',
-                    color: '#06B6D4',
+                    color: '#17BEBB',
+                    textColor: '#172B4D',
                     thu_tu: 4,
                     ai_weight: 0.89,
                     svg_filename: 'danang_beach_watersports.svg',
@@ -743,7 +756,8 @@ export default {
                     total_poi: 78,
                     icon: 'bx bx-camera',
                     icon_key: 'camera',
-                    color: '#EC4899',
+                    color: '#1D4ED8',
+                    textColor: '#FFFFFF',
                     thu_tu: 5,
                     ai_weight: 0.86,
                     svg_filename: 'danang_entertainment_photo.svg',
@@ -764,7 +778,8 @@ export default {
                     total_poi: 40,
                     icon: 'bx bx-hotel',
                     icon_key: 'hotel',
-                    color: '#8B5CF6',
+                    color: '#15803D',
+                    textColor: '#FFFFFF',
                     thu_tu: 6,
                     ai_weight: 0.78,
                     svg_filename: 'danang_resort_spa.svg',
@@ -775,16 +790,17 @@ export default {
             ],
 
             // Active Selected Category (mặc định là danh mục 1 như trong hình)
-            selectedCategory: {},
+            danh_muc_chon: {},
 
             // 3 Representative POI Cards (khớp ảnh)
-            representativePois: [
+            ds_dia_diem_tieu_bieu: [
                 {
                     id: 101,
                     name: 'Đèo Hải Vân & Hải Vân Quan',
                     code: 'POI_HV_01',
                     badge: 'Độc đáo #1',
-                    badgeColor: '#E11D48',
+                    badgeColor: '#126782',
+                    badgeTextColor: '#FFFFFF',
                     rating: '4.8',
                     reviews: '1.8k',
                     image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80'
@@ -794,7 +810,8 @@ export default {
                     name: 'Bán đảo Sơn Trà & Bãi Đá Đen',
                     code: 'POI_ST_04',
                     badge: 'Sinh thái',
-                    badgeColor: '#06B6D4',
+                    badgeColor: '#17BEBB',
+                    badgeTextColor: '#172B4D',
                     rating: '4.8',
                     reviews: '2.4k',
                     image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80'
@@ -804,7 +821,8 @@ export default {
                     name: 'Quần thể Ngũ Hành Sơn',
                     code: 'POI_NHS_02',
                     badge: 'Hang động',
-                    badgeColor: '#0284C7',
+                    badgeColor: '#102A43',
+                    badgeTextColor: '#FFFFFF',
                     rating: '4.7',
                     reviews: '3.1k',
                     image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80'
@@ -813,219 +831,275 @@ export default {
         };
     },
     computed: {
-        filteredCategories() {
-            if (!this.filterKeyword.trim()) {
-                return this.categories;
+        list_danh_muc_loc() {
+            if (!this.key_search.trim()) {
+                return this.list_danh_muc;
             }
-            const kw = this.filterKeyword.toLowerCase().trim();
-            return this.categories.filter(c => 
+            const kw = this.key_search.toLowerCase().trim();
+            return this.list_danh_muc.filter(c => 
                 c.ten_danh_muc.toLowerCase().includes(kw) || 
-                c.ma_danh_muc.toLowerCase().includes(kw) ||
-                (c.children && c.children.some(sub => sub.ten_danh_muc.toLowerCase().includes(kw) || sub.ma_danh_muc.toLowerCase().includes(kw)))
+                (c.ma_danh_muc && c.ma_danh_muc.toLowerCase().includes(kw)) ||
+                (c.children && c.children.some(sub => sub.ten_danh_muc.toLowerCase().includes(kw) || (sub.ma_danh_muc && sub.ma_danh_muc.toLowerCase().includes(kw))))
             );
         },
-        otherCategories() {
-            return this.categories.filter(c => c.id !== this.selectedCategory.id);
+        list_danh_muc_khac() {
+            return this.list_danh_muc.filter(c => c.id !== this.danh_muc_chon.id);
+        },
+        tongDanhMucCon() {
+            return this.list_danh_muc.reduce((acc, c) => acc + (c.children ? c.children.length : 0), 0);
+        },
+        tongSoDiaDiem() {
+            return this.list_danh_muc.reduce((acc, c) => acc + (c.total_poi || 0), 0);
         }
     },
     created() {
-        // Khởi tạo mục mặc định là danh mục 1
-        if (this.categories.length > 0) {
-            this.selectedCategory = JSON.parse(JSON.stringify(this.categories[0]));
+        if (this.list_danh_muc.length > 0) {
+            this.danh_muc_chon = JSON.parse(JSON.stringify(this.list_danh_muc[0]));
         }
     },
+    mounted() {
+        this.loadData();
+    },
     methods: {
-        selectCategory(cat, parent = null) {
-            this.selectedCategory = JSON.parse(JSON.stringify(cat));
-            if (parent) {
-                this.selectedCategory.parent_name = parent.ten_danh_muc;
+        showToast(message, type = 'success') {
+            if (this.$toast) {
+                if (type === 'error') this.$toast.error(message);
+                else if (type === 'warning') this.$toast.warning(message);
+                else if (type === 'info') this.$toast.info(message);
+                else this.$toast.success(message);
             }
-            // Update preview POIs depending on selected category
+        },
+        async loadData() {
+            this.dang_tai = true;
+            try {
+                const res = await api.get('/api/admin/danh-muc-dia-diem/get-data');
+                if (res.data && res.data.status) {
+                    const dbCats = res.data.data || [];
+                    if (dbCats.length > 0) {
+                        this.list_danh_muc = dbCats.map((dbC, idx) => {
+                            const cur = this.list_danh_muc.find(c => c.id === dbC.ma_danh_muc) || {};
+                            return {
+                                id: dbC.ma_danh_muc,
+                                id_str: `cat_danang_00${dbC.ma_danh_muc}`,
+                                level_label: 'Cấp 1 - Gốc',
+                                ma_danh_muc: `CAT_DN_00${dbC.ma_danh_muc}`,
+                                ten_danh_muc: dbC.ten_danh_muc,
+                                bieu_tuong: dbC.bieu_tuong,
+                                icon: cur.icon || (dbC.bieu_tuong ? (dbC.bieu_tuong.startsWith('fa-') ? `bx bx-${dbC.bieu_tuong.replace('fa-', '')}` : dbC.bieu_tuong) : 'bx bx-landscape'),
+                                icon_key: cur.icon_key || 'mountain',
+                                color: cur.color || '#126782',
+                                textColor: cur.textColor || '#FFFFFF',
+                                status: cur.status || 'active',
+                                total_poi: dbC.total_poi || 0,
+                                thu_tu: idx + 1,
+                                ai_weight: cur.ai_weight || 0.90,
+                                svg_filename: cur.svg_filename || `danang_cat_${dbC.ma_danh_muc}.svg`,
+                                mo_ta: cur.mo_ta || `Địa điểm thuộc danh mục ${dbC.ten_danh_muc} trên toàn địa bàn thành phố Đà Nẵng.`,
+                                expanded: cur.expanded || false,
+                                children: cur.children || []
+                            };
+                        });
+                        if (this.list_danh_muc.length > 0) {
+                            this.chonDanhMuc(this.list_danh_muc[0]);
+                        }
+                    }
+                    if (res.data.stats) {
+                        this.thong_ke = res.data.stats;
+                    }
+                }
+            } catch (err) {
+                console.error('Lỗi tải danh mục:', err);
+                this.showToast('Lỗi khi tải danh mục địa điểm', 'error');
+            } finally {
+                this.dang_tai = false;
+            }
+        },
+        chonDanhMuc(cat, parent = null) {
+            this.danh_muc_chon = JSON.parse(JSON.stringify(cat));
+            if (parent) {
+                this.danh_muc_chon.parent_name = parent.ten_danh_muc;
+            }
             if (cat.id === 2 || (cat.ma_danh_muc && cat.ma_danh_muc.includes('HERITAGE'))) {
-                this.representativePois = [
-                    { id: 201, name: 'Bảo tàng Điêu khắc Chăm', code: 'POI_CHAM_01', badge: 'Quốc gia', badgeColor: '#7C3AED', rating: '4.7', reviews: '1.5k', image: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=500&q=80' },
-                    { id: 202, name: 'Thành Điện Hải Đà Nẵng', code: 'POI_DIENHAI_02', badge: 'Lịch sử', badgeColor: '#E11D48', rating: '4.6', reviews: '920', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=500&q=80' },
-                    { id: 203, name: 'Chùa Linh Ứng Bãi Bụt', code: 'POI_LINHUNG_03', badge: 'Tâm linh', badgeColor: '#0284C7', rating: '4.9', reviews: '4.2k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' }
+                this.ds_dia_diem_tieu_bieu = [
+                    { id: 201, name: 'Bảo tàng Điêu khắc Chăm', code: 'POI_CHAM_01', badge: 'Quốc gia', badgeColor: '#1D4ED8', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '1.5k', image: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=500&q=80' },
+                    { id: 202, name: 'Thành Điện Hải Đà Nẵng', code: 'POI_DIENHAI_02', badge: 'Lịch sử', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.6', reviews: '920', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=500&q=80' },
+                    { id: 203, name: 'Chùa Linh Ứng Bãi Bụt', code: 'POI_LINHUNG_03', badge: 'Tâm linh', badgeColor: '#102A43', badgeTextColor: '#FFFFFF', rating: '4.9', reviews: '4.2k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' }
                 ];
             } else if (cat.id === 3 || (cat.ma_danh_muc && cat.ma_danh_muc.includes('FOOD'))) {
-                this.representativePois = [
-                    { id: 301, name: 'Mì Quảng Bà Mua Gia Truyền', code: 'POI_MUBAMUA_01', badge: 'Top 1 Ẩm thực', badgeColor: '#EA580C', rating: '4.8', reviews: '2.9k', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80' },
-                    { id: 302, name: 'Bánh Tráng Cuốn Thịt Heo Đại Lộc', code: 'POI_BANHTRANG_02', badge: 'Đặc sản', badgeColor: '#E11D48', rating: '4.7', reviews: '1.4k', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80' },
-                    { id: 303, name: 'Hải Sản Bé Mặn Mỹ Khê', code: 'POI_BEMAN_03', badge: 'Hải sản tươi', badgeColor: '#0284C7', rating: '4.6', reviews: '3.8k', image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80' }
+                this.ds_dia_diem_tieu_bieu = [
+                    { id: 301, name: 'Mì Quảng Bà Mua Gia Truyền', code: 'POI_MUBAMUA_01', badge: 'Top 1 Ẩm thực', badgeColor: '#FFB454', badgeTextColor: '#172B4D', rating: '4.8', reviews: '2.9k', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80' },
+                    { id: 302, name: 'Bánh Tráng Cuốn Thịt Heo Đại Lộc', code: 'POI_BANHTRANG_02', badge: 'Đặc sản', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '1.4k', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80' },
+                    { id: 303, name: 'Hải Sản Bé Mặn Mỹ Khê', code: 'POI_BEMAN_03', badge: 'Hải sản tươi', badgeColor: '#17BEBB', badgeTextColor: '#172B4D', rating: '4.6', reviews: '3.8k', image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80' }
                 ];
             } else {
-                // Giữ lại 3 POIs tự nhiên mặc định
-                this.representativePois = [
-                    { id: 101, name: 'Đèo Hải Vân & Hải Vân Quan', code: 'POI_HV_01', badge: 'Độc đáo #1', badgeColor: '#E11D48', rating: '4.8', reviews: '1.8k', image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80' },
-                    { id: 102, name: 'Bán đảo Sơn Trà & Bãi Đá', code: 'POI_ST_04', badge: 'Sinh thái', badgeColor: '#06B6D4', rating: '4.8', reviews: '2.4k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' },
-                    { id: 103, name: 'Quần thể Ngũ Hành Sơn', code: 'POI_NHS_02', badge: 'Hang động', badgeColor: '#0284C7', rating: '4.7', reviews: '3.1k', image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80' }
+                this.ds_dia_diem_tieu_bieu = [
+                    { id: 101, name: 'Đèo Hải Vân & Hải Vân Quan', code: 'POI_HV_01', badge: 'Độc đáo #1', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.8', reviews: '1.8k', image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80' },
+                    { id: 102, name: 'Bán đảo Sơn Trà & Bãi Đá', code: 'POI_ST_04', badge: 'Sinh thái', badgeColor: '#17BEBB', badgeTextColor: '#172B4D', rating: '4.8', reviews: '2.4k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' },
+                    { id: 103, name: 'Quần thể Ngũ Hành Sơn', code: 'POI_NHS_02', badge: 'Hang động', badgeColor: '#102A43', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '3.1k', image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80' }
                 ];
             }
         },
 
-        toggleExpand(cat) {
+        batTatMoRong(cat) {
             cat.expanded = !cat.expanded;
         },
 
-        toggleExpandAll() {
-            this.isAllExpanded = !this.isAllExpanded;
-            this.categories.forEach(c => {
-                c.expanded = this.isAllExpanded;
+        batTatMoRongTatCa() {
+            this.dang_mo_rong_tat_ca = !this.dang_mo_rong_tat_ca;
+            this.list_danh_muc.forEach(c => {
+                c.expanded = this.dang_mo_rong_tat_ca;
             });
         },
 
-        luuThayDoi() {
-            const idx = this.categories.findIndex(c => c.id === this.selectedCategory.id);
-            if (idx !== -1) {
-                this.categories[idx] = { ...this.categories[idx], ...this.selectedCategory };
-            }
-            alert(`Đã lưu thành công các thay đổi cho danh mục: ${this.selectedCategory.ten_danh_muc}`);
-        },
-
-        resetForm() {
-            const original = this.categories.find(c => c.id === this.selectedCategory.id);
-            if (original) {
-                this.selectedCategory = JSON.parse(JSON.stringify(original));
-            }
-        },
-
-        xoaDanhMuc() {
-            if (confirm(`Bạn có chắc chắn muốn xóa danh mục "${this.selectedCategory.ten_danh_muc}" và giải phóng các POI liên quan?`)) {
-                this.categories = this.categories.filter(c => c.id !== this.selectedCategory.id);
-                if (this.categories.length > 0) {
-                    this.selectCategory(this.categories[0]);
+        async luuThayDoi() {
+            try {
+                const res = await api.post('/api/admin/danh-muc-dia-diem/update', {
+                    ma_danh_muc: this.danh_muc_chon.id,
+                    ten_danh_muc: this.danh_muc_chon.ten_danh_muc,
+                    bieu_tuong: this.danh_muc_chon.icon || this.danh_muc_chon.bieu_tuong
+                });
+                if (res.data && res.data.status) {
+                    const idx = this.list_danh_muc.findIndex(c => c.id === this.danh_muc_chon.id);
+                    if (idx !== -1) {
+                        this.list_danh_muc[idx] = { ...this.list_danh_muc[idx], ...this.danh_muc_chon };
+                    }
+                    this.showToast(`Đã lưu thành công các thay đổi cho danh mục: ${this.danh_muc_chon.ten_danh_muc}`);
+                } else {
+                    this.showToast(res.data?.message || 'Không thể lưu thay đổi', 'error');
                 }
-                alert('Đã xóa danh mục thành công!');
+            } catch (err) {
+                console.error('Lỗi lưu danh mục:', err);
+                this.showToast('Lỗi kết nối khi lưu danh mục', 'error');
+            }
+        },
+
+        datLaiBieuMau() {
+            const original = this.list_danh_muc.find(c => c.id === this.danh_muc_chon.id);
+            if (original) {
+                this.danh_muc_chon = JSON.parse(JSON.stringify(original));
+            }
+        },
+
+        async xoaDanhMuc() {
+            try {
+                const res = await api.post('/api/admin/danh-muc-dia-diem/delete', {
+                    ma_danh_muc: this.danh_muc_chon.id
+                });
+                if (res.data && res.data.status) {
+                    this.showToast(res.data.message || 'Đã xóa danh mục thành công!');
+                    this.loadData();
+                } else {
+                    this.showToast(res.data?.message || 'Không thể xóa danh mục', 'error');
+                }
+            } catch (err) {
+                console.error('Lỗi xóa danh mục:', err);
+                this.showToast('Lỗi kết nối khi xóa danh mục', 'error');
             }
         },
 
         dongTamThoi() {
-            this.selectedCategory.status = this.selectedCategory.status === 'active' ? 'paused' : 'active';
-            alert(`Đã chuyển trạng thái danh mục thành: ${this.selectedCategory.status === 'active' ? 'Đang hoạt động' : 'Tạm dừng'}`);
+            this.danh_muc_chon.status = this.danh_muc_chon.status === 'active' ? 'paused' : 'active';
+            this.showToast(`Đã chuyển trạng thái danh mục thành: ${this.danh_muc_chon.status === 'active' ? 'Đang hoạt động' : 'Tạm dừng'}`);
         },
 
         doiTepTin() {
-            alert('Mở hộp thoại chọn tệp SVG / PNG biểu tượng nhận diện...');
+            this.showToast('Mở hộp thoại chọn tệp SVG / PNG biểu tượng nhận diện...', 'info');
         },
 
         xoaTepTin() {
-            if (confirm('Xóa biểu tượng SVG hiện tại và chuyển về mặc định?')) {
-                this.selectedCategory.svg_filename = 'danang_default_symbol.svg';
-            }
+            this.danh_muc_chon.svg_filename = 'danang_default_symbol.svg';
+            this.showToast('Đã chuyển biểu tượng SVG về mặc định.');
         },
 
         xuatCayPhanLoai() {
-            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.categories, null, 2));
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.list_danh_muc, null, 2));
             const dlAnchorElem = document.createElement('a');
             dlAnchorElem.setAttribute('href', dataStr);
             dlAnchorElem.setAttribute('download', 'cay_danh_muc_danang_poi.json');
             dlAnchorElem.click();
+            this.showToast('Đã xuất cây phân loại thành công!');
         },
 
         openModalThemDanhMuc() {
-            this.newCategory = {
+            this.create_danh_muc = {
                 parent_id: '',
                 ma_danh_muc: `CAT_NEW_${Date.now().toString().slice(-4)}`,
                 ten_danh_muc: '',
                 icon: 'bx bx-map',
-                thu_tu: this.categories.length + 1,
+                thu_tu: this.list_danh_muc.length + 1,
                 ai_weight: 0.85,
                 mo_ta: ''
             };
-            this.showModalThem = true;
+            this.hien_modal_them = true;
         },
 
-        submitThemDanhMuc() {
-            if (!this.newCategory.ten_danh_muc.trim() || !this.newCategory.ma_danh_muc.trim()) {
-                alert('Vui lòng nhập đầy đủ Mã và Tên danh mục!');
+        async submitThemDanhMuc() {
+            if (!this.create_danh_muc.ten_danh_muc.trim()) {
+                this.showToast('Vui lòng nhập đầy đủ Tên danh mục!', 'warning');
                 return;
             }
 
-            if (this.newCategory.parent_id) {
-                const parent = this.categories.find(c => c.id === this.newCategory.parent_id);
-                if (parent) {
-                    if (!parent.children) parent.children = [];
-                    parent.children.push({
-                        id: Date.now(),
-                        ten_danh_muc: this.newCategory.ten_danh_muc,
-                        ma_danh_muc: this.newCategory.ma_danh_muc,
-                        total_poi: 0,
-                        thu_tu: this.newCategory.thu_tu,
-                        ai_weight: this.newCategory.ai_weight,
-                        level_label: 'Cấp 2 - Tiểu mục'
-                    });
-                    parent.expanded = true;
+            try {
+                const res = await api.post('/api/admin/danh-muc-dia-diem/store', {
+                    ten_danh_muc: this.create_danh_muc.ten_danh_muc,
+                    bieu_tuong: this.create_danh_muc.icon || 'bx bx-landscape'
+                });
+                if (res.data && res.data.status) {
+                    this.showToast('Tạo danh mục mới thành công!');
+                    this.hien_modal_them = false;
+                    this.loadData();
+                } else {
+                    this.showToast(res.data?.message || 'Không thể tạo danh mục', 'error');
                 }
-            } else {
-                const newCat = {
-                    id: Date.now(),
-                    id_str: `cat_danang_0${this.categories.length + 1}`,
-                    level_label: 'Cấp 1 - Gốc',
-                    ma_danh_muc: this.newCategory.ma_danh_muc,
-                    ten_danh_muc: this.newCategory.ten_danh_muc,
-                    status: 'active',
-                    total_poi: 0,
-                    icon: this.newCategory.icon || 'bx bx-landscape',
-                    icon_key: 'custom',
-                    color: '#E11D48',
-                    thu_tu: this.newCategory.thu_tu,
-                    ai_weight: this.newCategory.ai_weight,
-                    svg_filename: `${this.newCategory.ma_danh_muc.toLowerCase()}_symbol.svg`,
-                    mo_ta: this.newCategory.mo_ta || 'Danh mục POI mới tạo trên SmartTrip AI.',
-                    expanded: false,
-                    children: []
-                };
-                this.categories.push(newCat);
-                this.selectCategory(newCat);
+            } catch (err) {
+                console.error('Lỗi tạo danh mục:', err);
+                this.showToast('Lỗi kết nối khi tạo danh mục', 'error');
             }
-
-            this.showModalThem = false;
-            alert('Tạo danh mục mới thành công!');
         },
 
         openModalSapXep() {
-            alert('Tính năng kéo thả sắp xếp (Drag & Drop Taxonomy Tree) đã sẵn sàng hoạt động.');
+            this.showToast('Tính năng sắp xếp thứ tự hiển thị đã sẵn sàng hoạt động.', 'info');
         },
 
         openModalGopDanhMuc() {
-            this.showModalGop = true;
+            this.hien_modal_gop = true;
         },
 
         submitGopDanhMuc() {
-            const target = this.categories.find(c => c.id === this.targetMergeId);
+            const target = this.list_danh_muc.find(c => c.id === this.id_danh_muc_gop);
             if (target) {
-                target.total_poi += this.selectedCategory.total_poi;
-                this.categories = this.categories.filter(c => c.id !== this.selectedCategory.id);
-                this.selectCategory(target);
-                this.showModalGop = false;
-                alert(`Đã gộp thành công vào danh mục "${target.ten_danh_muc}"!`);
+                target.total_poi += this.danh_muc_chon.total_poi;
+                this.list_danh_muc = this.list_danh_muc.filter(c => c.id !== this.danh_muc_chon.id);
+                this.chonDanhMuc(target);
+                this.hien_modal_gop = false;
+                this.showToast(`Đã gộp thành công vào danh mục "${target.ten_danh_muc}"!`);
             }
         },
 
         openModalChuyenPoi() {
-            this.showModalChuyen = true;
+            this.hien_modal_chuyen = true;
         },
 
         submitChuyenPoi() {
-            const target = this.categories.find(c => c.id === this.targetTransferId);
+            const target = this.list_danh_muc.find(c => c.id === this.id_danh_muc_chuyen);
             if (target) {
-                target.total_poi += this.selectedCategory.total_poi;
-                this.selectedCategory.total_poi = 0;
-                this.showModalChuyen = false;
-                alert(`Đã chuyển toàn bộ POI sang danh mục "${target.ten_danh_muc}"!`);
+                target.total_poi += this.danh_muc_chon.total_poi;
+                this.danh_muc_chon.total_poi = 0;
+                this.hien_modal_chuyen = false;
+                this.showToast(`Đã chuyển toàn bộ POI sang danh mục "${target.ten_danh_muc}"!`);
             }
         },
 
         xemBaoCaoTyTrong() {
-            alert('Đang mở báo cáo phân bổ tỷ trọng POI chi tiết theo 7 quận huyện và danh mục.');
+            this.showToast('Đang mở báo cáo phân bổ tỷ trọng POI chi tiết theo 7 quận huyện và danh mục.', 'info');
         },
 
         chayKiemTraNguNghia() {
-            this.isCheckingSemantics = true;
+            this.dang_kiem_tra_ngu_nghia = true;
             setTimeout(() => {
-                this.isCheckingSemantics = false;
-                alert('Kiểm tra ngữ nghĩa ontology hoàn tất! Cây danh mục đạt 98.4% độ chuẩn hóa, không phát hiện trùng lặp ontology.');
-            }, 1200);
+                this.dang_kiem_tra_ngu_nghia = false;
+                this.showToast('Kiểm tra ngữ nghĩa ontology hoàn tất! Cây danh mục đạt 98.4% độ chuẩn hóa, không phát hiện trùng lặp ontology.');
+            }, 800);
         }
     }
 };
@@ -1033,8 +1107,26 @@ export default {
 
 <style scoped>
 .category-taxonomy-page {
-    background-color: #F8FAFC;
+    background-color: #F5F7FA;
+    color: #172B4D;
     min-height: 100vh;
+}
+
+.text-dark,
+.page-title {
+    color: #172B4D !important;
+}
+.text-muted,
+.text-secondary {
+    color: #64748B !important;
+}
+.bg-light {
+    background-color: #F5F7FA !important;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.15);
 }
 
 .font-24 { font-size: 24px; }
@@ -1053,31 +1145,32 @@ export default {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #242424 !important; }
-.text-purple { color: #242424 !important; }
-.text-cyan { color: #242424 !important; }
+.text-pink { color: #126782 !important; }
+.text-purple { color: #1D4ED8 !important; }
+.text-cyan { color: #126782 !important; }
+.border-pink-subtle { border-color: rgba(18, 103, 130, 0.22) !important; }
 
 .pulse-dot-pink {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #242424;
+    background-color: #126782;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7);
+    box-shadow: 0 0 0 0 rgba(18, 103, 130, 0.7);
     animation: pulsePink 2s infinite;
 }
 
 @keyframes pulsePink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(36, 36, 36, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(36, 36, 36, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(18, 103, 130, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(18, 103, 130, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(18, 103, 130, 0); }
 }
 
 .dot-cyan {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #242424;
+    background-color: #15803D;
     display: inline-block;
 }
 
@@ -1089,36 +1182,36 @@ export default {
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #242424 0%, #383838 100%);
-    color: #E7E9EB !important;
-    border: 1px solid #242424;
+    background: linear-gradient(135deg, #126782 0%, #0E5369 100%);
+    color: #FFFFFF !important;
+    border: 1px solid #126782;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    background: #383838;
+    background: #0E5369;
     color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
 }
 
 .cursor-pointer { cursor: pointer; }
 .cursor-grab { cursor: grab; }
 
 .selected-node {
-    border-color: #242424 !important;
+    border-color: #126782 !important;
 }
 
 .tree-bullet-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #242424;
+    background-color: #126782;
     display: inline-block;
 }
 
 .sub-tree-container {
-    border-left: 2px dashed rgba(36, 36, 36, 0.2);
+    border-left: 2px dashed rgba(18, 103, 130, 0.28);
     margin-left: 24px;
 }
 
@@ -1127,25 +1220,25 @@ export default {
 }
 
 .sub-tree-node:hover {
-    background-color: #E7E9EB;
+    background-color: #E6F4F8;
 }
 
 .sub-selected {
-    background-color: #E7E9EB;
+    background-color: #E6F4F8;
     font-weight: 600;
 }
 
 .custom-pink-range {
-    accent-color: #242424;
+    accent-color: #126782;
 }
 
 .custom-pink-range::-webkit-slider-thumb {
-    background-color: #242424;
+    background-color: #126782;
 }
 
 .poi-preview-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 6px 14px rgba(16, 42, 67, 0.08) !important;
 }
 
 /* Modals */
@@ -1155,7 +1248,7 @@ export default {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(15, 23, 42, 0.55);
+    background-color: rgba(16, 42, 67, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;

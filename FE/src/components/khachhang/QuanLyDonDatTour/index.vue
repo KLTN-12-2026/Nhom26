@@ -549,37 +549,93 @@ export default {
 .quan-ly-don-tour-page {
     max-width: 100%;
     overflow-x: hidden;
+    color: #17324D;
 }
 
-/* Color tokens */
-.text-pink { color: #db2777 !important; }
-.text-teal { color: #0d9488 !important; }
-.text-purple { color: #7c3aed !important; }
-.bg-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important; }
-.bg-teal-subtle { background-color: #ccfbf1 !important; }
+.quan-ly-don-tour-page .card {
+    border-color: #D2E5EE !important;
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.05) !important;
+}
+
+.quan-ly-don-tour-page .text-dark { color: #17324D !important; }
+.quan-ly-don-tour-page .text-secondary { color: #3C5972 !important; }
+.quan-ly-don-tour-page .text-muted { color: #5F7A91 !important; }
+.quan-ly-don-tour-page .text-primary { color: #126782 !important; }
+.quan-ly-don-tour-page .text-warning { color: #FFB454 !important; }
+.quan-ly-don-tour-page .bg-light { background-color: #F5FAFC !important; }
+.quan-ly-don-tour-page .bg-info-subtle { background-color: rgba(23, 190, 187, 0.14) !important; }
+.quan-ly-don-tour-page .bg-secondary-subtle {
+    background-color: #F5FAFC !important;
+    border: 1px solid #D2E5EE;
+}
+.quan-ly-don-tour-page .border-top { border-color: #D2E5EE !important; }
+.quan-ly-don-tour-page .alert-info {
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE !important;
+    color: #17324D;
+}
+.quan-ly-don-tour-page .btn-secondary {
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.quan-ly-don-tour-page .btn-secondary:hover {
+    background-color: #D2E5EE;
+    color: #17324D;
+}
+.quan-ly-don-tour-page .btn-outline-secondary {
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.quan-ly-don-tour-page .btn-outline-secondary:hover {
+    background-color: #F5FAFC;
+    border-color: #126782;
+    color: #126782;
+}
+.quan-ly-don-tour-page .form-control:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.16);
+}
+
+/* Color tokens (Variant 1: Ocean-Turquoise, Variant 2: Deep Harbor Navy-Gold) */
+.text-pink { color: #126782 !important; }
+.text-teal { color: #126782 !important; }
+.text-purple { color: #17324D !important; }
+.bg-pink { background: linear-gradient(135deg, #126782 0%, #17BEBB 100%) !important; }
+.bg-teal-subtle { background-color: rgba(23, 190, 187, 0.14) !important; }
+.btn-pink {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border: none;
+    color: #FFFFFF;
+}
+.btn-pink:hover {
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    color: #FFFFFF;
+}
 
 /* 1. Header */
 .badge-service-tag {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 .btn-outline-incident {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 0.88rem;
     transition: all 0.2s;
 }
 .btn-outline-incident:hover {
-    background: #fdf2f8;
-    border-color: #fbcfe8;
+    background: #F5FAFC;
+    border-color: #126782;
+    color: #126782;
 }
 .btn-phone-round {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.25);
     border: none;
     transition: all 0.2s;
 }
@@ -590,11 +646,12 @@ export default {
 
 /* 2. Stat KPI Cards */
 .stat-order-card {
-    border-color: #f1f5f9 !important;
-    transition: transform 0.2s ease;
+    border-color: #D2E5EE !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .stat-order-card:hover {
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(18, 103, 130, 0.1) !important;
 }
 .stat-icon-wrap {
     width: 50px;
@@ -602,20 +659,24 @@ export default {
     flex-shrink: 0;
 }
 .stat-icon-pink {
-    background: #fdf2f8;
-    color: #db2777;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 .stat-icon-cyan {
-    background: #f0fdfa;
-    color: #0d9488;
+    background: rgba(23, 190, 187, 0.14);
+    color: #126782;
+    border: 1px solid rgba(23, 190, 187, 0.4);
 }
 .stat-icon-purple {
-    background: #faf5ff;
-    color: #7c3aed;
+    background: rgba(255, 180, 84, 0.22);
+    color: #17324D;
+    border: 1px solid rgba(255, 180, 84, 0.55);
 }
 .stat-icon-red {
-    background: #fff1f2;
-    color: #e11d48;
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
 }
 .stat-caption {
     font-size: 0.72rem;
@@ -628,67 +689,69 @@ export default {
 
 /* 3. Filter Tabs */
 .btn-filter-tab {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     transition: all 0.2s;
 }
 .btn-filter-tab:hover {
-    background-color: #f1f5f9;
+    background-color: #FFFFFF;
+    border-color: #17BEBB;
+    color: #17324D;
 }
 .btn-filter-tab.active {
-    background: #db2777;
-    border-color: #db2777;
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.25);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border-color: #126782;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.25);
 }
 
 /* 4. Order Item Cards */
 .order-item-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .badge-upcoming-pill {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: rgba(23, 190, 187, 0.14);
+    color: #126782;
+    border: 1px solid rgba(23, 190, 187, 0.45);
 }
 .badge-completed-pill {
-    background: #faf5ff;
-    color: #7c3aed;
-    border: 1px solid #ede9fe;
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.35);
 }
 .order-thumb-wrap {
     height: 130px;
 }
 .badge-duration-pill {
-    background: rgba(15, 23, 42, 0.75);
-    color: #fff;
+    background: rgba(23, 50, 77, 0.84);
+    color: #F5FAFC;
     backdrop-filter: blur(4px);
     font-size: 0.7rem;
 }
 .btn-ticket-pink {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.25);
     border: none;
     transition: all 0.2s;
 }
 .btn-ticket-pink:hover {
-    opacity: 0.95;
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
     transform: translateY(-1px);
 }
 .btn-reorder-purple {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.25);
     border: none;
     transition: all 0.2s;
 }
 .btn-reorder-purple:hover {
-    opacity: 0.95;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     transform: translateY(-1px);
 }
 .review-prompt-banner {
-    background: linear-gradient(135deg, #fdf2f8 0%, #fff1f2 100%);
-    border: 1px solid #fbcfe8;
+    background: linear-gradient(135deg, #F5FAFC 0%, rgba(255, 180, 84, 0.18) 100%);
+    border: 1px solid #FFB454;
 }
 .prompt-icon-circle {
     width: 40px;
@@ -696,29 +759,32 @@ export default {
     flex-shrink: 0;
 }
 .btn-write-review {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.25);
     border: none;
     transition: all 0.2s;
 }
 .btn-write-review:hover {
-    opacity: 0.95;
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
     transform: translateY(-1px);
 }
 
 /* 5. Right Column Widgets */
 .ticket-box {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .guarantee-box {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .btn-outline-incident-full {
-    background-color: #f8fafc;
-    border-color: #e2e8f0;
+    background-color: #F5FAFC;
+    border-color: #D2E5EE !important;
+    color: #17324D !important;
     transition: all 0.2s;
 }
 .btn-outline-incident-full:hover {
-    background-color: #f1f5f9;
+    background-color: #FFFFFF;
+    border-color: #126782 !important;
+    color: #126782 !important;
 }
 </style>

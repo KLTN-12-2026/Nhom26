@@ -8,7 +8,7 @@
                     <i class="bx bx-menu"></i>
                 </button>
 
-                <!-- Omnibar Search in Pure Black / White -->
+                <!-- Omnibar Search in Coastal Slate -->
                 <div class="omnibar-search">
                     <i class="bx bx-search search-icon"></i>
                     <input 
@@ -165,11 +165,11 @@ export default {
 .admin-header {
     height: 64px;
     background-color: #FFFFFF;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.08);
+    border-bottom: 1px solid #E2E8F0;
     position: sticky;
     top: 0;
     z-index: 1030;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 1px 4px rgba(16, 42, 67, 0.05);
 }
 
 .header-inner {
@@ -193,7 +193,7 @@ export default {
 .mobile-menu-toggle {
     background: none;
     border: none;
-    color: #242424;
+    color: #172B4D;
     font-size: 1.5rem;
     cursor: pointer;
     padding: 6px;
@@ -221,20 +221,20 @@ export default {
 .search-input {
     width: 100%;
     height: 38px;
-    background-color: #F4F5F7;
-    border: 1px solid rgba(36, 36, 36, 0.12);
+    background-color: #F5F7FA;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     padding: 0 16px 0 38px;
     font-size: 0.82rem;
-    color: #242424;
+    color: #172B4D;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
     background-color: #FFFFFF;
-    border-color: #242424;
+    border-color: #126782;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.1);
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.14);
 }
 
 /* Right Area */
@@ -249,9 +249,9 @@ export default {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(36, 36, 36, 0.12);
+    border: 1px solid #E2E8F0;
     background: #FFFFFF;
-    color: #242424;
+    color: #172B4D;
     font-size: 1.25rem;
     display: flex;
     align-items: center;
@@ -261,9 +261,9 @@ export default {
 }
 
 .icon-action-btn:hover {
-    background-color: #242424;
-    border-color: #242424;
-    color: #E7E9EB;
+    background-color: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
 }
 
 .notification-badge-dot {
@@ -272,7 +272,7 @@ export default {
     right: 7px;
     width: 8px;
     height: 8px;
-    background: #242424;
+    background: #17BEBB;
     border-radius: 50%;
     border: 1.5px solid #FFFFFF;
 }
@@ -285,19 +285,20 @@ export default {
     text-decoration: none;
     padding: 4px 8px;
     border-radius: 20px;
-    border: 1px solid rgba(36, 36, 36, 0.08);
-    transition: background 0.15s;
+    border: 1px solid #E2E8F0;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 .admin-profile-trigger:hover {
-    background-color: #F4F5F7;
+    background-color: #F5F7FA;
+    border-color: #17BEBB;
 }
 
 .admin-avatar-img {
     width: 34px;
     height: 34px;
     object-fit: cover;
-    border: 2px solid #242424;
+    border: 2px solid #126782;
 }
 
 .admin-info-box {
@@ -310,7 +311,7 @@ export default {
 .admin-user-name {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #242424;
+    color: #172B4D;
     white-space: nowrap;
 }
 
@@ -326,13 +327,13 @@ export default {
     border-radius: 14px;
     overflow: hidden;
     margin-top: 8px !important;
-    border: 1px solid rgba(36, 36, 36, 0.1) !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .panel-header {
     padding: 12px 16px;
-    background: #F4F5F7;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.08);
+    background: #F5F7FA;
+    border-bottom: 1px solid #E2E8F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -347,14 +348,14 @@ export default {
     display: flex;
     padding: 12px 16px;
     gap: 12px;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.05);
+    border-bottom: 1px solid #E2E8F0;
     text-decoration: none;
     color: inherit;
     transition: background 0.15s;
 }
 
 .notif-item:hover {
-    background: #F4F5F7;
+    background: #F5F7FA;
 }
 
 .notif-icon {
@@ -366,13 +367,13 @@ export default {
     justify-content: center;
     font-size: 1.1rem;
     flex-shrink: 0;
-    border: 1px solid rgba(36, 36, 36, 0.1);
+    border: 1px solid #E2E8F0;
 }
 
 .notif-title {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #242424;
+    color: #172B4D;
 }
 
 .notif-desc {
@@ -383,21 +384,21 @@ export default {
 
 .notif-time {
     font-size: 0.68rem;
-    color: #94A3B8;
+    color: #64748B;
     margin-top: 4px;
 }
 
 .panel-footer {
     padding: 10px;
     text-align: center;
-    background: #F4F5F7;
-    border-top: 1px solid rgba(36, 36, 36, 0.08);
+    background: #F5F7FA;
+    border-top: 1px solid #E2E8F0;
 }
 
 .view-all-link {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #242424;
+    color: #126782;
     text-decoration: none;
 }
 

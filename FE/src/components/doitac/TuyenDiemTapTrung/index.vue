@@ -5,7 +5,7 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                        <span class="badge-tag-pill tag-pink">
+                        <span class="badge-tag-pill tag-teal">
                             <i class="bx bx-map-pin me-1"></i> HỆ THỐNG TUYẾN ĐIỂM & OSRM ENGINE
                         </span>
                         <span class="text-muted font-11">Database: tuyen_diem_tour & ma_tran_khoang_cach</span>
@@ -15,14 +15,14 @@
                     <!-- Selected Tour Dropdown & Meta summary -->
                     <div class="d-flex align-items-center flex-wrap gap-2 mt-2">
                         <div class="tour-selector-box d-flex align-items-center bg-white border rounded-pill px-3 py-1 shadow-sm">
-                            <span class="text-pink font-11 fw-bold me-2"><i class="bx bx-edit-alt"></i> Đang chỉnh sửa:</span>
+                            <span class="text-teal-primary font-11 fw-bold me-2"><i class="bx bx-edit-alt"></i> Đang chỉnh sửa:</span>
                             <select class="form-select form-select-sm border-0 bg-transparent p-0 font-12 fw-bold text-dark" v-model="tourDangChon">
                                 <option value="DN-02">#TOUR-DN-02 – Di Sản Đà Nẵng – Bà Nà – Hội An (3N2Đ)</option>
                                 <option value="DN-01">#TOUR-DN-01 – Bán Đảo Sơn Trà – Ngũ Hành Sơn (1N)</option>
                                 <option value="DN-03">#TOUR-DN-03 – Lặn Biển Ngắm San Hô Cù Lao Chàm (1N)</option>
                             </select>
                         </div>
-                        <span class="badge bg-purple-light text-purple rounded-pill px-3 py-1-5 font-11 fw-bold">
+                        <span class="badge bg-teal-light text-teal-deep rounded-pill px-3 py-1-5 font-11 fw-bold">
                             {{ danhSachDiemDung.length }} Điểm Tham Quan + {{ diemDonPhu.length + 1 }} Điểm Đón
                         </span>
                     </div>
@@ -30,10 +30,10 @@
 
                 <!-- Top Right Action Buttons -->
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <button class="btn btn-purple-gradient text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="toiUuHoaAI">
+                    <button class="btn btn-teal-accent px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="toiUuHoaAI">
                         <i class="bx bx-sparkles me-1 font-16 align-middle"></i> Tối Ưu Hóa Thứ Tự Điểm Bằng AI
                     </button>
-                    <button class="btn btn-pink-gradient text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="luuCauHinhTuyen">
+                    <button class="btn btn-teal-primary text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="luuCauHinhTuyen">
                         <i class="bx bx-save me-1 font-16 align-middle"></i> Lưu Cấu Hình Tuyến Đường
                     </button>
                     <button class="btn btn-light border p-2 rounded-3 text-secondary" title="Xem dạng lưới" @click="cheDoXem = cheDoXem === 'map' ? 'grid' : 'map'">
@@ -51,7 +51,7 @@
                 <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white transit-hub-card">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="hub-icon bg-pink-light text-pink rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="hub-icon bg-teal-light text-teal-primary rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-flag font-18"></i>
                             </div>
                             <div>
@@ -59,19 +59,19 @@
                                 <small class="text-muted font-10">Thực thể: diem_tap_trung / WGS84 Reference</small>
                             </div>
                         </div>
-                        <span class="badge bg-pink text-white rounded-pill px-3 py-1 font-10 fw-bold">Mặc Định</span>
+                        <span class="badge bg-teal-primary text-white rounded-pill px-3 py-1 font-10 fw-bold">Mặc Định</span>
                     </div>
 
                     <!-- Main Hub Box -->
                     <div class="main-hub-box p-3 rounded-3 border bg-light mb-3">
                         <div class="d-flex justify-content-between align-items-start mb-1">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="hub-sub-icon bg-pink-light text-pink rounded-circle d-flex align-items-center justify-content-center">
+                                <div class="hub-sub-icon bg-teal-light text-teal-primary rounded-circle d-flex align-items-center justify-content-center">
                                     <i class="bx bx-plane-takeoff font-14"></i>
                                 </div>
                                 <h6 class="fw-bold text-dark mb-0 font-13">{{ diemTapTrungChinh.ten }}</h6>
                             </div>
-                            <a href="javascript:void(0)" class="text-pink font-11 fw-semibold text-decoration-none" @click="moModalDoiToaDo">
+                            <a href="javascript:void(0)" class="text-teal-primary font-11 fw-semibold text-decoration-none" @click="moModalDoiToaDo">
                                 Đổi Tọa Độ
                             </a>
                         </div>
@@ -90,7 +90,7 @@
                             <span class="font-11 fw-bold text-secondary text-uppercase">
                                 BÁN KÍNH ĐÓN KHÁCH PHỤ ({{ diemDonPhu.length }} ĐIỂM ĐÓN THÊM)
                             </span>
-                            <a href="javascript:void(0)" class="text-pink font-11 fw-semibold text-decoration-none" @click="moModalThemDiemDon">
+                            <a href="javascript:void(0)" class="text-teal-primary font-11 fw-semibold text-decoration-none" @click="moModalThemDiemDon">
                                 <i class="bx bx-plus-circle me-1"></i> Thêm điểm
                             </a>
                         </div>
@@ -102,13 +102,13 @@
                                 class="pickup-subitem p-2 px-3 rounded-3 border bg-white d-flex align-items-center justify-content-between font-11"
                             >
                                 <div class="d-flex align-items-center gap-2 min-w-0">
-                                    <span class="pickup-badge bg-purple-light text-purple fw-bold rounded-circle">{{ p.code }}</span>
+                                    <span class="pickup-badge bg-teal-light text-teal-deep fw-bold rounded-circle">{{ p.code }}</span>
                                     <div class="text-truncate">
                                         <div class="fw-bold text-dark text-truncate">{{ p.ten }}</div>
                                         <div class="text-muted text-truncate font-10">{{ p.dia_chi }}</div>
                                     </div>
                                 </div>
-                                <span class="badge bg-cyan-light text-cyan rounded-pill font-10 px-2 py-1 flex-shrink-0 ms-2">
+                                <span class="badge badge-semantic-info rounded-pill font-10 px-2 py-1 flex-shrink-0 ms-2">
                                     {{ p.thoi_gian_them }}
                                 </span>
                             </div>
@@ -123,7 +123,7 @@
                             <h6 class="fw-bold text-dark mb-0 font-13">CHUỖI ĐIỂM DỪNG TUYẾN TOUR</h6>
                             <small class="text-muted font-10">Thứ tự ghé thăm tối ưu OSRM (1 ➔ {{ danhSachDiemDung.length }})</small>
                         </div>
-                        <span class="badge bg-pink-light text-pink rounded-pill px-3 py-1 font-10 fw-bold">
+                        <span class="badge bg-teal-light text-teal-primary rounded-pill px-3 py-1 font-10 fw-bold">
                             {{ danhSachDiemDung.length }} Điểm Tham Quan
                         </span>
                     </div>
@@ -134,13 +134,13 @@
                             v-for="(diem, index) in danhSachDiemDung" 
                             :key="diem.id"
                             class="waypoint-item-card p-3 rounded-3 border bg-light position-relative"
-                            :class="{ 'border-pink': diemDangChon?.id === diem.id }"
+                            :class="{ 'border-teal': diemDangChon?.id === diem.id }"
                             @click="chonDiemTrenBanDo(diem)"
                         >
                             <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="drag-handle text-muted cursor-grab"><i class="bx bx-grid-vertical"></i></span>
-                                    <span class="waypoint-num-circle bg-pink text-white fw-bold rounded-circle">
+                                    <span class="waypoint-num-circle bg-teal-primary text-white fw-bold rounded-circle">
                                         {{ index + 1 }}
                                     </span>
                                     <h6 class="fw-bold text-dark mb-0 font-13 text-truncate" style="max-width: 250px;">
@@ -157,7 +157,7 @@
                                     <button class="btn btn-sm btn-icon-subtle" title="Sửa điểm" @click.stop="suaDiem(diem)">
                                         <i class="bx bx-edit-alt"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-icon-subtle text-danger" title="Xóa điểm" @click.stop="xoaDiem(diem)">
+                                    <button class="btn btn-sm btn-icon-subtle text-danger-semantic" title="Xóa điểm" @click.stop="xoaDiem(diem)">
                                         <i class="bx bx-trash"></i>
                                     </button>
                                 </div>
@@ -165,11 +165,11 @@
 
                             <div class="d-flex align-items-center gap-3 ms-4 ps-2 font-11 text-secondary mb-1">
                                 <span><i class="bx bx-time me-1 text-muted"></i>{{ diem.thoi_gian_dung }}</span>
-                                <span><i class="bx bx-navigation me-1 text-primary"></i>{{ diem.cu_ly_tu_diem_truoc }}</span>
+                                <span><i class="bx bx-navigation me-1 text-teal-primary"></i>{{ diem.cu_ly_tu_diem_truoc }}</span>
                             </div>
 
                             <div class="ms-4 ps-2">
-                                <span class="badge bg-purple-light text-purple rounded-pill font-9 px-2 py-0-5">
+                                <span class="badge bg-teal-light text-teal-deep rounded-pill font-9 px-2 py-0-5">
                                     {{ diem.dia_chi_phuong }}
                                 </span>
                             </div>
@@ -177,7 +177,7 @@
                     </div>
 
                     <!-- Add POI Button -->
-                    <button class="btn btn-outline-pink-dashed w-100 py-2 rounded-3 fw-bold font-12" @click="moModalThemPOI">
+                    <button class="btn btn-outline-teal-dashed w-100 py-2 rounded-3 fw-bold font-12" @click="moModalThemPOI">
                         <i class="bx bx-plus-circle me-1"></i> + Thêm Điểm POI Từ Cơ Sở Dữ Liệu Đà Nẵng
                     </button>
                 </div>
@@ -186,19 +186,19 @@
                 <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white osrm-metrics-card">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="metrics-icon bg-cyan-light text-cyan rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="metrics-icon bg-teal-light text-teal-primary rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-tachometer font-18"></i>
                             </div>
                             <h6 class="fw-bold text-dark mb-0 font-13">CHỈ SỐ TÍNH TOÁN OSRM & KHÍ THẢI</h6>
                         </div>
-                        <span class="badge bg-cyan-light text-cyan rounded-pill px-3 py-1 font-10 fw-bold">Thuật Toán Dijkstra</span>
+                        <span class="badge badge-semantic-info rounded-pill px-3 py-1 font-10 fw-bold">Thuật Toán Dijkstra</span>
                     </div>
 
                     <div class="row g-2 text-center mb-3">
                         <div class="col-4">
                             <div class="p-2 rounded-3 bg-light border">
                                 <div class="font-10 text-muted">Tổng cự ly</div>
-                                <div class="fw-bold font-16 text-pink">{{ tongCuLy }} <span class="font-11">km</span></div>
+                                <div class="fw-bold font-16 text-teal-primary">{{ tongCuLy }} <span class="font-11">km</span></div>
                                 <div class="font-9 text-secondary">Chuẩn lộ trình xe 29c</div>
                             </div>
                         </div>
@@ -206,25 +206,25 @@
                             <div class="p-2 rounded-3 bg-light border">
                                 <div class="font-10 text-muted">Thời gian chạy</div>
                                 <div class="fw-bold font-16 text-dark">{{ tongThoiGianChay }}</div>
-                                <div class="font-9 text-cyan">Chưa gồm giờ dừng</div>
+                                <div class="font-9 text-teal-primary">Chưa gồm giờ dừng</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="p-2 rounded-3 bg-light border">
                                 <div class="font-10 text-muted">Tiết kiệm CO2</div>
-                                <div class="fw-bold font-16 text-success">-22%</div>
+                                <div class="fw-bold font-16 text-approved">-22%</div>
                                 <div class="font-9 text-secondary">Nhờ gom tuyến AI</div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 bg-purple-light border border-purple-subtle font-11">
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 bg-teal-soft border border-teal-subtle font-11">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bx bx-trip text-purple font-16"></i>
+                            <i class="bx bx-trip text-teal-primary font-16"></i>
                             <span class="text-secondary">Tốc độ trung bình đề xuất: <strong class="text-dark">42.5 km/h</strong> (Đô thị và đường ven biển Võ Nguyên Giáp)</span>
                         </div>
                         <svg width="48" height="18" viewBox="0 0 48 18">
-                            <path d="M 0,14 Q 12,2 24,10 T 48,6" fill="none" stroke="#9333ea" stroke-width="2" />
+                            <path d="M 0,14 Q 12,2 24,10 T 48,6" fill="none" stroke="#14B8A6" stroke-width="2" />
                         </svg>
                     </div>
                 </div>
@@ -311,12 +311,12 @@
                             <path d="M 400,260 L 600,60" fill="none" stroke="#cbd5e1" stroke-width="4" />
                             <path d="M 400,260 L 220,360" fill="none" stroke="#cbd5e1" stroke-width="4" />
 
-                            <!-- OSRM Route Polyline (Glowing Magenta Line) -->
+                            <!-- OSRM Route Polyline (Emerald Teal Line) -->
                             <!-- Sequence: T1 (390,250) -> P1 (460,260) -> 1 Son Tra (600,60) -> 2 Ngu Hanh Son (520,340) -> 3 Hoi An (600,480) -> 4 Ba Na (220,360) -> T1 -->
                             <path 
                                 d="M 390,250 L 600,60 L 520,340 L 600,480 L 220,360 Z" 
                                 fill="none" 
-                                stroke="#ec4899" 
+                                stroke="#0F766E" 
                                 stroke-width="4" 
                                 stroke-linecap="round" 
                                 stroke-linejoin="round"
@@ -324,66 +324,66 @@
                             />
 
                             <!-- Dashed connections to pickup points -->
-                            <line x1="390" y1="250" x2="450" y2="280" stroke="#9333ea" stroke-width="2" stroke-dasharray="4,4" />
-                            <line x1="390" y1="250" x2="420" y2="210" stroke="#9333ea" stroke-width="2" stroke-dasharray="4,4" />
+                            <line x1="390" y1="250" x2="450" y2="280" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4,4" />
+                            <line x1="390" y1="250" x2="420" y2="210" stroke="#14B8A6" stroke-width="2" stroke-dasharray="4,4" />
 
                             <!-- Pins / Markers -->
 
                             <!-- Transit Hub: Sân Bay T1 -->
                             <g transform="translate(390, 250)">
-                                <circle r="16" fill="#e11d48" opacity="0.2" />
-                                <circle r="10" fill="#e11d48" stroke="#ffffff" stroke-width="2" />
-                                <text x="0" y="3" text-anchor="middle" font-size="9" fill="#ffffff" font-weight="bold">T1</text>
-                                <rect x="-60" y="-32" width="120" height="18" rx="4" fill="rgba(15, 23, 42, 0.85)" />
-                                <text x="0" y="-20" text-anchor="middle" font-size="9" fill="#ffffff" font-weight="600">Sân Bay (Đón Khởi Hành)</text>
+                                <circle r="16" fill="#14B8A6" opacity="0.25" />
+                                <circle r="10" fill="#134E4A" stroke="#FFFFFF" stroke-width="2" />
+                                <text x="0" y="3" text-anchor="middle" font-size="9" fill="#FFFFFF" font-weight="bold">T1</text>
+                                <rect x="-60" y="-32" width="120" height="18" rx="4" fill="rgba(19, 78, 74, 0.9)" />
+                                <text x="0" y="-20" text-anchor="middle" font-size="9" fill="#FFFFFF" font-weight="600">Sân Bay (Đón Khởi Hành)</text>
                             </g>
 
                             <!-- Pickup P1: Mường Thanh -->
                             <g transform="translate(450, 280)">
-                                <circle r="8" fill="#9333ea" stroke="#ffffff" stroke-width="1.5" />
-                                <text x="0" y="3" text-anchor="middle" font-size="8" fill="#ffffff" font-weight="bold">P1</text>
+                                <circle r="8" fill="#14B8A6" stroke="#134E4A" stroke-width="1.5" />
+                                <text x="0" y="3" text-anchor="middle" font-size="8" fill="#134E4A" font-weight="bold">P1</text>
                             </g>
 
                             <!-- Pickup P2: Novotel -->
                             <g transform="translate(420, 210)">
-                                <circle r="8" fill="#9333ea" stroke="#ffffff" stroke-width="1.5" />
-                                <text x="0" y="3" text-anchor="middle" font-size="8" fill="#ffffff" font-weight="bold">P2</text>
+                                <circle r="8" fill="#14B8A6" stroke="#134E4A" stroke-width="1.5" />
+                                <text x="0" y="3" text-anchor="middle" font-size="8" fill="#134E4A" font-weight="bold">P2</text>
                             </g>
 
                             <!-- Waypoint 1: Sơn Trà & Linh Ứng -->
                             <g transform="translate(600, 60)">
-                                <circle r="22" fill="#e11d48" opacity="0.25" />
-                                <circle r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">1</text>
-                                <rect x="-85" y="-36" width="170" height="20" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1" />
-                                <text x="0" y="-22" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="bold">1. Chùa Linh Ứng Bãi Bụt (09:00)</text>
+                                <circle r="22" fill="#14B8A6" opacity="0.25" />
+                                <circle r="14" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="bold">1</text>
+                                <rect x="-85" y="-36" width="170" height="20" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1" />
+                                <text x="0" y="-22" text-anchor="middle" font-size="9" fill="#1F2937" font-weight="bold">1. Chùa Linh Ứng Bãi Bụt (09:00)</text>
                             </g>
 
                             <!-- Waypoint 2: Ngũ Hành Sơn -->
                             <g transform="translate(520, 340)">
-                                <circle r="20" fill="#e11d48" opacity="0.25" />
-                                <circle r="13" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">2</text>
-                                <rect x="-65" y="-34" width="130" height="18" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1" />
-                                <text x="0" y="-21" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="bold">2. Ngũ Hành Sơn (120p)</text>
+                                <circle r="20" fill="#14B8A6" opacity="0.25" />
+                                <circle r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="bold">2</text>
+                                <rect x="-65" y="-34" width="130" height="18" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1" />
+                                <text x="0" y="-21" text-anchor="middle" font-size="9" fill="#1F2937" font-weight="bold">2. Ngũ Hành Sơn (120p)</text>
                             </g>
 
                             <!-- Waypoint 3: Phố Cổ Hội An -->
                             <g transform="translate(600, 480)">
-                                <circle r="20" fill="#e11d48" opacity="0.25" />
-                                <circle r="13" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">3</text>
-                                <rect x="-65" y="-34" width="130" height="18" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1" />
-                                <text x="0" y="-21" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="bold">3. Phố Cổ Hội An & Chùa Cầu</text>
+                                <circle r="20" fill="#14B8A6" opacity="0.25" />
+                                <circle r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="bold">3</text>
+                                <rect x="-65" y="-34" width="130" height="18" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1" />
+                                <text x="0" y="-21" text-anchor="middle" font-size="9" fill="#1F2937" font-weight="bold">3. Phố Cổ Hội An & Chùa Cầu</text>
                             </g>
 
                             <!-- Waypoint 4: Sun World Bà Nà Hills -->
                             <g transform="translate(220, 360)">
-                                <circle r="22" fill="#e11d48" opacity="0.25" />
-                                <circle r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">4</text>
-                                <rect x="-75" y="-36" width="150" height="20" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1" />
-                                <text x="0" y="-22" text-anchor="middle" font-size="9" fill="#0f172a" font-weight="bold">4. Sun World Bà Nà Hills</text>
+                                <circle r="22" fill="#14B8A6" opacity="0.25" />
+                                <circle r="14" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5" />
+                                <text x="0" y="4" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="bold">4</text>
+                                <rect x="-75" y="-36" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1" />
+                                <text x="0" y="-22" text-anchor="middle" font-size="9" fill="#1F2937" font-weight="bold">4. Sun World Bà Nà Hills</text>
                             </g>
                         </svg>
 
@@ -399,13 +399,13 @@
                         <div class="map-bottom-legend position-absolute bottom-0 start-0 w-100 p-2 px-3 d-flex flex-wrap align-items-center justify-content-between font-11">
                             <div class="d-flex align-items-center gap-3">
                                 <span class="d-flex align-items-center gap-1 text-dark fw-semibold">
-                                    <span class="legend-line bg-pink"></span> Tuyến OSRM Tối Ưu
+                                    <span class="legend-line bg-teal-primary"></span> Tuyến OSRM Tối Ưu
                                 </span>
                                 <span class="d-flex align-items-center gap-1 text-dark fw-semibold">
-                                    <span class="legend-dot bg-pink"></span> Điểm POI Tham Quan
+                                    <span class="legend-dot bg-teal-primary"></span> Điểm POI Tham Quan
                                 </span>
                                 <span class="d-flex align-items-center gap-1 text-dark fw-semibold">
-                                    <span class="legend-dot bg-purple"></span> Điểm Đón Bổ Sung
+                                    <span class="legend-dot bg-teal-accent"></span> Điểm Đón Bổ Sung
                                 </span>
                             </div>
                             <div class="text-muted font-10">
@@ -422,7 +422,7 @@
                             <span class="badge bg-light text-dark border px-2 py-1">Sơn Trà ➔ Ngũ Hành Sơn: <strong>11.8 km</strong></span>
                         </div>
                         <div>
-                            <button class="btn btn-sm btn-outline-pink rounded-pill px-3 font-12 fw-semibold" @click="moModalMoPhong3D">
+                            <button class="btn btn-sm btn-outline-teal rounded-pill px-3 font-12 fw-semibold" @click="moModalMoPhong3D">
                                 <i class="bx bx-play-circle me-1"></i> Mô Phỏng 3D Hành Trình Tuyến
                             </button>
                         </div>
@@ -432,14 +432,14 @@
                 <!-- Operational Guidance Card -->
                 <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center justify-content-between gap-3">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="tip-icon-circle bg-cyan-light text-cyan rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                        <div class="tip-icon-circle bg-teal-light text-teal-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
                             <i class="bx bx-bulb font-20"></i>
                         </div>
                         <div class="font-12 text-secondary">
                             <strong class="text-dark">Mẹo Vận Hành:</strong> Kéo thả các thẻ điểm dừng ở cột trái để đổi thứ tự tham quan. Thuật toán OSRM sẽ tự động vẽ lại polyline và cập nhật ma trận thời gian thực.
                         </div>
                     </div>
-                    <a href="https://project-osrm.org/" target="_blank" class="btn btn-sm btn-link text-primary text-nowrap font-12 fw-semibold text-decoration-none">
+                    <a href="https://project-osrm.org/" target="_blank" class="btn btn-sm btn-link text-teal-primary text-nowrap font-12 fw-semibold text-decoration-none">
                         Xem tài liệu OSRM
                     </a>
                 </div>
@@ -454,7 +454,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-purple text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-accent text-teal-deep rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-sparkles font-22"></i>
                             </div>
                             <div>
@@ -475,26 +475,26 @@
                             <div class="col-6">
                                 <div class="p-2 rounded-3 bg-light border">
                                     <div class="font-10 text-muted">LỘ TRÌNH HIỆN TẠI</div>
-                                    <div class="fw-bold font-14 text-danger">84.2 km • 2h 20m</div>
+                                    <div class="fw-bold font-14 text-danger-semantic">84.2 km • 2h 20m</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="p-2 rounded-3 bg-light border border-success">
                                     <div class="font-10 text-muted">LỘ TRÌNH ĐỀ XUẤT AI</div>
-                                    <div class="fw-bold font-14 text-success">68.4 km • 1h 45m</div>
+                                    <div class="fw-bold font-14 text-approved">68.4 km • 1h 45m</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="p-3 bg-purple-light rounded-3 font-11 text-secondary">
-                            <i class="bx bx-check-shield text-purple me-1"></i>
+                        <div class="p-3 bg-teal-soft border border-teal-subtle rounded-3 font-11 text-secondary">
+                            <i class="bx bx-check-shield text-teal-primary me-1"></i>
                             Lộ trình mới gom cụm điểm ven biển Sơn Trà ➔ Ngũ Hành Sơn trước, sau đó qua Phố Cổ Hội An và kết thúc tại Bà Nà Hills tránh kẹt xe giờ cao điểm Cầu Rồng.
                         </div>
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalToiUuAI = false">Giữ Nguyên</button>
-                        <button class="btn btn-sm btn-purple text-white px-4 fw-semibold" @click="xacNhanToiUuAI">
+                        <button class="btn btn-sm btn-teal-primary text-white px-4 fw-semibold" @click="xacNhanToiUuAI">
                             <i class="bx bx-check me-1"></i> Áp Dụng Lộ Trình Tối Ưu
                         </button>
                     </div>
@@ -508,7 +508,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-map-pin font-22"></i>
                             </div>
                             <div>
@@ -544,7 +544,7 @@
                                         <td><span class="badge bg-light text-dark border">{{ poi.khu_vuc }}</span></td>
                                         <td class="font-monospace text-muted">{{ poi.lat }}, {{ poi.lng }}</td>
                                         <td class="text-end">
-                                            <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-3 font-11" @click="chonThemPOI(poi)">
+                                            <button class="btn btn-sm btn-teal-primary text-white rounded-pill px-3 font-11" @click="chonThemPOI(poi)">
                                                 + Thêm Vào Tuyến
                                             </button>
                                         </td>
@@ -567,7 +567,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-deep text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-play-circle font-22"></i>
                             </div>
                             <div>
@@ -580,11 +580,11 @@
 
                     <div class="modal-body p-4 text-center">
                         <div class="p-5 bg-light rounded-4 border mb-3">
-                            <i class="bx bx-bus text-pink font-60 animate__animated animate__pulse animate__infinite"></i>
+                            <i class="bx bx-bus text-teal-primary font-60 animate__animated animate__pulse animate__infinite"></i>
                             <h6 class="fw-bold text-dark mt-3">Đang mô phỏng lộ trình xe 29 chỗ</h6>
                             <p class="font-12 text-muted mb-0">Chặng 1: Ga T1 Sân Bay Đà Nẵng ➔ Bán đảo Sơn Trà (14.2 km • 25 phút)</p>
                             <div class="progress mt-3" style="height: 6px;">
-                                <div class="progress-bar bg-pink" style="width: 45%;"></div>
+                                <div class="progress-bar bg-teal-primary" style="width: 45%;"></div>
                             </div>
                         </div>
                         <div class="font-11 text-muted">Hệ thống OSRM engine kiểm tra vận tốc xe theo từng cung đường đô thị và đường đèo.</div>
@@ -774,7 +774,7 @@ export default {
 
 <style scoped>
 .partner-tuyen-diem-page {
-    color: #1e293b;
+    color: #1F2937;
     font-family: inherit;
 }
 
@@ -789,15 +789,16 @@ export default {
     border-radius: 9999px;
 }
 
-.tag-pink {
-    background-color: #ffe4e6;
-    color: #e11d48;
+.tag-teal {
+    background-color: #CCFBF1;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
 }
 
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 /* Tour Selector */
@@ -854,21 +855,22 @@ export default {
 }
 
 .waypoint-item-card:hover {
-    background-color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(19, 78, 74, 0.06);
 }
 
-.border-pink {
-    border-color: #e11d48 !important;
+.border-teal {
+    border-color: #0F766E !important;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
 }
 
 .btn-icon-subtle {
     width: 26px;
     height: 26px;
     border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #64748b;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -877,8 +879,9 @@ export default {
 }
 
 .btn-icon-subtle:hover:not(:disabled) {
-    background: #f8fafc;
-    color: #0f172a;
+    background: #F0FDFA;
+    color: #0F766E;
+    border-color: #14B8A6;
 }
 
 .btn-icon-subtle:disabled {
@@ -886,27 +889,28 @@ export default {
     cursor: not-allowed;
 }
 
-.btn-outline-pink-dashed {
-    border: 1.5px dashed #f43f5e;
-    color: #e11d48;
-    background-color: #fff1f2;
+.btn-outline-teal-dashed {
+    border: 1.5px dashed #14B8A6;
+    color: #0F766E;
+    background-color: #F0FDFA;
     transition: all 0.15s;
 }
 
-.btn-outline-pink-dashed:hover {
-    background-color: #ffe4e6;
-    color: #be123c;
+.btn-outline-teal-dashed:hover {
+    background-color: #CCFBF1;
+    border-color: #0F766E;
+    color: #134E4A;
 }
 
 /* Map Panel */
 .map-panel-card {
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .map-mode-pill {
-    border: 1px solid #e2e8f0;
-    background-color: #ffffff;
-    color: #475569;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    color: #64748B;
     font-size: 0.74rem;
     font-weight: 600;
     border-radius: 999px;
@@ -914,10 +918,15 @@ export default {
     transition: all 0.15s;
 }
 
+.map-mode-pill:hover {
+    background-color: #F0FDFA;
+    color: #0F766E;
+}
+
 .map-mode-pill.active-mode {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    border-color: #e11d48;
-    color: #ffffff;
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    border-color: #0F766E;
+    color: #FFFFFF;
 }
 
 .traffic-dot {
@@ -928,9 +937,9 @@ export default {
 }
 
 .btn-white {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #1F2937;
     width: 32px;
     height: 32px;
     display: flex;
@@ -939,13 +948,14 @@ export default {
 }
 
 .btn-white:hover {
-    background-color: #f8fafc;
+    background-color: #F0FDFA;
+    color: #0F766E;
 }
 
 .map-bottom-legend {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(4px);
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-top: 1px solid #E2E8F0;
 }
 
 .legend-line {
@@ -968,64 +978,65 @@ export default {
 }
 
 /* Utilities */
-.btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
+.btn-teal-primary {
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF;
     border: none;
+    transition: all 0.2s;
 }
 
-.btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #be123c 0%, #db2777 100%);
-    color: #ffffff;
+.btn-teal-primary:hover {
+    background: linear-gradient(135deg, #115E59 0%, #134E4A 100%);
+    color: #FFFFFF;
 }
 
-.btn-purple-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
-    border: none;
+.btn-teal-accent {
+    background-color: #14B8A6;
+    color: #134E4A;
+    border: 1px solid #14B8A6;
+    transition: all 0.2s;
 }
 
-.btn-purple-gradient:hover {
-    background: linear-gradient(135deg, #6d28d9 0%, #7e22ce 100%);
-    color: #ffffff;
+.btn-teal-accent:hover {
+    background-color: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
 }
 
-.btn-outline-pink {
-    border: 1px solid #f43f5e;
-    color: #e11d48;
-    background-color: #ffffff;
+.btn-outline-teal {
+    border: 1px solid #0F766E;
+    color: #0F766E;
+    background-color: #FFFFFF;
+    transition: all 0.15s;
 }
 
-.btn-outline-pink:hover {
-    background-color: #fff1f2;
-    color: #be123c;
+.btn-outline-teal:hover {
+    background-color: #F0FDFA;
+    color: #134E4A;
 }
 
-.btn-purple {
-    background-color: #7c3aed;
-    border: none;
+.badge-semantic-info {
+    background-color: #DBEAFE !important;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE !important;
 }
 
-.btn-purple:hover {
-    background-color: #6d28d9;
-    color: #ffffff;
-}
-
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
-
-.text-purple { color: #9333ea !important; }
-.bg-purple { background-color: #9333ea !important; }
-.bg-purple-light { background-color: #f3e8ff !important; }
-
-.text-cyan { color: #0284c7 !important; }
-.bg-cyan { background-color: #0284c7 !important; }
-.bg-cyan-light { background-color: #e0f2fe !important; }
+.text-teal-primary { color: #0F766E !important; }
+.bg-teal-primary { background-color: #0F766E !important; }
+.bg-teal-light { background-color: #CCFBF1 !important; }
+.bg-teal-soft { background-color: #F0FDFA !important; }
+.border-teal-subtle { border-color: #99F6E4 !important; }
+.text-teal-deep { color: #134E4A !important; }
+.bg-teal-deep { background-color: #134E4A !important; }
+.bg-teal-accent { background-color: #14B8A6 !important; }
+.text-approved { color: #15803D !important; }
+.text-danger-semantic { color: #B91C1C !important; }
 
 /* Modals */
 .modal-backdrop-custom {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(19, 78, 74, 0.55);
     backdrop-filter: blur(4px);
     z-index: 1050;
     display: flex;
@@ -1055,13 +1066,13 @@ export default {
     border: none;
     font-size: 1.5rem;
     line-height: 1;
-    color: #94a3b8;
+    color: #64748B;
     cursor: pointer;
     transition: color 0.15s;
 }
 
 .btn-close-modal:hover {
-    color: #0f172a;
+    color: #1F2937;
 }
 
 /* Font scale helpers */

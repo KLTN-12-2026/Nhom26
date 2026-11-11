@@ -5,7 +5,7 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                        <span class="badge-tag-pill tag-pink">
+                        <span class="badge-tag-pill tag-emerald">
                             <i class="bx bx-check-shield me-1"></i> CRM & QUẢN HỆ KHÁCH HÀNG
                         </span>
                         <span class="text-muted font-11">Hệ thống đối tác Danang Explorer</span>
@@ -39,15 +39,15 @@
                             <span class="kpi-label">TỔNG CƠ SỞ DỮ LIỆU</span>
                             <div class="kpi-value text-dark">1.840</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-pink">
+                        <div class="kpi-icon-wrap icon-emerald">
                             <i class="bx bx-group"></i>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 font-11 text-pink fw-semibold">
+                    <div class="d-flex align-items-center gap-1 font-11 text-emerald fw-semibold">
                         <i class="bx bx-trending-up"></i> +142 khách tháng này
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-pink" style="width: 75%;"></div>
+                        <div class="progress-bar bg-emerald" style="width: 75%;"></div>
                     </div>
                 </div>
             </div>
@@ -60,15 +60,15 @@
                             <span class="kpi-label">TỶ LỆ ĐẶT LẠI (RETENTION)</span>
                             <div class="kpi-value text-dark">28.5%</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-purple">
+                        <div class="kpi-icon-wrap icon-info">
                             <i class="bx bx-refresh"></i>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 font-11 text-purple fw-semibold">
+                    <div class="d-flex align-items-center gap-1 font-11 text-emerald fw-semibold">
                         <i class="bx bx-trending-up"></i> +3.2% so với Q3/2024
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-purple" style="width: 60%;"></div>
+                        <div class="progress-bar bg-teal-accent" style="width: 60%;"></div>
                     </div>
                 </div>
             </div>
@@ -81,16 +81,16 @@
                             <span class="kpi-label">HÀI LÒNG TRUNG BÌNH</span>
                             <div class="kpi-value text-dark">4.88 <span class="kpi-sub">/ 5.0</span></div>
                         </div>
-                        <div class="kpi-icon-wrap icon-blue">
+                        <div class="kpi-icon-wrap icon-amber">
                             <i class="bx bx-bookmark-star"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-2 font-11">
-                        <span class="text-warning font-12">★★★★★</span>
+                        <span class="text-star font-12">★★★★★</span>
                         <span class="text-muted">(920 đánh giá)</span>
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-blue" style="width: 95%;"></div>
+                        <div class="progress-bar bg-amber-bar" style="width: 95%;"></div>
                     </div>
                 </div>
             </div>
@@ -101,9 +101,9 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">CHI TIÊU CAO NHẤT</span>
-                            <div class="kpi-value text-pink">42.500.000 <span class="kpi-currency">đ</span></div>
+                            <div class="kpi-value text-emerald">42.500.000 <span class="kpi-currency">đ</span></div>
                         </div>
-                        <div class="kpi-icon-wrap icon-magenta">
+                        <div class="kpi-icon-wrap icon-deep-teal">
                             <i class="bx bx-diamond"></i>
                         </div>
                     </div>
@@ -111,7 +111,7 @@
                         <span class="badge-vip-pill">VIP</span> <strong>Trần Hoàng Nam</strong>
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-pink-gradient" style="width: 85%;"></div>
+                        <div class="progress-bar bg-emerald-gradient" style="width: 85%;"></div>
                     </div>
                 </div>
             </div>
@@ -184,11 +184,11 @@
                         <!-- Header of Table -->
                         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="table-icon-dot bg-pink-light text-pink">
+                                <div class="table-icon-dot bg-emerald-soft text-emerald">
                                     <i class="bx bx-user-check"></i>
                                 </div>
                                 <h5 class="table-title mb-0">Danh Sách Hồ Sơ Khách Hàng</h5>
-                                <span class="badge bg-pink-light text-pink font-11 fw-bold rounded-pill">5 hồ sơ tiêu biểu</span>
+                                <span class="badge badge-teal-soft font-11 fw-bold rounded-pill">5 hồ sơ tiêu biểu</span>
                             </div>
                             <div class="d-flex align-items-center gap-2 font-12 text-muted">
                                 <span>Sắp xếp:</span>
@@ -230,7 +230,7 @@
                                                 <div class="customer-info-cell">
                                                     <div class="customer-name fw-bold text-dark font-13">{{ kh.ho_ten }}</div>
                                                     <div class="customer-email font-11 text-muted text-truncate" style="max-width: 140px;">{{ kh.email }}</div>
-                                                    <div class="customer-phone font-11 text-pink fw-semibold">{{ kh.sdt }}</div>
+                                                    <div class="customer-phone font-11 text-emerald fw-semibold">{{ kh.sdt }}</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -254,7 +254,7 @@
 
                                         <!-- Đã đi -->
                                         <td class="text-center">
-                                            <div class="tour-count-badge font-12 fw-bold text-purple">{{ kh.da_di }}</div>
+                                            <div class="tour-count-badge font-12 fw-bold text-emerald">{{ kh.da_di }}</div>
                                             <div class="font-10 text-muted">tour</div>
                                         </td>
 
@@ -268,7 +268,7 @@
 
                                         <!-- Tổng chi tiêu -->
                                         <td class="text-end">
-                                            <div class="font-13 fw-bold text-pink">{{ kh.tong_chi_tieu }}</div>
+                                            <div class="font-13 fw-bold text-emerald">{{ kh.tong_chi_tieu }}</div>
                                             <div class="font-9 text-muted letter-spacing-1 text-uppercase">{{ kh.trang_thai_thanh_toan }}</div>
                                         </td>
                                     </tr>
@@ -302,10 +302,10 @@
                         <!-- Top ID Bar -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <span class="badge bg-purple-light text-purple font-11 fw-bold rounded-pill px-3 py-1">
+                                <span class="badge badge-teal-soft font-11 fw-bold rounded-pill px-3 py-1">
                                     ID: {{ selectedCustomer.id }}
                                 </span>
-                                <span class="badge bg-warning-subtle text-warning font-11 fw-bold rounded-pill px-3 py-1 border border-warning-subtle">
+                                <span class="badge badge-tier-vip font-11 fw-bold rounded-pill px-3 py-1">
                                     👑 {{ selectedCustomer.tier_code || 'VIP GOLD' }}
                                 </span>
                             </div>
@@ -331,10 +331,10 @@
                             <div class="font-12 text-muted mb-2">Tài khoản: <strong class="text-dark">{{ selectedCustomer.email }}</strong></div>
                             <div class="d-flex justify-content-center gap-2 flex-wrap">
                                 <span class="badge bg-light text-dark font-11 px-3 py-1 border">
-                                    <i class="bx bx-phone me-1 text-pink"></i>{{ selectedCustomer.sdt }}
+                                    <i class="bx bx-phone me-1 text-emerald"></i>{{ selectedCustomer.sdt }}
                                 </span>
                                 <span class="badge bg-light text-dark font-11 px-3 py-1 border">
-                                    <i class="bx bx-id-card me-1 text-purple"></i>CCCD: {{ selectedCustomer.cccd || '048089012***' }}
+                                    <i class="bx bx-id-card me-1 text-emerald"></i>CCCD: {{ selectedCustomer.cccd || '048089012***' }}
                                 </span>
                             </div>
                         </div>
@@ -342,7 +342,7 @@
                         <!-- Operational Notes -->
                         <div class="op-notes-box p-3 rounded-3 mb-3">
                             <div class="font-12 fw-bold text-dark mb-1">
-                                <i class="bx bx-note text-purple me-1"></i> Ghi chú vận hành quan trọng:
+                                <i class="bx bx-note text-emerald me-1"></i> Ghi chú vận hành quan trọng:
                             </div>
                             <ul class="op-notes-list font-12 text-secondary mb-0 ps-3">
                                 <li v-for="(note, nIdx) in (selectedCustomer.ghi_chu || defaultNotes)" :key="nIdx">
@@ -355,9 +355,9 @@
                         <div class="companions-box mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="font-12 fw-bold text-dark text-uppercase">
-                                    <i class="bx bx-group text-pink me-1"></i> HÀNH KHÁCH ĐI CÙNG ĐOÀN (03 PAX)
+                                    <i class="bx bx-group text-emerald me-1"></i> HÀNH KHÁCH ĐI CÙNG ĐOÀN (03 PAX)
                                 </div>
-                                <button class="btn btn-link text-pink p-0 font-11 fw-bold text-decoration-none" @click="themPax">
+                                <button class="btn btn-link text-emerald p-0 font-11 fw-bold text-decoration-none" @click="themPax">
                                     + Thêm pax
                                 </button>
                             </div>
@@ -369,7 +369,7 @@
                                     class="companion-item p-2 rounded-3 d-flex justify-content-between align-items-center"
                                 >
                                     <div class="d-flex align-items-center gap-2">
-                                        <div class="pax-avatar" :class="'pax-' + (pax.avatar_color || 'pink')">
+                                        <div class="pax-avatar" :class="'pax-' + (pax.avatar_color || 'emerald')">
                                             {{ pax.avatar_initials }}
                                         </div>
                                         <div>
@@ -388,7 +388,7 @@
                         <div class="tour-history-box mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="font-12 fw-bold text-dark text-uppercase">
-                                    <i class="bx bx-time-five text-purple me-1"></i> LỊCH SỬ TOUR GẦN ĐÂY (DAT_TOUR)
+                                    <i class="bx bx-time-five text-emerald me-1"></i> LỊCH SỬ TOUR GẦN ĐÂY (DAT_TOUR)
                                 </div>
                                 <span class="font-11 text-muted">8 giao dịch</span>
                             </div>
@@ -400,13 +400,13 @@
                                     class="tour-history-item p-2 rounded-3"
                                 >
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="badge bg-purple-light text-purple font-10">{{ t.code }}</span>
-                                        <span class="badge bg-success-subtle text-success font-10">{{ t.trang_thai }}</span>
+                                        <span class="badge badge-teal-soft font-10">{{ t.code }}</span>
+                                        <span class="badge badge-status-approved font-10">{{ t.trang_thai }}</span>
                                     </div>
                                     <div class="font-12 fw-bold text-dark mb-1">{{ t.ten }}</div>
                                     <div class="d-flex justify-content-between font-11 text-muted">
                                         <span>Khởi hành: {{ t.khoi_hanh }}</span>
-                                        <span class="text-pink fw-bold">{{ t.gia }}</span>
+                                        <span class="text-emerald fw-bold">{{ t.gia }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -416,7 +416,7 @@
                         <div class="review-box p-3 rounded-3 mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="font-11 fw-bold text-uppercase text-dark">
-                                    <i class="bx bx-star text-warning me-1"></i> ĐÁNH GIÁ TỪ KHÁCH HÀNG
+                                    <i class="bx bx-star text-star me-1"></i> ĐÁNH GIÁ TỪ KHÁCH HÀNG
                                 </div>
                                 <span class="font-12 fw-bold text-dark">5.0 / 5.0 ★</span>
                             </div>
@@ -425,14 +425,14 @@
                             </p>
                             <div class="d-flex justify-content-between font-10 text-muted">
                                 <span>{{ (selectedCustomer.danh_gia && selectedCustomer.danh_gia.ngay) || defaultReview.ngay }}</span>
-                                <span class="text-pink fw-bold">Xác thực bởi AI</span>
+                                <span class="text-emerald fw-bold">Xác thực bởi AI</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Bottom Action Buttons in Dossier -->
                     <div class="d-flex flex-column gap-2 pt-2">
-                        <button class="btn btn-pink-gradient w-100 rounded-pill py-2 font-12 fw-bold text-white shadow-sm" @click="tangVoucher">
+                        <button class="btn btn-emerald-primary w-100 rounded-pill py-2 font-12 fw-bold text-white shadow-sm" @click="tangVoucher">
                             <i class="bx bx-gift me-1 font-16 align-middle"></i> Tặng Voucher Khách VIP Trực Tiếp (voucher)
                         </button>
                         <button class="btn btn-outline-secondary w-100 rounded-pill py-2 font-12 fw-bold" @click="guiZalo">
@@ -479,9 +479,9 @@ export default {
                         '1 suất ăn chay thanh tịnh cho mẹ già.'
                     ],
                     hanh_khach: [
-                        { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'pink' },
-                        { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'purple' },
-                        { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'cyan' }
+                        { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'emerald' },
+                        { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'teal' },
+                        { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'info' }
                     ],
                     lich_su_tour: [
                         { code: '#BOOK-DN-2025-0921', ten: 'Tour Bà Nà Hills – Cầu Vàng Siêu Cấp 3N2Đ', khoi_hanh: '15/11/2025', gia: '16.800.000 đ', trang_thai: 'Hoàn tất' },
@@ -577,9 +577,9 @@ export default {
                 '1 suất ăn chay thanh tịnh cho mẹ già.'
             ],
             defaultPax: [
-                { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'pink' },
-                { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'purple' },
-                { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'cyan' }
+                { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'emerald' },
+                { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'teal' },
+                { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'info' }
             ],
             defaultTours: [
                 { code: '#BOOK-DN-2025-0921', ten: 'Tour Bà Nà Hills – Cầu Vàng Siêu Cấp 3N2Đ', khoi_hanh: '15/11/2025', gia: '16.800.000 đ', trang_thai: 'Hoàn tất' },
@@ -626,8 +626,8 @@ export default {
             this.selectedCustomer = kh;
         },
         getPaxBadgeClass(loaiVe) {
-            if (loaiVe.includes('em bé')) return 'bg-pink-light text-pink';
-            if (loaiVe.includes('cao tuổi')) return 'bg-purple-light text-purple';
+            if (loaiVe.includes('em bé')) return 'badge-teal-soft';
+            if (loaiVe.includes('cao tuổi')) return 'badge-status-info';
             return 'bg-light text-dark border';
         },
         moBoLocNangCao() {
@@ -679,7 +679,7 @@ export default {
                     sdt: '',
                     loai_ve: 'Vé người lớn',
                     avatar_initials: ten.split(' ').pop().substring(0, 2).toUpperCase(),
-                    avatar_color: 'cyan'
+                    avatar_color: 'info'
                 });
                 alert(`Đã thêm ${ten} vào danh sách hành khách đi cùng đoàn!`);
             }
@@ -708,6 +708,7 @@ export default {
 .partner-crm-container {
     padding-bottom: 30px;
     font-family: inherit;
+    color: #1F2937;
 }
 
 /* Header & Badges */
@@ -721,15 +722,16 @@ export default {
     letter-spacing: 0.4px;
 }
 
-.tag-pink {
-    background-color: #ffe4e6;
-    color: #e11d48;
+.tag-emerald {
+    background-color: #CCFBF1;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
 }
 
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
     letter-spacing: -0.3px;
 }
 
@@ -740,9 +742,9 @@ export default {
 
 /* Header Actions */
 .btn-filter-advanced {
-    background-color: #f3e8ff;
-    color: #7e22ce;
-    border: 1px solid #e9d5ff;
+    background-color: #CCFBF1;
+    color: #134E4A;
+    border: 1px solid #99F6E4;
     border-radius: 999px;
     font-size: 0.76rem;
     font-weight: 700;
@@ -751,14 +753,15 @@ export default {
 }
 
 .btn-filter-advanced:hover {
-    background-color: #e9d5ff;
-    color: #6b21a8;
+    background-color: #14B8A6;
+    border-color: #14B8A6;
+    color: #134E4A;
 }
 
 .btn-export-excel {
-    background-color: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
+    background-color: #FFFFFF;
+    color: #0F766E;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     font-size: 0.76rem;
     font-weight: 700;
@@ -767,40 +770,42 @@ export default {
 }
 
 .btn-export-excel:hover {
-    background-color: #bae6fd;
-    color: #0284c7;
+    background-color: #F0FDFA;
+    border-color: #14B8A6;
+    color: #134E4A;
 }
 
 .btn-add-customer {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
+    background-color: #0F766E;
     border: none;
-    color: #ffffff;
+    color: #FFFFFF;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 700;
     padding: 8px 18px;
-    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.28);
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
     transition: all 0.2s ease;
 }
 
 .btn-add-customer:hover {
+    background-color: #115E59;
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(225, 29, 72, 0.38);
-    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(19, 78, 74, 0.32);
+    color: #FFFFFF;
 }
 
 /* KPI Cards */
 .kpi-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 14px;
     padding: 16px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #E2E8F0;
 }
 
 .kpi-label {
     font-size: 0.66rem;
     font-weight: 800;
-    color: #64748b;
+    color: #64748B;
     letter-spacing: 0.4px;
     display: block;
     margin-bottom: 2px;
@@ -815,7 +820,7 @@ export default {
 .kpi-sub {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: #64748B;
 }
 
 .kpi-currency {
@@ -833,14 +838,14 @@ export default {
     flex-shrink: 0;
 }
 
-.icon-pink { background-color: #ffe4e6; color: #e11d48; }
-.icon-purple { background-color: #f3e8ff; color: #9333ea; }
-.icon-blue { background-color: #e0f2fe; color: #0284c7; }
-.icon-magenta { background-color: #fce7f3; color: #db2777; }
+.icon-emerald { background-color: #CCFBF1; color: #0F766E; }
+.icon-info { background-color: #DBEAFE; color: #1D4ED8; }
+.icon-amber { background-color: #FEF3C7; color: #B45309; }
+.icon-deep-teal { background-color: #134E4A; color: #FFFFFF; }
 
 .badge-vip-pill {
-    background: #e11d48;
-    color: #ffffff;
+    background: #14B8A6;
+    color: #134E4A;
     font-size: 0.62rem;
     font-weight: 800;
     padding: 1px 6px;
@@ -849,12 +854,14 @@ export default {
 
 .progress-thin {
     height: 4px;
-    background-color: #f1f5f9;
+    background-color: #E2E8F0;
     border-radius: 999px;
 }
 
-.bg-blue { background-color: #0284c7 !important; }
-.bg-pink-gradient { background: linear-gradient(90deg, #e11d48, #fb7185); }
+.bg-emerald { background-color: #0F766E !important; }
+.bg-teal-accent { background-color: #14B8A6 !important; }
+.bg-amber-bar { background-color: #F59E0B !important; }
+.bg-emerald-gradient { background: linear-gradient(90deg, #0F766E, #14B8A6); }
 
 /* Filter Tabs Row */
 .search-omnibar-box {
@@ -868,29 +875,30 @@ export default {
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #64748B;
     font-size: 1.15rem;
     pointer-events: none;
 }
 
 .form-search-input {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     padding: 7px 16px 7px 38px;
     font-size: 0.8rem;
-    background-color: #f8fafc;
+    background-color: #F0FDFA;
+    color: #1F2937;
 }
 
 .form-search-input:focus {
-    background-color: #ffffff;
-    border-color: #e11d48;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    background-color: #FFFFFF;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
 }
 
 .btn-crm-tab {
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
     font-size: 0.74rem;
     font-weight: 600;
     padding: 6px 14px;
@@ -900,16 +908,16 @@ export default {
 }
 
 .btn-crm-tab:hover {
-    border-color: #fecdd3;
-    color: #e11d48;
+    border-color: #14B8A6;
+    color: #0F766E;
 }
 
 .btn-crm-tab.active {
-    background: #e11d48;
-    border-color: #e11d48;
-    color: #ffffff;
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
     font-weight: 700;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.28);
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
 }
 
 /* Customer Table Card */
@@ -926,7 +934,7 @@ export default {
 .table-title {
     font-size: 0.95rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .customer-row {
@@ -935,12 +943,12 @@ export default {
 }
 
 .customer-row:hover {
-    background-color: #fff1f2 !important;
+    background-color: #F0FDFA !important;
 }
 
 .customer-row.row-selected {
-    background-color: #fff1f2 !important;
-    border-left: 3px solid #e11d48;
+    background-color: #F0FDFA !important;
+    border-left: 3px solid #0F766E;
 }
 
 .avatar-wrap {
@@ -962,8 +970,8 @@ export default {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #22c55e;
-    border: 1.5px solid #ffffff;
+    background-color: #14B8A6;
+    border: 1.5px solid #FFFFFF;
 }
 
 /* Tier Badges */
@@ -977,21 +985,21 @@ export default {
 }
 
 .tier-gold {
-    background-color: #fef3c7;
-    color: #b45309;
-    border: 1px solid #fde68a;
+    background-color: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #FDE68A;
 }
 
 .tier-silver {
-    background-color: #f1f5f9;
-    color: #475569;
-    border: 1px solid #e2e8f0;
+    background-color: #F0FDFA;
+    color: #134E4A;
+    border: 1px solid #E2E8F0;
 }
 
 .tier-bronze {
-    background-color: #ffedd5;
-    color: #c2410c;
-    border: 1px solid #fed7aa;
+    background-color: #FFEDD5;
+    color: #C2410C;
+    border: 1px solid #FED7AA;
 }
 
 .letter-spacing-1 {
@@ -1002,9 +1010,9 @@ export default {
 .btn-page-nav {
     width: 28px;
     height: 28px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
     font-size: 0.72rem;
     font-weight: 600;
     border-radius: 6px;
@@ -1016,14 +1024,15 @@ export default {
 }
 
 .btn-page-nav:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+    background: #F0FDFA;
+    border-color: #14B8A6;
+    color: #0F766E;
 }
 
 .btn-page-nav.active {
-    background: #e11d48;
-    border-color: #e11d48;
-    color: #ffffff;
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
     font-weight: 700;
 }
 
@@ -1032,9 +1041,9 @@ export default {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #64748b;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
     font-size: 1rem;
     display: flex;
     align-items: center;
@@ -1044,9 +1053,9 @@ export default {
 }
 
 .btn-icon-subtle:hover {
-    background: #fff1f2;
-    color: #e11d48;
-    border-color: #fecdd3;
+    background: #F0FDFA;
+    color: #0F766E;
+    border-color: #14B8A6;
 }
 
 .dossier-avatar-wrap {
@@ -1058,7 +1067,7 @@ export default {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 2px solid #ffffff;
+    border: 2px solid #FFFFFF;
 }
 
 .verified-badge-check {
@@ -1068,23 +1077,23 @@ export default {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: #22c55e;
-    color: #ffffff;
+    background-color: #0F766E;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 11px;
-    border: 1.5px solid #ffffff;
+    border: 1.5px solid #FFFFFF;
 }
 
 .op-notes-box {
-    background-color: #faf5ff;
-    border: 1px solid #f3e8ff;
+    background-color: #F0FDFA;
+    border: 1px solid #CCFBF1;
 }
 
 .companion-item {
-    background-color: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
 }
 
 .pax-avatar {
@@ -1099,31 +1108,62 @@ export default {
     flex-shrink: 0;
 }
 
-.pax-pink { background-color: #ffe4e6; color: #e11d48; }
-.pax-purple { background-color: #f3e8ff; color: #9333ea; }
-.pax-cyan { background-color: #e0f2fe; color: #0284c7; }
+.pax-emerald { background-color: #CCFBF1; color: #0F766E; }
+.pax-teal { background-color: #14B8A6; color: #134E4A; }
+.pax-info { background-color: #DBEAFE; color: #1D4ED8; }
 
 .tour-history-item {
-    background-color: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
 }
 
 .review-box {
-    background-color: #fffbeb;
-    border: 1px solid #fef3c7;
+    background-color: #FEF3C7;
+    border: 1px solid #FDE68A;
 }
 
-/* Utilities */
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
-.text-purple { color: #9333ea !important; }
-.bg-purple { background-color: #9333ea !important; }
-.bg-purple-light { background-color: #f3e8ff !important; }
-.btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    border: none;
+/* Utilities & Semantic Status Badges */
+.text-emerald { color: #0F766E !important; }
+.bg-emerald-soft { background-color: #CCFBF1 !important; }
+.text-star { color: #F59E0B !important; }
+
+.badge-teal-soft {
+    background-color: #CCFBF1 !important;
+    color: #0F766E !important;
+    border: 1px solid #99F6E4 !important;
 }
+
+.badge-tier-vip {
+    background-color: #FEF3C7 !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+}
+
+.badge-status-approved {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
+}
+
+.badge-status-info {
+    background-color: #DBEAFE !important;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE !important;
+}
+
+.btn-emerald-primary {
+    background-color: #0F766E !important;
+    border: 1px solid #0F766E !important;
+    color: #FFFFFF !important;
+    transition: all 0.2s ease;
+}
+
+.btn-emerald-primary:hover {
+    background-color: #115E59 !important;
+    border-color: #115E59 !important;
+    color: #FFFFFF !important;
+}
+
 .font-9 { font-size: 0.6rem !important; }
 .font-10 { font-size: 0.65rem !important; }
 .font-11 { font-size: 0.7rem !important; }

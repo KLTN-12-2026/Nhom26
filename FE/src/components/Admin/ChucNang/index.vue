@@ -3,24 +3,24 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E6F4F8;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #242424;">FUNCTION & PERMISSION CATALOG</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">FUNCTION & PERMISSION CATALOG</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">
                     Quản Lý Danh Mục Chức Năng Hệ Thống
                 </h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 860px;">
-                    Khai báo, giám sát thực thể chức năng hệ thống, quản lý danh mục phân quyền và trạng thái khả dụng của các tính năng trong hệ sinh thái SmartTrip Đà Nẵng.
+                    Khai báo, giám sát thực thể chức năng hệ thống, quản lý danh mục phân quyền và trạng thái khả dụng của các tính năng trong hệ sinh thái Da Nang Smart Trip Planner.
                 </p>
             </div>
             
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" :disabled="is_exporting" @click="xuatDanhSach">
-                    <span v-if="is_exporting" class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
-                    <i v-else class="bx bx-download text-primary font-16"></i>
-                    <span>{{ is_exporting ? 'Đang Xuất File...' : 'Xuất Danh Sách (CSV)' }}</span>
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" :disabled="dang_xuat_file" @click="xuatDanhSach">
+                    <span v-if="dang_xuat_file" class="spinner-border spinner-border-sm" style="color: #126782;" role="status" aria-hidden="true"></span>
+                    <i v-else class="bx bx-download font-16" style="color: #126782;"></i>
+                    <span>{{ dang_xuat_file ? 'Đang Xuất File...' : 'Xuất Danh Sách Chức Năng' }}</span>
                 </button>
                 <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemChucNang">
                     <i class="bx bx-plus font-16"></i>
@@ -39,13 +39,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG CHỨC NĂNG</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">{{ list_chuc_nang.length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E7E9EB; color: #242424;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E6F4F8; color: #126782;">
                                     Định nghĩa RBAC
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
-                            <i class="bx bx-grid-alt font-22" style="color: #242424;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 44px; height: 44px;">
+                            <i class="bx bx-grid-alt font-22" style="color: #126782;"></i>
                         </div>
                     </div>
                     <div class="font-11 text-muted border-top pt-2">
@@ -62,13 +62,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HOẠT ĐỘNG</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">{{ list_chuc_nang.filter(c => c.trang_thai == 1).length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #DCFCE7; color: #16A34A;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
                                     Khả dụng
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F0FDF4; width: 44px; height: 44px;">
-                            <i class="bx bx-check-shield font-22 text-success"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; border: 1px solid #BBF7D0; width: 44px; height: 44px;">
+                            <i class="bx bx-check-shield font-22" style="color: #15803D;"></i>
                         </div>
                     </div>
                     <div class="font-11 text-muted border-top pt-2">
@@ -84,14 +84,14 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TẠM NGƯNG</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold text-danger">{{ list_chuc_nang.filter(c => c.trang_thai == 0).length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FEE2E2; color: #DC2626;">
+                                <span class="font-28 fw-bold" style="color: #B91C1C;">{{ list_chuc_nang.filter(c => c.trang_thai == 0).length }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
                                     Tạm khóa
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF2F2; width: 44px; height: 44px;">
-                            <i class="bx bx-lock-alt font-22 text-danger"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEE2E2; border: 1px solid #FECACA; width: 44px; height: 44px;">
+                            <i class="bx bx-lock-alt font-22" style="color: #B91C1C;"></i>
                         </div>
                     </div>
                     <div class="font-11 text-muted border-top pt-2">
@@ -107,14 +107,14 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">NHÓM MODULE</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #7C3AED;">{{ totalModules }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #F5F3FF; color: #7C3AED;">
+                                <span class="font-28 fw-bold" style="color: #0E7D82;">{{ tongNhomChucNang }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E3F7F6; color: #0E7D82;">
                                     Phân nhóm
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F5F3FF; width: 44px; height: 44px;">
-                            <i class="bx bx-folder font-22" style="color: #7C3AED;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E3F7F6; width: 44px; height: 44px;">
+                            <i class="bx bx-folder font-22" style="color: #0E7D82;"></i>
                         </div>
                     </div>
                     <div class="font-11 text-muted border-top pt-2">
@@ -140,14 +140,14 @@
                 </div>
 
                 <div class="col-6 col-md-3">
-                    <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="filter_module">
+                    <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="loc_nhom">
                         <option value="">-- Tất cả nhóm module --</option>
-                        <option v-for="mod in list_modules" :key="mod" :value="mod">{{ formatModuleName(mod) }}</option>
+                        <option v-for="mod in list_nhom_chuc_nang" :key="mod" :value="mod">{{ dinhDangTenNhom(mod) }}</option>
                     </select>
                 </div>
 
                 <div class="col-6 col-md-2">
-                    <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="filter_status">
+                    <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="loc_trang_thai">
                         <option value="">-- Tất cả trạng thái --</option>
                         <option value="1">Đang hoạt động</option>
                         <option value="0">Tạm ngưng</option>
@@ -156,7 +156,7 @@
 
                 <div class="col-12 col-md-2 text-end d-flex align-items-center justify-content-end gap-2">
                     <span class="font-12 text-muted">Hiển thị: <b>{{ list_chuc_nang_loc.length }} / {{ list_chuc_nang.length }}</b></span>
-                    <button class="btn btn-sm btn-icon-round text-muted" @click="resetFilters" title="Làm mới bộ lọc">
+                    <button class="btn btn-sm btn-icon-round text-muted" @click="datLaiBoLoc" title="Làm mới bộ lọc">
                         <i class="bx bx-refresh font-18"></i>
                     </button>
                 </div>
@@ -177,20 +177,20 @@
                 <!-- Table -->
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0 chuc-nang-table">
-                        <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+                        <thead style="background-color: #F5F7FA; border-bottom: 1px solid #E2E8F0;">
                             <tr class="font-11 text-muted text-uppercase tracking-wider">
-                                <th class="ps-4 py-3" style="min-width: 100px;">#</th>
-                                <th class="py-3" style="min-width: 130px;">TÊN CHỨC NĂNG</th>
-                                <th class="py-3" style="min-width: 130px;">NHÓM MODULE</th>
-                                <th class="py-3" style="min-width: 320px;">MÔ TẢ CHỨC NĂNG</th>
-                                <th class="py-3 pe-4 text-center" style="min-width: 100px;">TRẠNG THÁI</th>
-                                <th class="py-3 pe-4 text-end" style="min-width: 120px;">ACTION</th>
+                                <th class="ps-4 py-3 text-center" style="width: 5%;">#</th>
+                                <th class="py-3" style="width: 22%;">TÊN CHỨC NĂNG</th>
+                                <th class="py-3" style="width: 18%;">NHÓM MODULE</th>
+                                <th class="py-3" style="width: 37%;">MÔ TẢ CHỨC NĂNG</th>
+                                <th class="py-3 text-center" style="width: 9%;">TRẠNG THÁI</th>
+                                <th class="py-3 pe-4 text-center" style="width: 9%;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-for="(chucNang, index) in list_chuc_nang_loc" :key="chucNang.ma_chuc_nang || chucNang.id" class="table-row-hover">
                                 <!-- Col 1: # (STT) -->
-                                <td class="ps-4 py-3 align-middle fw-bold text-muted font-12">
+                                <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
                                     {{ index + 1 }}
                                 </td>
 
@@ -198,7 +198,7 @@
                                 <td class="py-3 align-middle">
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="badge rounded-pill font-11 fw-bold px-3 py-1-5 d-inline-flex align-items-center gap-1 shadow-xs"
-                                            :style="getFuncBadgeStyle(chucNang.nhom_chuc_nang)">
+                                            :style="mauHuyHieuChucNang(chucNang.nhom_chuc_nang)">
                                              {{ chucNang.ten_chuc_nang }}
                                         </span>
                                     </div>
@@ -207,8 +207,8 @@
                                 <!-- Col 3: NHÓM MODULE -->
                                 <td class="py-3 align-middle">
                                     <span class="badge rounded-pill font-11 fw-semibold px-2-5 py-1"
-                                        :style="getModuleBadgeStyle(chucNang.nhom_chuc_nang)">
-                                        <i class="bx bx-folder-open me-1"></i>{{ formatModuleName(chucNang.nhom_chuc_nang) }}
+                                        :style="mauHuyHieuNhom(chucNang.nhom_chuc_nang)">
+                                        <i class="bx bx-folder-open me-1"></i>{{ dinhDangTenNhom(chucNang.nhom_chuc_nang) }}
                                     </span>
                                 </td>
 
@@ -227,20 +227,20 @@
                                 <!-- Col 5: TRẠNG THÁI -->
                                 <td class="py-3 pe-4 text-center align-middle">
                                     <button @click="changeStatus(chucNang)" v-if="chucNang.trang_thai == 1"
-                                        class="btn btn-sm btn-success rounded-pill px-3 font-11 fw-semibold shadow-2xs"
+                                        class="btn btn-sm btn-status-active rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         title="Nhấp để tạm ngưng">
                                         Hoạt động
                                     </button>
                                     <button @click="changeStatus(chucNang)" v-else
-                                        class="btn btn-sm btn-secondary rounded-pill px-3 font-11 fw-semibold shadow-2xs"
+                                        class="btn btn-sm btn-status-inactive rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         title="Nhấp để kích hoạt lại">
                                         Tạm ngưng
                                     </button>
                                 </td>
 
                                 <!-- Col 6: ACTION (Chỉ icon theo chuẩn yêu cầu) -->
-                                <td class="py-3 pe-4 text-end align-middle text-nowrap">
-                                    <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                <td class="py-3 pe-4 text-center align-middle text-nowrap">
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2">
                                         <!-- Sửa -->
                                         <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
                                             @click="openModalSuaChucNang(chucNang)" title="Chỉnh sửa chức năng">
@@ -359,7 +359,7 @@
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-bottom p-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="icon-round bg-primary-subtle text-primary">
+                            <div class="icon-round" style="background-color: #E6F4F8; color: #126782;">
                                 <i class="bx bx-edit font-20"></i>
                             </div>
                             <div>
@@ -434,7 +434,7 @@
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-bottom p-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="icon-round bg-danger-subtle text-danger">
+                            <div class="icon-round" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
                                 <i class="bx bx-trash font-20"></i>
                             </div>
                             <div>
@@ -452,8 +452,8 @@
                             <div class="fw-bold text-dark font-14">{{ delete_chuc_nang.ten_chuc_nang }}</div>
                             <div class="text-muted font-12">{{ delete_chuc_nang.mo_ta || 'Không có mô tả' }}</div>
                         </div>
-                        <div class="alert alert-warning font-12 mb-0 d-flex align-items-center gap-2">
-                            <i class="bx bx-error font-18 text-warning flex-shrink-0"></i>
+                        <div class="alert font-12 mb-0 d-flex align-items-center gap-2" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
+                            <i class="bx bx-error font-18 flex-shrink-0" style="color: #B45309;"></i>
                             <span>Lưu ý: Các vai trò đã được phân quyền theo chức năng này sẽ mất quyền truy cập tương ứng.</span>
                         </div>
                     </div>
@@ -476,10 +476,10 @@ export default {
     name: 'QuanLyChucNangComponent',
     data() {
         return {
-            is_exporting: false,
+            dang_xuat_file: false,
             key_search: '',
-            filter_module: '',
-            filter_status: '',
+            loc_nhom: '',
+            loc_trang_thai: '',
             list_chuc_nang: [],
 
             create_chuc_nang: {
@@ -511,25 +511,25 @@ export default {
         };
     },
     computed: {
-        list_modules() {
+        list_nhom_chuc_nang() {
             const modules = new Set();
             this.list_chuc_nang.forEach(item => {
                 if (item.nhom_chuc_nang) modules.add(item.nhom_chuc_nang);
             });
             return Array.from(modules);
         },
-        totalModules() {
-            return this.list_modules.length;
+        tongNhomChucNang() {
+            return this.list_nhom_chuc_nang.length;
         },
         list_chuc_nang_loc() {
             let result = this.list_chuc_nang || [];
 
-            if (this.filter_module !== '') {
-                result = result.filter(item => String(item.nhom_chuc_nang) === String(this.filter_module));
+            if (this.loc_nhom !== '') {
+                result = result.filter(item => String(item.nhom_chuc_nang) === String(this.loc_nhom));
             }
 
-            if (this.filter_status !== '') {
-                result = result.filter(item => String(item.trang_thai) === String(this.filter_status));
+            if (this.loc_trang_thai !== '') {
+                result = result.filter(item => String(item.trang_thai) === String(this.loc_trang_thai));
             }
 
             if (this.key_search) {
@@ -583,7 +583,7 @@ export default {
                     this.showToast('Lỗi máy chủ khi tải danh sách chức năng!', 'error');
                 });
         },
-        formatModuleName(mod) {
+        dinhDangTenNhom(mod) {
             if (!mod) return 'Hệ thống';
             const map = {
                 'nguoi_dung': 'Người Dùng & Phân Quyền',
@@ -596,49 +596,53 @@ export default {
             };
             return map[mod] || mod;
         },
-        getModuleBadgeStyle(mod) {
+        mauHuyHieuNhom(mod) {
             const modKey = String(mod || '').toLowerCase().trim();
             const styles = {
-                'nguoi_dung': { backgroundColor: '#EDE9FE', color: '#6D28D9', border: '1px solid #DDD6FE' },
-                'tour':       { backgroundColor: '#E0F2FE', color: '#0369A1', border: '1px solid #BAE6FD' },
-                'dia_diem':   { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' },
-                'voucher':    { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' },
-                'danh_gia':   { backgroundColor: '#FCE7F3', color: '#BE185D', border: '1px solid #FBCFE8' },
-                'bao_cao':    { backgroundColor: '#EEF2FF', color: '#4338CA', border: '1px solid #E0E7FF' },
-                'he_thong':   { backgroundColor: '#F1F5F9', color: '#334155', border: '1px solid #E2E8F0' }
+                'nguoi_dung': { backgroundColor: '#E6EEF5', color: '#102A43', border: '1px solid #C5D4E3' },
+                'tour':       { backgroundColor: '#E6F4F8', color: '#126782', border: '1px solid #BCE2EC' },
+                'dia_diem':   { backgroundColor: '#E3F7F6', color: '#0E7D82', border: '1px solid #B2EAE7' },
+                'voucher':    { backgroundColor: '#FEF3C7', color: '#172B4D', border: '1px solid #FFB454' },
+                'danh_gia':   { backgroundColor: '#FFF7E6', color: '#172B4D', border: '1px solid #FFB454' },
+                'bao_cao':    { backgroundColor: '#DBEAFE', color: '#1D4ED8', border: '1px solid #BFDBFE' },
+                'he_thong':   { backgroundColor: '#F5F7FA', color: '#172B4D', border: '1px solid #E2E8F0' }
             };
-            return styles[modKey] || { backgroundColor: '#F1F5F9', color: '#475569', border: '1px solid #E2E8F0' };
+            return styles[modKey] || { backgroundColor: '#F5F7FA', color: '#64748B', border: '1px solid #E2E8F0' };
         },
-        getFuncBadgeStyle(mod) {
+        mauHuyHieuChucNang(mod) {
             const modKey = String(mod || '').toLowerCase().trim();
             const solidColors = {
-                'nguoi_dung': { backgroundColor: '#6D28D9', color: '#FFFFFF' }, // Tím - Người dùng & Phân quyền
-                'tour':       { backgroundColor: '#0284C7', color: '#FFFFFF' }, // Xanh dương - Quản lý Tour
-                'dia_diem':   { backgroundColor: '#059669', color: '#FFFFFF' }, // Xanh lá - Địa điểm & POI
-                'voucher':    { backgroundColor: '#D97706', color: '#FFFFFF' }, // Vàng cam - Voucher khuyến mãi
-                'danh_gia':   { backgroundColor: '#DB2777', color: '#FFFFFF' }, // Hồng cánh sen - Đánh giá review
-                'bao_cao':    { backgroundColor: '#4F46E5', color: '#FFFFFF' }, // Xanh chàm - Báo cáo & Thống kê
-                'he_thong':   { backgroundColor: '#334155', color: '#FFFFFF' }  // Xám than - Cấu hình hệ thống
+                'nguoi_dung': { backgroundColor: '#102A43', color: '#FFFFFF' }, // Deep Navy - Người dùng & Phân quyền
+                'tour':       { backgroundColor: '#126782', color: '#FFFFFF' }, // Ocean Teal - Quản lý Tour
+                'dia_diem':   { backgroundColor: '#0E7D82', color: '#FFFFFF' }, // Turquoise - Địa điểm & POI
+                'voucher':    { backgroundColor: '#17BEBB', color: '#172B4D' }, // Bright Turquoise - Voucher khuyến mãi
+                'danh_gia':   { backgroundColor: '#FFB454', color: '#172B4D' }, // Sunset Gold - Đánh giá review
+                'bao_cao':    { backgroundColor: '#1D4ED8', color: '#FFFFFF' }, // Coastal Blue - Báo cáo & Thống kê
+                'he_thong':   { backgroundColor: '#172B4D', color: '#FFFFFF' }  // Heading Navy - Cấu hình hệ thống
             };
             if (solidColors[modKey]) {
                 return solidColors[modKey];
             }
             // Fallback theo tên nhóm (cùng nhóm sẽ luôn cùng 1 màu)
-            const fallbackColors = [
-                '#6D28D9', '#0284C7', '#059669', '#D97706',
-                '#DB2777', '#4F46E5', '#0891B2', '#EA580C', '#334155'
+            const fallbackStyles = [
+                { backgroundColor: '#102A43', color: '#FFFFFF' },
+                { backgroundColor: '#126782', color: '#FFFFFF' },
+                { backgroundColor: '#0E7D82', color: '#FFFFFF' },
+                { backgroundColor: '#17BEBB', color: '#172B4D' },
+                { backgroundColor: '#FFB454', color: '#172B4D' },
+                { backgroundColor: '#1D4ED8', color: '#FFFFFF' },
+                { backgroundColor: '#172B4D', color: '#FFFFFF' }
             ];
             let hash = 0;
             for (let i = 0; i < modKey.length; i++) {
                 hash = modKey.charCodeAt(i) + ((hash << 5) - hash);
             }
-            const color = fallbackColors[Math.abs(hash) % fallbackColors.length];
-            return { backgroundColor: color, color: '#FFFFFF' };
+            return fallbackStyles[Math.abs(hash) % fallbackStyles.length];
         },
-        resetFilters() {
+        datLaiBoLoc() {
             this.key_search = '';
-            this.filter_module = '';
-            this.filter_status = '';
+            this.loc_nhom = '';
+            this.loc_trang_thai = '';
         },
         openModalThemChucNang() {
             this.create_chuc_nang = {
@@ -782,12 +786,12 @@ export default {
                 });
         },
         xuatDanhSach() {
-            this.is_exporting = true;
+            this.dang_xuat_file = true;
             try {
                 const data = this.list_chuc_nang_loc;
                 if (!data || data.length === 0) {
                     this.showToast('Không có dữ liệu để xuất file!', 'warning');
-                    this.is_exporting = false;
+                    this.dang_xuat_file = false;
                     return;
                 }
 
@@ -818,7 +822,7 @@ export default {
                 console.error('Lỗi khi xuất file:', err);
                 this.showToast('Có lỗi xảy ra khi xuất file!', 'error');
             } finally {
-                this.is_exporting = false;
+                this.dang_xuat_file = false;
             }
         }
     }
@@ -827,43 +831,126 @@ export default {
 
 <style scoped>
 .chuc-nang-page {
-    background-color: #F8FAFC;
+    background-color: #F5F7FA;
+    color: #172B4D;
     min-height: 100vh;
 }
 
-/* Colors & Buttons in Pure Black (#242424) & Pure White (#E7E9EB) */
+.chuc-nang-page code {
+    color: #126782;
+    background-color: #E6F4F8;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.text-dark {
+    color: #172B4D !important;
+}
+
+.text-muted,
+.text-secondary {
+    color: #64748B !important;
+}
+
+.bg-light {
+    background-color: #F5F7FA !important;
+    color: #172B4D !important;
+}
+
+/* Colors & Buttons in Admin Coastal Ocean Teal (#126782) & Turquoise (#17BEBB) */
 .border-pink-subtle {
-    border-color: rgba(36, 36, 36, 0.15) !important;
+    border-color: rgba(18, 103, 130, 0.22) !important;
 }
 
 .text-pink {
-    color: #242424 !important;
+    color: #126782 !important;
 }
 
 .bg-pink-subtle {
-    background-color: #E7E9EB !important;
+    background-color: #E6F4F8 !important;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #242424 0%, #383838 100%);
-    color: #E7E9EB !important;
-    border: 1px solid #242424;
+    background: #126782;
+    color: #FFFFFF !important;
+    border: 1px solid #126782;
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: #383838;
+    background: #0E5369;
+    border-color: #0E5369;
     color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.25);
+}
+
+.btn-outline-secondary {
+    color: #172B4D;
+    border-color: #E2E8F0;
+}
+.btn-outline-secondary:hover {
+    background-color: #E6F4F8 !important;
+    color: #126782 !important;
+    border-color: #17BEBB !important;
+}
+
+.btn-outline-primary {
+    color: #126782;
+    border-color: #126782;
+}
+.btn-outline-primary:hover {
+    background-color: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
+}
+
+.btn-outline-danger {
+    color: #DC2626;
+    border-color: #FECACA;
+}
+.btn-outline-danger:hover:not(:disabled) {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+.btn-danger {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+.btn-danger:hover {
+    background-color: #EF4444;
+    border-color: #EF4444;
+}
+
+.btn-status-active {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+}
+.btn-status-active:hover {
+    background-color: #BBF7D0;
+    color: #15803D;
+}
+
+.btn-status-inactive {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+.btn-status-inactive:hover {
+    background-color: #FECACA;
+    color: #B91C1C;
 }
 
 .pulse-dot-pink {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #242424;
+    background-color: #17BEBB;
     display: inline-block;
-    box-shadow: 0 0 0 2px rgba(36, 36, 36, 0.2);
+    box-shadow: 0 0 0 2px rgba(23, 190, 187, 0.25);
 }
 
 .kpi-card {
@@ -872,14 +959,14 @@ export default {
 }
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.08);
 }
 
 .chuc-nang-table th {
     font-weight: 600;
 }
 .table-row-hover:hover {
-    background-color: #F8FAFC;
+    background-color: #F5FAFC;
 }
 
 .btn-action-pill {
@@ -914,7 +1001,8 @@ export default {
     padding: 0;
 }
 .btn-icon-round:hover {
-    background-color: #F1F5F9;
+    background-color: #E6F4F8;
+    color: #126782 !important;
 }
 
 .icon-round {

@@ -53,7 +53,7 @@ export default {
 <style scoped>
 .admin-footer {
     background-color: #FFFFFF;
-    border-top: 1px solid rgba(36, 36, 36, 0.08);
+    border-top: 1px solid #E2E8F0;
     padding: 12px 24px;
     font-size: 0.75rem;
     color: #64748B;
@@ -78,14 +78,14 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #242424;
-    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.15);
+    background-color: #17BEBB;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.22);
     display: inline-block;
     flex-shrink: 0;
 }
 
 .sync-info-text strong {
-    color: #242424;
+    color: #172B4D;
 }
 
 .footer-right {
@@ -98,16 +98,16 @@ export default {
 .security-badge {
     display: flex;
     align-items: center;
-    color: #475569;
+    color: #64748B;
     font-weight: 500;
 }
 
 .text-pure-black {
-    color: #242424 !important;
+    color: #126782 !important;
 }
 
 .link-divider {
-    color: #CBD5E1;
+    color: #E2E8F0;
 }
 
 .time-stamp {
@@ -117,7 +117,7 @@ export default {
 }
 
 .time-stamp strong {
-    color: #242424;
+    color: #172B4D;
     font-family: monospace;
     font-size: 0.8rem;
     margin-left: 2px;

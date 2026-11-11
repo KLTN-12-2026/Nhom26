@@ -19,7 +19,7 @@
 
             <!-- Right: Action Button, Bell, Partner Profile -->
             <div class="header-right">
-                <!-- Pure Black Pill Button: + Tạo Tour Mới -->
+                <!-- Partner Emerald Pill Button: + Tạo Tour Mới -->
                 <router-link to="/doitac/tour-du-lich" class="btn btn-create-tour">
                     <i class="bx bx-plus me-1"></i> Tạo Tour Mới
                 </router-link>
@@ -133,11 +133,11 @@ export default {
 .doitac-header {
     height: 64px;
     background-color: #FFFFFF;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.08);
+    border-bottom: 1px solid #E2E8F0;
     position: sticky;
     top: 0;
     z-index: 1030;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 1px 4px rgba(19, 78, 74, 0.05);
 }
 
 .header-inner {
@@ -161,7 +161,7 @@ export default {
 .mobile-menu-toggle {
     background: none;
     border: none;
-    color: #242424;
+    color: #1F2937;
     font-size: 1.5rem;
     cursor: pointer;
     padding: 6px;
@@ -189,20 +189,20 @@ export default {
 .search-input {
     width: 100%;
     height: 38px;
-    background-color: #F4F5F7;
-    border: 1px solid rgba(36, 36, 36, 0.12);
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     padding: 0 16px 0 38px;
     font-size: 0.82rem;
-    color: #242424;
+    color: #1F2937;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
     background-color: #FFFFFF;
-    border-color: #242424;
+    border-color: #0F766E;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.1);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
 }
 
 /* Right Area */
@@ -214,9 +214,9 @@ export default {
 }
 
 .btn-create-tour {
-    background: #242424;
-    color: #E7E9EB;
-    border: 1px solid #242424;
+    background: #0F766E;
+    color: #FFFFFF;
+    border: 1px solid #0F766E;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 7px 18px;
@@ -224,12 +224,13 @@ export default {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    box-shadow: 0 2px 6px rgba(36, 36, 36, 0.25);
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
     transition: all 0.2s;
 }
 
 .btn-create-tour:hover {
-    background: #383838;
+    background: #134E4A;
+    border-color: #134E4A;
     color: #FFFFFF;
     transform: translateY(-1px);
 }
@@ -238,9 +239,9 @@ export default {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(36, 36, 36, 0.12);
+    border: 1px solid #E2E8F0;
     background: #FFFFFF;
-    color: #242424;
+    color: #1F2937;
     font-size: 1.25rem;
     display: flex;
     align-items: center;
@@ -250,9 +251,9 @@ export default {
 }
 
 .icon-action-btn:hover {
-    background-color: #242424;
-    border-color: #242424;
-    color: #E7E9EB;
+    background-color: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
 }
 
 .notification-badge-dot {
@@ -261,7 +262,7 @@ export default {
     right: 7px;
     width: 8px;
     height: 8px;
-    background: #242424;
+    background: #14B8A6;
     border-radius: 50%;
     border: 1.5px solid #FFFFFF;
 }
@@ -274,27 +275,28 @@ export default {
     text-decoration: none;
     padding: 4px 8px;
     border-radius: 20px;
-    border: 1px solid rgba(36, 36, 36, 0.08);
-    transition: background 0.15s;
+    border: 1px solid #E2E8F0;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 .partner-profile-trigger:hover {
-    background-color: #F4F5F7;
+    background-color: #F0FDFA;
+    border-color: #14B8A6;
 }
 
 .partner-avatar {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background-color: #242424;
-    color: #E7E9EB;
+    background-color: #134E4A;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
     font-size: 0.8rem;
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border: 2px solid #14B8A6;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
 }
 
 .partner-info-box {
@@ -307,14 +309,14 @@ export default {
 .partner-corp-name {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #242424;
+    color: #1F2937;
     white-space: nowrap;
 }
 
 .partner-code {
     font-size: 0.65rem;
     font-weight: 600;
-    color: #64748B;
+    color: #0F766E;
 }
 
 .dropdown-arrow {
@@ -329,13 +331,13 @@ export default {
     border-radius: 14px;
     overflow: hidden;
     margin-top: 8px !important;
-    border: 1px solid rgba(36, 36, 36, 0.1) !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .panel-header {
     padding: 12px 16px;
-    background: #F4F5F7;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.08);
+    background: #F0FDFA;
+    border-bottom: 1px solid #E2E8F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -350,14 +352,14 @@ export default {
     display: flex;
     padding: 12px 16px;
     gap: 12px;
-    border-bottom: 1px solid rgba(36, 36, 36, 0.05);
+    border-bottom: 1px solid #E2E8F0;
     text-decoration: none;
     color: inherit;
     transition: background 0.15s;
 }
 
 .notif-item:hover {
-    background: #F4F5F7;
+    background: #F0FDFA;
 }
 
 .notif-icon {
@@ -369,13 +371,13 @@ export default {
     justify-content: center;
     font-size: 1.1rem;
     flex-shrink: 0;
-    border: 1px solid rgba(36, 36, 36, 0.1);
+    border: 1px solid #E2E8F0;
 }
 
 .notif-title {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #242424;
+    color: #1F2937;
 }
 
 .notif-desc {
@@ -386,21 +388,21 @@ export default {
 
 .notif-time {
     font-size: 0.68rem;
-    color: #94A3B8;
+    color: #64748B;
     margin-top: 4px;
 }
 
 .panel-footer {
     padding: 10px;
     text-align: center;
-    background: #F4F5F7;
-    border-top: 1px solid rgba(36, 36, 36, 0.08);
+    background: #F0FDFA;
+    border-top: 1px solid #E2E8F0;
 }
 
 .view-all-link {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #242424;
+    color: #0F766E;
     text-decoration: none;
 }
 

@@ -3,21 +3,23 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E7E9EB;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E6F4F8;">
                     <span class="pulse-dot-pink"></span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">Administrator Account Management</span>
+
                 </div>
-                <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Tài Khoản Quản Trị Viên (Admin)</h2>
+                <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Tài Khoản Quản Trị Viên</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 860px;">
-                    Kiểm soát cơ cấu nhân sự điều hành, phân bổ chức vụ RBAC, giám sát phiên làm việc bảo mật và tra cứu lịch sử thao tác hệ thống SmartTrip Đà Nẵng.
+                    Kiểm soát cơ cấu nhân sự điều hành, phân bổ chức vụ RBAC, giám sát phiên làm việc bảo mật và tra cứu lịch sử thao tác hệ thống Da Nang Smart Trip Planner.
                 </p>
             </div>
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" :disabled="is_exporting" @click="xuatDanhSach">
-                    <span v-if="is_exporting" class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
-                    <i v-else class="bx bx-download text-primary font-16"></i>
-                    <span>{{ is_exporting ? 'Đang Xuất File...' : 'Xuất Danh Sách Nhân Sự' }}</span>
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" :disabled="dang_xuat_file" @click="xuatDanhSach">
+                    <span v-if="dang_xuat_file" class="spinner-border spinner-border-sm" style="color: #126782;" role="status" aria-hidden="true"></span>
+                    <i v-else class="bx bx-download font-16" style="color: #126782;"></i>
+                    <span>{{ dang_xuat_file ? 'Đang Xuất File...' : 'Xuất Danh Sách Nhân Sự' }}</span>
                 </button>
                 <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemAdmin">
                     <i class="bx bx-user-plus font-16"></i>
@@ -36,13 +38,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG QUẢN TRỊ VIÊN</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">{{ list_admin.length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E7E9EB; color: #242424;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E6F4F8; color: #126782;">
                                     Tổng nhân sự
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E7E9EB; width: 44px; height: 44px;">
-                            <i class="bx bx-id-card font-22" style="color: #242424;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 44px; height: 44px;">
+                            <i class="bx bx-id-card font-22" style="color: #126782;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -62,13 +64,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HOẠT ĐỘNG</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">{{ list_admin.filter(d => d.tinh_trang == 1).length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5 d-flex align-items-center gap-1" style="background-color: #E0F2FE; color: #0284C7;">
-                                    <span class="dot-sm" style="background-color: #0284C7;"></span> Khả dụng
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5 d-flex align-items-center gap-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    <span class="dot-sm" style="background-color: #15803D;"></span> Khả dụng
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F5F3FF; width: 44px; height: 44px;">
-                            <i class="bx bx-check-circle font-22 text-success"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; border: 1px solid #BBF7D0; width: 44px; height: 44px;">
+                            <i class="bx bx-check-circle font-22" style="color: #15803D;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -87,18 +89,18 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TÀI KHOẢN TẠM KHÓA</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold text-danger">{{ list_admin.filter(d => d.tinh_trang == 0).length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FEE2E2; color: #DC2626;">
+                                <span class="font-28 fw-bold" style="color: #B91C1C;">{{ list_admin.filter(d => d.tinh_trang == 0).length }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
                                     Tạm ngưng
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF2F2; width: 44px; height: 44px;">
-                            <i class="bx bx-lock-alt font-22 text-danger"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEE2E2; border: 1px solid #FECACA; width: 44px; height: 44px;">
+                            <i class="bx bx-lock-alt font-22" style="color: #B91C1C;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
-                        <small class="text-danger font-11 d-flex align-items-center gap-1">
+                        <small class="font-11 d-flex align-items-center gap-1" style="color: #B91C1C;">
                             <i class="bx bx-error font-13"></i>
                             Đã tạm dừng quyền truy cập
                         </small>
@@ -113,19 +115,19 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CHỨC VỤ PHÂN QUYỀN</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #0284C7;">{{ list_chuc_vu_filter.length }}</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E0F2FE; color: #0284C7;">
+                                <span class="font-28 fw-bold" style="color: #0E7D82;">{{ list_chuc_vu_loc.length }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E3F7F6; color: #0E7D82;">
                                     Cơ cấu vai trò
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F0F9FF; width: 44px; height: 44px;">
-                            <i class="bx bx-shield-quarter font-22" style="color: #0284C7;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E3F7F6; width: 44px; height: 44px;">
+                            <i class="bx bx-shield-quarter font-22" style="color: #0E7D82;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
                         <small class="text-muted font-11 d-flex align-items-center gap-1">
-                            <i class="bx bx-check-shield font-13 text-success"></i>
+                            <i class="bx bx-check-shield font-13" style="color: #15803D;"></i>
                             Đồng bộ từ danh sách nhân sự
                         </small>
                     </div>
@@ -145,11 +147,11 @@
                                 placeholder="Tìm tên, email công vụ, số điện thoại, chức vụ..."
                                 v-model="key_search" />
                         </div>
-                        <!-- Lọc chức vụ: v-for từ list_admin thông qua computed list_chuc_vu_filter -->
+                        <!-- Lọc chức vụ: v-for từ list_admin thông qua computed list_chuc_vu_loc -->
                         <div style="min-width: 180px;">
-                            <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="id_chuc_vu_filter">
+                            <select class="form-select form-select-sm rounded-3 font-12 bg-light border-light-subtle" v-model="loc_id_chuc_vu">
                                 <option value="">-- Tất cả chức vụ --</option>
-                                <option v-for="cv in list_chuc_vu_filter" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu || cv.ten_chuc_vu">
+                                <option v-for="cv in list_chuc_vu_loc" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu || cv.ten_chuc_vu">
                                     {{ cv.ten_chuc_vu }}
                                 </option>
                             </select>
@@ -158,7 +160,7 @@
 
                     <div class="d-flex align-items-center gap-2 font-12 text-muted">
                         <span>Hiển thị: <b>{{ list_admin_loc.length }} / {{ list_admin.length }} nhân sự</b></span>
-                        <button class="btn btn-sm btn-icon-round text-muted" @click="key_search = ''; id_chuc_vu_filter = ''" title="Làm mới bộ lọc">
+                        <button class="btn btn-sm btn-icon-round text-muted" @click="key_search = ''; loc_id_chuc_vu = ''" title="Làm mới bộ lọc">
                             <i class="bx bx-refresh font-18"></i>
                         </button>
                     </div>
@@ -180,15 +182,15 @@
                 <!-- Table -->
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+                        <thead style="background-color: #F5F7FA; border-bottom: 1px solid #E2E8F0;">
                             <tr class="font-11 text-muted text-uppercase tracking-wider">
-                                <th class="ps-4 py-3 text-center" style="width: 60px;">STT</th>
-                                <th class="py-3" style="min-width: 180px;">HỌ VÀ TÊN</th>
-                                <th class="py-3" style="min-width: 160px;">CHỨC VỤ ĐẢM NHIỆM</th>
-                                <th class="py-3 text-center" style="min-width: 180px;">EMAIL CÔNG VỤ</th>
-                                <th class="py-3 text-center" style="min-width: 130px;">SỐ ĐIỆN THOẠI</th>
-                                <th class="py-3 text-center" style="min-width: 120px;">TRẠNG THÁI</th>
-                                <th class="py-3 pe-4 text-center" style="min-width: 150px;">ACTION</th>
+                                <th class="ps-4 py-3 text-center" style="width: 5%;">#</th>
+                                <th class="py-3" style="width: 22%;">HỌ VÀ TÊN</th>
+                                <th class="py-3" style="width: 18%;">CHỨC VỤ ĐẢM NHIỆM</th>
+                                <th class="py-3 text-center" style="width: 21%;">EMAIL CÔNG VỤ</th>
+                                <th class="py-3 text-center" style="width: 14%;">SỐ ĐIỆN THOẠI</th>
+                                <th class="py-3 text-center" style="width: 10%;">TRẠNG THÁI</th>
+                                <th class="py-3 pe-4 text-center" style="width: 10%;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -201,7 +203,7 @@
                                 <!-- Col 2: Họ và tên -->
                                 <td class="py-3 align-middle">
                                     <span class="fw-bold text-dark font-13">{{ admin.ho_ten }}</span>
-                                    <span v-if="admin.ma_admin == 1" class="badge rounded-pill font-9 fw-bold px-2 py-0.5 ms-1.5 text-white" style="background-color: #242424;">
+                                    <span v-if="admin.ma_admin == 1" class="badge rounded-pill font-9 fw-bold px-2 py-0.5 ms-1.5" style="background-color: #FFB454; color: #172B4D;">
                                         SUPER ADMIN
                                     </span>
                                 </td>
@@ -209,7 +211,7 @@
                                 <!-- Col 3: Chức vụ đảm nhiệm (Màu tự động theo chức vụ) -->
                                 <td class="py-3 align-middle">
                                     <span class="badge rounded-pill font-11 fw-bold px-3 py-1-5 d-inline-flex align-items-center gap-1 shadow-xs"
-                                        :style="getRoleBadgeStyle(admin.ten_chuc_vu)">
+                                        :style="mauHuyHieuChucVu(admin.ten_chuc_vu)">
                                         <i class="bx bx-shield font-13"></i> {{ admin.ten_chuc_vu || 'Quản trị viên' }}
                                     </span>
                                 </td>
@@ -227,11 +229,11 @@
                                 <!-- Col 6: Trạng thái (Nút bấm đổi trạng thái) -->
                                 <td class="py-3 text-center align-middle">
                                     <button @click="changeStatus(admin)" v-if="admin.tinh_trang == 1"
-                                        class="btn btn-sm btn-success rounded-pill px-3 font-11 fw-semibold shadow-2xs">
+                                        class="btn btn-sm btn-status-active rounded-pill px-3 font-11 fw-semibold shadow-2xs">
                                         Hoạt động
                                     </button>
                                     <button @click="changeStatus(admin)" v-else
-                                        class="btn btn-sm btn-secondary rounded-pill px-3 font-11 fw-semibold shadow-2xs">
+                                        class="btn btn-sm btn-status-inactive rounded-pill px-3 font-11 fw-semibold shadow-2xs">
                                         Tạm ngưng
                                     </button>
                                 </td>
@@ -308,7 +310,7 @@
                                 <label class="fw-bold mb-1">Chức Vụ Đảm Nhiệm <span class="text-danger">*</span></label>
                                 <select class="form-select rounded-3 font-13" v-model="create_admin.ma_chuc_vu">
                                     <option value="">-- Chọn Chức Vụ --</option>
-                                    <option v-for="cv in list_chuc_vu_filter" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
+                                    <option v-for="cv in list_chuc_vu_loc" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
                                         {{ cv.ten_chuc_vu }}
                                     </option>
                                 </select>
@@ -338,7 +340,7 @@
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-bottom p-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="icon-round bg-primary-subtle text-primary">
+                            <div class="icon-round" style="background-color: #E6F4F8; color: #126782;">
                                 <i class="bx bx-edit font-20"></i>
                             </div>
                             <div>
@@ -370,7 +372,7 @@
                                 <label class="fw-bold mb-1">Chức Vụ Đảm Nhiệm <span class="text-danger">*</span></label>
                                 <select class="form-select rounded-3 font-13" v-model="update_admin.ma_chuc_vu">
                                     <option value="">-- Chọn Chức Vụ --</option>
-                                    <option v-for="cv in list_chuc_vu_filter" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
+                                    <option v-for="cv in list_chuc_vu_loc" :key="cv.ma_chuc_vu || cv.ten_chuc_vu" :value="cv.ma_chuc_vu">
                                         {{ cv.ten_chuc_vu }}
                                     </option>
                                 </select>
@@ -400,7 +402,7 @@
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-bottom p-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="icon-round bg-danger-subtle text-danger">
+                            <div class="icon-round" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
                                 <i class="bx bx-trash font-20"></i>
                             </div>
                             <div>
@@ -418,8 +420,8 @@
                             <div class="fw-bold text-dark font-14">{{ delete_admin.ho_ten }}</div>
                             <div class="text-muted font-12">{{ delete_admin.email }}</div>
                         </div>
-                        <div class="alert alert-warning font-12 mb-0 d-flex align-items-center gap-2">
-                            <i class="bx bx-error font-18 text-warning flex-shrink-0"></i>
+                        <div class="alert font-12 mb-0 d-flex align-items-center gap-2" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
+                            <i class="bx bx-error font-18 flex-shrink-0" style="color: #B45309;"></i>
                             <span>Tài khoản sẽ bị hủy toàn bộ phiên làm việc hiện tại và thu hồi quyền đăng nhập quản trị.</span>
                         </div>
                     </div>
@@ -442,9 +444,9 @@ export default {
     name: 'TaiKhoanAdminComponent',
     data() {
         return {
-            is_exporting: false,
+            dang_xuat_file: false,
             key_search: '',
-            id_chuc_vu_filter: '',
+            loc_id_chuc_vu: '',
             list_admin: [],
             create_admin: {
                 ho_ten: '',
@@ -478,7 +480,7 @@ export default {
     },
     computed: {
         // Trích xuất tự động danh sách chức vụ duy nhất trực tiếp từ list_admin (không cần gọi API riêng)
-        list_chuc_vu_filter() {
+        list_chuc_vu_loc() {
             const roles = [];
             const seen = new Set();
             (this.list_admin || []).forEach(admin => {
@@ -498,10 +500,10 @@ export default {
             let result = this.list_admin || [];
 
             // Lọc theo chức vụ
-            if (this.id_chuc_vu_filter) {
+            if (this.loc_id_chuc_vu) {
                 result = result.filter(item =>
-                    item.ma_chuc_vu == this.id_chuc_vu_filter ||
-                    item.ten_chuc_vu == this.id_chuc_vu_filter
+                    item.ma_chuc_vu == this.loc_id_chuc_vu ||
+                    item.ten_chuc_vu == this.loc_id_chuc_vu
                 );
             }
 
@@ -558,38 +560,29 @@ export default {
                 });
         },
         // Tự động gán màu cố định và đồng nhất cho từng chức vụ dựa vào chuỗi hash (thêm chức vụ mới không cần sửa code)
-        getRoleBadgeStyle(roleName) {
+        mauHuyHieuChucVu(roleName) {
             if (!roleName) {
                 return {
-                    backgroundColor: '#64748B',
-                    color: '#FFFFFF'
+                    backgroundColor: '#F5F7FA',
+                    color: '#64748B',
+                    border: '1px solid #E2E8F0'
                 };
             }
-            const colors = [
-                '#242424', // Đen than
-                '#7C3AED', // Tím đậm
-                '#0284C7', // Xanh Sky
-                '#059669', // Xanh Emerald
-                '#D97706', // Hổ phách Amber
-                '#DC2626', // Đỏ Rose/Red
-                '#DB2777', // Hồng Pink
-                '#4F46E5', // Chàm Indigo
-                '#0891B2', // Xanh Cyan
-                '#475569', // Xám Slate
-                '#16A34A', // Xanh lá Green
-                '#EA580C', // Cam Orange
-                '#9333EA', // Tím Purple
-                '#2563EB'  // Xanh Blue
+            const coastalStyles = [
+                { backgroundColor: '#102A43', color: '#FFFFFF', border: '1px solid #102A43' },
+                { backgroundColor: '#E6F4F8', color: '#126782', border: '1px solid #BCE2EC' },
+                { backgroundColor: '#E3F7F6', color: '#0E7D82', border: '1px solid #B2EAE7' },
+                { backgroundColor: '#FEF3C7', color: '#172B4D', border: '1px solid #FFB454' },
+                { backgroundColor: '#DBEAFE', color: '#1D4ED8', border: '1px solid #BFDBFE' },
+                { backgroundColor: '#126782', color: '#FFFFFF', border: '1px solid #126782' },
+                { backgroundColor: '#17BEBB', color: '#172B4D', border: '1px solid #13A7A4' },
+                { backgroundColor: '#FFB454', color: '#172B4D', border: '1px solid #F59E0B' }
             ];
             let hash = 0;
             for (let i = 0; i < roleName.length; i++) {
                 hash = roleName.charCodeAt(i) + ((hash << 5) - hash);
             }
-            const color = colors[Math.abs(hash) % colors.length];
-            return {
-                backgroundColor: color,
-                color: '#FFFFFF'
-            };
+            return coastalStyles[Math.abs(hash) % coastalStyles.length];
         },
         changeStatus(admin) {
             api.post('/api/admin/tai-khoan-admin/change-status', { id: admin.ma_admin || admin.id })
@@ -734,7 +727,7 @@ export default {
                 });
         },
         xuatDanhSach() {
-            this.is_exporting = true;
+            this.dang_xuat_file = true;
             if (this.$toast) {
                 this.$toast.info('Đang kết xuất và tải tệp danh sách nhân sự...');
             }
@@ -743,8 +736,8 @@ export default {
             if (this.key_search && this.key_search.trim() !== '') {
                 params.key_search = this.key_search.trim();
             }
-            if (this.id_chuc_vu_filter && this.id_chuc_vu_filter !== '') {
-                params.id_chuc_vu = this.id_chuc_vu_filter;
+            if (this.loc_id_chuc_vu && this.loc_id_chuc_vu !== '') {
+                params.id_chuc_vu = this.loc_id_chuc_vu;
             }
 
             api.get('/api/admin/tai-khoan-admin/xuat-danh-sach', {
@@ -773,13 +766,13 @@ export default {
                 })
                 .catch(error => {
                     console.warn('API backend export gặp lỗi, chuyển sang xuất client-side...', error);
-                    this.xuatDanhSachClientSide();
+                    this.xuatDanhSachTaiMay();
                 })
                 .finally(() => {
-                    this.is_exporting = false;
+                    this.dang_xuat_file = false;
                 });
         },
-        xuatDanhSachClientSide() {
+        xuatDanhSachTaiMay() {
             try {
                 const dataRows = this.list_admin_loc && this.list_admin_loc.length > 0 ? this.list_admin_loc : this.list_admin;
                 if (!dataRows || dataRows.length === 0) {
@@ -832,7 +825,7 @@ export default {
                 }
             }
         },
-        openModalAuditLog() {
+        openModalNhatKy() {
             if (this.$toast) {
                 this.$toast.info('Đang mở màn hình tra cứu nhật ký kiểm toán hệ thống...');
             }
@@ -848,69 +841,151 @@ export default {
 
 <style scoped>
 .admin-account-page {
-    background-color: #F8FAFC;
+    background-color: #F5F7FA;
+    color: #172B4D;
     min-height: 100vh;
 }
 
-/* Colors & Buttons */
+.text-dark {
+    color: #172B4D !important;
+}
+
+.text-muted,
+.text-secondary {
+    color: #64748B !important;
+}
+
+.bg-light {
+    background-color: #F5F7FA !important;
+    color: #172B4D !important;
+}
+
+/* Colors & Buttons (Admin Coastal Palette) */
+.border-pink-subtle {
+    border-color: rgba(18, 103, 130, 0.22) !important;
+}
+
 .text-pink {
-    color: #E11D48 !important;
+    color: #126782 !important;
 }
 
 .bg-pink {
-    background-color: #E11D48 !important;
+    background-color: #126782 !important;
 }
 
 .bg-pink-subtle {
-    background-color: #FFF1F2 !important;
+    background-color: #E6F4F8 !important;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #242424 0%, #383838 100%);
-    border: none;
+    background: #126782;
+    border: 1px solid #126782;
+    color: #FFFFFF !important;
     transition: all 0.2s ease;
 }
 
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #181818 0%, #242424 100%);
-    box-shadow: 0 4px 12px rgba(36, 36, 36, 0.25);
-    color: #E7E9EB !important;
+    background: #0E5369;
+    border-color: #0E5369;
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.25);
+    color: #FFFFFF !important;
+}
+
+.btn-outline-secondary {
+    color: #172B4D;
+    border-color: #E2E8F0;
+}
+.btn-outline-secondary:hover {
+    background-color: #E6F4F8 !important;
+    color: #126782 !important;
+    border-color: #17BEBB !important;
+}
+
+.btn-outline-primary {
+    color: #126782;
+    border-color: #126782;
+}
+.btn-outline-primary:hover {
+    background-color: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
+}
+
+.btn-outline-danger {
+    color: #DC2626;
+    border-color: #FECACA;
+}
+.btn-outline-danger:hover:not(:disabled) {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+.btn-danger {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+.btn-danger:hover {
+    background-color: #EF4444;
+    border-color: #EF4444;
+}
+
+.btn-status-active {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+}
+.btn-status-active:hover {
+    background-color: #BBF7D0;
+    color: #15803D;
+}
+
+.btn-status-inactive {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+.btn-status-inactive:hover {
+    background-color: #FECACA;
+    color: #B91C1C;
 }
 
 .pulse-dot-pink {
     width: 6px;
     height: 6px;
-    background-color: #242424;
+    background-color: #17BEBB;
     border-radius: 50%;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.4);
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.45);
     animation: pulse 1.8s infinite;
 }
 
 @keyframes pulse {
     0% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(36, 36, 36, 0.4);
+        box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.45);
     }
 
     70% {
         transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(36, 36, 36, 0);
+        box-shadow: 0 0 0 6px rgba(23, 190, 187, 0);
     }
 
     100% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(36, 36, 36, 0);
+        box-shadow: 0 0 0 0 rgba(23, 190, 187, 0);
     }
 }
 
 .kpi-card {
+    border-color: #E2E8F0 !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 6px 16px rgba(16, 42, 67, 0.06) !important;
 }
 
 .btn-icon-round {
@@ -924,12 +999,22 @@ export default {
 }
 
 .btn-icon-round:hover {
-    background-color: #F1F5F9;
+    background-color: #E6F4F8;
+    color: #126782 !important;
+}
+
+.icon-round {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .bg-active-row {
-    background-color: #F8FAFC !important;
-    border-left: 3px solid #242424;
+    background-color: #F5FAFC !important;
+    border-left: 3px solid #126782;
 }
 
 .dot-sm {
