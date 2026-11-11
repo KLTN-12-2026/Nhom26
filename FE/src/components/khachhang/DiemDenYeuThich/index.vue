@@ -15,7 +15,7 @@
                     </p>
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-new-collection rounded-pill px-3 py-2 fw-semibold text-white d-flex align-items-center gap-2" @click="showNewCollectionModal = true">
+                    <button type="button" class="btn btn-new-collection rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2" @click="showNewCollectionModal = true">
                         <i class="bx bx-folder-plus fs-5"></i>
                         <span>Tạo Bộ Sưu Tập Mới</span>
                     </button>
@@ -118,7 +118,7 @@
                                             :class="{ active: item.isLiked }"
                                             @click="item.isLiked = !item.isLiked"
                                         >
-                                            <i class="bx" :class="item.isLiked ? 'bxs-heart text-danger' : 'bx-heart'"></i>
+                                            <i class="bx" :class="item.isLiked ? 'bxs-heart text-pink' : 'bx-heart'"></i>
                                         </button>
                                         <button 
                                             type="button" 
@@ -326,7 +326,7 @@
                                 alt="OSM Map View" 
                                 class="w-100 h-100 object-fit-cover"
                             >
-                            <div class="position-absolute bottom-0 start-0 w-100 p-2 text-center text-white small" style="background: rgba(15,23,42,0.65); backdrop-filter: blur(4px); font-size: 0.72rem;">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2 text-center text-white small" style="background: rgba(23, 50, 77, 0.78); backdrop-filter: blur(4px); font-size: 0.72rem;">
                                 <i class="bx bx-check-circle text-teal me-1"></i>4 điểm nằm trong bán kính 10km
                             </div>
                         </div>
@@ -605,33 +605,59 @@ export default {
 .diem-den-yeu-thich-page {
     max-width: 100%;
     overflow-x: hidden;
+    color: #17324D;
 }
 
+/* Coastal Bootstrap Utility Overrides */
+.text-dark { color: #17324D !important; }
+.text-secondary { color: #3C5972 !important; }
+.text-muted { color: #5F7A91 !important; }
+.text-warning { color: #FFB454 !important; }
+.text-primary { color: #126782 !important; }
+.bg-light { background-color: #F5FAFC !important; }
+.border { border-color: #D2E5EE !important; }
+.border-top { border-top-color: #D2E5EE !important; }
+.border-pink-subtle { border-color: #17BEBB !important; }
+
 /* Color tokens */
-.text-pink { color: #db2777 !important; }
-.text-teal { color: #0d9488 !important; }
-.text-purple { color: #7c3aed !important; }
-.bg-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important; }
+.text-pink { color: #126782 !important; }
+.text-teal { color: #126782 !important; }
+.text-purple { color: #17324D !important; }
+.bg-pink { background: linear-gradient(135deg, #126782 0%, #17BEBB 100%) !important; }
+.map-mini-wrap .text-teal { color: #17BEBB !important; }
+
+.btn-pink {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border: none;
+    color: #ffffff;
+}
+.btn-pink:hover {
+    opacity: 0.94;
+    color: #ffffff;
+}
 
 /* 1. Header */
 .badge-collection-tag {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 .btn-new-collection {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    background: #17324D;
+    color: #FFB454;
+    border: none;
+    box-shadow: 0 4px 10px rgba(23, 50, 77, 0.24);
     font-size: 0.88rem;
     transition: all 0.2s;
 }
 .btn-new-collection:hover {
     opacity: 0.95;
     transform: translateY(-1px);
+    color: #FFB454;
 }
 .btn-create-ai {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
     font-size: 0.88rem;
     transition: all 0.2s;
 }
@@ -642,19 +668,20 @@ export default {
 
 /* 2. Collection Category Pills */
 .btn-cat-pill {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     transition: all 0.2s;
 }
 .btn-cat-pill:hover {
-    background-color: #f1f5f9;
+    background-color: #D2E5EE;
+    color: #17324D;
 }
 .btn-cat-pill.active {
-    background: #db2777;
-    border-color: #db2777;
+    background: #126782;
+    border-color: #126782;
     color: #fff;
-    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.28);
 }
 
 /* 3. Search & District Pills */
@@ -662,44 +689,52 @@ export default {
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 0.95rem;
 }
 .search-input {
-    background-color: #f8fafc;
-    border-color: #e2e8f0;
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
     font-size: 0.82rem;
 }
+.search-input:focus {
+    background-color: #ffffff;
+    border-color: #126782;
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.14);
+}
 .btn-district-pill {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #5F7A91;
     font-size: 0.78rem;
     transition: all 0.2s;
 }
 .btn-district-pill:hover {
-    background-color: #f1f5f9;
+    background-color: #D2E5EE;
+    color: #17324D;
 }
 .btn-district-pill.active {
-    background-color: #1e293b;
-    border-color: #1e293b;
-    color: #fff;
+    background-color: #17324D;
+    border-color: #17324D;
+    color: #FFB454;
 }
 .sort-select {
     width: auto;
-    background-color: #f8fafc;
-    border-color: #e2e8f0;
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
     font-size: 0.82rem;
 }
 
 /* 4. POI Cards */
 .poi-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .poi-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 12px 28px rgba(23, 50, 77, 0.1) !important;
 }
 .poi-media-wrap {
     height: 160px;
@@ -710,8 +745,8 @@ export default {
     height: 28px;
     padding: 0;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: 2px solid #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 2px solid #D2E5EE;
     color: #fff;
     display: flex;
     align-items: center;
@@ -720,17 +755,17 @@ export default {
     transition: all 0.2s;
 }
 .btn-select-poi.selected {
-    background: #db2777;
-    border-color: #db2777;
+    background: #126782;
+    border-color: #126782;
     color: #fff;
 }
 .btn-media-round {
     width: 28px;
     height: 28px;
     padding: 0;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -738,17 +773,19 @@ export default {
     transition: all 0.2s;
 }
 .btn-media-round:hover {
-    background-color: #fff;
+    background-color: #F5FAFC;
+    color: #126782;
 }
 .media-bottom-pill {
-    background: rgba(15, 23, 42, 0.82);
-    color: #fff;
+    background: rgba(23, 50, 77, 0.84);
+    color: #F5FAFC;
     backdrop-filter: blur(4px);
     font-size: 0.72rem;
 }
 .badge-poi-tag {
-    background: #f1f5f9;
-    color: #64748b;
+    background: #F5FAFC;
+    color: #3C5972;
+    border: 1px solid #D2E5EE;
     font-size: 0.7rem;
     font-weight: 500;
 }
@@ -759,7 +796,7 @@ export default {
     font-size: 0.78rem;
 }
 .btn-added-ai {
-    background: #fdf2f8;
+    background: #F5FAFC;
     transition: all 0.2s;
 }
 .btn-add-ai {
@@ -767,7 +804,9 @@ export default {
     transition: all 0.2s;
 }
 .btn-add-ai:hover {
-    background: #f8fafc;
+    background: #F5FAFC;
+    border-color: #126782 !important;
+    color: #126782 !important;
 }
 
 /* 5. Sticky AI Sidebar */
@@ -778,19 +817,20 @@ export default {
 .ai-box-icon {
     width: 38px;
     height: 38px;
-    background: #fdf2f8;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 .kpi-mini-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .tsp-sequence-box {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .tsp-step-circle {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #db2777;
+    background: #126782;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -798,10 +838,10 @@ export default {
     flex-shrink: 0;
 }
 .btn-run-ai-tsp {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border: none;
     font-size: 0.85rem;
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
     transition: all 0.2s;
 }
 .btn-run-ai-tsp:hover {

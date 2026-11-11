@@ -15,7 +15,7 @@ return new class extends Migration
             $table->increments('ma_danh_muc');
             $table->string('ten_danh_muc', 100);
             $table->string('bieu_tuong', 255)->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
         });
     }
 

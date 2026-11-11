@@ -83,14 +83,15 @@ export default {
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "../../assets/css/icons.css";
 @import "../../assets/css/pure-black-white-theme.css";
+@import "../../assets/css/client-coastal-theme.css";
 
 /* Reset & Container */
 .client-layout-container {
     min-height: 100vh;
     display: flex;
-    background-color: #F4F5F7;
+    background-color: #F5FAFC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #242424;
+    color: #17324D;
 }
 
 /* Right Main Area with Left Sidebar Offset (Collapsed: 96px, Expanded: 284px) */
@@ -111,7 +112,7 @@ export default {
 .client-page-content {
     flex: 1 0 auto;
     padding: 24px 28px 40px;
-    background-color: #F4F5F7;
+    background-color: #F5FAFC;
 }
 
 .client-page-inner {
@@ -126,35 +127,36 @@ export default {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(36, 36, 36, 0.6);
-    backdrop-filter: blur(2px);
+    background-color: rgba(23, 50, 77, 0.58);
+    backdrop-filter: blur(3px);
     z-index: 1035;
 }
 
-/* Custom Back To Top: Pure Black (#242424) */
+/* Custom Back To Top: Coastal Ocean Gradient */
 .client-main-area .back-to-top {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    width: 40px;
-    height: 40px;
-    background: #242424;
-    color: #E7E9EB;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    box-shadow: 0 4px 14px rgba(36, 36, 36, 0.35);
-    border: 1px solid rgba(231, 233, 235, 0.2);
+    box-shadow: 0 4px 16px rgba(18, 103, 130, 0.35);
+    border: 1px solid rgba(245, 250, 252, 0.35);
     transition: all 0.2s ease;
     text-decoration: none;
     z-index: 999;
 }
 
 .client-main-area .back-to-top:hover {
-    background: #383838;
-    color: #FFFFFF;
+    background: #17324D;
+    color: #FFB454;
+    border-color: #FFB454;
     transform: translateY(-2px);
 }
 

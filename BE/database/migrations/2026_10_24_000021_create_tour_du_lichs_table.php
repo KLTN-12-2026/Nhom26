@@ -15,22 +15,22 @@ return new class extends Migration
             $table->bigIncrements('ma_tour');
             $table->unsignedBigInteger('ma_doi_tac');
             $table->string('ten_tour', 255);
+            $table->text('hinh_anh')->nullable()->comment('Hình ảnh đại diện của tour');
             $table->text('mo_ta')->nullable();
             $table->integer('so_ngay')->default(1);
-            $table->decimal('gia_nguoi_lon', 12, 2)->comment('Gia nguoi lon hien hanh; gia tour thuc te snapshot hoa don');
+            $table->decimal('gia_nguoi_lon', 12, 2)->comment('Giá người lớn');
             $table->decimal('gia_tre_em', 12, 2)->default(0);
             $table->decimal('gia_em_be', 12, 2)->default(0);
-            $table->string('diem_tap_trung', 255)->comment('Diem hen doc lap voi danh sach dia diem trong tuyen; nguon du lieu duy nhat');
-            $table->decimal('vi_do_tap_trung', 10, 8)->nullable();
-            $table->decimal('kinh_do_tap_trung', 11, 8)->nullable();
+            $table->string('diem_tap_trung', 255)->comment('Tên điểm hẹn tập trung');
+            $table->string('vi_tri_cu_the', 255)->nullable()->comment('Vị trí cụ thể: số nhà mấy đường nào, tăng lên theo cấp hành chính');
             $table->text('noi_dung_bao_gom')->nullable();
             $table->text('noi_dung_khong_bao_gom')->nullable();
             $table->string('trang_thai_duyet', 20)->default('cho_duyet')->comment('cho_duyet, da_duyet, tu_choi, tam_an');
+            $table->tinyInteger('trang_thai')->default(1)->comment('Trạng thái tour: 1: Hoạt động/Đang mở bán, 0: Tạm tắt');
             $table->unsignedBigInteger('nguoi_duyet_id')->nullable();
             $table->text('ly_do_tu_choi')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
-            $table->softDeletes('ngay_xoa');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

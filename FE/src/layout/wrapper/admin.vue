@@ -1,6 +1,6 @@
 <template>
     <div class="admin-layout-container">
-        <!-- 1. Left Capsule Menu (Menu Dọc Phong Cách Capsule Pure Black/White) -->
+        <!-- 1. Left Capsule Menu (Menu Dọc Coastal Navy #102A43) -->
         <MenuAdmin 
             :is-open="isSidebarOpen" 
             :is-expanded="isSidebarExpanded"
@@ -23,7 +23,7 @@
                 </div>
             </main>
 
-            <!-- Back to top button in Pure Black -->
+            <!-- Back to top button in Coastal Primary -->
             <a href="javascript:;" class="back-to-top" @click="scrollToTop" title="Lên đầu trang">
                 <i class='bx bxs-up-arrow-alt'></i>
             </a>
@@ -78,14 +78,15 @@ export default {
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "../../assets/css/icons.css";
 @import "../../assets/css/pure-black-white-theme.css";
+@import "../../assets/css/admin-coastal-theme.css";
 
 /* Reset & Container */
 .admin-layout-container {
     min-height: 100vh;
     display: flex;
-    background-color: #F4F5F7;
+    background-color: #F5F7FA;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #242424;
+    color: #172B4D;
 }
 
 /* Right Main Area with Left Sidebar Offset (Collapsed: 96px, Expanded: 284px) */
@@ -106,7 +107,7 @@ export default {
 .admin-page-content {
     flex: 1 0 auto;
     padding: 24px 28px 40px;
-    background-color: #F4F5F7;
+    background-color: #F5F7FA;
 }
 
 .admin-page-inner {
@@ -121,35 +122,36 @@ export default {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(36, 36, 36, 0.6);
+    background-color: rgba(16, 42, 67, 0.58);
     backdrop-filter: blur(2px);
     z-index: 1035;
 }
 
-/* Custom Back To Top: Pure Black (#242424) */
+/* Custom Back To Top: Coastal Primary (#126782) */
 .admin-main-area .back-to-top {
     position: fixed;
     bottom: 24px;
     right: 24px;
     width: 40px;
     height: 40px;
-    background: #242424;
-    color: #E7E9EB;
+    background: #126782;
+    color: #FFFFFF;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    box-shadow: 0 4px 14px rgba(36, 36, 36, 0.35);
-    border: 1px solid rgba(231, 233, 235, 0.2);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     transition: all 0.2s ease;
     text-decoration: none;
     z-index: 999;
 }
 
 .admin-main-area .back-to-top:hover {
-    background: #383838;
-    color: #FFFFFF;
+    background: #102A43;
+    color: #17BEBB;
+    border-color: #17BEBB;
     transform: translateY(-2px);
 }
 

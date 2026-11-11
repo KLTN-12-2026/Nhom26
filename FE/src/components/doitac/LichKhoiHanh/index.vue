@@ -5,7 +5,7 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                        <span class="badge-tag-pill tag-pink">
+                        <span class="badge-tag-pill tag-teal">
                             <i class="bx bx-atom me-1"></i> HỆ THỐNG ĐIỀU PHỐI VẬN HÀNH TOUR THÔNG MINH
                         </span>
                     </div>
@@ -35,11 +35,11 @@
                             <span class="kpi-label">TỔNG CHUYẾN TRONG THÁNG</span>
                             <div class="kpi-value text-dark">48 <span class="font-13 fw-normal text-muted">chuyến đã lên lịch</span></div>
                         </div>
-                        <div class="kpi-icon-wrap icon-pink">
+                        <div class="kpi-icon-wrap icon-teal-primary">
                             <i class="bx bx-calendar-event"></i>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 font-11 text-success fw-semibold">
+                    <div class="d-flex align-items-center gap-1 font-11 text-approved fw-semibold">
                         <i class="bx bx-trending-up"></i> +12% so với tháng 10/2025
                     </div>
                 </div>
@@ -53,11 +53,11 @@
                             <span class="kpi-label">KHỞI HÀNH SẮP TỚI (48H)</span>
                             <div class="kpi-value text-dark">6 <span class="font-13 fw-normal text-muted">chuyến chuẩn bị xuất phát</span></div>
                         </div>
-                        <div class="kpi-icon-wrap icon-purple">
+                        <div class="kpi-icon-wrap icon-amber">
                             <i class="bx bx-time-five"></i>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 font-11 text-purple fw-semibold">
+                    <div class="d-flex align-items-center gap-1 font-11 text-pending fw-semibold">
                         Tỷ lệ lấp đầy: 94% (Cực cao)
                     </div>
                 </div>
@@ -71,14 +71,14 @@
                             <span class="kpi-label">TỶ LỆ BÁN GHẾ</span>
                             <div class="kpi-value text-dark">842 <span class="font-13 fw-normal text-muted">/ 960 ghế</span></div>
                         </div>
-                        <div class="kpi-icon-wrap icon-cyan">
+                        <div class="kpi-icon-wrap icon-info">
                             <i class="bx bx-chair"></i>
                         </div>
                     </div>
                     <div class="progress progress-thin mb-1">
-                        <div class="progress-bar bg-cyan" style="width: 87.7%;"></div>
+                        <div class="progress-bar bg-teal-accent" style="width: 87.7%;"></div>
                     </div>
-                    <div class="d-flex align-items-center gap-1 font-11 text-cyan fw-semibold">
+                    <div class="d-flex align-items-center gap-1 font-11 text-teal-primary fw-semibold">
                         Đã đạt 87.7% • Còn 118 chỗ
                     </div>
                 </div>
@@ -90,15 +90,15 @@
                     <div class="d-flex justify-content-between align-items-start mb-1">
                         <div>
                             <span class="kpi-label">DOANH THU DỰ KIẾN</span>
-                            <div class="kpi-value text-pink">1.120.000.000 đ</div>
+                            <div class="kpi-value text-teal-primary">1.120.000.000 đ</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-pink">
+                        <div class="kpi-icon-wrap icon-teal-deep">
                             <i class="bx bx-credit-card"></i>
                         </div>
                     </div>
                     <div class="text-muted font-11 mb-1">Theo thực tế các booking đã xác nhận cọc</div>
                     <div class="d-flex align-items-center gap-1 font-11 text-muted">
-                        <span class="status-dot-pulse bg-success"></span> Cập nhật số liệu tức thì
+                        <span class="status-dot-pulse bg-approved"></span> Cập nhật số liệu tức thì
                     </div>
                 </div>
             </div>
@@ -231,9 +231,9 @@
                                 <!-- Schedule Times -->
                                 <div>
                                     <div class="fw-bold text-dark font-15 mb-1">
-                                        {{ item.tieu_de_ngay }}: <span class="text-pink">{{ item.ngay_khoi_hanh }}</span> <span class="text-muted">•</span> {{ item.gio_khoi_hanh }}
+                                        {{ item.tieu_de_ngay }}: <span class="text-teal-primary">{{ item.ngay_khoi_hanh }}</span> <span class="text-muted">•</span> {{ item.gio_khoi_hanh }}
                                     </div>
-                                    <div class="font-12" :class="item.trang_thai === 'da_huy' ? 'text-danger fw-semibold' : 'text-muted'">
+                                    <div class="font-12" :class="item.trang_thai === 'da_huy' ? 'text-danger-semantic fw-semibold' : 'text-muted'">
                                         <i :class="item.icon_lich_trinh" class="me-1"></i>
                                         {{ item.thong_tin_lich_trinh }}
                                     </div>
@@ -254,10 +254,10 @@
                             <div v-if="item.trang_thai !== 'da_huy'">
                                 <div class="d-flex justify-content-between align-items-center mb-1 font-12 fw-semibold">
                                     <span class="text-dark">
-                                        {{ item.nhan_suc_chua }}: <span class="text-pink fw-bold">{{ item.da_ban }} / {{ item.tong_cho }} chỗ</span> 
+                                        {{ item.nhan_suc_chua }}: <span class="text-teal-primary fw-bold">{{ item.da_ban }} / {{ item.tong_cho }} chỗ</span> 
                                         <span class="text-muted">({{ item.ghi_chu_ti_le }})</span>
                                     </span>
-                                    <span :class="item.con_trong <= 3 ? 'text-danger fw-bold' : 'text-success fw-bold'">
+                                    <span :class="item.con_trong <= 3 ? 'text-danger-semantic fw-bold' : 'text-approved fw-bold'">
                                         {{ item.nhan_con_lai }}: {{ item.con_trong < 10 ? '0' + item.con_trong : item.con_trong }} chỗ
                                     </span>
                                 </div>
@@ -276,14 +276,14 @@
                                     <span class="fw-bold text-secondary">VÉ ĐÃ BOOK:</span>
                                     <span class="badge bg-white text-dark border px-2 py-1">{{ item.ve_da_book.nguoi_lon }} Người lớn</span>
                                     <span class="badge bg-white text-dark border px-2 py-1">{{ item.ve_da_book.tre_em }} Trẻ em</span>
-                                    <span v-if="item.ve_da_book.giu_cho > 0" class="badge bg-warning-subtle text-warning-emphasis border border-warning px-2 py-1">
+                                    <span v-if="item.ve_da_book.giu_cho > 0" class="badge badge-soft-amber px-2 py-1">
                                         {{ item.ve_da_book.giu_cho }} Đang giữ chỗ (Chờ TT)
                                     </span>
                                 </div>
 
                                 <!-- Waitlist Alert Box for Sold Out -->
                                 <div v-if="item.waitlist" class="d-flex flex-wrap justify-content-between align-items-center p-2 px-3 rounded-3 waitlist-box font-12">
-                                    <span class="text-purple fw-semibold">
+                                    <span class="text-teal-primary fw-semibold">
                                         <i class="bx bx-user-voice me-1"></i> Có {{ item.waitlist.so_khach }} khách đang đăng ký vào danh sách hàng chờ (Waitlist)
                                     </span>
                                     <span class="fw-bold text-dark">
@@ -293,7 +293,7 @@
 
                                 <!-- AI SmartTrip Suggestion Banner -->
                                 <div v-if="item.ai_suggestion" class="d-flex flex-wrap justify-content-between align-items-center p-2 px-3 rounded-3 ai-suggestion-banner mt-2 font-12">
-                                    <span class="text-indigo fw-semibold">
+                                    <span class="text-info-semantic fw-semibold">
                                         <i class="bx bx-bulb me-1"></i> Gợi ý AI SmartTrip: {{ item.ai_suggestion.thong_diep }}
                                     </span>
                                     <span class="fw-bold text-dark">
@@ -305,10 +305,10 @@
                             <!-- If Cancelled: show refund process & system notification -->
                             <div v-else class="cancel-refund-section">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center p-2 px-3 rounded-3 refund-progress-banner mb-2 font-12">
-                                    <span class="text-danger fw-semibold">
+                                    <span class="text-danger-semantic fw-semibold">
                                         <i class="bx bx-refresh me-1"></i> Tiến trình hoàn tiền: <span class="fw-bold">{{ item.hoan_tien.tien_trinh }}</span>
                                     </span>
-                                    <span class="text-danger fw-bold">
+                                    <span class="text-danger-semantic fw-bold">
                                         Tổng hoàn: {{ formatVND(item.hoan_tien.tong_hoan) }}
                                     </span>
                                 </div>
@@ -322,7 +322,7 @@
                         <div class="row g-2 mb-3">
                             <div v-if="item.huong_dan_vien" class="col-md-6">
                                 <div class="resource-card p-2 rounded-3 border bg-white d-flex align-items-center gap-2">
-                                    <div class="resource-avatar bg-purple-light text-purple fw-bold">
+                                    <div class="resource-avatar bg-teal-light text-teal-primary fw-bold">
                                         {{ item.huong_dan_vien.viet_tat }}
                                     </div>
                                     <div class="flex-grow-1 min-w-0">
@@ -333,7 +333,7 @@
                             </div>
                             <div v-if="item.phuong_tien" class="col-md-6">
                                 <div class="resource-card p-2 rounded-3 border bg-white d-flex align-items-center gap-2">
-                                    <div class="resource-avatar bg-cyan-light text-cyan font-16">
+                                    <div class="resource-avatar bg-info-soft text-info-semantic font-16">
                                         <i class="bx bx-bus"></i>
                                     </div>
                                     <div class="flex-grow-1 min-w-0">
@@ -352,7 +352,7 @@
 
                         <!-- Additional hint if any -->
                         <div v-if="item.goi_y_phu" class="font-11 text-secondary mb-3">
-                            <i class="bx bx-bulb text-warning me-1"></i> {{ item.goi_y_phu }}
+                            <i class="bx bx-bulb star-amber me-1"></i> {{ item.goi_y_phu }}
                         </div>
 
                         <!-- Bottom Row: Revenue & Action Buttons -->
@@ -360,7 +360,7 @@
                             <!-- Revenue display if present -->
                             <div>
                                 <span v-if="item.doanh_thu" class="fw-bold font-14 text-dark">
-                                    <i class="bx bx-money me-1 text-success"></i> Doanh thu đợt: <span class="text-pink">{{ formatVND(item.doanh_thu) }}</span>
+                                    <i class="bx bx-money me-1 text-approved"></i> Doanh thu đợt: <span class="text-teal-primary">{{ formatVND(item.doanh_thu) }}</span>
                                 </span>
                             </div>
 
@@ -371,33 +371,33 @@
                                     <button class="btn btn-outline-secondary btn-sm rounded-3 px-3 font-12 fw-semibold" @click="chinhSuaCho(item)">
                                         <i class="bx bx-edit-alt me-1"></i> Chỉnh Sửa Chỗ
                                     </button>
-                                    <button class="btn btn-outline-danger btn-sm rounded-3 px-3 font-12 fw-semibold" @click="dongBanDot(item)">
+                                    <button class="btn btn-outline-danger-semantic btn-sm rounded-3 px-3 font-12 fw-semibold" @click="dongBanDot(item)">
                                         <i class="bx bx-lock-alt me-1"></i> Đóng Bán Đợt
                                     </button>
-                                    <button class="btn btn-pink-gradient btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
+                                    <button class="btn btn-teal-primary btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
                                         <i class="bx bx-group me-1"></i> Xem Danh Sách Khách ({{ item.da_ban }})
                                     </button>
                                 </template>
 
                                 <!-- Card 2 Actions -->
                                 <template v-else-if="item.id === 2">
-                                    <button class="btn btn-outline-purple btn-sm rounded-3 px-3 font-12 fw-semibold" @click="moChuyenPhu(item)">
+                                    <button class="btn btn-outline-teal btn-sm rounded-3 px-3 font-12 fw-semibold" @click="moChuyenPhu(item)">
                                         <i class="bx bx-plus me-1"></i> Mở Thêm Chuyến Phụ
                                     </button>
-                                    <button class="btn btn-purple btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
+                                    <button class="btn btn-teal-primary btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
                                         <i class="bx bx-check-double me-1"></i> Danh Sách {{ item.da_ban }} Khách Check-in
                                     </button>
                                 </template>
 
                                 <!-- Card 3 Actions -->
                                 <template v-else-if="item.id === 3">
-                                    <button class="btn btn-outline-pink btn-sm rounded-3 px-3 font-12 fw-semibold" @click="kichHoatFlashSaleModal(item)">
+                                    <button class="btn btn-outline-teal btn-sm rounded-3 px-3 font-12 fw-semibold" @click="kichHoatFlashSaleModal(item)">
                                         <i class="bx bx-bolt-circle me-1"></i> Áp Dụng Flash Sale Kích Cầu
                                     </button>
                                     <button class="btn btn-outline-secondary btn-sm rounded-3 px-3 font-12 fw-semibold" @click="chinhSuaCho(item)">
                                         <i class="bx bx-edit-alt me-1"></i> Sửa Lịch & Giá
                                     </button>
-                                    <button class="btn btn-cyan btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
+                                    <button class="btn btn-teal-accent btn-sm rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="xemDanhSachKhach(item)">
                                         <i class="bx bx-group me-1"></i> Danh Sách {{ item.da_ban }} Khách
                                     </button>
                                 </template>
@@ -407,7 +407,7 @@
                                     <button class="btn btn-outline-secondary btn-sm rounded-3 px-3 font-12 fw-semibold" @click="xemNhatKyHoanTien(item)">
                                         <i class="bx bx-receipt me-1"></i> Xem Nhật Ký Hoàn Tiền
                                     </button>
-                                    <button class="btn btn-purple btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="lenLichBu(item)">
+                                    <button class="btn btn-teal-primary btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm" @click="lenLichBu(item)">
                                         <i class="bx bx-calendar-plus me-1"></i> Lên Lịch Bù Vào Ngày Khác
                                     </button>
                                 </template>
@@ -431,10 +431,10 @@
                     </button>
                 </div>
                 <div class="d-flex align-items-center gap-3 font-12">
-                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot bg-cyan"></span> Đang mở bán</span>
-                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot bg-purple"></span> Kín chỗ (100%)</span>
-                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot bg-pink"></span> Sắp khởi hành (24h)</span>
-                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot bg-danger"></span> Đã hủy tour</span>
+                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot dot-open"></span> Đang mở bán</span>
+                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot dot-full"></span> Kín chỗ (100%)</span>
+                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot dot-soon"></span> Sắp khởi hành (24h)</span>
+                    <span class="d-flex align-items-center gap-1"><span class="calendar-legend-dot dot-cancelled"></span> Đã hủy tour</span>
                 </div>
             </div>
 
@@ -453,7 +453,7 @@
                     :class="{ 'other-month': cell.isOtherMonth, 'current-day': cell.isToday }"
                 >
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="cell-day-num fw-bold" :class="cell.isToday ? 'text-pink' : 'text-dark'">{{ cell.dayNum }}</span>
+                        <span class="cell-day-num fw-bold" :class="cell.isToday ? 'text-teal-primary' : 'text-dark'">{{ cell.dayNum }}</span>
                         <span v-if="cell.events.length" class="badge rounded-pill bg-light text-muted font-10">{{ cell.events.length }} chuyến</span>
                     </div>
 
@@ -482,7 +482,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-calendar-plus font-20"></i>
                             </div>
                             <div>
@@ -562,7 +562,7 @@
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalThemLich = false">Hủy Bỏ</button>
-                        <button class="btn btn-sm btn-pink-gradient text-white px-4 fw-semibold" @click="xacNhanThemLich">
+                        <button class="btn btn-sm btn-teal-primary text-white px-4 fw-semibold" @click="xacNhanThemLich">
                             <i class="bx bx-check me-1"></i> Lưu & Mở Bán Ngay
                         </button>
                     </div>
@@ -576,7 +576,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-purple text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-accent text-teal-deep rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-refresh font-20"></i>
                             </div>
                             <div>
@@ -605,7 +605,7 @@
                                     :key="idx"
                                     type="button"
                                     class="btn btn-sm rounded-pill px-3 font-12 fw-bold"
-                                    :class="formTuDong.ngay_trong_tuan.includes(day) ? 'btn-purple text-white' : 'btn-outline-secondary'"
+                                    :class="formTuDong.ngay_trong_tuan.includes(day) ? 'btn-teal-primary text-white' : 'btn-outline-secondary'"
                                     @click="toggleDaySelection(day)"
                                 >
                                     {{ day }}
@@ -624,15 +624,15 @@
                             </div>
                         </div>
 
-                        <div class="p-3 bg-purple-light rounded-3 border border-purple-subtle font-11">
-                            <div class="fw-bold text-purple mb-1"><i class="bx bx-check-shield me-1"></i> Tính năng SmartTrip Scheduler AI:</div>
+                        <div class="p-3 bg-teal-soft rounded-3 border border-teal-subtle font-11">
+                            <div class="fw-bold text-teal-primary mb-1"><i class="bx bx-check-shield me-1"></i> Tính năng SmartTrip Scheduler AI:</div>
                             <div class="text-secondary">Hệ thống sẽ tự động đối soát tránh trùng lịch xe và HDV, tự động điều chỉnh giá linh hoạt vào dịp cuối tuần hoặc lễ Tết.</div>
                         </div>
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalLenLichTuDong = false">Hủy</button>
-                        <button class="btn btn-sm btn-purple text-white px-4 fw-semibold" @click="xacNhanLenLichTuDong">
+                        <button class="btn btn-sm btn-teal-primary text-white px-4 fw-semibold" @click="xacNhanLenLichTuDong">
                             <i class="bx bx-bolt-circle me-1"></i> Kích Hoạt Lên Lịch Tự Động
                         </button>
                     </div>
@@ -646,7 +646,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-list-check font-22"></i>
                             </div>
                             <div>
@@ -662,11 +662,11 @@
                         <div class="d-flex flex-wrap align-items-center justify-content-between p-3 rounded-3 bg-light border mb-3">
                             <div class="d-flex align-items-center gap-3">
                                 <div><span class="text-muted font-12">Khởi hành:</span> <strong class="text-dark">{{ tourDangChon?.ngay_khoi_hanh }} lúc {{ tourDangChon?.gio_khoi_hanh }}</strong></div>
-                                <div><span class="text-muted font-12">Sĩ số:</span> <strong class="text-pink">{{ tourDangChon?.da_ban }} / {{ tourDangChon?.tong_cho }} ghế</strong></div>
-                                <div><span class="text-muted font-12">Đã check-in:</span> <strong class="text-success">{{ demKhachCheckIn }} khách</strong></div>
+                                <div><span class="text-muted font-12">Sĩ số:</span> <strong class="text-teal-primary">{{ tourDangChon?.da_ban }} / {{ tourDangChon?.tong_cho }} ghế</strong></div>
+                                <div><span class="text-muted font-12">Đã check-in:</span> <strong class="text-approved">{{ demKhachCheckIn }} khách</strong></div>
                             </div>
                             <div>
-                                <button class="btn btn-sm btn-outline-success rounded-pill fw-semibold" @click="xuatDanhSachDoan">
+                                <button class="btn btn-sm btn-outline-teal rounded-pill fw-semibold" @click="xuatDanhSachDoan">
                                     <i class="bx bx-download me-1"></i> Xuất Tệp Điểm Danh (PDF/Excel)
                                 </button>
                             </div>
@@ -691,7 +691,7 @@
                                 <tbody>
                                     <tr v-for="(k, idx) in danhSachKhachDemo" :key="k.ma_booking">
                                         <td class="text-muted">{{ idx + 1 }}</td>
-                                        <td class="font-monospace fw-bold text-pink">{{ k.ma_booking }}</td>
+                                        <td class="font-monospace fw-bold text-teal-primary">{{ k.ma_booking }}</td>
                                         <td>
                                             <div class="fw-bold text-dark">{{ k.ho_ten }}</div>
                                             <small class="text-muted">{{ k.email }}</small>
@@ -703,19 +703,19 @@
                                         </td>
                                         <td>{{ k.so_khach_di_cung }} người</td>
                                         <td>
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                            <span class="badge badge-soft-approved">
                                                 <i class="bx bx-check me-1"></i> Đã thanh toán
                                             </span>
                                         </td>
                                         <td>
-                                            <span :class="k.da_checkin ? 'badge bg-success' : 'badge bg-secondary'">
+                                            <span :class="k.da_checkin ? 'badge badge-soft-approved' : 'badge badge-soft-amber'">
                                                 {{ k.da_checkin ? 'Đã lên xe' : 'Chờ đón' }}
                                             </span>
                                         </td>
                                         <td class="text-center">
                                             <button 
                                                 class="btn btn-sm rounded-pill font-11 px-2"
-                                                :class="k.da_checkin ? 'btn-outline-danger' : 'btn-success text-white'"
+                                                :class="k.da_checkin ? 'btn-outline-danger-semantic' : 'btn-teal-primary text-white'"
                                                 @click="k.da_checkin = !k.da_checkin"
                                             >
                                                 <i :class="k.da_checkin ? 'bx bx-x me-1' : 'bx bx-check me-1'"></i>
@@ -741,7 +741,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-bolt-circle font-22"></i>
                             </div>
                             <div>
@@ -761,7 +761,7 @@
                                     :key="dis"
                                     type="button"
                                     class="btn btn-sm flex-fill fw-bold"
-                                    :class="flashSalePercent === dis ? 'btn-pink-gradient text-white' : 'btn-outline-secondary'"
+                                    :class="flashSalePercent === dis ? 'btn-teal-primary text-white' : 'btn-outline-secondary'"
                                     @click="flashSalePercent = dis"
                                 >
                                     -{{ dis }}%
@@ -784,14 +784,14 @@
                             </select>
                         </div>
 
-                        <div class="p-3 bg-pink-light rounded-3 border border-pink-subtle font-11 text-pink">
+                        <div class="p-3 bg-teal-light rounded-3 border border-teal-subtle font-11 text-teal-deep">
                             <i class="bx bx-broadcast me-1"></i> Sau khi bấm xác nhận, SmartTrip AI sẽ gửi Push Notification tới 1.250 du khách đang tìm kiếm tour tại Đà Nẵng.
                         </div>
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalFlashSale = false">Hủy</button>
-                        <button class="btn btn-sm btn-pink-gradient text-white px-4 fw-semibold" @click="xacNhanFlashSale">
+                        <button class="btn btn-sm btn-teal-primary text-white px-4 fw-semibold" @click="xacNhanFlashSale">
                             <i class="bx bx-bolt-circle me-1"></i> Phát Động Flash Sale Ngay
                         </button>
                     </div>
@@ -805,7 +805,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-danger text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-danger-semantic text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-receipt font-22"></i>
                             </div>
                             <div>
@@ -838,10 +838,10 @@
                                     <tr v-for="rf in danhSachHoanTien" :key="rf.ma_gd">
                                         <td class="font-monospace text-muted">{{ rf.ma_gd }}</td>
                                         <td class="fw-bold text-dark">{{ rf.ten_khach }}</td>
-                                        <td class="text-danger fw-bold">{{ formatVND(rf.so_tien) }}</td>
+                                        <td class="text-danger-semantic fw-bold">{{ formatVND(rf.so_tien) }}</td>
                                         <td>{{ rf.cong_tt }}</td>
                                         <td class="text-muted">{{ rf.thoi_gian }}</td>
-                                        <td><span class="badge bg-success"><i class="bx bx-check"></i> Thành công</span></td>
+                                        <td><span class="badge badge-soft-approved"><i class="bx bx-check"></i> Thành công</span></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -861,7 +861,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-purple text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-teal-deep text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-calendar-plus font-20"></i>
                             </div>
                             <div>
@@ -888,7 +888,7 @@
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalLenLichBu = false">Hủy</button>
-                        <button class="btn btn-sm btn-purple text-white px-4 fw-semibold" @click="xacNhanLichBu">
+                        <button class="btn btn-sm btn-teal-primary text-white px-4 fw-semibold" @click="xacNhanLichBu">
                             <i class="bx bx-check me-1"></i> Xác Nhận Tạo Lịch Bù
                         </button>
                     </div>
@@ -954,14 +954,14 @@ export default {
                     ma_tour: 'DN-SONTRA',
                     doi_tac: 'Đà Nẵng Explorer Travel & Du Lịch',
                     tag_text: 'Sắp khởi hành trong 16h',
-                    tag_class: 'bg-pink text-white',
+                    tag_class: 'bg-teal-primary text-white',
                     tag_icon: 'bx bx-bolt-circle',
                     ten_tour: 'Đà Nẵng – Sơn Trà – Phố Cổ Hội An 1N',
                     ma_lich: 'LKH-DN-20251125-01',
                     hinh_anh: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600&auto=format&fit=crop&q=80',
                     thu_text: 'TH.3',
                     ngay_so: '25',
-                    date_badge_theme: 'badge-theme-pink',
+                    date_badge_theme: 'badge-theme-teal',
                     tieu_de_ngay: 'Khởi hành',
                     ngay_khoi_hanh: '25/11/2025',
                     gio_khoi_hanh: '07:30 Sáng',
@@ -969,8 +969,8 @@ export default {
                     thong_tin_lich_trinh: 'Kết thúc: Cùng ngày 25/11/2025 lúc 19:00 tại điểm hẹn',
                     trang_thai: 'dang_mo_ban',
                     status_badges: [
-                        { text: '● Đang mở bán', class: 'badge-soft-cyan' },
-                        { text: '⚠️ Chỉ còn 3 chỗ!', class: 'badge-soft-orange' }
+                        { text: '● Đang mở bán', class: 'badge-soft-approved' },
+                        { text: '⚠️ Chỉ còn 3 chỗ!', class: 'badge-soft-amber' }
                     ],
                     nhan_suc_chua: 'Sức chứa đợt chạy',
                     da_ban: 22,
@@ -979,7 +979,7 @@ export default {
                     nhan_con_lai: 'Còn trống',
                     con_trong: 3,
                     ty_le_lap_day: 88,
-                    progress_bar_class: 'bg-pink',
+                    progress_bar_class: 'bg-teal-primary',
                     ve_da_book: {
                         nguoi_lon: 18,
                         tre_em: 4,
@@ -1006,14 +1006,14 @@ export default {
                     ma_tour: 'DN-BANA',
                     doi_tac: 'Đà Nẵng Explorer Travel & Du Lịch',
                     tag_text: 'Kín Chỗ 100%',
-                    tag_class: 'bg-purple text-white',
+                    tag_class: 'bg-teal-deep text-white',
                     tag_icon: 'bx bx-check-double',
                     ten_tour: 'Bà Nà Hills – Cầu Vàng Mây Trắng 1N',
                     ma_lich: 'LKH-DN-20251126-02',
                     hinh_anh: 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=600&auto=format&fit=crop&q=80',
                     thu_text: 'TH.4',
                     ngay_so: '26',
-                    date_badge_theme: 'badge-theme-purple',
+                    date_badge_theme: 'badge-theme-deep-teal',
                     tieu_de_ngay: 'Khởi hành',
                     ngay_khoi_hanh: '26/11/2025',
                     gio_khoi_hanh: '08:00 Sáng',
@@ -1021,7 +1021,7 @@ export default {
                     thong_tin_lich_trinh: 'Thời lượng tour: 1 Ngày (Trả khách lúc 17:30)',
                     trang_thai: 'da_dong',
                     status_badges: [
-                        { text: '🔒 Đã đóng (Hết chỗ)', class: 'badge-soft-purple' }
+                        { text: '🔒 Đã đóng (Hết chỗ)', class: 'badge-soft-danger' }
                     ],
                     nhan_suc_chua: 'Tình trạng vé',
                     da_ban: 40,
@@ -1030,7 +1030,7 @@ export default {
                     nhan_con_lai: 'Số chỗ còn lại',
                     con_trong: 0,
                     ty_le_lap_day: 100,
-                    progress_bar_class: 'bg-purple',
+                    progress_bar_class: 'bg-teal-deep',
                     ve_da_book: null,
                     waitlist: {
                         so_khach: 7,
@@ -1056,14 +1056,14 @@ export default {
                     ma_tour: 'DN-DISAN',
                     doi_tac: 'Đà Nẵng Explorer Travel & Du Lịch',
                     tag_text: 'Tour Dài Ngày 3N2Đ',
-                    tag_class: 'bg-cyan text-white',
+                    tag_class: 'bg-teal-accent text-teal-deep',
                     tag_icon: 'bx bx-bookmark-alt',
                     ten_tour: 'Hành Trình Di Sản Miền Trung 3N2Đ',
                     ma_lich: 'LKH-DS-20251128-03',
                     hinh_anh: 'https://images.unsplash.com/photo-1528127269322-539801943592?w=600&auto=format&fit=crop&q=80',
                     thu_text: 'TH.6',
                     ngay_so: '28',
-                    date_badge_theme: 'badge-theme-cyan',
+                    date_badge_theme: 'badge-theme-accent',
                     tieu_de_ngay: 'Khởi hành',
                     ngay_khoi_hanh: '28/11/2025',
                     gio_khoi_hanh: '07:30 Sáng',
@@ -1071,8 +1071,8 @@ export default {
                     thong_tin_lich_trinh: 'Kết thúc: 30/11/2025 lúc 18:30 (Đà Nẵng – Huế – Hội An)',
                     trang_thai: 'dang_mo_ban',
                     status_badges: [
-                        { text: '● Đang mở bán', class: 'badge-soft-cyan' },
-                        { text: 'Còn 11 chỗ trống', class: 'badge-soft-secondary' }
+                        { text: '● Đang mở bán', class: 'badge-soft-approved' },
+                        { text: 'Còn 11 chỗ trống', class: 'badge-soft-info' }
                     ],
                     nhan_suc_chua: 'Đã lấp đầy',
                     da_ban: 9,
@@ -1081,7 +1081,7 @@ export default {
                     nhan_con_lai: 'Mục tiêu điểm hòa vốn',
                     con_trong: 13,
                     ty_le_lap_day: 45,
-                    progress_bar_class: 'bg-cyan',
+                    progress_bar_class: 'bg-teal-accent',
                     ve_da_book: null,
                     waitlist: null,
                     ai_suggestion: {
@@ -1107,7 +1107,7 @@ export default {
                     ma_tour: 'DN-CANO',
                     doi_tac: 'Đà Nẵng Explorer Travel & Du Lịch',
                     tag_text: 'Đã Hủy Tour',
-                    tag_class: 'bg-danger text-white',
+                    tag_class: 'bg-danger-semantic text-white',
                     tag_icon: 'bx bx-x-circle',
                     ten_tour: 'Tour Ca Nô & Lặn Ngắm San Hô Sơn Trà',
                     ma_lich: 'LKH-SN-20251202-04',
@@ -1131,7 +1131,7 @@ export default {
                     nhan_con_lai: '',
                     con_trong: 0,
                     ty_le_lap_day: 0,
-                    progress_bar_class: 'bg-danger',
+                    progress_bar_class: 'bg-danger-semantic',
                     ve_da_book: null,
                     waitlist: null,
                     ai_suggestion: null,
@@ -1174,7 +1174,7 @@ export default {
                 { date: '2025-10-29', dayNum: 29, isOtherMonth: true, isToday: false, events: [] },
                 { date: '2025-10-30', dayNum: 30, isOtherMonth: true, isToday: false, events: [] },
                 { date: '2025-10-31', dayNum: 31, isOtherMonth: true, isToday: false, events: [] },
-                { date: '2025-11-01', dayNum: 1, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-BANA-01', ten_tour: 'Bà Nà Hills', gio_di: '07:30', da_dat: 45, tong_cho: 45, chipClass: 'bg-purple-subtle text-purple' }] },
+                { date: '2025-11-01', dayNum: 1, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-BANA-01', ten_tour: 'Bà Nà Hills', gio_di: '07:30', da_dat: 45, tong_cho: 45, chipClass: 'chip-full' }] },
                 { date: '2025-11-02', dayNum: 2, isOtherMonth: false, isToday: false, events: [] },
 
                 { date: '2025-11-03', dayNum: 3, isOtherMonth: false, isToday: false, events: [] },
@@ -1182,7 +1182,7 @@ export default {
                 { date: '2025-11-05', dayNum: 5, isOtherMonth: false, isToday: false, events: [] },
                 { date: '2025-11-06', dayNum: 6, isOtherMonth: false, isToday: false, events: [] },
                 { date: '2025-11-07', dayNum: 7, isOtherMonth: false, isToday: false, events: [] },
-                { date: '2025-11-08', dayNum: 8, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-DISAN-01', ten_tour: 'Di Sản Miền Trung', gio_di: '07:00', da_dat: 20, tong_cho: 20, chipClass: 'bg-cyan-subtle text-cyan' }] },
+                { date: '2025-11-08', dayNum: 8, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-DISAN-01', ten_tour: 'Di Sản Miền Trung', gio_di: '07:00', da_dat: 20, tong_cho: 20, chipClass: 'chip-open' }] },
                 { date: '2025-11-09', dayNum: 9, isOtherMonth: false, isToday: false, events: [] },
 
                 { date: '2025-11-10', dayNum: 10, isOtherMonth: false, isToday: false, events: [] },
@@ -1190,7 +1190,7 @@ export default {
                 { date: '2025-11-12', dayNum: 12, isOtherMonth: false, isToday: false, events: [] },
                 { date: '2025-11-13', dayNum: 13, isOtherMonth: false, isToday: false, events: [] },
                 { date: '2025-11-14', dayNum: 14, isOtherMonth: false, isToday: false, events: [] },
-                { date: '2025-11-15', dayNum: 15, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-SONTRA-02', ten_tour: 'Sơn Trà - Hội An', gio_di: '08:00', da_dat: 16, tong_cho: 16, chipClass: 'bg-pink-subtle text-pink' }] },
+                { date: '2025-11-15', dayNum: 15, isOtherMonth: false, isToday: false, events: [{ ma_chuyen: 'DN-SONTRA-02', ten_tour: 'Sơn Trà - Hội An', gio_di: '08:00', da_dat: 16, tong_cho: 16, chipClass: 'chip-soon' }] },
                 { date: '2025-11-16', dayNum: 16, isOtherMonth: false, isToday: false, events: [] },
 
                 { date: '2025-11-17', dayNum: 17, isOtherMonth: false, isToday: false, events: [] },
@@ -1208,7 +1208,7 @@ export default {
                     isOtherMonth: false, 
                     isToday: true, 
                     events: [
-                        { ma_chuyen: 'LKH-DN-20251125-01', ten_tour: 'Sơn Trà - Hội An', gio_di: '07:30', da_dat: 22, tong_cho: 25, chipClass: 'bg-pink-subtle text-pink' }
+                        { ma_chuyen: 'LKH-DN-20251125-01', ten_tour: 'Sơn Trà - Hội An', gio_di: '07:30', da_dat: 22, tong_cho: 25, chipClass: 'chip-soon' }
                     ] 
                 },
                 { 
@@ -1217,7 +1217,7 @@ export default {
                     isOtherMonth: false, 
                     isToday: false, 
                     events: [
-                        { ma_chuyen: 'LKH-DN-20251126-02', ten_tour: 'Bà Nà Hills', gio_di: '08:00', da_dat: 40, tong_cho: 40, chipClass: 'bg-purple-subtle text-purple' }
+                        { ma_chuyen: 'LKH-DN-20251126-02', ten_tour: 'Bà Nà Hills', gio_di: '08:00', da_dat: 40, tong_cho: 40, chipClass: 'chip-full' }
                     ] 
                 },
                 { date: '2025-11-27', dayNum: 27, isOtherMonth: false, isToday: false, events: [] },
@@ -1227,7 +1227,7 @@ export default {
                     isOtherMonth: false, 
                     isToday: false, 
                     events: [
-                        { ma_chuyen: 'LKH-DS-20251128-03', ten_tour: 'Di Sản 3N2Đ', gio_di: '07:30', da_dat: 9, tong_cho: 20, chipClass: 'bg-cyan-subtle text-cyan' }
+                        { ma_chuyen: 'LKH-DS-20251128-03', ten_tour: 'Di Sản 3N2Đ', gio_di: '07:30', da_dat: 9, tong_cho: 20, chipClass: 'chip-open' }
                     ] 
                 },
                 { date: '2025-11-29', dayNum: 29, isOtherMonth: false, isToday: false, events: [] },
@@ -1240,7 +1240,7 @@ export default {
                     isOtherMonth: true, 
                     isToday: false, 
                     events: [
-                        { ma_chuyen: 'LKH-SN-20251202-04', ten_tour: 'Ca Nô Sơn Trà', gio_di: '08:30', da_dat: 0, tong_cho: 25, chipClass: 'bg-danger-subtle text-danger' }
+                        { ma_chuyen: 'LKH-SN-20251202-04', ten_tour: 'Ca Nô Sơn Trà', gio_di: '08:30', da_dat: 0, tong_cho: 25, chipClass: 'chip-cancelled' }
                     ] 
                 },
                 { date: '2025-12-03', dayNum: 3, isOtherMonth: true, isToday: false, events: [] },
@@ -1372,7 +1372,7 @@ export default {
 <style scoped>
 /* Page Container */
 .partner-lich-khoi-hanh-page {
-    color: #1e293b;
+    color: #1F2937;
     font-family: inherit;
 }
 
@@ -1387,27 +1387,29 @@ export default {
     border-radius: 9999px;
 }
 
-.tag-pink {
-    background-color: #ffe4e6;
-    color: #e11d48;
+.tag-teal {
+    background-color: #CCFBF1;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
 }
 
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .page-desc {
     font-size: 0.85rem;
     line-height: 1.4;
+    color: #64748B;
 }
 
 /* Top Buttons */
 .btn-auto-schedule {
-    background-color: #faf5ff;
-    color: #7e22ce;
-    border: 1px solid #d8b4fe;
+    background-color: #F0FDFA;
+    color: #0F766E;
+    border: 1px solid #14B8A6;
     font-size: 0.8rem;
     font-weight: 600;
     border-radius: 10px;
@@ -1416,32 +1418,33 @@ export default {
 }
 
 .btn-auto-schedule:hover {
-    background-color: #f3e8ff;
-    color: #6b21a8;
+    background-color: #CCFBF1;
+    color: #134E4A;
 }
 
 .btn-add-departure {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF;
     border: none;
     font-size: 0.8rem;
     font-weight: 700;
     border-radius: 10px;
     padding: 0.5rem 1.15rem;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     transition: all 0.2s;
 }
 
 .btn-add-departure:hover {
+    background: linear-gradient(135deg, #115E59 0%, #134E4A 100%);
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
-    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(19, 78, 74, 0.35);
+    color: #FFFFFF;
 }
 
 /* 4 KPI Cards */
 .kpi-card {
-    background: #ffffff;
-    border: 1px solid #f1f5f9;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 1.15rem 1.25rem;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -1449,14 +1452,14 @@ export default {
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 8px 20px rgba(19, 78, 74, 0.06) !important;
 }
 
 .kpi-label {
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: #64748b;
+    color: #64748B;
     display: block;
     margin-bottom: 0.35rem;
 }
@@ -1478,14 +1481,15 @@ export default {
     flex-shrink: 0;
 }
 
-.icon-pink { background-color: #ffe4e6; color: #e11d48; }
-.icon-purple { background-color: #f3e8ff; color: #9333ea; }
-.icon-cyan { background-color: #e0f2fe; color: #0284c7; }
+.icon-teal-primary { background-color: #CCFBF1; color: #0F766E; }
+.icon-amber { background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+.icon-info { background-color: #DBEAFE; color: #1D4ED8; }
+.icon-teal-deep { background-color: #134E4A; color: #FFFFFF; }
 
 .progress-thin {
     height: 5px;
     border-radius: 999px;
-    background-color: #f1f5f9;
+    background-color: #E2E8F0;
 }
 
 .status-dot-pulse {
@@ -1497,11 +1501,12 @@ export default {
 
 /* Filter Toolbar */
 .filter-toolbar {
-    border: 1px solid #f1f5f9 !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .view-switch-group {
-    background-color: #f1f5f9;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
 }
 
 .view-toggle-btn {
@@ -1512,25 +1517,25 @@ export default {
 }
 
 .view-toggle-btn.active-view {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    color: #ffffff !important;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
 }
 
 .tour-select-filter,
 .status-select-filter {
     font-size: 0.78rem;
     font-weight: 600;
-    border-color: #e2e8f0;
+    border-color: #E2E8F0;
     border-radius: 8px;
     padding: 0.35rem 1.8rem 0.35rem 0.75rem;
-    color: #334155;
+    color: #1F2937;
 }
 
 .filter-pill-btn {
-    border: 1px solid #e2e8f0;
-    background-color: #ffffff;
-    color: #64748b;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    color: #64748B;
     font-size: 0.76rem;
     font-weight: 600;
     border-radius: 999px;
@@ -1539,25 +1544,25 @@ export default {
 }
 
 .filter-pill-btn:hover {
-    background-color: #f8fafc;
-    color: #334155;
+    background-color: #F0FDFA;
+    color: #1F2937;
 }
 
 .filter-pill-btn.active {
-    background-color: #fff1f2;
-    border-color: #f43f5e;
-    color: #e11d48;
+    background-color: #CCFBF1;
+    border-color: #0F766E;
+    color: #134E4A;
     font-weight: 700;
 }
 
 /* Departure Card Items */
 .departure-card-item {
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #E2E8F0 !important;
     transition: all 0.2s ease-in-out;
 }
 
 .departure-card-item:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 10px 25px rgba(19, 78, 74, 0.08) !important;
 }
 
 .col-xl-35 {
@@ -1592,7 +1597,7 @@ export default {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(15, 23, 42, 0.1) 40%, rgba(15, 23, 42, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(19, 78, 74, 0.48) 0%, rgba(19, 78, 74, 0.12) 40%, rgba(19, 78, 74, 0.88) 100%);
     pointer-events: none;
 }
 
@@ -1606,9 +1611,9 @@ export default {
 .partner-tag-chip {
     font-size: 0.65rem;
     font-weight: 600;
-    background-color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(4px);
-    color: #0f172a;
+    color: #134E4A;
     padding: 0.2rem 0.55rem;
     border-radius: 6px;
 }
@@ -1624,8 +1629,8 @@ export default {
     width: 52px;
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
     flex-shrink: 0;
 }
 
@@ -1633,7 +1638,7 @@ export default {
     font-size: 0.64rem;
     font-weight: 800;
     padding: 0.15rem 0;
-    color: #ffffff;
+    color: #FFFFFF;
     text-align: center;
 }
 
@@ -1641,67 +1646,67 @@ export default {
     font-size: 1.25rem;
     font-weight: 800;
     padding: 0.2rem 0;
-    color: #0f172a;
+    color: #1F2937;
     line-height: 1;
 }
 
-.badge-theme-pink { background-color: #e11d48; }
-.badge-theme-purple { background-color: #9333ea; }
-.badge-theme-cyan { background-color: #0284c7; }
-.badge-theme-danger { background-color: #dc2626; }
+.badge-theme-teal { background-color: #0F766E; color: #FFFFFF; }
+.badge-theme-deep-teal { background-color: #134E4A; color: #FFFFFF; }
+.badge-theme-accent { background-color: #14B8A6; color: #134E4A; }
+.badge-theme-danger { background-color: #DC2626; color: #FFFFFF; }
 
-/* Status Badges */
-.badge-soft-cyan {
-    background-color: #e0f2fe;
-    color: #0284c7;
-    border: 1px solid #bae6fd;
+/* Semantic Status Badges */
+.badge-soft-approved {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
 }
 
-.badge-soft-orange {
-    background-color: #fff7ed;
-    color: #ea580c;
-    border: 1px solid #ffedd5;
+.badge-soft-amber {
+    background-color: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #FDE68A;
 }
 
-.badge-soft-purple {
-    background-color: #f3e8ff;
-    color: #9333ea;
-    border: 1px solid #e9d5ff;
+.badge-soft-info {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
 }
 
 .badge-soft-secondary {
-    background-color: #f1f5f9;
-    color: #475569;
-    border: 1px solid #e2e8f0;
+    background-color: #F0FDFA;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
 }
 
 .badge-soft-danger {
-    background-color: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
 }
 
 /* Progress bar capacity */
 .progress-capacity {
     height: 6px;
     border-radius: 999px;
-    background-color: #f1f5f9;
+    background-color: #E2E8F0;
 }
 
 /* Alert boxes */
 .waitlist-box {
-    background-color: #faf5ff;
-    border: 1px solid #ede9fe;
+    background-color: #F0FDFA;
+    border: 1px solid #CCFBF1;
 }
 
 .ai-suggestion-banner {
-    background-color: #f0fdfa;
-    border: 1px solid #ccfbf1;
+    background-color: #DBEAFE;
+    border: 1px solid #BFDBFE;
 }
 
 .refund-progress-banner {
-    background-color: #fef2f2;
-    border: 1px solid #fee2e2;
+    background-color: #FEE2E2;
+    border: 1px solid #FECACA;
 }
 
 /* Resource Cards */
@@ -1715,51 +1720,72 @@ export default {
     flex-shrink: 0;
 }
 
-.bg-purple-light { background-color: #f3e8ff; }
-.text-purple { color: #9333ea; }
-.btn-purple { background-color: #9333ea; border: none; }
-.btn-purple:hover { background-color: #7e22ce; color: #ffffff; }
+.bg-teal-light { background-color: #CCFBF1 !important; }
+.bg-teal-soft { background-color: #F0FDFA !important; }
+.border-teal-subtle { border-color: #99F6E4 !important; }
+.bg-info-soft { background-color: #DBEAFE !important; }
+.text-teal-primary { color: #0F766E !important; }
+.bg-teal-primary { background-color: #0F766E !important; }
+.text-teal-deep { color: #134E4A !important; }
+.bg-teal-deep { background-color: #134E4A !important; }
+.bg-teal-accent { background-color: #14B8A6 !important; }
+.text-approved { color: #15803D !important; }
+.bg-approved { background-color: #15803D !important; }
+.text-pending { color: #B45309 !important; }
+.text-info-semantic { color: #1D4ED8 !important; }
+.text-danger-semantic { color: #B91C1C !important; }
+.bg-danger-semantic { background-color: #DC2626 !important; }
+.star-amber { color: #F59E0B !important; }
 
-.bg-cyan-light { background-color: #e0f2fe; }
-.text-cyan { color: #0284c7; }
-.bg-cyan { background-color: #0284c7; }
-.btn-cyan { background-color: #0284c7; border: none; }
-.btn-cyan:hover { background-color: #0369a1; color: #ffffff; }
-
-.btn-outline-purple {
-    border: 1px solid #d8b4fe;
-    color: #7e22ce;
-    background-color: #faf5ff;
-}
-
-.btn-outline-purple:hover {
-    background-color: #f3e8ff;
-    color: #6b21a8;
-}
-
-.btn-outline-pink {
-    border: 1px solid #f43f5e;
-    color: #e11d48;
-    background-color: #ffffff;
-}
-
-.btn-outline-pink:hover {
-    background-color: #fff1f2;
-    color: #be123c;
-}
-
-.btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
+.btn-teal-primary {
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF;
     border: none;
+    transition: all 0.2s;
 }
 
-.btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #be123c 0%, #db2777 100%);
+.btn-teal-primary:hover {
+    background: linear-gradient(135deg, #115E59 0%, #134E4A 100%);
+    color: #FFFFFF;
 }
 
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
+.btn-teal-accent {
+    background-color: #14B8A6;
+    color: #134E4A;
+    border: 1px solid #14B8A6;
+    transition: all 0.2s;
+}
+
+.btn-teal-accent:hover {
+    background-color: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
+}
+
+.btn-outline-teal {
+    border: 1px solid #0F766E;
+    color: #0F766E;
+    background-color: #F0FDFA;
+    transition: all 0.15s;
+}
+
+.btn-outline-teal:hover {
+    background-color: #0F766E;
+    color: #FFFFFF;
+}
+
+.btn-outline-danger-semantic {
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    background-color: #FFFFFF;
+    transition: all 0.15s;
+}
+
+.btn-outline-danger-semantic:hover {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
 
 /* Calendar View */
 .calendar-grid {
@@ -1770,24 +1796,24 @@ export default {
 
 .calendar-cell {
     min-height: 100px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     transition: background-color 0.15s;
 }
 
 .calendar-cell:hover {
-    background-color: #f8fafc;
+    background-color: #F0FDFA;
 }
 
 .calendar-cell.other-month {
-    background-color: #fafafa;
-    opacity: 0.6;
+    background-color: #F0FDFA;
+    opacity: 0.65;
 }
 
 .calendar-cell.current-day {
-    border-color: #f43f5e;
-    background-color: #fff1f2;
+    border-color: #0F766E;
+    background-color: #F0FDFA;
 }
 
 .calendar-legend-dot {
@@ -1797,9 +1823,37 @@ export default {
     display: inline-block;
 }
 
+.dot-open { background-color: #15803D; }
+.dot-full { background-color: #134E4A; }
+.dot-soon { background-color: #F59E0B; }
+.dot-cancelled { background-color: #DC2626; }
+
+.chip-open {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+}
+
+.chip-full {
+    background-color: #CCFBF1;
+    color: #134E4A;
+    border: 1px solid #99F6E4;
+}
+
+.chip-soon {
+    background-color: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+}
+
+.chip-cancelled {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
 .calendar-event-chip {
     cursor: pointer;
-    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .calendar-event-chip:hover {
@@ -1810,7 +1864,7 @@ export default {
 .modal-backdrop-custom {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(19, 78, 74, 0.55);
     backdrop-filter: blur(4px);
     z-index: 1050;
     display: flex;
@@ -1841,13 +1895,13 @@ export default {
     border: none;
     font-size: 1.5rem;
     line-height: 1;
-    color: #94a3b8;
+    color: #64748B;
     cursor: pointer;
     transition: color 0.15s;
 }
 
 .btn-close-modal:hover {
-    color: #0f172a;
+    color: #1F2937;
 }
 
 /* Font scale helpers */

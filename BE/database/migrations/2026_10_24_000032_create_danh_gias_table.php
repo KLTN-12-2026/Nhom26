@@ -16,14 +16,14 @@ return new class extends Migration
             $table->unsignedBigInteger('ma_nguoi_dung');
             $table->unsignedBigInteger('ma_dia_diem')->nullable()->comment('Chỉ điền khi đánh giá địa điểm');
             $table->unsignedBigInteger('ma_tour')->nullable()->comment('Chỉ điền khi đánh giá tour');
-            $table->unsignedBigInteger('ma_dat_tour')->nullable()->unique()->comment('Bat buoc neu danh gia tour; xac minh don hoan thanh');
             $table->integer('so_sao')->comment('CHECK so_sao BETWEEN 1 AND 5');
             $table->text('noi_dung')->nullable();
             $table->string('trang_thai', 20)->default('hien_thi')->comment('hien_thi, bi_an');
             $table->unsignedBigInteger('nguoi_kiem_duyet_id')->nullable();
             $table->timestamp('ngay_kiem_duyet')->nullable();
             $table->text('ly_do_an')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

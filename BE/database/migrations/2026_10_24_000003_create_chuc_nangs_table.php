@@ -14,8 +14,12 @@ return new class extends Migration
         Schema::create('chuc_nangs', function (Blueprint $table) {
             $table->increments('ma_chuc_nang');
             $table->string('ten_chuc_nang', 100)->unique();
-            $table->string('nhom_chuc_nang', 50)->comment('nguoi_dung, tour, dia_diem, voucher, he_thong');
+            $table->unsignedInteger('ma_nhom_chuc_nang')->comment('Liên kết với nhóm chức năng theo mã nhóm');
             $table->string('mo_ta', 255)->nullable();
+            $table->string('duong_dan', 255)->nullable();
+            $table->tinyInteger('trang_thai')->default(1)->comment('1: Hoạt động, 0: Tạm tắt');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

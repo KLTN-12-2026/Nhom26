@@ -14,8 +14,8 @@ class UpdateChucVuRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_chuc_vu'  => 'nullable|string',
-            'id'          => 'nullable|string',
+            'ma_chuc_vu'  => 'nullable|integer',
+            'id'          => 'nullable|integer',
             'ten_chuc_vu' => 'required|string|max:255',
             'mo_ta'       => 'nullable|string',
             'trang_thai'  => 'nullable|integer',
@@ -35,6 +35,7 @@ class UpdateChucVuRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'id'          => 'ID chức vụ',
             'ma_chuc_vu'  => 'Mã chức vụ',
             'ten_chuc_vu' => 'Tên chức vụ',
             'mo_ta'       => 'Mô tả chức vụ',

@@ -33,8 +33,8 @@ return new class extends Migration
             $table->decimal('so_tien_hoan_lai', 12, 2)->default(0)->comment('Snapshot so tien can hoan khi huy');
             $table->unsignedBigInteger('nguoi_xu_ly_id')->nullable();
             $table->timestamp('ngay_xu_ly')->nullable();
-            $table->timestamp('ngay_dat')->useCurrent();
-            $table->timestamp('ngay_cap_nhat')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

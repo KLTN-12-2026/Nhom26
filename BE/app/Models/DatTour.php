@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class DatTour extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
@@ -16,9 +17,7 @@ class DatTour extends Model
 
     protected $primaryKey = 'ma_dat_tour';
 
-    const CREATED_AT = 'ngay_dat';
-    const UPDATED_AT = 'ngay_cap_nhat';
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_don_hang',
@@ -41,8 +40,10 @@ class DatTour extends Model
         'so_tien_hoan_lai',
         'nguoi_xu_ly_id',
         'ngay_xu_ly',
-        'ngay_dat',
-        'ngay_cap_nhat',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_dat_tour'] ?? null;
+    }
 }

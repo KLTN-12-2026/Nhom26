@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tour;
-use App\Models\DoiTac;
-use App\Models\TourKhoiHanh;
 use App\Http\Requests\ThemMoiTourRequest;
 use App\Http\Requests\UpdateTourRequest;
+use App\Models\TourDuLich;
+use App\Models\HoSoDoiTac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -15,68 +14,61 @@ class TourController extends Controller
     /**
      * Lấy toàn bộ danh sách Tour du lịch
      */
-    public function getData()
+    public function getData(Request $request)
     {
-        // 1. Truy vấn danh sách tour kèm thông tin đối tác và giá khởi hành từ bảng tour_khoi_hanhs
-        $data = Tour::leftJoin('doi_tacs', 'tours.ma_doi_tac', '=', 'doi_tacs.ma_doi_tac')
-            ->leftJoin('tour_khoi_hanhs', function ($join) {
-                $join->on('tours.ma_tour', '=', 'tour_khoi_hanhs.ma_tour')
-                     ->whereNull('tour_khoi_hanhs.deleted_at');
-            })
+        $query = TourDuLich::leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
             ->select(
-                'tours.ma_tour',
-                'tours.ma_tour as id',
-                'tours.ma_doi_tac',
-                'tours.ten_tour',
-                'tours.mo_ta',
-                'tours.hinh_anh_dai_dien',
-                'tours.so_ngay',
-                'tours.so_nguoi_toi_da',
-                'tours.trang_thai_duyet',
-                'tours.trang_thai_hien_thi',
-                'tours.ly_do_tu_choi',
-                'tours.created_at',
-                'doi_tacs.ten_doi_tac',
-                'doi_tacs.email as email_doi_tac',
-                'doi_tacs.so_dien_thoai as so_dien_thoai_doi_tac',
-                'doi_tacs.dia_chi as dia_chi_doi_tac',
-                'doi_tacs.ma_so_thue as ma_so_thue_doi_tac',
-                DB::raw('COALESCE(MIN(tour_khoi_hanhs.gia_tour), 0) as gia_khoi_diem'),
-                DB::raw('COALESCE(MIN(tour_khoi_hanhs.gia_tour), 0) as gia_khoi_hanh'),
-                DB::raw('COALESCE(MIN(tour_khoi_hanhs.gia_tour), 0) as gia_tour'),
-                DB::raw('COUNT(tour_khoi_hanhs.ma_thoi_gian_tour) as so_lich_khoi_hanh')
+                'tour_du_lichs.ma_tour',
+                'tour_du_lichs.ma_tour as id',
+                'tour_du_lichs.ma_doi_tac',
+                'tour_du_lichs.ten_tour',
+                'tour_du_lichs.hinh_anh',
+                'tour_du_lichs.hinh_anh as hinh_anh_dai_dien',
+                'tour_du_lichs.mo_ta',
+                'tour_du_lichs.so_ngay',
+                'tour_du_lichs.gia_nguoi_lon',
+                'tour_du_lichs.gia_nguoi_lon as gia_tour',
+                'tour_du_lichs.gia_nguoi_lon as gia_khoi_diem',
+                'tour_du_lichs.gia_nguoi_lon as gia_khoi_hanh',
+                'tour_du_lichs.gia_tre_em',
+                'tour_du_lichs.gia_em_be',
+                'tour_du_lichs.diem_tap_trung',
+                'tour_du_lichs.vi_tri_cu_the',
+                'tour_du_lichs.noi_dung_bao_gom',
+                'tour_du_lichs.noi_dung_khong_bao_gom',
+                'tour_du_lichs.trang_thai_duyet',
+                'tour_du_lichs.trang_thai',
+                'tour_du_lichs.trang_thai as trang_thai_hien_thi',
+                'tour_du_lichs.ly_do_tu_choi',
+                'tour_du_lichs.created_at',
+                'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
+                'ho_so_doi_tacs.email_lien_he as email_doi_tac',
+                'ho_so_doi_tacs.so_dien_thoai as so_dien_thoai_doi_tac'
             )
-            ->groupBy(
-                'tours.ma_tour',
-                'tours.ma_doi_tac',
-                'tours.ten_tour',
-                'tours.mo_ta',
-                'tours.hinh_anh_dai_dien',
-                'tours.so_ngay',
-                'tours.so_nguoi_toi_da',
-                'tours.trang_thai_duyet',
-                'tours.trang_thai_hien_thi',
-                'tours.ly_do_tu_choi',
-                'tours.created_at',
-                'doi_tacs.ten_doi_tac',
-                'doi_tacs.email',
-                'doi_tacs.so_dien_thoai',
-                'doi_tacs.dia_chi',
-                'doi_tacs.ma_so_thue'
-            )
-            ->orderBy('tours.created_at', 'desc')
+            ->orderBy('tour_du_lichs.created_at', 'desc');
+
+        if ($request->has('trang_thai_duyet') && !empty($request->trang_thai_duyet)) {
+            $query->where('tour_du_lichs.trang_thai_duyet', $request->trang_thai_duyet);
+        }
+
+        $data = $query->get();
+
+        $doiTacList = HoSoDoiTac::select('ma_doi_tac', 'ten_cong_ty as ten_doi_tac')
+            ->orderBy('ten_cong_ty', 'asc')
             ->get();
 
-        // 2. Lấy danh sách đối tác đang hoạt động phục vụ dropdown lọc và chọn đối tác
-        $doiTacList = DoiTac::select('ma_doi_tac', 'ten_doi_tac')
-            ->orderBy('ten_doi_tac', 'asc')
-            ->get();
+        $stats = [
+            'tong_so'   => TourDuLich::count(),
+            'da_duyet'  => TourDuLich::where('trang_thai_duyet', 'da_duyet')->orWhere('trang_thai_duyet', 'DaDuyet')->count(),
+            'cho_duyet' => TourDuLich::where('trang_thai_duyet', 'cho_duyet')->orWhere('trang_thai_duyet', 'ChoDuyet')->count(),
+            'tu_choi'   => TourDuLich::where('trang_thai_duyet', 'tu_choi')->orWhere('trang_thai_duyet', 'TuChoi')->count(),
+        ];
 
-        // 3. Trả về kết quả JSON
         return response()->json([
             'status'   => 1,
             'data'     => $data,
             'doi_tac'  => $doiTacList,
+            'stats'    => $stats,
         ]);
     }
 
@@ -85,57 +77,41 @@ class TourController extends Controller
      */
     public function store(ThemMoiTourRequest $request)
     {
-        // 1. Xử lý mã tour: nếu để trống thì tự sinh mã dạng TR01, TR02...
-        $ma_tour = $request->ma_tour ?? $request->id;
-        if (!$ma_tour) {
-            $num = Tour::withTrashed()->count() + 1;
-            do {
-                $ma_tour = 'TR' . str_pad($num, 2, '0', STR_PAD_LEFT);
-                $num++;
-            } while (Tour::withTrashed()->where('ma_tour', $ma_tour)->exists());
-        }
-
-        // 2. Thêm mới bản ghi vào bảng tours
-        Tour::create([
-            'ma_tour'             => $ma_tour,
-            'ma_doi_tac'          => $request->ma_doi_tac,
-            'ten_tour'            => $request->ten_tour,
-            'mo_ta'               => $request->mo_ta,
-            'hinh_anh_dai_dien'   => $request->hinh_anh_dai_dien,
-            'so_ngay'             => $request->so_ngay ?? 1,
-            'so_nguoi_toi_da'     => $request->so_nguoi_toi_da ?? 20,
-            'trang_thai_duyet'    => $request->trang_thai_duyet ?? 'DaDuyet',
-            'trang_thai_hien_thi' => $request->trang_thai_hien_thi ?? 1,
-            'ly_do_tu_choi'       => $request->ly_do_tu_choi,
-        ]);
-
-        // 3. Xử lý giá khởi hành: lưu vào bảng tour_khoi_hanhs
-        $giaTour = $request->gia_tour ?? $request->gia_khoi_hanh;
-        if ($giaTour !== null && $giaTour !== '') {
-            $numTKT = TourKhoiHanh::withTrashed()->count() + 1;
-            do {
-                $maTKT = 'TKT' . str_pad($numTKT, 3, '0', STR_PAD_LEFT);
-                $numTKT++;
-            } while (TourKhoiHanh::withTrashed()->where('ma_thoi_gian_tour', $maTKT)->exists());
-
-            TourKhoiHanh::create([
-                'ma_thoi_gian_tour' => $maTKT,
-                'ma_tour'           => $ma_tour,
-                'ngay_bat_dau'      => now()->addDays(7)->toDateString(),
-                'ngay_ket_thuc'     => now()->addDays(7 + ($request->so_ngay ?? 1))->toDateString(),
-                'gia_tour'          => $giaTour,
-                'so_cho'            => $request->so_nguoi_toi_da ?? 20,
-                'tinh_trang'        => 1,
+        $ten_tour = $request->ten_tour ?? $request->name;
+        if (!$ten_tour) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Tên tour không được để trống!',
             ]);
         }
 
+        $gia = $request->gia_nguoi_lon ?? $request->gia_tour ?? $request->gia_khoi_hanh ?? 0;
+
+        $tour = TourDuLich::create([
+            'ma_doi_tac'          => $request->ma_doi_tac ?? 1,
+            'ten_tour'            => $ten_tour,
+            'mo_ta'               => $request->mo_ta ?? 'Tour khám phá Đà Nẵng chất lượng cao',
+            'hinh_anh'            => $request->hinh_anh ?? $request->hinh_anh_dai_dien ?? 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b',
+            'so_ngay'             => $request->so_ngay ?? 1,
+            'gia_nguoi_lon'       => $gia,
+            'gia_tre_em'          => $request->gia_tre_em ?? ($gia * 0.7),
+            'gia_em_be'           => $request->gia_em_be ?? 0,
+            'diem_tap_trung'      => $request->diem_tap_trung ?? 'Trung tâm TP Đà Nẵng',
+            'vi_tri_cu_the'       => $request->vi_tri_cu_the ?? 'Đà Nẵng',
+            'noi_dung_bao_gom'    => $request->noi_dung_bao_gom ?? 'Xe du lịch đời mới, HDV chuyên nghiệp, vé tham quan, bảo hiểm',
+            'noi_dung_khong_bao_gom' => $request->noi_dung_khong_bao_gom ?? 'Chi phí cá nhân, tiền tip cho HDV',
+            'trang_thai_duyet'    => $request->trang_thai_duyet ?? 'da_duyet',
+            'trang_thai'          => $request->trang_thai ?? $request->trang_thai_hien_thi ?? 1,
+            'ly_do_tu_choi'       => $request->ly_do_tu_choi,
+        ]);
+
         return response()->json([
             'status'  => 1,
-            'message' => 'Thêm mới tour thành công',
+            'message' => 'Thêm mới tour du lịch thành công!',
+            'data'    => $tour,
         ]);
     }
 
-    // Alias cho store
     public function create(ThemMoiTourRequest $request)
     {
         return $this->store($request);
@@ -147,24 +123,36 @@ class TourController extends Controller
     public function update(UpdateTourRequest $request)
     {
         $id = $request->ma_tour ?? $request->id;
-        $tour = Tour::where('ma_tour', $id)->first();
+        $tour = TourDuLich::where('ma_tour', $id)->first();
         if (!$tour) {
             return response()->json([
                 'status'  => 0,
-                'message' => 'Không tìm thấy dữ liệu!',
+                'message' => 'Không tìm thấy tour du lịch!',
             ]);
         }
 
-        // 1. Chuẩn bị mảng dữ liệu cập nhật cho bảng tours
         $dataUpdate = [
-            'ma_doi_tac'          => $request->ma_doi_tac,
-            'ten_tour'            => $request->ten_tour,
-            'mo_ta'               => $request->mo_ta,
-            'hinh_anh_dai_dien'   => $request->hinh_anh_dai_dien,
-            'so_ngay'             => $request->so_ngay ?? 1,
-            'so_nguoi_toi_da'     => $request->so_nguoi_toi_da ?? 20,
-            'trang_thai_hien_thi' => $request->trang_thai_hien_thi ?? 1,
+            'ten_tour'      => $request->ten_tour ?? $tour->ten_tour,
+            'mo_ta'         => $request->mo_ta ?? $tour->mo_ta,
+            'so_ngay'       => $request->so_ngay ?? $tour->so_ngay,
+            'gia_nguoi_lon' => $request->gia_nguoi_lon ?? $request->gia_tour ?? $tour->gia_nguoi_lon,
+            'gia_tre_em'    => $request->gia_tre_em ?? $tour->gia_tre_em,
+            'gia_em_be'     => $request->gia_em_be ?? $tour->gia_em_be,
+            'diem_tap_trung'=> $request->diem_tap_trung ?? $tour->diem_tap_trung,
+            'vi_tri_cu_the' => $request->vi_tri_cu_the ?? $tour->vi_tri_cu_the,
         ];
+
+        if ($request->filled('hinh_anh') || $request->filled('hinh_anh_dai_dien')) {
+            $dataUpdate['hinh_anh'] = $request->hinh_anh ?? $request->hinh_anh_dai_dien;
+        }
+
+        if ($request->has('ma_doi_tac')) {
+            $dataUpdate['ma_doi_tac'] = $request->ma_doi_tac;
+        }
+
+        if ($request->has('trang_thai') || $request->has('trang_thai_hien_thi')) {
+            $dataUpdate['trang_thai'] = $request->trang_thai ?? $request->trang_thai_hien_thi;
+        }
 
         if ($request->has('trang_thai_duyet')) {
             $dataUpdate['trang_thai_duyet'] = $request->trang_thai_duyet;
@@ -176,38 +164,10 @@ class TourController extends Controller
 
         $tour->update($dataUpdate);
 
-        // 2. Cập nhật giá khởi hành trong bảng tour_khoi_hanhs
-        $giaTour = $request->gia_tour ?? $request->gia_khoi_hanh;
-        if ($giaTour !== null && $giaTour !== '') {
-            $khoiHanh = TourKhoiHanh::where('ma_tour', $id)->first();
-            if ($khoiHanh) {
-                $khoiHanh->gia_tour = $giaTour;
-                if ($request->filled('so_nguoi_toi_da')) {
-                    $khoiHanh->so_cho = $request->so_nguoi_toi_da;
-                }
-                $khoiHanh->save();
-            } else {
-                $numTKT = TourKhoiHanh::withTrashed()->count() + 1;
-                do {
-                    $maTKT = 'TKT' . str_pad($numTKT, 3, '0', STR_PAD_LEFT);
-                    $numTKT++;
-                } while (TourKhoiHanh::withTrashed()->where('ma_thoi_gian_tour', $maTKT)->exists());
-
-                TourKhoiHanh::create([
-                    'ma_thoi_gian_tour' => $maTKT,
-                    'ma_tour'           => $id,
-                    'ngay_bat_dau'      => now()->addDays(7)->toDateString(),
-                    'ngay_ket_thuc'     => now()->addDays(7 + ($request->so_ngay ?? 1))->toDateString(),
-                    'gia_tour'          => $giaTour,
-                    'so_cho'            => $request->so_nguoi_toi_da ?? 20,
-                    'tinh_trang'        => 1,
-                ]);
-            }
-        }
-
         return response()->json([
             'status'  => 1,
-            'message' => 'Cập nhật tour thành công',
+            'message' => 'Cập nhật tour du lịch thành công!',
+            'data'    => $tour,
         ]);
     }
 
@@ -217,25 +177,23 @@ class TourController extends Controller
     public function destroy(Request $request)
     {
         $id = $request->ma_tour ?? $request->id;
-        $tour = Tour::where('ma_tour', $id)->first();
+        $tour = TourDuLich::where('ma_tour', $id)->first();
 
         if ($tour) {
             $tour->delete();
-            TourKhoiHanh::where('ma_tour', $id)->delete();
 
             return response()->json([
                 'status'  => 1,
-                'message' => 'Xóa tour thành công',
+                'message' => 'Đã xóa tour du lịch thành công!',
             ]);
         }
 
         return response()->json([
             'status'  => 0,
-            'message' => 'Không tìm thấy dữ liệu!',
+            'message' => 'Không tìm thấy tour cần xóa!',
         ]);
     }
 
-    // Alias cho destroy
     public function delete(Request $request)
     {
         return $this->destroy($request);
@@ -247,54 +205,60 @@ class TourController extends Controller
     public function changeStatus(Request $request)
     {
         $id = $request->ma_tour ?? $request->id;
-        $tour = Tour::where('ma_tour', $id)->first();
+        $tour = TourDuLich::where('ma_tour', $id)->first();
 
         if ($tour) {
-            $tour->trang_thai_hien_thi = $tour->trang_thai_hien_thi == 1 ? 0 : 1;
+            $tour->trang_thai = $tour->trang_thai == 1 ? 0 : 1;
             $tour->save();
 
             return response()->json([
                 'status'  => 1,
-                'message' => 'Đổi trạng thái hiển thị thành công',
+                'message' => 'Đổi trạng thái hiển thị tour thành công!',
+                'data'    => $tour,
             ]);
         }
 
         return response()->json([
             'status'  => 0,
-            'message' => 'Không tìm thấy dữ liệu!',
+            'message' => 'Không tìm thấy tour!',
         ]);
     }
 
-    // Alias cho changeStatus
     public function doiTrangThai(Request $request)
     {
         return $this->changeStatus($request);
     }
 
     /**
-     * Xét duyệt tour du lịch (DaDuyet, ChoDuyet, TuChoi)
+     * Xét duyệt tour du lịch (da_duyet, cho_duyet, tu_choi)
      */
     public function duyetTour(Request $request)
     {
         $id = $request->ma_tour ?? $request->id;
-        $tour = Tour::where('ma_tour', $id)->first();
+        $tour = TourDuLich::where('ma_tour', $id)->first();
 
         if ($tour) {
-            $tour->trang_thai_duyet = $request->trang_thai_duyet ?? 'DaDuyet';
-            if ($request->has('ly_do_tu_choi')) {
-                $tour->ly_do_tu_choi = $request->ly_do_tu_choi;
+            $trang_thai = strtolower($request->trang_thai_duyet ?? 'da_duyet');
+            $tour->trang_thai_duyet = $trang_thai;
+            if ($trang_thai === 'tu_choi') {
+                $tour->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Lịch trình hoặc thông tin giá tour chưa đạt yêu cầu.';
+            } else if ($trang_thai === 'da_duyet') {
+                $tour->ly_do_tu_choi = null;
             }
             $tour->save();
 
+            $actionText = $trang_thai === 'da_duyet' ? 'Phê duyệt' : ($trang_thai === 'tu_choi' ? 'Từ chối' : 'Cập nhật');
+
             return response()->json([
                 'status'  => 1,
-                'message' => 'Cập nhật trạng thái duyệt tour thành công',
+                'message' => "{$actionText} tour {$tour->ten_tour} thành công!",
+                'data'    => $tour,
             ]);
         }
 
         return response()->json([
             'status'  => 0,
-            'message' => 'Không tìm thấy dữ liệu!',
+            'message' => 'Không tìm thấy tour cần kiểm duyệt!',
         ]);
     }
 }

@@ -17,13 +17,12 @@ class DiaDiemYeuThich extends Model
     protected $primaryKey = ['ma_nguoi_dung', 'ma_dia_diem'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [
         'ma_nguoi_dung',
         'ma_dia_diem',
-        'ngay_luu',
     ];
 
 }

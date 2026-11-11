@@ -1,19 +1,19 @@
 <template>
     <footer class="client-footer">
         <div class="footer-container">
-            <div class="row g-4 py-4 border-bottom">
+            <div class="row g-4 py-4 footer-top-divider">
                 <!-- Brand Info -->
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="footer-logo-box">
-                            <i class="bx bx-paper-plane text-pure-white"></i>
+                            <i class="bx bx-paper-plane text-white"></i>
                         </div>
                         <div>
-                            <h6 class="mb-0 fw-bold text-pure-black">Da Nang SmartTrip AI</h6>
-                            <small class="text-secondary fw-semibold">Hệ Thống Tối Ưu Hóa Tuyến Điểm Du Lịch Đa Mục Tiêu</small>
+                            <h6 class="mb-0 fw-bold footer-brand-name">Da Nang <span class="footer-brand-gold">SmartTrip</span></h6>
+                            <small class="footer-brand-sub fw-semibold">Hệ Thống Tối Ưu Hóa Tuyến Điểm Du Lịch Đa Mục Tiêu</small>
                         </div>
                     </div>
-                    <p class="text-muted small mt-2 mb-3 pe-lg-4">
+                    <p class="footer-desc small mt-2 mb-3 pe-lg-4">
                         Nền tảng hỗ trợ lập kế hoạch du lịch cá nhân hóa tại Đà Nẵng ứng dụng thuật toán di truyền (GA) và ma trận khoảng cách OSRM, giúp du khách tối ưu thời gian di chuyển và ngân sách.
                     </p>
                     <div class="d-flex gap-2">
@@ -56,29 +56,29 @@
                     <div class="support-hotline-box p-3 rounded-3 mb-3">
                         <div class="d-flex align-items-center gap-3">
                             <div class="hotline-icon-circle">
-                                <i class="bx bx-headphone text-pure-black fs-4"></i>
+                                <i class="bx bx-headphone fs-4"></i>
                             </div>
                             <div>
-                                <small class="text-muted d-block">Hotline Đà Nẵng 24/7</small>
-                                <a href="tel:02363650111" class="fw-bold text-pure-black fs-5 text-decoration-none">0236 3650 111</a>
+                                <small class="hotline-label d-block">Hotline Đà Nẵng 24/7</small>
+                                <a href="tel:02363650111" class="fw-bold hotline-number fs-5 text-decoration-none">0236 3650 111</a>
                             </div>
                         </div>
                     </div>
-                    <router-link to="/client/bao-cao-su-co" class="btn btn-pure-black btn-sm w-100 rounded-pill">
+                    <router-link to="/client/bao-cao-su-co" class="btn btn-coastal-gold btn-sm w-100 rounded-pill">
                         <i class="bx bx-error-alt me-1"></i> Báo Cáo Sự Cố &amp; Góp Ý
                     </router-link>
                 </div>
             </div>
 
             <!-- Bottom Copyright -->
-            <div class="d-flex flex-wrap align-items-center justify-content-between py-3 small text-muted">
+            <div class="d-flex flex-wrap align-items-center justify-content-between py-3 small footer-bottom-bar">
                 <div>
-                    © 2026 <strong>Da Nang SmartTrip AI</strong>. Tối ưu hóa hành trình du lịch thông minh.
+                    © 2026 <strong>Da Nang Smart Trip Planner</strong>. Tối ưu hóa hành trình du lịch thông minh.
                 </div>
                 <div class="d-flex align-items-center gap-3 mt-2 mt-md-0">
-                    <span><i class="bx bx-shield-check text-success me-1"></i>OSRM Engine GIS</span>
-                    <span class="text-secondary">·</span>
-                    <span class="text-pure-black fw-bold">v3.5 Optimizer</span>
+                    <span><i class="bx bx-shield-check footer-shield-icon me-1"></i>OSRM Engine GIS</span>
+                    <span class="footer-sep">·</span>
+                    <span class="footer-version fw-bold">v3.5 Optimizer</span>
                 </div>
             </div>
         </div>
@@ -93,8 +93,9 @@ export default {
 
 <style scoped>
 .client-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    background: linear-gradient(180deg, #17324D 0%, #10253A 100%);
+    border-top: 3px solid #17BEBB;
+    color: #F5FAFC;
     margin-top: auto;
     font-size: 0.82rem;
 }
@@ -105,43 +106,44 @@ export default {
     padding: 0 24px;
 }
 
-.text-pure-black {
-    color: #242424 !important;
-}
-
-.text-pure-white {
-    color: #E7E9EB !important;
-}
-
-.btn-pure-black {
-    background-color: #242424;
-    color: #E7E9EB;
-    border: 1px solid #242424;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.btn-pure-black:hover {
-    background-color: #383838;
-    color: #FFFFFF;
-    border-color: #383838;
+.footer-top-divider {
+    border-bottom: 1px solid rgba(245, 250, 252, 0.14);
 }
 
 .footer-logo-box {
-    width: 32px;
-    height: 32px;
-    background-color: #242424;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    box-shadow: 0 3px 10px rgba(23, 190, 187, 0.3);
+}
+
+.footer-brand-name {
+    color: #F5FAFC;
+}
+
+.footer-brand-gold {
+    color: #FFB454;
+}
+
+.footer-brand-sub {
+    color: #17BEBB;
+    font-size: 0.76rem;
+}
+
+.footer-desc {
+    color: rgba(245, 250, 252, 0.76);
+    line-height: 1.55;
 }
 
 .footer-col-title {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #242424;
+    color: #FFFFFF;
 }
 
 .footer-link-list li {
@@ -149,22 +151,23 @@ export default {
 }
 
 .footer-link-list a {
-    color: #64748b;
+    color: rgba(245, 250, 252, 0.74);
     text-decoration: none;
     transition: color 0.15s;
 }
 
 .footer-link-list a:hover {
-    color: #242424;
+    color: #17BEBB;
     text-decoration: underline;
 }
 
 .social-circle-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background-color: #f1f5f9;
-    color: #242424;
+    background-color: rgba(18, 103, 130, 0.48);
+    border: 1px solid rgba(23, 190, 187, 0.35);
+    color: #F5FAFC;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -173,23 +176,54 @@ export default {
 }
 
 .social-circle-btn:hover {
-    background-color: #242424;
-    color: #E7E9EB;
+    background-color: #FFB454;
+    border-color: #FFB454;
+    color: #17324D;
+    transform: translateY(-2px);
 }
 
 .support-hotline-box {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: rgba(18, 103, 130, 0.32);
+    border: 1px solid rgba(23, 190, 187, 0.35);
 }
 
 .hotline-icon-circle {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: #FFB454;
+    color: #17324D;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.hotline-label {
+    color: rgba(245, 250, 252, 0.78);
+}
+
+.hotline-number {
+    color: #FFB454;
+}
+
+.hotline-number:hover {
+    color: #17BEBB;
+}
+
+.footer-bottom-bar {
+    color: rgba(245, 250, 252, 0.74);
+}
+
+.footer-shield-icon {
+    color: #17BEBB;
+}
+
+.footer-sep {
+    color: rgba(245, 250, 252, 0.4);
+}
+
+.footer-version {
+    color: #FFB454;
 }
 </style>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ThemMoiPhanQuyenRequest;
 use App\Models\PhanQuyen;
 use App\Models\ChucVu;
 use App\Models\ChucNang;
@@ -20,6 +21,7 @@ class PhanQuyenController extends Controller
         if (Schema::hasTable('chuc_vu_chuc_nangs')) {
             $data = DB::table('chuc_vu_chuc_nangs')
                 ->join('chuc_nangs', 'chuc_vu_chuc_nangs.ma_chuc_nang', '=', 'chuc_nangs.ma_chuc_nang')
+                ->leftJoin('nhom_chuc_nangs', 'chuc_nangs.ma_nhom_chuc_nang', '=', 'nhom_chuc_nangs.ma_nhom_chuc_nang')
                 ->leftJoin('chuc_vus', 'chuc_vu_chuc_nangs.ma_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
                 ->select(
                     'chuc_vu_chuc_nangs.ma_chuc_nang as id',
@@ -29,7 +31,7 @@ class PhanQuyenController extends Controller
                     'chuc_vu_chuc_nangs.ma_chuc_nang as id_chuc_nang',
                     'chuc_vu_chuc_nangs.ma_chuc_nang',
                     'chuc_nangs.ten_chuc_nang',
-                    'chuc_nangs.nhom_chuc_nang',
+                    'nhom_chuc_nangs.ten_nhom_chuc_nang as nhom_chuc_nang',
                     'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                     'chuc_nangs.mo_ta',
                     'chuc_vus.ten_chuc_vu as ten_quyen',
@@ -41,6 +43,7 @@ class PhanQuyenController extends Controller
                 ->get();
         } else {
             $data = PhanQuyen::leftJoin('chuc_nangs', 'phan_quyens.ma_chuc_nang', '=', 'chuc_nangs.ma_chuc_nang')
+                ->leftJoin('nhom_chuc_nangs', 'chuc_nangs.ma_nhom_chuc_nang', '=', 'nhom_chuc_nangs.ma_nhom_chuc_nang')
                 ->leftJoin('chuc_vus', 'phan_quyens.ma_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
                 ->select(
                     'phan_quyens.ma_phan_quyen as id',
@@ -52,7 +55,7 @@ class PhanQuyenController extends Controller
                     'phan_quyens.ma_chuc_nang as id_chuc_nang',
                     'phan_quyens.ma_chuc_nang',
                     'chuc_nangs.ten_chuc_nang',
-                    'chuc_nangs.nhom_chuc_nang',
+                    'nhom_chuc_nangs.ten_nhom_chuc_nang as nhom_chuc_nang',
                     'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                     'chuc_nangs.mo_ta',
                     'chuc_vus.ten_chuc_vu as ten_quyen',
@@ -90,6 +93,7 @@ class PhanQuyenController extends Controller
         if (Schema::hasTable('chuc_vu_chuc_nangs')) {
             $data = DB::table('chuc_vu_chuc_nangs')
                 ->join('chuc_nangs', 'chuc_vu_chuc_nangs.ma_chuc_nang', '=', 'chuc_nangs.ma_chuc_nang')
+                ->leftJoin('nhom_chuc_nangs', 'chuc_nangs.ma_nhom_chuc_nang', '=', 'nhom_chuc_nangs.ma_nhom_chuc_nang')
                 ->leftJoin('chuc_vus', 'chuc_vu_chuc_nangs.ma_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
                 ->where('chuc_vu_chuc_nangs.ma_chuc_vu', $idChucVu)
                 ->select(
@@ -100,7 +104,7 @@ class PhanQuyenController extends Controller
                     'chuc_vu_chuc_nangs.ma_chuc_nang as id_chuc_nang',
                     'chuc_vu_chuc_nangs.ma_chuc_nang',
                     'chuc_nangs.ten_chuc_nang',
-                    'chuc_nangs.nhom_chuc_nang',
+                    'nhom_chuc_nangs.ten_nhom_chuc_nang as nhom_chuc_nang',
                     'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                     'chuc_nangs.mo_ta',
                     'chuc_vus.ten_chuc_vu as ten_quyen',
@@ -114,6 +118,7 @@ class PhanQuyenController extends Controller
         // 2. Nếu chuc_vu_chuc_nangs rỗng, lấy từ phan_quyens (loại bỏ trùng lặp distinct)
         if (count($data) === 0 && Schema::hasTable('phan_quyens')) {
             $data = PhanQuyen::leftJoin('chuc_nangs', 'phan_quyens.ma_chuc_nang', '=', 'chuc_nangs.ma_chuc_nang')
+                ->leftJoin('nhom_chuc_nangs', 'chuc_nangs.ma_nhom_chuc_nang', '=', 'nhom_chuc_nangs.ma_nhom_chuc_nang')
                 ->leftJoin('chuc_vus', 'phan_quyens.ma_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
                 ->where('phan_quyens.ma_chuc_vu', $idChucVu)
                 ->select(
@@ -124,7 +129,7 @@ class PhanQuyenController extends Controller
                     'phan_quyens.ma_chuc_nang as id_chuc_nang',
                     'phan_quyens.ma_chuc_nang',
                     'chuc_nangs.ten_chuc_nang',
-                    'chuc_nangs.nhom_chuc_nang',
+                    'nhom_chuc_nangs.ten_nhom_chuc_nang as nhom_chuc_nang',
                     'chuc_nangs.mo_ta as mo_ta_chuc_nang',
                     'chuc_nangs.mo_ta',
                     'chuc_vus.ten_chuc_vu as ten_quyen',
@@ -144,7 +149,7 @@ class PhanQuyenController extends Controller
     /**
      * Cấp quyền cho chức vụ (hỗ trợ đơn lẻ hoặc mảng nhiều chức năng)
      */
-    public function capQuyen(Request $request)
+    public function capQuyen(ThemMoiPhanQuyenRequest $request)
     {
         $idChucVu = $request->ma_chuc_vu ?? $request->id_chuc_vu ?? $request->id_quyen;
         $idChucNang = $request->list_chuc_nang ?? $request->ma_chuc_nang ?? $request->id_chuc_nang;
@@ -195,7 +200,7 @@ class PhanQuyenController extends Controller
     }
 
     // Alias cho store theo chuẩn REST/CODING_STYLE.md
-    public function store(Request $request)
+    public function store(ThemMoiPhanQuyenRequest $request)
     {
         return $this->capQuyen($request);
     }
@@ -212,6 +217,13 @@ class PhanQuyenController extends Controller
             $ids = is_array($id) ? $id : [$id];
 
             if ($idChucVu) {
+                if ((int)$idChucVu === 1 && (in_array(1, $ids) || in_array(2, $ids))) {
+                    return response()->json([
+                        'status'  => 0,
+                        'message' => 'Không thể thu hồi quyền Quản lý tài khoản (1) và Phân quyền hệ thống (2) của Quản Trị Viên!',
+                    ]);
+                }
+
                 if (Schema::hasTable('chuc_vu_chuc_nangs')) {
                     DB::table('chuc_vu_chuc_nangs')
                         ->where('ma_chuc_vu', $idChucVu)
@@ -345,14 +357,16 @@ class PhanQuyenController extends Controller
 
         // Bản đồ quyền chuẩn theo Seeder ChucVuChucNangSeeder
         $defaultMap = [
-            1  => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], // Quản trị viên
-            2  => [4, 6, 8, 9, 12],                         // Đối tác
-            3  => [9],                                      // Du khách
-            4  => [3, 5, 7, 11],                            // Kiểm duyệt viên
-            5  => [4, 9],                                   // Điều hành tour
-            6  => [1, 9, 11],                               // Chăm sóc khách hàng
-            7  => [9, 12],                                  // Kế toán tài chính
-            10 => [8, 12],                                  // Chuyên viên marketing
+            1  => range(1, 48),                                          // Quản trị viên (Toàn quyền 48 chức năng)
+            2  => [15, 16, 17, 18, 21, 22, 23, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 42, 43, 45], // Đối tác
+            3  => [15, 22, 32],                                          // Du khách
+            4  => [11, 12, 13, 14, 15, 19, 20, 22, 26, 37, 38, 39, 40, 41], // Kiểm duyệt viên
+            5  => [15, 17, 21, 22, 27, 28, 29],                         // Điều hành tour
+            6  => [1, 15, 27, 30, 37, 40, 41],                          // Chăm sóc khách hàng
+            7  => [27, 31, 42, 43, 44, 45],                             // Kế toán tài chính
+            8  => [15, 22, 27],                                          // Hướng dẫn viên
+            9  => [11, 12, 13, 14, 22, 23, 24, 26, 44],                 // Quản lý đối tác / địa điểm
+            10 => [15, 32, 33, 34, 35, 36, 42, 43, 45],                 // Chuyên viên marketing
         ];
 
         $targetFuncs = $defaultMap[$idChucVu] ?? [];

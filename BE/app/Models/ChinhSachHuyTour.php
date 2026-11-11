@@ -16,16 +16,17 @@ class ChinhSachHuyTour extends Model
 
     protected $primaryKey = 'ma_chinh_sach';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_tour',
         'phien_ban',
         'so_gio_truoc_khoi_hanh',
         'ti_le_hoan_tien',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_chinh_sach'] ?? null;
+    }
 }

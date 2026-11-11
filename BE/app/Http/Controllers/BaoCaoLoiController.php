@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PhanHoi;
 use App\Http\Requests\ThemMoiBaoCaoLoiRequest;
 use App\Http\Requests\UpdateBaoCaoLoiRequest;
+use App\Models\BaoCaoViPham;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,36 +12,59 @@ class BaoCaoLoiController extends Controller
 {
     public function getData()
     {
-        $reports = PhanHoi::leftJoin('khach_hangs', 'phan_hois.ma_khach_hang', '=', 'khach_hangs.ma_khach_hang')
+        $reports = BaoCaoViPham::leftJoin('nguoi_dungs', 'bao_cao_vi_phams.nguoi_bao_cao_id', '=', 'nguoi_dungs.ma_nguoi_dung')
+            ->leftJoin('dia_diems', 'bao_cao_vi_phams.ma_dia_diem', '=', 'dia_diems.ma_dia_diem')
+            ->leftJoin('tour_du_lichs', 'bao_cao_vi_phams.ma_tour', '=', 'tour_du_lichs.ma_tour')
+            ->leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
+            ->leftJoin('admins', 'bao_cao_vi_phams.nguoi_xu_ly_id', '=', 'admins.ma_admin')
             ->select(
-                'phan_hois.id',
-                'phan_hois.ma_khach_hang',
-                'phan_hois.tieu_de',
-                'phan_hois.loai',
-                'phan_hois.mo_ta',
-                'phan_hois.trang_thai',
-                'phan_hois.ma_admin_xu_ly',
-                'phan_hois.phan_hoi_admin',
-                'phan_hois.created_at',
-                'khach_hangs.ho_va_ten as ten_khach_hang',
-                'khach_hangs.email as email_khach_hang'
+                'bao_cao_vi_phams.ma_bao_cao',
+                'bao_cao_vi_phams.ma_bao_cao as id',
+                'bao_cao_vi_phams.nguoi_bao_cao_id',
+                'bao_cao_vi_phams.ma_dia_diem',
+                'bao_cao_vi_phams.ma_tour',
+                'bao_cao_vi_phams.ma_danh_gia',
+                'bao_cao_vi_phams.loai_ly_do',
+                'bao_cao_vi_phams.loai_ly_do as loai',
+                'bao_cao_vi_phams.mo_ta',
+                'bao_cao_vi_phams.trang_thai_xu_ly',
+                'bao_cao_vi_phams.trang_thai_xu_ly as trang_thai',
+                'bao_cao_vi_phams.nguoi_xu_ly_id',
+                'bao_cao_vi_phams.ket_qua_xu_ly',
+                'bao_cao_vi_phams.ket_qua_xu_ly as phan_hoi_admin',
+                'bao_cao_vi_phams.ngay_xu_ly',
+                'bao_cao_vi_phams.created_at',
+                'nguoi_dungs.ho_va_ten as ten_nguoi_bao_cao',
+                'nguoi_dungs.ho_va_ten as ten_khach_hang',
+                'nguoi_dungs.email as email_khach_hang',
+                'nguoi_dungs.so_dien_thoai',
+                'dia_diems.ten_dia_diem',
+                'tour_du_lichs.ten_tour',
+                'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
+                'admins.ho_ten as ten_admin_xu_ly'
             )
-            ->orderBy('phan_hois.created_at', 'desc')
+            ->orderBy('bao_cao_vi_phams.ma_bao_cao', 'desc')
             ->get();
 
         $totalReports = $reports->count();
-        $pendingCount = $reports->where('trang_thai', 'pending')->count();
-        $processingCount = $reports->where('trang_thai', 'processing')->count();
-        $resolvedCount = $reports->where('trang_thai', 'resolved')->count();
+        $pendingCount = $reports->filter(function ($r) {
+            return $r->trang_thai_xu_ly === 'cho_xu_ly' || $r->trang_thai_xu_ly === 'pending';
+        })->count();
+        $investigatingCount = $reports->filter(function ($r) {
+            return $r->trang_thai_xu_ly === 'dang_xu_ly' || $r->trang_thai_xu_ly === 'processing';
+        })->count();
+        $resolvedCount = $reports->filter(function ($r) {
+            return $r->trang_thai_xu_ly === 'da_xu_ly' || $r->trang_thai_xu_ly === 'resolved';
+        })->count();
 
         return response()->json([
             'status' => true,
             'data'   => $reports,
             'stats'  => [
-                'total'      => $totalReports,
-                'pending'    => $pendingCount,
-                'processing' => $processingCount,
-                'resolved'   => $resolvedCount,
+                'total'         => $totalReports,
+                'pending'       => $pendingCount,
+                'investigating' => $investigatingCount,
+                'resolved'      => $resolvedCount,
             ]
         ]);
     }
@@ -51,18 +74,23 @@ class BaoCaoLoiController extends Controller
         $admin = Auth::guard('sanctum')->user();
         $maAdmin = $admin ? $admin->ma_admin : null;
 
-        PhanHoi::create([
-            'ma_khach_hang'  => $request->ma_khach_hang,
-            'tieu_de'        => $request->tieu_de,
-            'loai'           => $request->loai,
-            'mo_ta'          => $request->mo_ta,
-            'trang_thai'     => $request->trang_thai ?? 'pending',
-            'ma_admin_xu_ly' => $maAdmin,
+        $report = BaoCaoViPham::create([
+            'nguoi_bao_cao_id' => $request->nguoi_bao_cao_id ?? ($admin ? $admin->ma_admin : 1),
+            'ma_dia_diem'      => $request->ma_dia_diem,
+            'ma_tour'          => $request->ma_tour,
+            'ma_danh_gia'      => $request->ma_danh_gia,
+            'loai_ly_do'       => $request->loai_ly_do ?? ($request->loai ?? 'sai_thong_tin'),
+            'mo_ta'            => $request->mo_ta,
+            'trang_thai_xu_ly' => $request->trang_thai_xu_ly ?? ($request->trang_thai ?? 'cho_xu_ly'),
+            'nguoi_xu_ly_id'   => $maAdmin,
+            'ket_qua_xu_ly'    => $request->ket_qua_xu_ly ?? $request->phan_hoi_admin,
+            'ngay_xu_ly'       => null,
         ]);
 
         return response()->json([
             'status'  => true,
-            'message' => 'Tạo báo cáo lỗi / ticket hỗ trợ thành công!',
+            'message' => 'Tạo báo cáo vi phạm thành công!',
+            'data'    => $report
         ]);
     }
 
@@ -73,76 +101,83 @@ class BaoCaoLoiController extends Controller
 
     public function update(UpdateBaoCaoLoiRequest $request)
     {
-        $ticket = PhanHoi::find($request->id);
+        $id = $request->ma_bao_cao ?? $request->id;
+        $report = BaoCaoViPham::where('ma_bao_cao', $id)->first();
 
-        if (!$ticket) {
+        if (!$report) {
             return response()->json([
                 'status'  => false,
-                'message' => 'Không tìm thấy ticket để cập nhật!',
+                'message' => 'Không tìm thấy báo cáo vi phạm!',
             ]);
         }
 
         $admin = Auth::guard('sanctum')->user();
-        $maAdmin = $admin ? $admin->ma_admin : ($request->ma_admin_xu_ly ?? $ticket->ma_admin_xu_ly);
+        $maAdmin = $admin ? $admin->ma_admin : ($request->nguoi_xu_ly_id ?? $report->nguoi_xu_ly_id);
 
-        $ticket->update([
-            'trang_thai'     => $request->trang_thai,
-            'phan_hoi_admin' => $request->phan_hoi_admin ?? $ticket->phan_hoi_admin,
-            'ma_admin_xu_ly' => $maAdmin,
+        $report->update([
+            'trang_thai_xu_ly' => $request->trang_thai_xu_ly ?? ($request->trang_thai ?? $report->trang_thai_xu_ly),
+            'ket_qua_xu_ly'    => $request->ket_qua_xu_ly ?? ($request->phan_hoi_admin ?? $report->ket_qua_xu_ly),
+            'nguoi_xu_ly_id'   => $maAdmin,
+            'ngay_xu_ly'       => now(),
         ]);
 
         return response()->json([
             'status'  => true,
-            'message' => 'Cập nhật và xử lý báo cáo lỗi thành công!',
+            'message' => 'Cập nhật xử lý báo cáo vi phạm thành công!',
         ]);
     }
 
     public function changeStatus(Request $request)
     {
-        $ticket = PhanHoi::find($request->id);
+        $id = $request->ma_bao_cao ?? $request->id;
+        $report = BaoCaoViPham::where('ma_bao_cao', $id)->first();
 
-        if (!$ticket) {
+        if (!$report) {
             return response()->json([
                 'status'  => false,
-                'message' => 'Không tìm thấy ticket!',
+                'message' => 'Không tìm thấy báo cáo vi phạm!',
             ]);
         }
 
-        $nextStatus = 'resolved';
-        if ($ticket->trang_thai === 'pending') {
-            $nextStatus = 'processing';
-        } elseif ($ticket->trang_thai === 'processing') {
-            $nextStatus = 'resolved';
-        } else {
-            $nextStatus = 'pending';
+        $admin = Auth::guard('sanctum')->user();
+        $newStatus = $request->trang_thai_xu_ly ?? $request->trang_thai;
+        if (!$newStatus) {
+            if ($report->trang_thai_xu_ly === 'cho_xu_ly' || $report->trang_thai_xu_ly === 'pending') {
+                $newStatus = 'da_xu_ly';
+            } else {
+                $newStatus = 'cho_xu_ly';
+            }
         }
 
-        $ticket->trang_thai = $nextStatus;
-        $ticket->save();
+        $report->trang_thai_xu_ly = $newStatus;
+        $report->nguoi_xu_ly_id = $admin ? $admin->ma_admin : $report->nguoi_xu_ly_id;
+        $report->ngay_xu_ly = now();
+        $report->save();
 
         return response()->json([
             'status'     => true,
-            'message'    => 'Cập nhật trạng thái ticket thành công!',
-            'trang_thai' => $nextStatus
+            'message'    => 'Cập nhật trạng thái báo cáo thành công!',
+            'trang_thai' => $newStatus
         ]);
     }
 
     public function destroy(Request $request)
     {
-        $ticket = PhanHoi::find($request->id);
+        $id = $request->ma_bao_cao ?? $request->id;
+        $report = BaoCaoViPham::where('ma_bao_cao', $id)->first();
 
-        if (!$ticket) {
+        if (!$report) {
             return response()->json([
                 'status'  => false,
-                'message' => 'Không tìm thấy ticket để xóa!',
+                'message' => 'Không tìm thấy báo cáo để xóa!',
             ]);
         }
 
-        $ticket->delete();
+        $report->delete();
 
         return response()->json([
             'status'  => true,
-            'message' => 'Xóa ticket thành công!',
+            'message' => 'Xóa báo cáo vi phạm thành công!',
         ]);
     }
 

@@ -16,8 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('ma_dat_tour')->unique();
             $table->decimal('tong_tien', 12, 2)->comment('Snapshot tong tien phat hanh hoa don; doi chieu dat_tour.thanh_tien tai thoi diem lap');
             $table->string('trang_thai', 20)->default('chua_thanh_toan')->comment('chua_thanh_toan, da_thanh_toan, hoan_tien, huy');
-            $table->timestamp('ngay_lap')->useCurrent();
             $table->timestamp('ngay_thanh_toan')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

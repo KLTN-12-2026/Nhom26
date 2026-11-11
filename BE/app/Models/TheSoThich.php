@@ -16,7 +16,7 @@ class TheSoThich extends Model
 
     protected $primaryKey = 'ma_the';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

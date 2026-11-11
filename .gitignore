@@ -30,3 +30,5 @@ vendor/
 Thumbs.db
 .idea/
 .vscode/
+token.txt
+BE/token.txt

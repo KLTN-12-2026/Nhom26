@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('trang_thai_moi', 30)->nullable();
             $table->string('hanh_dong', 30)->comment('phe_duyet, tu_choi, an, bo_an, tao_don, doi_trang_thai');
             $table->text('ly_do')->nullable();
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
         });
     }
 

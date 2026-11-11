@@ -17,7 +17,7 @@ return new class extends Migration
             $table->integer('phien_ban')->default(1);
             $table->integer('so_gio_truoc_khoi_hanh');
             $table->decimal('ti_le_hoan_tien', 5, 2);
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
 
             $table->unique(['ma_tour', 'phien_ban', 'so_gio_truoc_khoi_hanh'], 'uq_csht_tour_pb_gio');
         });

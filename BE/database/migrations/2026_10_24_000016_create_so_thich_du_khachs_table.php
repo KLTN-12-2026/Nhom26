@@ -15,6 +15,7 @@ return new class extends Migration
             $table->unsignedBigInteger('ma_nguoi_dung');
             $table->unsignedInteger('ma_the');
             $table->integer('muc_do_uu_tien')->default(3)->comment('Mức ưu tiên từ 1 đến 5');
+            $table->timestamps();
 
             $table->primary(['ma_nguoi_dung', 'ma_the']);
         });

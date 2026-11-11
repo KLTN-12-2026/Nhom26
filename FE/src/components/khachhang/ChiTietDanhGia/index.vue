@@ -484,43 +484,43 @@
                         <!-- Mini Vector Map Preview -->
                         <div class="map-preview-viewport">
                             <svg class="danang-mini-map-svg" viewBox="0 0 400 240" fill="none">
-                                <rect width="400" height="240" fill="#e0f2fe" />
+                                <rect width="400" height="240" fill="#D2E5EE" />
                                 
                                 <!-- Coastline Land -->
                                 <path 
                                     d="M0,0 L240,0 C260,30 300,40 340,60 C370,85 360,120 320,130 C290,140 280,160 290,200 C300,220 320,240 340,240 L0,240 Z" 
-                                    fill="#f1f5f9" 
-                                    stroke="#cbd5e1" 
+                                    fill="#F5FAFC" 
+                                    stroke="#5F7A91" 
                                     stroke-width="1.2"
                                 />
 
                                 <!-- Son Tra Peninsula Area -->
                                 <path 
                                     d="M260,35 C290,20 350,30 370,60 C380,95 340,120 310,110 C280,105 250,70 260,35 Z" 
-                                    fill="#dcfce7" 
-                                    stroke="#86efac" 
+                                    fill="rgba(23, 190, 187, 0.22)" 
+                                    stroke="#17BEBB" 
                                     stroke-width="1.2"
                                 />
 
                                 <!-- Han river -->
-                                <path d="M220,240 C210,180 220,130 240,90 C250,70 260,50 270,30" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" fill="none" />
+                                <path d="M220,240 C210,180 220,130 240,90 C250,70 260,50 270,30" stroke="#17BEBB" stroke-width="8" stroke-linecap="round" fill="none" />
 
                                 <!-- Route from My Khe to Linh Ung -->
-                                <path d="M280,190 Q270,120 330,75" stroke="#ec4899" stroke-width="3" stroke-dasharray="4 2" fill="none" />
+                                <path d="M280,190 Q270,120 330,75" stroke="#126782" stroke-width="3" stroke-dasharray="4 2" fill="none" />
 
                                 <!-- Pin Linh Ung Bai But -->
                                 <g transform="translate(330, 75)" class="map-marker-pin">
-                                    <circle r="14" fill="#ec4899" opacity="0.3" class="marker-pulse-ring" />
-                                    <circle r="10" fill="#ec4899" />
+                                    <circle r="14" fill="#17BEBB" opacity="0.3" class="marker-pulse-ring" />
+                                    <circle r="10" fill="#126782" />
                                     <path d="M-3,-2 L0,-6 L3,-2 L1.5,-2 L1.5,3 L-1.5,3 L-1.5,-2 Z" fill="#ffffff" />
-                                    <rect x="-45" y="14" width="90" height="18" rx="9" fill="#1e293b" />
-                                    <text x="0" y="26" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Linh Ứng Bãi Bụt</text>
+                                    <rect x="-45" y="14" width="90" height="18" rx="9" fill="#17324D" />
+                                    <text x="0" y="26" font-size="9" font-weight="700" fill="#F5FAFC" text-anchor="middle">Linh Ứng Bãi Bụt</text>
                                 </g>
 
                                 <!-- Pin My Khe -->
                                 <g transform="translate(280, 190)">
-                                    <circle r="7" fill="#0284c7" />
-                                    <text x="10" y="3" font-size="9" font-weight="600" fill="#0369a1">Mỹ Khê</text>
+                                    <circle r="7" fill="#17BEBB" />
+                                    <text x="10" y="3" font-size="9" font-weight="600" fill="#17324D">Mỹ Khê</text>
                                 </g>
                             </svg>
                         </div>
@@ -615,19 +615,23 @@ export default {
 .poi-detail-review-page {
     padding: 10px 0 60px 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1e293b;
+    color: #17324D;
 }
 
 .text-pink {
-    color: #ec4899 !important;
+    color: #126782 !important;
 }
 
 .text-purple {
-    color: #8b5cf6 !important;
+    color: #17324D !important;
 }
 
 .text-cyan {
-    color: #06b6d4 !important;
+    color: #17BEBB !important;
+}
+
+.text-warning {
+    color: #FFB454 !important;
 }
 
 /* ==========================================================================
@@ -651,22 +655,22 @@ export default {
 }
 
 .crumb-link {
-    color: #64748b;
+    color: #5F7A91;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .crumb-link:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .crumb-sep {
-    color: #cbd5e1;
+    color: #D2E5EE;
     font-size: 16px;
 }
 
 .crumb-active {
-    color: #ec4899;
+    color: #126782;
     font-weight: 700;
 }
 
@@ -679,8 +683,8 @@ export default {
 
 .btn-top-outline {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 13px;
     font-weight: 700;
     padding: 8px 16px;
@@ -689,19 +693,19 @@ export default {
     display: inline-flex;
     align-items: center;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.04);
 }
 
 .btn-top-outline:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #0f172a;
+    background: #F5FAFC;
+    border-color: #126782;
+    color: #17324D;
 }
 
 .btn-top-favorite {
-    background: #fdf2f8;
-    border: 1px solid #fbcfe8;
-    color: #ec4899;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     font-size: 13px;
     font-weight: 700;
     padding: 8px 16px;
@@ -714,11 +718,12 @@ export default {
 }
 
 .btn-top-favorite:hover {
-    background: #fce7f3;
+    background: rgba(23, 190, 187, 0.14);
+    border-color: #17BEBB;
 }
 
 .btn-top-add-planner {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #9333ea 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     font-size: 13.5px;
     font-weight: 700;
@@ -727,13 +732,13 @@ export default {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
     transition: all 0.25s ease;
 }
 
 .btn-top-add-planner:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
     color: #ffffff;
 }
 
@@ -779,20 +784,20 @@ export default {
 }
 
 .badge-gallery-symbol {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    color: #ffffff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 11.5px;
     font-weight: 700;
     padding: 5px 12px;
     border-radius: 20px;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, 0.22);
 }
 
 .badge-gallery-node {
-    background: rgba(15, 23, 42, 0.85);
-    color: #e2e8f0;
+    background: rgba(23, 50, 77, 0.85);
+    color: #F5FAFC;
     font-size: 11px;
     font-weight: 700;
     padding: 4px 10px;
@@ -806,7 +811,7 @@ export default {
     left: 0;
     right: 0;
     padding: 30px 24px 20px 24px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(23, 50, 77, 0.86) 0%, rgba(23, 50, 77, 0.35) 60%, transparent 100%);
     color: #ffffff;
 }
 
@@ -814,7 +819,7 @@ export default {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #fbcfe8;
+    color: #FFB454;
     display: block;
     margin-bottom: 4px;
 }
@@ -858,14 +863,14 @@ export default {
     left: 0;
     right: 0;
     padding: 18px 16px 12px 16px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+    background: linear-gradient(to top, rgba(23, 50, 77, 0.82) 0%, transparent 100%);
     color: #ffffff;
 }
 
 .sub-overlay-kicker {
     font-size: 9.5px;
     font-weight: 800;
-    color: #fbcfe8;
+    color: #17BEBB;
     display: block;
     margin-bottom: 2px;
 }
@@ -894,9 +899,9 @@ export default {
 }
 
 .btn-view-all-photos {
-    background: rgba(255, 255, 255, 0.95);
-    border: none;
-    color: #0f172a;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 12.5px;
     font-weight: 800;
     padding: 9px 18px;
@@ -904,13 +909,13 @@ export default {
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 16px rgba(23, 50, 77, 0.25);
     transition: all 0.2s ease;
 }
 
 .btn-view-all-photos:hover {
-    background: #ffffff;
-    color: #ec4899;
+    background: #F5FAFC;
+    color: #126782;
     transform: scale(1.04);
 }
 
@@ -921,10 +926,10 @@ export default {
 .poi-history-card,
 .poi-reviews-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 24px;
     padding: 26px 28px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
     margin-bottom: 22px;
 }
 
@@ -944,9 +949,9 @@ export default {
 }
 
 .badge-entity {
-    background: #fdf2f8;
-    color: #ec4899;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
     font-size: 11.5px;
     font-weight: 800;
     padding: 3px 10px;
@@ -954,9 +959,9 @@ export default {
 }
 
 .badge-heritage {
-    background: #faf5ff;
-    color: #8b5cf6;
-    border: 1px solid #e9d5ff;
+    background: #17324D;
+    color: #FFB454;
+    border: 1px solid #17324D;
     font-size: 11.5px;
     font-weight: 700;
     padding: 3px 10px;
@@ -975,30 +980,30 @@ export default {
     gap: 4px;
     font-size: 20px;
     font-weight: 900;
-    color: #ec4899;
+    color: #17324D;
 }
 
 .star-pink {
-    color: #f59e0b;
+    color: #FFB454;
     font-size: 20px;
 }
 
 .rating-max {
     font-size: 13px;
-    color: #94a3b8;
+    color: #5F7A91;
     font-weight: 600;
 }
 
 .reviews-count-text {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
 }
 
 .poi-headline-title {
     font-size: 26px;
     font-weight: 900;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.25;
     margin-bottom: 14px;
     letter-spacing: -0.4px;
@@ -1012,9 +1017,9 @@ export default {
 }
 
 .poi-hash-pill {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 12px;
     font-weight: 700;
     padding: 4px 12px;
@@ -1022,9 +1027,9 @@ export default {
 }
 
 .pill-pink-outline {
-    background: #fdf2f8;
-    border-color: #fbcfe8;
-    color: #ec4899;
+    background: rgba(23, 190, 187, 0.12);
+    border-color: #17BEBB;
+    color: #126782;
 }
 
 /* 4 Metric Info Boxes */
@@ -1036,15 +1041,15 @@ export default {
 }
 
 .metric-card-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 16px;
     padding: 14px;
 }
 
 .metric-label {
     font-size: 11px;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
     display: block;
     margin-bottom: 4px;
@@ -1053,7 +1058,7 @@ export default {
 .metric-main-val {
     font-size: 15px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 4px;
 }
 
@@ -1066,33 +1071,33 @@ export default {
 }
 
 .badge-open {
-    color: #166534;
+    color: #126782;
 }
 
 .dot-green {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #22c55e;
+    background: #17BEBB;
 }
 
 .metric-sub-note {
     font-size: 11px;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
 }
 
 /* Official Address Strip */
 .official-address-strip {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
+    background: #F5FAFC;
+    border: 1px dashed #D2E5EE;
     border-radius: 14px;
     padding: 12px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 13px;
-    color: #334155;
+    color: #3C5972;
     flex-wrap: wrap;
     gap: 10px;
 }
@@ -1106,7 +1111,7 @@ export default {
 .btn-copy-address {
     background: transparent;
     border: none;
-    color: #ec4899;
+    color: #126782;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -1114,7 +1119,7 @@ export default {
 }
 
 .btn-copy-address:hover {
-    color: #be185d;
+    color: #17324D;
     text-decoration: underline;
 }
 
@@ -1130,27 +1135,27 @@ export default {
     width: 4px;
     height: 22px;
     border-radius: 3px;
-    background: #ec4899;
+    background: linear-gradient(180deg, #126782 0%, #17BEBB 100%);
 }
 
 .section-heading-text {
     font-size: 18px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin: 0;
 }
 
 .history-content-paragraphs p {
     font-size: 14px;
     line-height: 1.65;
-    color: #475569;
+    color: #3C5972;
     margin-bottom: 14px;
 }
 
 /* Alert Tips Box */
 .local-advice-alert-box {
-    background: #fdf2f8;
-    border: 1.5px solid #fbcfe8;
+    background: #F5FAFC;
+    border: 1.5px solid #D2E5EE;
     border-radius: 18px;
     padding: 20px;
     margin-top: 20px;
@@ -1161,7 +1166,7 @@ export default {
     align-items: center;
     font-size: 13px;
     font-weight: 800;
-    color: #be185d;
+    color: #126782;
     letter-spacing: 0.6px;
     margin-bottom: 14px;
 }
@@ -1174,7 +1179,7 @@ export default {
 
 .tip-column-card {
     background: #ffffff;
-    border: 1px solid #fbcfe8;
+    border: 1px solid #D2E5EE;
     border-radius: 14px;
     padding: 14px;
 }
@@ -1185,13 +1190,13 @@ export default {
     gap: 6px;
     font-size: 13px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 6px;
 }
 
 .tip-desc-text {
     font-size: 12px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.5;
     margin: 0;
 }
@@ -1203,13 +1208,13 @@ export default {
 
 .reviews-sub-note {
     font-size: 13px;
-    color: #64748b;
+    color: #5F7A91;
     margin: 4px 0 0 14px;
 }
 
 .rating-distribution-bar {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 20px 24px;
     display: flex;
@@ -1227,13 +1232,13 @@ export default {
 .score-huge {
     font-size: 38px;
     font-weight: 900;
-    color: #ec4899;
+    color: #126782;
     line-height: 1;
     margin-bottom: 4px;
 }
 
 .stars-gold-row {
-    color: #f59e0b;
+    color: #FFB454;
     font-size: 16px;
     margin-bottom: 4px;
     display: flex;
@@ -1243,7 +1248,7 @@ export default {
 
 .total-reviews-sub {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
 }
 
@@ -1261,7 +1266,7 @@ export default {
     gap: 8px;
     font-size: 11.5px;
     font-weight: 700;
-    color: #475569;
+    color: #3C5972;
 }
 
 .bar-label {
@@ -1272,7 +1277,7 @@ export default {
 .progress-track {
     flex: 1;
     height: 7px;
-    background: #e2e8f0;
+    background: #D2E5EE;
     border-radius: 6px;
     overflow: hidden;
 }
@@ -1281,17 +1286,17 @@ export default {
     height: 100%;
 }
 
-.fill-pink { background: #ec4899; }
-.fill-purple { background: #8b5cf6; }
-.fill-gray { background: #94a3b8; }
+.fill-pink { background: #126782; }
+.fill-purple { background: #17BEBB; }
+.fill-gray { background: #5F7A91; }
 
 .bar-pct {
     width: 32px;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 .btn-write-review {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     font-size: 13.5px;
     font-weight: 700;
@@ -1301,13 +1306,13 @@ export default {
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
     transition: all 0.2s ease;
 }
 
 .btn-write-review:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
 }
 
 /* User Reviews Stream */
@@ -1319,10 +1324,10 @@ export default {
 
 .user-review-item {
     background: #ffffff;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #D2E5EE;
     border-radius: 18px;
     padding: 18px 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, 0.04);
 }
 
 .reviewer-header {
@@ -1344,8 +1349,8 @@ export default {
     flex-shrink: 0;
 }
 
-.circle-pink { background: #fdf2f8; color: #ec4899; border: 2px solid #fbcfe8; }
-.circle-purple { background: #faf5ff; color: #8b5cf6; border: 2px solid #e9d5ff; }
+.circle-pink { background: #F5FAFC; color: #126782; border: 2px solid #17BEBB; }
+.circle-purple { background: #17324D; color: #FFB454; border: 2px solid #17324D; }
 
 .reviewer-info {
     flex: 1;
@@ -1361,44 +1366,44 @@ export default {
 .reviewer-name {
     font-size: 14.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin: 0;
 }
 
 .badge-verified-visit {
-    background: #f0fdf4;
-    color: #166534;
+    background: #F5FAFC;
+    color: #126782;
     font-size: 10.5px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 10px;
-    border: 1px solid #bbf7d0;
+    border: 1px solid #17BEBB;
 }
 
 .badge-local-expert {
-    background: #faf5ff;
-    color: #7c3aed;
+    background: #FFB454;
+    color: #17324D;
     font-size: 10.5px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 10px;
-    border: 1px solid #e9d5ff;
+    border: 1px solid #FFB454;
 }
 
 .review-date-origin {
     font-size: 11.5px;
-    color: #94a3b8;
+    color: #5F7A91;
 }
 
 .review-stars-rated {
-    color: #f59e0b;
+    color: #FFB454;
     font-size: 14px;
 }
 
 .review-comment-text {
     font-size: 13.5px;
     line-height: 1.6;
-    color: #334155;
+    color: #3C5972;
     margin-bottom: 12px;
 }
 
@@ -1413,7 +1418,7 @@ export default {
     height: 70px;
     border-radius: 10px;
     object-fit: cover;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.12);
 }
 
 .review-footer-interactions {
@@ -1427,7 +1432,7 @@ export default {
 .btn-review-reply {
     background: transparent;
     border: none;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
     cursor: pointer;
     display: flex;
@@ -1438,7 +1443,7 @@ export default {
 
 .btn-review-like:hover,
 .btn-review-reply:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .load-more-reviews-center {
@@ -1447,9 +1452,9 @@ export default {
 }
 
 .btn-more-reviews {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 13px;
     font-weight: 700;
     padding: 8px 22px;
@@ -1461,9 +1466,9 @@ export default {
 }
 
 .btn-more-reviews:hover {
-    background: #f1f5f9;
-    color: #0f172a;
-    border-color: #cbd5e1;
+    background: #D2E5EE;
+    color: #17324D;
+    border-color: #126782;
 }
 
 /* ==========================================================================
@@ -1480,10 +1485,10 @@ export default {
 /* Route Connector Card */
 .route-connector-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 24px;
     padding: 22px 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
 
 .connector-header-flex {
@@ -1501,14 +1506,14 @@ export default {
 .connector-heading {
     font-size: 15.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin: 0;
 }
 
 .osrm-engine-pill {
-    background: #fdf2f8;
-    color: #ec4899;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
     font-size: 11px;
     font-weight: 800;
     padding: 2px 8px;
@@ -1516,8 +1521,8 @@ export default {
 }
 
 .route-distance-highlight {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 16px;
@@ -1525,7 +1530,7 @@ export default {
 
 .from-location-label {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     margin-bottom: 6px;
 }
 
@@ -1539,22 +1544,22 @@ export default {
 .distance-val {
     font-size: 26px;
     font-weight: 900;
-    color: #ec4899;
+    color: #126782;
 }
 
 .drive-time-pill {
     font-size: 12.5px;
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #D2E5EE;
     padding: 2px 8px;
     border-radius: 12px;
 }
 
 .route-safety-note {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.45;
     margin: 0;
 }
@@ -1574,12 +1579,12 @@ export default {
 
 .wp-title {
     font-weight: 800;
-    color: #475569;
+    color: #3C5972;
     letter-spacing: 0.5px;
 }
 
 .wp-sub {
-    color: #94a3b8;
+    color: #5F7A91;
 }
 
 .waypoints-list {
@@ -1592,8 +1597,8 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 12px;
     padding: 10px 12px;
     font-size: 12.5px;
@@ -1613,9 +1618,9 @@ export default {
     flex-shrink: 0;
 }
 
-.circle-1 { background: #8b5cf6; }
-.circle-2 { background: #06b6d4; }
-.circle-3 { background: #ec4899; }
+.circle-1 { background: #17324D; color: #FFB454; }
+.circle-2 { background: #17BEBB; color: #17324D; }
+.circle-3 { background: #126782; color: #ffffff; }
 
 .wp-info {
     flex: 1;
@@ -1623,12 +1628,12 @@ export default {
 
 .wp-name {
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .wp-note {
     font-size: 11px;
-    color: #64748b;
+    color: #5F7A91;
     display: block;
 }
 
@@ -1638,12 +1643,12 @@ export default {
 }
 
 .wp-dist strong {
-    color: #ec4899;
+    color: #126782;
     display: block;
 }
 
 .wp-dist small {
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 10.5px;
 }
 
@@ -1669,36 +1674,36 @@ export default {
 }
 
 .btn-find-way {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    color: #334155;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
 }
 
 .btn-find-way:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #D2E5EE;
+    color: #17324D;
 }
 
 .btn-optimize-trip {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     border: none;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
 }
 
 .btn-optimize-trip:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
     color: #ffffff;
 }
 
 /* Visual Map Card */
 .visual-map-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
 
 .map-card-header-bar {
@@ -1706,23 +1711,23 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #D2E5EE;
     font-size: 12px;
 }
 
 .map-title-text {
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .map-epsg-text {
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 11px;
 }
 
 .map-preview-viewport {
     height: 180px;
-    background: #e0f2fe;
+    background: #D2E5EE;
     position: relative;
     overflow: hidden;
 }
@@ -1752,9 +1757,9 @@ export default {
     justify-content: space-between;
     padding-top: 24px;
     margin-top: 24px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #D2E5EE;
     font-size: 12.5px;
-    color: #64748b;
+    color: #5F7A91;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -1765,7 +1770,7 @@ export default {
 }
 
 .compliance-right-link {
-    color: #64748b;
+    color: #5F7A91;
     text-decoration: underline;
     display: flex;
     align-items: center;
@@ -1773,7 +1778,7 @@ export default {
 }
 
 .compliance-right-link:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 /* ==========================================================================

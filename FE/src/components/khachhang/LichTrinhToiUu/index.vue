@@ -314,37 +314,40 @@
                             <!-- SVG Map Vector Representation of Da Nang Coastline & Route -->
                             <svg class="map-danang-svg" viewBox="0 0 500 360" fill="none">
                                 <!-- Ocean Water -->
-                                <rect width="500" height="360" fill="#e0f2fe" />
+                                <rect width="500" height="360" fill="#D2E5EE" />
 
                                 <!-- Coastline / Land Shape (Da Nang, Son Tra, Han River) -->
                                 <path 
                                     d="M0,0 L320,0 C340,30 390,40 430,70 C460,95 440,140 390,145 C350,150 340,165 350,210 C360,260 380,310 400,360 L0,360 Z" 
-                                    fill="#f0fdf4" 
-                                    stroke="#cbd5e1" 
+                                    fill="#F5FAFC" 
+                                    stroke="#5F7A91" 
+                                    stroke-opacity="0.35" 
                                     stroke-width="1.5"
                                 />
 
                                 <!-- Son Tra Peninsula Mountain mass -->
                                 <path 
                                     d="M340,50 C370,30 420,40 440,75 C450,105 410,135 375,130 C355,125 330,85 340,50 Z" 
-                                    fill="#dcfce7" 
-                                    stroke="#86efac" 
+                                    fill="#FFFFFF" 
+                                    stroke="#17BEBB" 
+                                    stroke-opacity="0.55" 
                                     stroke-width="1.5"
                                 />
 
                                 <!-- Han River Stream -->
                                 <path 
                                     d="M260,360 C250,290 255,220 270,170 C280,135 295,110 320,80" 
-                                    stroke="#38bdf8" 
+                                    stroke="#17BEBB" 
+                                    stroke-opacity="0.4" 
                                     stroke-width="9" 
                                     stroke-linecap="round"
                                     fill="none" 
                                 />
 
-                                <!-- Purple Route Polyline Connecting POIs -->
+                                <!-- Coastal Route Polyline Connecting POIs -->
                                 <path 
                                     d="M135,260 Q240,170 380,95 Q320,200 340,215 Q345,260 320,250" 
-                                    stroke="#ec4899" 
+                                    stroke="#126782" 
                                     stroke-width="4.5" 
                                     stroke-linecap="round" 
                                     stroke-linejoin="round"
@@ -355,42 +358,42 @@
 
                                 <!-- Marker 0: Sân bay DAD -->
                                 <g transform="translate(135, 260)" class="map-marker-group">
-                                    <circle r="12" fill="#0284c7" />
-                                    <circle r="5" fill="#ffffff" />
-                                    <text x="16" y="4" font-size="11" font-weight="700" fill="#0369a1">Sân bay</text>
+                                    <circle r="12" fill="#17324D" />
+                                    <circle r="5" fill="#FFB454" />
+                                    <text x="16" y="4" font-size="11" font-weight="700" fill="#17324D">Sân bay</text>
                                 </g>
 
                                 <!-- Marker 1: Chùa Linh Ứng (Sơn Trà) -->
                                 <g transform="translate(380, 95)" class="map-marker-group">
-                                    <circle r="14" fill="#ec4899" class="marker-pulse" />
-                                    <circle r="11" fill="#ec4899" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
-                                    <rect x="18" y="-12" width="105" height="20" rx="4" fill="rgba(15, 23, 42, 0.85)" />
-                                    <text x="24" y="2" font-size="10" font-weight="600" fill="#ffffff">Chùa Linh Ứng</text>
+                                    <circle r="14" fill="#17BEBB" class="marker-pulse" />
+                                    <circle r="11" fill="#126782" />
+                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+                                    <rect x="18" y="-12" width="105" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
+                                    <text x="24" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Chùa Linh Ứng</text>
                                 </g>
 
                                 <!-- Marker 2: Bánh tráng Đại Lộc -->
                                 <g transform="translate(260, 200)" class="map-marker-group">
-                                    <circle r="11" fill="#8b5cf6" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
-                                    <rect x="16" y="-12" width="100" height="20" rx="4" fill="rgba(15, 23, 42, 0.85)" />
-                                    <text x="22" y="2" font-size="10" font-weight="600" fill="#ffffff">Bánh tráng Đại Lộc</text>
+                                    <circle r="11" fill="#17324D" />
+                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#FFB454" text-anchor="middle">2</text>
+                                    <rect x="16" y="-12" width="100" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
+                                    <text x="22" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Bánh tráng Đại Lộc</text>
                                 </g>
 
                                 <!-- Marker 3: Bãi biển Mỹ Khê -->
                                 <g transform="translate(345, 220)" class="map-marker-group">
-                                    <circle r="11" fill="#06b6d4" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
-                                    <rect x="-115" y="-12" width="95" height="20" rx="4" fill="rgba(15, 23, 42, 0.85)" />
-                                    <text x="-110" y="2" font-size="10" font-weight="600" fill="#ffffff">Bãi biển Mỹ Khê</text>
+                                    <circle r="11" fill="#17BEBB" />
+                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#17324D" text-anchor="middle">3</text>
+                                    <rect x="-115" y="-12" width="95" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
+                                    <text x="-110" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Bãi biển Mỹ Khê</text>
                                 </g>
 
                                 <!-- Marker 4: Cầu Rồng & Chợ đêm -->
                                 <g transform="translate(305, 255)" class="map-marker-group">
-                                    <circle r="11" fill="#db2777" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
-                                    <rect x="-125" y="-2" width="112" height="20" rx="4" fill="rgba(15, 23, 42, 0.85)" />
-                                    <text x="-120" y="12" font-size="10" font-weight="600" fill="#ffffff">Cầu Rồng & Chợ đêm</text>
+                                    <circle r="11" fill="#FFB454" />
+                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#17324D" text-anchor="middle">4</text>
+                                    <rect x="-125" y="-2" width="112" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
+                                    <text x="-120" y="12" font-size="10" font-weight="600" fill="#F5FAFC">Cầu Rồng &amp; Chợ đêm</text>
                                 </g>
                             </svg>
 
@@ -964,27 +967,61 @@ export default {
 .optimal-itinerary-container {
     padding: 10px 0 60px 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1e293b;
+    color: #17324D;
 }
 
 .text-pink {
-    color: #ec4899 !important;
+    color: #126782 !important;
 }
 
 .text-cyan {
-    color: #06b6d4 !important;
+    color: #17BEBB !important;
 }
 
 .text-purple {
-    color: #8b5cf6 !important;
+    color: #17324D !important;
+}
+
+.optimal-itinerary-container .text-warning {
+    color: #FFB454 !important;
+}
+
+.optimal-itinerary-container .text-primary {
+    color: #126782 !important;
+}
+
+.optimal-itinerary-container .text-dark {
+    color: #17324D !important;
+}
+
+.optimal-itinerary-container .text-muted {
+    color: #5F7A91 !important;
+}
+
+.optimal-itinerary-container .form-control,
+.optimal-itinerary-container .form-select {
+    border: 1.5px solid #D2E5EE;
+    color: #17324D;
+}
+
+.optimal-itinerary-container .form-control:focus,
+.optimal-itinerary-container .form-select:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.2);
+}
+
+.optimal-itinerary-container .btn-light {
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
 }
 
 /* ==========================================================================
    1. TOP SYSTEM OPTIMIZER STATUS NOTIFICATION
    ========================================================================== */
 .optimizer-status-banner {
-    background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 60%, #f0fdfa 100%);
-    border: 1px solid #fbcfe8;
+    background: linear-gradient(135deg, #F5FAFC 0%, rgba(23, 190, 187, 0.14) 100%);
+    border: 1px solid #D2E5EE;
     border-radius: 18px;
     padding: 12px 20px;
     display: flex;
@@ -993,7 +1030,7 @@ export default {
     margin-bottom: 20px;
     flex-wrap: wrap;
     gap: 12px;
-    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.05);
+    box-shadow: 0 2px 10px rgba(18, 103, 130, 0.06);
 }
 
 .status-left {
@@ -1006,22 +1043,22 @@ export default {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: #ec4899;
-    color: #ffffff;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 10px rgba(18, 103, 130, 0.3);
 }
 
 .status-main-text {
     font-size: 13.5px;
-    color: #334155;
+    color: #3C5972;
 }
 
 .status-main-text strong {
-    color: #ec4899;
+    color: #17324D;
 }
 
 .status-badges-group {
@@ -1041,32 +1078,32 @@ export default {
 }
 
 .pill-pink {
-    background: #ffffff;
-    border: 1px solid #fbcfe8;
-    color: #ec4899;
+    background: #FFFFFF;
+    border: 1px solid #126782;
+    color: #126782;
 }
 
 .pill-cyan {
-    background: #ffffff;
-    border: 1px solid #a5f3fc;
-    color: #0891b2;
+    background: #FFFFFF;
+    border: 1px solid #17BEBB;
+    color: #126782;
 }
 
 .pill-purple {
-    background: #ffffff;
-    border: 1px solid #e9d5ff;
-    color: #7c3aed;
+    background: #17324D;
+    border: 1px solid #17324D;
+    color: #FFB454;
 }
 
 /* ==========================================================================
    2. TRIP HEADER SUMMARY CARD
    ========================================================================== */
 .trip-header-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 24px;
     padding: 24px 28px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
     margin-bottom: 22px;
 }
 
@@ -1087,9 +1124,9 @@ export default {
 }
 
 .badge-code {
-    background: #fdf2f8;
-    color: #ec4899;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
     font-size: 11.5px;
     font-weight: 800;
     padding: 4px 10px;
@@ -1098,9 +1135,9 @@ export default {
 }
 
 .badge-pref {
-    background: #faf5ff;
-    color: #8b5cf6;
-    border: 1px solid #e9d5ff;
+    background: #17324D;
+    color: #FFB454;
+    border: 1px solid #17324D;
     font-size: 11.5px;
     font-weight: 700;
     padding: 4px 10px;
@@ -1108,9 +1145,9 @@ export default {
 }
 
 .badge-time {
-    background: #f8fafc;
-    color: #64748b;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    color: #5F7A91;
+    border: 1px solid #D2E5EE;
     font-size: 11.5px;
     font-weight: 600;
     padding: 4px 10px;
@@ -1125,8 +1162,8 @@ export default {
 }
 
 .btn-trip-primary {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #9333ea 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     font-size: 13.5px;
     font-weight: 700;
     padding: 9px 18px;
@@ -1135,19 +1172,19 @@ export default {
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
     transition: all 0.2s ease;
 }
 
 .btn-trip-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
 }
 
 .btn-trip-outline {
-    background: #ffffff;
-    color: #334155;
-    border: 1px solid #cbd5e1;
+    background: #FFFFFF;
+    color: #17324D;
+    border: 1px solid #D2E5EE;
     font-size: 13.5px;
     font-weight: 700;
     padding: 9px 16px;
@@ -1159,9 +1196,9 @@ export default {
 }
 
 .btn-trip-outline:hover {
-    border-color: #ec4899;
-    color: #ec4899;
-    background: #fdf2f8;
+    border-color: #126782;
+    color: #126782;
+    background: #F5FAFC;
 }
 
 .trip-mini-actions {
@@ -1171,9 +1208,9 @@ export default {
 }
 
 .btn-icon-action {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 12px;
@@ -1186,21 +1223,21 @@ export default {
 }
 
 .btn-icon-action:hover {
-    background: #f1f5f9;
-    color: #0f172a;
-    border-color: #cbd5e1;
+    background: #FFFFFF;
+    color: #17324D;
+    border-color: #126782;
 }
 
 .btn-danger-action:hover {
-    background: #fee2e2;
-    color: #ef4444;
-    border-color: #fca5a5;
+    background: rgba(239, 68, 68, 0.12);
+    color: #DC2626;
+    border-color: #EF4444;
 }
 
 .trip-main-title {
     font-size: 26px;
     font-weight: 900;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.25;
     margin-bottom: 12px;
     letter-spacing: -0.4px;
@@ -1213,7 +1250,7 @@ export default {
 .btn-edit-title {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 20px;
     cursor: pointer;
     transition: color 0.2s ease;
@@ -1221,7 +1258,7 @@ export default {
 }
 
 .btn-edit-title:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .trip-meta-row {
@@ -1230,7 +1267,7 @@ export default {
     gap: 22px;
     font-size: 13.5px;
     font-weight: 600;
-    color: #475569;
+    color: #3C5972;
     flex-wrap: wrap;
 }
 
@@ -1263,9 +1300,9 @@ export default {
 }
 
 .day-tab-btn {
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
+    border: 1px solid #D2E5EE;
+    background: #FFFFFF;
+    color: #3C5972;
     font-size: 14px;
     font-weight: 700;
     padding: 10px 22px;
@@ -1274,19 +1311,19 @@ export default {
     display: inline-flex;
     align-items: center;
     transition: all 0.25s ease;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.04);
 }
 
 .day-tab-btn:hover {
-    border-color: #fbcfe8;
-    color: #ec4899;
+    border-color: #17BEBB;
+    color: #126782;
 }
 
 .day-tab-btn.active {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border-color: transparent;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
 }
 
 .day-stats-right {
@@ -1296,9 +1333,9 @@ export default {
 }
 
 .day-stat-badge {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 13px;
     font-weight: 700;
     padding: 7px 14px;
@@ -1312,8 +1349,8 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding: 10px 18px;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
+    background: #F5FAFC;
+    border: 1px dashed #D2E5EE;
     border-radius: 14px;
     font-size: 13px;
     flex-wrap: wrap;
@@ -1324,14 +1361,14 @@ export default {
     display: flex;
     align-items: center;
     gap: 18px;
-    color: #64748b;
+    color: #5F7A91;
     font-weight: 600;
 }
 
 .btn-unlock-all {
     background: transparent;
     border: none;
-    color: #ec4899;
+    color: #126782;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -1342,7 +1379,7 @@ export default {
 }
 
 .btn-unlock-all:hover {
-    color: #be185d;
+    color: #17324D;
     text-decoration: underline;
 }
 
@@ -1350,14 +1387,14 @@ export default {
    4. TIMELINE LỘ TRÌNH (LEFT COLUMN)
    ========================================================================== */
 .departure-point-card {
-    background: #f0fdfa;
-    border: 1.5px solid #a7f3d0;
+    background: #F5FAFC;
+    border: 1.5px solid #17BEBB;
     border-radius: 18px;
     padding: 18px 22px;
     display: flex;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.06);
+    box-shadow: 0 4px 14px rgba(23, 190, 187, 0.1);
     position: relative;
 }
 
@@ -1365,8 +1402,8 @@ export default {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: #0284c7;
-    color: #ffffff;
+    background: #126782;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1388,37 +1425,37 @@ export default {
 .label-text {
     font-size: 11px;
     font-weight: 800;
-    color: #0369a1;
+    color: #126782;
     letter-spacing: 0.6px;
 }
 
 .label-time {
     font-size: 12px;
     font-weight: 700;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 .departure-title {
     font-size: 16.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 4px;
 }
 
 .departure-desc {
     font-size: 12.5px;
-    color: #64748b;
+    color: #5F7A91;
     margin: 0;
 }
 
 .badge-anchor {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: #FFB454;
+    color: #17324D;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 4px 10px;
     border-radius: 12px;
-    border: 1px solid #bae6fd;
+    border: 1px solid #FFB454;
 }
 
 /* Transit Connector */
@@ -1433,7 +1470,7 @@ export default {
     bottom: -6px;
     left: 24px;
     width: 2px;
-    border-left: 2px dotted #f472b6;
+    border-left: 2px dotted #17BEBB;
     z-index: 1;
 }
 
@@ -1443,24 +1480,24 @@ export default {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #fdf2f8;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     padding: 5px 14px;
     border-radius: 20px;
     font-size: 12px;
-    color: #475569;
+    color: #3C5972;
     font-weight: 600;
-    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.08);
+    box-shadow: 0 2px 6px rgba(18, 103, 130, 0.08);
 }
 
 .transit-car-icon {
     font-size: 15px;
-    color: #ec4899;
+    color: #126782;
 }
 
 .transit-status-badge {
-    background: #e0f2fe;
-    color: #0284c7;
+    background: rgba(23, 190, 187, 0.16);
+    color: #126782;
     font-size: 10.5px;
     font-weight: 700;
     padding: 2px 8px;
@@ -1469,11 +1506,11 @@ export default {
 
 /* POI Card Item */
 .poi-card-item {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 20px 22px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.04);
     display: flex;
     gap: 16px;
     transition: all 0.25s ease;
@@ -1482,12 +1519,12 @@ export default {
 }
 
 .poi-card-item:hover {
-    border-color: #fbcfe8;
-    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.1);
+    border-color: #17BEBB;
+    box-shadow: 0 8px 24px rgba(18, 103, 130, 0.1);
 }
 
 .poi-card-item.is-locked {
-    border-left: 4px solid #ec4899;
+    border-left: 4px solid #126782;
 }
 
 .poi-card-left-number {
@@ -1502,7 +1539,7 @@ export default {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 16px;
     font-weight: 900;
     display: flex;
@@ -1511,29 +1548,32 @@ export default {
 }
 
 .circle-purple {
-    background: #8b5cf6;
-    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.35);
+    background: #17324D;
+    color: #FFB454;
+    box-shadow: 0 4px 10px rgba(23, 50, 77, 0.3);
 }
 
 .circle-pink {
-    background: #ec4899;
-    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.35);
+    background: #126782;
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(18, 103, 130, 0.32);
 }
 
 .circle-cyan {
-    background: #06b6d4;
-    box-shadow: 0 4px 10px rgba(6, 182, 212, 0.35);
+    background: #17BEBB;
+    color: #17324D;
+    box-shadow: 0 4px 10px rgba(23, 190, 187, 0.32);
 }
 
 .poi-drag-handle {
-    color: #cbd5e1;
+    color: #5F7A91;
     font-size: 18px;
     cursor: grab;
     transition: color 0.2s ease;
 }
 
 .poi-drag-handle:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .poi-card-main-content {
@@ -1564,27 +1604,27 @@ export default {
 }
 
 .cat-purple {
-    background: #faf5ff;
-    color: #7c3aed;
-    border: 1px solid #e9d5ff;
+    background: #17324D;
+    color: #FFB454;
+    border: 1px solid #17324D;
 }
 
 .cat-pink {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 
 .cat-cyan {
-    background: #ecfeff;
-    color: #0891b2;
-    border: 1px solid #a5f3fc;
+    background: rgba(23, 190, 187, 0.15);
+    color: #126782;
+    border: 1px solid #17BEBB;
 }
 
 .poi-time-badge {
-    background: #fff1f2;
-    color: #e11d48;
-    border: 1px solid #fecdd3;
+    background: #F5FAFC;
+    color: #17324D;
+    border: 1px solid #D2E5EE;
     font-size: 11px;
     font-weight: 700;
     padding: 3px 9px;
@@ -1599,21 +1639,21 @@ export default {
 
 .poi-lock-status {
     font-size: 11px;
-    color: #ec4899;
+    color: #126782;
     font-weight: 700;
-    background: #fdf2f8;
+    background: #F5FAFC;
     padding: 2px 8px;
     border-radius: 10px;
-    border: 1px solid #fbcfe8;
+    border: 1px solid #D2E5EE;
 }
 
 .btn-poi-icon {
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #5F7A91;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1622,27 +1662,28 @@ export default {
 }
 
 .btn-poi-icon:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #FFFFFF;
+    color: #17324D;
+    border-color: #126782;
 }
 
 .btn-poi-icon.active {
-    background: #fdf2f8;
-    color: #ec4899;
-    border-color: #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border-color: #17BEBB;
 }
 
 .poi-name {
     font-size: 17px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.3;
     margin-bottom: 6px;
 }
 
 .poi-desc {
     font-size: 13px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.55;
     margin-bottom: 12px;
 }
@@ -1654,14 +1695,14 @@ export default {
     flex-wrap: wrap;
     font-size: 12px;
     font-weight: 600;
-    color: #475569;
+    color: #3C5972;
 }
 
 /* AI Gap Suggestion Box */
 .ai-gap-suggest-box {
     margin: 14px 0 14px 34px;
-    background: #faf5ff;
-    border: 1.5px dashed #c084fc;
+    background: rgba(255, 180, 84, 0.15);
+    border: 1.5px dashed #FFB454;
     border-radius: 16px;
     padding: 10px 18px;
     display: flex;
@@ -1672,14 +1713,14 @@ export default {
 }
 
 .gap-icon-wrap {
-    color: #9333ea;
+    color: #126782;
     font-size: 20px;
 }
 
 .gap-text-wrap {
     flex: 1;
     font-size: 12.5px;
-    color: #581c87;
+    color: #17324D;
 }
 
 .gap-time {
@@ -1688,19 +1729,20 @@ export default {
 }
 
 .btn-gap-add {
-    background: #9333ea;
-    color: #ffffff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 5px 14px;
     border-radius: 20px;
     border: none;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .btn-gap-add:hover {
-    background: #7e22ce;
+    background: #17324D;
+    color: #FFB454;
 }
 
 /* Add POI button */
@@ -1710,9 +1752,9 @@ export default {
 
 .btn-add-poi-day {
     width: 100%;
-    background: #fdf2f8;
-    border: 2px dashed #f472b6;
-    color: #db2777;
+    background: #F5FAFC;
+    border: 2px dashed #17BEBB;
+    color: #126782;
     font-size: 14.5px;
     font-weight: 800;
     padding: 14px;
@@ -1725,34 +1767,35 @@ export default {
 }
 
 .btn-add-poi-day:hover {
-    background: #fce7f3;
-    border-color: #ec4899;
+    background: rgba(23, 190, 187, 0.12);
+    border-color: #126782;
     transform: translateY(-2px);
 }
 
 /* Day Summary Box */
 .day-summary-box {
-    background: #fdf2f8;
-    border: 1px solid #fbcfe8;
+    background: #17324D;
+    border: 1px solid #126782;
     border-radius: 18px;
     padding: 18px 22px;
     display: flex;
     align-items: center;
     gap: 14px;
     flex-wrap: wrap;
+    box-shadow: 0 6px 20px rgba(23, 50, 77, 0.16);
 }
 
 .summary-flag-icon {
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: #ffffff;
-    color: #ec4899;
+    background: #FFB454;
+    color: #17324D;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.15);
+    box-shadow: 0 2px 8px rgba(255, 180, 84, 0.3);
 }
 
 .summary-info-wrap {
@@ -1762,23 +1805,31 @@ export default {
 .summary-title {
     font-size: 15px;
     font-weight: 800;
-    color: #0f172a;
+    color: #FFFFFF;
     margin-bottom: 2px;
 }
 
 .summary-text {
     font-size: 12.5px;
-    color: #475569;
+    color: rgba(245, 250, 252, 0.85);
+}
+
+.summary-text strong {
+    color: #FFB454;
 }
 
 .summary-fatigue-badge {
-    background: #ffffff;
-    border: 1px solid #fbcfe8;
-    color: #ec4899;
+    background: rgba(245, 250, 252, 0.12);
+    border: 1px solid rgba(23, 190, 187, 0.45);
+    color: #17BEBB;
     font-size: 12px;
     padding: 5px 12px;
     border-radius: 20px;
     font-weight: 600;
+}
+
+.summary-fatigue-badge strong {
+    color: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -1794,11 +1845,11 @@ export default {
 
 /* OSRM Map Card */
 .osrm-map-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
 
 .map-card-header {
@@ -1806,7 +1857,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding: 14px 18px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #D2E5EE;
 }
 
 .map-title-box {
@@ -1819,22 +1870,23 @@ export default {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    background: #17BEBB;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.28);
 }
 
 .map-heading {
     font-size: 14.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin: 0;
 }
 
 .map-layer-badge {
     font-size: 11px;
     font-weight: 700;
-    color: #0369a1;
-    background: #e0f2fe;
+    color: #126782;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     padding: 3px 8px;
     border-radius: 12px;
 }
@@ -1842,7 +1894,7 @@ export default {
 .map-viewport-container {
     position: relative;
     height: 290px;
-    background: #e0f2fe;
+    background: #D2E5EE;
     overflow: hidden;
 }
 
@@ -1865,22 +1917,23 @@ export default {
 .btn-map-ctrl {
     width: 32px;
     height: 32px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 8px;
-    color: #334155;
+    color: #17324D;
     font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.12);
     transition: all 0.2s ease;
 }
 
 .btn-map-ctrl:hover {
-    background: #f8fafc;
-    color: #ec4899;
+    background: #F5FAFC;
+    border-color: #126782;
+    color: #126782;
 }
 
 .map-card-footer {
@@ -1889,17 +1942,17 @@ export default {
     justify-content: space-between;
     padding: 12px 18px;
     font-size: 12px;
-    background: #ffffff;
-    border-top: 1px solid #f1f5f9;
+    background: #FFFFFF;
+    border-top: 1px solid #D2E5EE;
 }
 
 /* Budget Breakdown Card */
 .budget-card-vip {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 22px;
     padding: 22px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
 
 .budget-header-flex {
@@ -1912,19 +1965,19 @@ export default {
 .budget-heading {
     font-size: 16px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 2px;
 }
 
 .budget-sub-note {
     font-size: 11px;
-    color: #94a3b8;
+    color: #5F7A91;
 }
 
 .budget-saving-badge {
-    background: #fdf2f8;
-    color: #ec4899;
-    border: 1px solid #fbcfe8;
+    background: #FFB454;
+    color: #17324D;
+    border: 1px solid #FFB454;
     font-size: 11px;
     font-weight: 800;
     padding: 3px 8px;
@@ -1937,26 +1990,27 @@ export default {
 
 .metric-label {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     margin-bottom: 2px;
 }
 
 .money-allocated {
     font-size: 24px;
     font-weight: 900;
-    color: #ec4899;
+    color: #126782;
 }
 
 .money-total {
     font-size: 14px;
     font-weight: 700;
-    color: #94a3b8;
+    color: #5F7A91;
 }
 
 .segmented-progress-bar {
     height: 10px;
     border-radius: 10px;
-    background: #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     overflow: hidden;
     display: flex;
     margin-bottom: 8px;
@@ -1966,23 +2020,24 @@ export default {
     height: 100%;
 }
 
-.seg-pink { background: #ec4899; }
-.seg-purple { background: #8b5cf6; }
-.seg-cyan { background: #06b6d4; }
-.seg-gray { background: #94a3b8; }
+.seg-pink { background: #126782; }
+.seg-purple { background: #17324D; }
+.seg-cyan { background: #17BEBB; }
+.seg-gray { background: #FFB454; }
 
 .budget-remaining-text {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 11.5px;
-    color: #475569;
+    color: #3C5972;
     margin-bottom: 16px;
 }
 
 .ratio-pill {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     padding: 1px 6px;
     border-radius: 10px;
     font-weight: 700;
@@ -1993,7 +2048,7 @@ export default {
     flex-direction: column;
     gap: 10px;
     padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #D2E5EE;
 }
 
 .breakdown-item {
@@ -2015,27 +2070,27 @@ export default {
     border-radius: 50%;
 }
 
-.dot-pink { background: #ec4899; }
-.dot-purple { background: #8b5cf6; }
-.dot-cyan { background: #06b6d4; }
-.dot-gray { background: #94a3b8; }
+.dot-pink { background: #126782; }
+.dot-purple { background: #17324D; }
+.dot-cyan { background: #17BEBB; }
+.dot-gray { background: #FFB454; }
 
 .item-name {
-    color: #334155;
+    color: #3C5972;
 }
 
 .item-val {
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
 }
 
 /* AI Smart Advice Card */
 .ai-smart-advice-card {
-    background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 100%);
-    border: 1px solid #fbcfe8;
+    background: linear-gradient(135deg, #F5FAFC 0%, rgba(23, 190, 187, 0.12) 100%);
+    border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 18px 20px;
-    box-shadow: 0 4px 18px rgba(236, 72, 153, 0.08);
+    box-shadow: 0 4px 18px rgba(18, 103, 130, 0.08);
 }
 
 .advice-header {
@@ -2049,26 +2104,26 @@ export default {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: #ec4899;
-    color: #ffffff;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4);
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.35);
 }
 
 .advice-title {
     font-size: 14.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin: 0;
 }
 
 .advice-body-text {
     font-size: 12.5px;
     line-height: 1.6;
-    color: #475569;
+    color: #3C5972;
     margin-bottom: 14px;
 }
 
@@ -2082,39 +2137,40 @@ export default {
 .advice-price {
     font-size: 12px;
     font-weight: 800;
-    color: #ec4899;
+    color: #126782;
 }
 
 .btn-accept-advice {
-    background: #ec4899;
-    color: #ffffff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 7px 14px;
     border-radius: 20px;
     border: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+    box-shadow: 0 2px 8px rgba(255, 180, 84, 0.35);
     transition: all 0.2s ease;
 }
 
 .btn-accept-advice:hover {
-    background: #db2777;
+    background: #17324D;
+    color: #FFB454;
     transform: translateY(-1px);
 }
 
 /* Mini Highlight Card */
 .danang-highlight-mini-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 18px;
     padding: 12px 14px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, 0.04);
 }
 
 .highlight-thumbnail-box {
@@ -2134,7 +2190,7 @@ export default {
 .highlight-tag {
     font-size: 9.5px;
     font-weight: 800;
-    color: #ec4899;
+    color: #126782;
     letter-spacing: 0.5px;
     display: block;
     margin-bottom: 2px;
@@ -2143,26 +2199,19 @@ export default {
 .highlight-title {
     font-size: 13px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 2px;
 }
 
 .highlight-desc {
     font-size: 11px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.4;
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-}
-
-/* Modal styling */
-.btn-trip-primary {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    color: #ffffff;
-    border: none;
 }
 
 /* SVG Marker animation */

@@ -17,7 +17,7 @@ class SoThichDuKhach extends Model
     protected $primaryKey = ['ma_nguoi_dung', 'ma_the'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('dia_diem_thes', function (Blueprint $table) {
             $table->unsignedBigInteger('ma_dia_diem');
             $table->unsignedInteger('ma_the');
+            $table->timestamps();
 
             $table->primary(['ma_dia_diem', 'ma_the']);
             $table->index('ma_the');

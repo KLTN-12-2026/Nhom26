@@ -28,7 +28,7 @@ class TaiKhoanAdminController extends Controller
                 'ip_address',
                 'het_han_luc',
                 'ngay_thu_hoi',
-                'ngay_tao as thoi_gian_dang_nhap'
+                'created_at as thoi_gian_dang_nhap'
             )
             ->whereIn('ma_phien', function ($query) {
                 $query->select(DB::raw('MAX(ma_phien)'))

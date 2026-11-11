@@ -52,11 +52,11 @@ export default {
 
 <style scoped>
 .doitac-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e5e7eb;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
     padding: 12px 24px;
     font-size: 0.75rem;
-    color: #64748b;
+    color: #64748B;
     margin-top: auto;
 }
 
@@ -78,14 +78,14 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #242424;
-    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.15);
+    background-color: #14B8A6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22);
     display: inline-block;
     flex-shrink: 0;
 }
 
 .sync-info-text strong {
-    color: #242424;
+    color: #1F2937;
 }
 
 .footer-right {
@@ -98,26 +98,26 @@ export default {
 .security-badge {
     display: flex;
     align-items: center;
-    color: #242424;
+    color: #1F2937;
     font-weight: 500;
 }
 
 .text-pure-black {
-    color: #242424 !important;
+    color: #0F766E !important;
 }
 
 .link-divider {
-    color: #cbd5e1;
+    color: #E2E8F0;
 }
 
 .time-stamp {
-    color: #64748b;
+    color: #64748B;
     display: flex;
     align-items: center;
 }
 
 .time-stamp strong {
-    color: #242424;
+    color: #1F2937;
     font-family: monospace;
     font-size: 0.8rem;
     margin-left: 2px;

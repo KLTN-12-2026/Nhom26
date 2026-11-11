@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('chuc_vu_chuc_nangs', function (Blueprint $table) {
             $table->unsignedInteger('ma_chuc_vu');
             $table->unsignedInteger('ma_chuc_nang');
+            $table->timestamps();
 
             $table->primary(['ma_chuc_vu', 'ma_chuc_nang']);
         });

@@ -25,7 +25,8 @@ return new class extends Migration
             $table->integer('gioi_han_su_dung')->default(100);
             $table->integer('so_lan_da_dung')->default(0)->comment('Bo dem cach ly tinh tu lich su voucher, phai dong bo trong transaction');
             $table->boolean('trang_thai_kich_hoat')->default(true);
-            $table->timestamp('ngay_tao')->useCurrent();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -16,7 +16,7 @@ class KhachThamGiaTour extends Model
 
     protected $primaryKey = 'ma_khach';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

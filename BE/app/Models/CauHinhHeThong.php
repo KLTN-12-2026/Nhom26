@@ -18,15 +18,11 @@ class CauHinhHeThong extends Model
     protected $keyType = 'string';
     public $incrementing = false;
 
-    const CREATED_AT = null;
-    const UPDATED_AT = 'ngay_cap_nhat';
-
+    public $timestamps = true;
 
     protected $fillable = [
         'khoa_cau_hinh',
         'gia_tri',
         'mo_ta',
-        'ngay_cap_nhat',
     ];
-
 }

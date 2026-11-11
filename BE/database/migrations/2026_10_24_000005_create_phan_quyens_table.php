@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('ma_nguoi_dung');
             $table->unsignedInteger('ma_chuc_vu');
             $table->unsignedInteger('ma_chuc_nang');
+            $table->timestamps();
 
             $table->unique(['ma_nguoi_dung', 'ma_chuc_vu', 'ma_chuc_nang'], 'uq_pq_nd_cv_cn');
             $table->index(['ma_chuc_vu', 'ma_chuc_nang'], 'idx_pq_cv_cn');

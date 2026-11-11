@@ -43,11 +43,11 @@
                     <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow-lg border-0">
                         <div class="notif-header d-flex align-items-center justify-content-between p-3 border-bottom">
                             <h6 class="mb-0 fw-bold text-pure-black">Thông Báo Của Bạn</h6>
-                            <span class="badge bg-pure-black text-pure-white font-11">1 mới</span>
+                            <span class="badge bg-coastal-primary text-white font-11">1 mới</span>
                         </div>
                         <div class="notif-body">
                             <router-link to="/client/lich-trinh-toi-uu" class="dropdown-item p-3 border-bottom d-flex gap-2 align-items-start">
-                                <div class="notif-icon bg-light text-pure-black"><i class="bx bx-bot"></i></div>
+                                <div class="notif-icon bg-coastal-soft text-coastal-primary"><i class="bx bx-bot"></i></div>
                                 <div>
                                     <div class="fw-bold text-dark small">AI đã tối ưu xong lịch trình 3N2Đ</div>
                                     <div class="text-muted smaller">Lộ trình Biển Mỹ Khê - Bà Nà Hills sẵn sàng xem.</div>
@@ -56,12 +56,12 @@
                             </router-link>
                         </div>
                         <div class="p-2 text-center bg-light">
-                            <router-link to="/client/lich-su-ke-hoach" class="small text-pure-black text-decoration-none fw-bold">Xem tất cả lịch trình</router-link>
+                            <router-link to="/client/lich-su-ke-hoach" class="small text-coastal-primary text-decoration-none fw-bold">Xem tất cả lịch trình</router-link>
                         </div>
                     </div>
                 </div>
 
-                <!-- User Profile Pill: Pure Black / Pure White -->
+                <!-- User Profile Pill: Coastal Theme -->
                 <div class="dropdown">
                     <button class="user-header-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="user-header-avatar">
@@ -78,7 +78,7 @@
                         <li class="px-3 py-2 border-bottom">
                             <div class="fw-bold text-pure-black">Trần Minh Anh</div>
                             <small class="text-muted">tranminhanh@gmail.com</small>
-                            <div class="mt-1"><span class="badge bg-pure-black text-pure-white font-10">VIP Explorer</span></div>
+                            <div class="mt-1"><span class="badge badge-vip-gold font-10">VIP Explorer</span></div>
                         </li>
                         <li>
                             <router-link class="dropdown-item py-2" to="/client/ho-so-so-thich">
@@ -179,13 +179,14 @@ export default {
 
 <style scoped>
 .client-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #D2E5EE;
     position: sticky;
     top: 0;
     z-index: 1030;
     height: 60px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, 0.04);
 }
 
 .header-inner {
@@ -209,7 +210,7 @@ export default {
     background: none;
     border: none;
     font-size: 24px;
-    color: #242424;
+    color: #17324D;
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
@@ -219,7 +220,8 @@ export default {
 }
 
 .mobile-menu-toggle:hover {
-    background-color: #f1f5f9;
+    background-color: #E7F5F9;
+    color: #126782;
 }
 
 .header-breadcrumb {
@@ -229,23 +231,23 @@ export default {
 }
 
 .breadcrumb-link {
-    color: #64748b;
+    color: #5F7A91;
     text-decoration: none;
     font-weight: 500;
 }
 
 .breadcrumb-link:hover {
-    color: #242424;
+    color: #126782;
     text-decoration: underline;
 }
 
 .breadcrumb-separator {
-    color: #cbd5e1;
+    color: #9BB8C7;
     font-size: 13px;
 }
 
 .breadcrumb-current {
-    color: #242424;
+    color: #17324D;
     font-weight: 700;
 }
 
@@ -265,7 +267,7 @@ export default {
 .search-icon {
     position: absolute;
     left: 14px;
-    color: #94a3b8;
+    color: #126782;
     font-size: 1.1rem;
     pointer-events: none;
 }
@@ -273,31 +275,31 @@ export default {
 .search-input {
     width: 100%;
     height: 38px;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 999px;
     padding: 0 45px 0 38px;
     font-size: 0.8rem;
-    color: #242424;
+    color: #17324D;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
-    background-color: #ffffff;
-    border-color: #242424;
+    background-color: #FFFFFF;
+    border-color: #126782;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.12);
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.2);
 }
 
 .search-kbd-badge {
     position: absolute;
     right: 12px;
     font-size: 0.65rem;
-    background: #e2e8f0;
-    color: #64748b;
+    background: #E2F1F6;
+    color: #126782;
     padding: 2px 5px;
     border-radius: 4px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Right Area */
@@ -313,9 +315,9 @@ export default {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #242424;
+    border: 1px solid #D2E5EE;
+    background: #F5FAFC;
+    color: #17324D;
     font-size: 1.15rem;
     display: flex;
     align-items: center;
@@ -325,19 +327,21 @@ export default {
 }
 
 .icon-notif-btn:hover {
-    background-color: #f4f5f7;
-    border-color: #242424;
+    background-color: #E7F5F9;
+    border-color: #17BEBB;
+    color: #126782;
 }
 
 .badge-dot-black {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    background: #242424;
-    width: 8px;
-    height: 8px;
+    top: 5px;
+    right: 5px;
+    background: #FFB454;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    border: 2px solid #ffffff;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(23, 50, 77, 0.15);
 }
 
 .notif-dropdown {
@@ -345,6 +349,11 @@ export default {
     margin-top: 8px !important;
     border-radius: 12px;
     overflow: hidden;
+    border: 1px solid #D2E5EE !important;
+}
+
+.notif-header {
+    background-color: #F5FAFC;
 }
 
 .notif-icon {
@@ -357,16 +366,34 @@ export default {
     flex-shrink: 0;
 }
 
+.bg-coastal-primary {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%) !important;
+}
+
+.bg-coastal-soft {
+    background-color: #E7F5F9 !important;
+}
+
+.text-coastal-primary {
+    color: #126782 !important;
+}
+
+.badge-vip-gold {
+    background-color: #FFB454;
+    color: #17324D;
+    font-weight: 700;
+}
+
 .text-pure-black {
-    color: #242424 !important;
+    color: #17324D !important;
 }
 
 .bg-pure-black {
-    background-color: #242424 !important;
+    background-color: #17324D !important;
 }
 
 .text-pure-white {
-    color: #E7E9EB !important;
+    color: #F5FAFC !important;
 }
 
 /* User Pill */
@@ -375,24 +402,25 @@ export default {
     align-items: center;
     gap: 8px;
     padding: 4px 10px 4px 4px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .user-header-pill:hover {
-    background: #f8fafc;
-    border-color: #242424;
+    background: #FFFFFF;
+    border-color: #17BEBB;
+    box-shadow: 0 3px 10px rgba(18, 103, 130, 0.1);
 }
 
 .user-header-avatar {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background-color: #242424;
-    color: #E7E9EB;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -403,13 +431,14 @@ export default {
 .user-name {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #242424;
+    color: #17324D;
     line-height: 1.15;
 }
 
 .user-role {
     font-size: 0.65rem;
-    color: #64748b;
+    color: #126782;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -417,6 +446,7 @@ export default {
     border-radius: 12px;
     margin-top: 8px !important;
     min-width: 220px;
+    border: 1px solid #D2E5EE !important;
 }
 
 .font-10 {

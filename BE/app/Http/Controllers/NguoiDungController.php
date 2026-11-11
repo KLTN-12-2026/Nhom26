@@ -12,6 +12,7 @@ use App\Models\Admin;
 use App\Models\HoSoDoiTac;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -20,27 +21,88 @@ use Laravel\Sanctum\PersonalAccessToken;
 class NguoiDungController extends Controller
 {
     /**
-     * Lấy danh sách toàn bộ người dùng (kèm chức vụ)
+     * Lấy danh sách toàn bộ người dùng (kèm thống kê chi tiêu xếp hạng thành viên)
      */
     public function getData()
     {
-        $data = NguoiDung::leftJoin('chuc_vus', 'nguoi_dungs.id_chuc_vu', '=', 'chuc_vus.ma_chuc_vu')
+        $datTourStats = DB::table('dat_tours')
+            ->select(
+                'ma_nguoi_dung',
+                DB::raw('COALESCE(SUM(thanh_tien), 0) as tong_chi_tieu'),
+                DB::raw('COUNT(ma_dat_tour) as so_don_dat')
+            )
+            ->where(function ($q) {
+                $q->whereNull('ngay_huy')
+                  ->where('trang_thai', '<>', 'da_huy');
+            })
+            ->groupBy('ma_nguoi_dung');
+
+        $data = NguoiDung::leftJoinSub($datTourStats, 'stats', function ($join) {
+                $join->on('nguoi_dungs.ma_nguoi_dung', '=', 'stats.ma_nguoi_dung');
+            })
             ->select(
                 'nguoi_dungs.ma_nguoi_dung as id',
                 'nguoi_dungs.ma_nguoi_dung',
                 'nguoi_dungs.ho_va_ten',
-                'nguoi_dungs.ho_ten',
+                'nguoi_dungs.ho_va_ten as ho_ten',
                 'nguoi_dungs.email',
                 'nguoi_dungs.so_dien_thoai',
                 'nguoi_dungs.dia_chi',
+                'nguoi_dungs.ngay_sinh',
                 'nguoi_dungs.anh_dai_dien',
-                'nguoi_dungs.is_xac_thuc',
+                'nguoi_dungs.is_kich_hoat',
+                'nguoi_dungs.is_kich_hoat as is_xac_thuc',
                 'nguoi_dungs.trang_thai',
-                'chuc_vus.ten_chuc_vu',
-                'nguoi_dungs.id_chuc_vu'
+                'nguoi_dungs.created_at',
+                'nguoi_dungs.updated_at',
+                DB::raw('COALESCE(stats.tong_chi_tieu, 0) as tong_chi_tieu'),
+                DB::raw('COALESCE(stats.so_don_dat, 0) as so_don_dat')
             )
             ->orderBy('nguoi_dungs.ma_nguoi_dung', 'desc')
             ->get();
+
+        $data->transform(function ($item) {
+            $spent = (float) $item->tong_chi_tieu;
+            $item->tong_chi_tieu = $spent;
+            $item->so_don_dat = (int) $item->so_don_dat;
+
+            // Xếp hạng thành viên dựa trên tổng chi tiêu tích lũy thực tế
+            if ($spent >= 30000000) {
+                $item->hang_thanh_vien = 'diamond';
+                $item->ten_hang = 'Kim Cương';
+                $item->icon_hang = 'bx bxs-diamond';
+                $item->color_hang = '#6D28D9';
+                $item->bg_hang = '#EDE9FE';
+                $item->border_hang = '#DDD6FE';
+                $item->mo_ta_hang = 'Chi tiêu ≥ 30.000.000đ';
+            } elseif ($spent >= 10000000) {
+                $item->hang_thanh_vien = 'gold';
+                $item->ten_hang = 'Vàng';
+                $item->icon_hang = 'bx bxs-crown';
+                $item->color_hang = '#B45309';
+                $item->bg_hang = '#FEF3C7';
+                $item->border_hang = '#FDE68A';
+                $item->mo_ta_hang = 'Chi tiêu 10.000.000đ - 30.000.000đ';
+            } elseif ($spent >= 2000000) {
+                $item->hang_thanh_vien = 'silver';
+                $item->ten_hang = 'Bạc';
+                $item->icon_hang = 'bx bxs-medal';
+                $item->color_hang = '#475569';
+                $item->bg_hang = '#F1F5F9';
+                $item->border_hang = '#CBD5E1';
+                $item->mo_ta_hang = 'Chi tiêu 2.000.000đ - 10.000.000đ';
+            } else {
+                $item->hang_thanh_vien = 'bronze';
+                $item->ten_hang = 'Đồng';
+                $item->icon_hang = 'bx bx-award';
+                $item->color_hang = '#C2410C';
+                $item->bg_hang = '#FFEDD5';
+                $item->border_hang = '#FED7AA';
+                $item->mo_ta_hang = 'Chi tiêu dưới 2.000.000đ';
+            }
+
+            return $item;
+        });
 
         return response()->json([
             'status'  => 1,
@@ -58,12 +120,9 @@ class NguoiDungController extends Controller
                 'ma_nguoi_dung as id',
                 'ma_nguoi_dung',
                 'ho_va_ten',
-                'ho_ten',
                 'email'
             )
-            ->where(function ($q) {
-                $q->where('trang_thai', 1)->orWhere('trang_thai', 'hoat_dong');
-            })
+            ->where('trang_thai', 1)
             ->orderBy('ho_va_ten', 'asc')
             ->get();
 
@@ -79,22 +138,23 @@ class NguoiDungController extends Controller
      */
     public function create(ThemMoiNguoiDungRequest $request)
     {
-        NguoiDung::create([
-            'ho_va_ten'     => $request->ho_va_ten,
-            'ho_ten'        => $request->ho_va_ten,
+        $hoTen = $request->ho_va_ten ?? $request->ho_ten;
+        $user = NguoiDung::create([
+            'ho_va_ten'     => $hoTen,
             'email'         => $request->email,
             'so_dien_thoai' => $request->so_dien_thoai,
             'dia_chi'       => $request->dia_chi,
+            'ngay_sinh'     => $request->ngay_sinh,
             'mat_khau'      => Hash::make($request->mat_khau),
             'anh_dai_dien'  => $request->anh_dai_dien,
-            'trang_thai'    => $request->trang_thai ?? 1,
-            'id_chuc_vu'    => $request->id_chuc_vu ?? 1,
-            'is_xac_thuc'   => 1,
+            'trang_thai'    => $request->filled('trang_thai') ? (int)$request->trang_thai : 1,
+            'is_kich_hoat'  => $request->filled('is_kich_hoat') ? (int)$request->is_kich_hoat : ($request->filled('is_xac_thuc') ? (int)$request->is_xac_thuc : 1),
         ]);
 
         return response()->json([
             'status'  => 1,
             'message' => 'Tạo người dùng thành công',
+            'data'    => $user
         ], 200);
     }
 
@@ -109,27 +169,95 @@ class NguoiDungController extends Controller
     public function capNhat(UpdateNguoiDungRequest $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
+        $user = NguoiDung::find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Người dùng không tồn tại!',
+            ], 200);
+        }
+
+        $hoTen = $request->ho_va_ten ?? $request->ho_ten;
         $updateData = [
-            'ho_va_ten'     => $request->ho_va_ten,
-            'ho_ten'        => $request->ho_va_ten,
+            'ho_va_ten'     => $hoTen,
             'email'         => $request->email,
             'so_dien_thoai' => $request->so_dien_thoai,
             'dia_chi'       => $request->dia_chi,
-            'anh_dai_dien'  => $request->anh_dai_dien,
-            'trang_thai'    => $request->trang_thai ?? 1,
-            'id_chuc_vu'    => $request->id_chuc_vu ?? 1,
+            'ngay_sinh'     => $request->ngay_sinh,
         ];
+
+        if ($request->has('trang_thai')) {
+            $updateData['trang_thai'] = (int)$request->trang_thai;
+        }
+
+        if ($request->has('is_kich_hoat')) {
+            $updateData['is_kich_hoat'] = (int)$request->is_kich_hoat;
+        } elseif ($request->has('is_xac_thuc')) {
+            $updateData['is_kich_hoat'] = (int)$request->is_xac_thuc;
+        }
+
+        if ($request->hasFile('anh_dai_dien')) {
+            $file = $request->file('anh_dai_dien');
+            $uploadDir = public_path('uploads/avatars');
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $fileName = 'avatar_' . $user->ma_nguoi_dung . '_' . time() . '_' . Str::random(6) . '.' . $ext;
+            $file->move($uploadDir, $fileName);
+
+            $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            $updateData['anh_dai_dien'] = $request->getSchemeAndHttpHost() . '/uploads/avatars/' . $fileName;
+        } elseif ($request->boolean('xoa_anh_dai_dien')) {
+            $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            $updateData['anh_dai_dien'] = null;
+        } elseif ($request->filled('anh_dai_dien')) {
+            $anhMoi = trim((string) $request->anh_dai_dien);
+            if ($anhMoi !== $user->anh_dai_dien) {
+                $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+            }
+            $updateData['anh_dai_dien'] = $anhMoi;
+        }
 
         if ($request->filled('mat_khau')) {
             $updateData['mat_khau'] = Hash::make($request->mat_khau);
         }
 
-        NguoiDung::where('ma_nguoi_dung', $id)->update($updateData);
+        $user->update($updateData);
 
         return response()->json([
             'status'  => 1,
             'message' => 'Cập nhật người dùng thành công',
-        ]);
+            'data'    => $user->fresh(),
+        ], 200);
+    }
+
+    /**
+     * Xóa tệp ảnh đại diện cục bộ cũ trong public/uploads/avatars nếu tồn tại
+     */
+    private function xoaAnhDaiDienCu(?string $duongDanAnh): void
+    {
+        if (!$duongDanAnh) {
+            return;
+        }
+
+        $path = parse_url($duongDanAnh, PHP_URL_PATH) ?: $duongDanAnh;
+        $prefix = '/uploads/avatars/';
+        if (!str_contains($path, $prefix)) {
+            return;
+        }
+
+        $tenTep = basename($path);
+        if (!$tenTep) {
+            return;
+        }
+
+        $duongDanThucTe = public_path('uploads/avatars' . DIRECTORY_SEPARATOR . $tenTep);
+        if (is_file($duongDanThucTe)) {
+            @unlink($duongDanThucTe);
+        }
     }
 
     public function update(UpdateNguoiDungRequest $request)
@@ -143,37 +271,46 @@ class NguoiDungController extends Controller
     public function destroy(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
-        NguoiDung::where('ma_nguoi_dung', $id)->delete();
+        $user = NguoiDung::find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Người dùng không tồn tại hoặc đã bị xóa!',
+            ], 200);
+        }
+
+        $user->delete();
 
         return response()->json([
             'status'  => 1,
             'message' => 'Xóa người dùng thành công'
-        ]);
+        ], 200);
     }
 
     /**
-     * Bật / tắt trạng thái hoạt động của người dùng
+     * Bật / tắt trạng thái hoạt động của người dùng (1 <-> 0)
      */
     public function doiTrangThai(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
-        $nguoiDung = NguoiDung::where('ma_nguoi_dung', $id)->first();
+        $nguoiDung = NguoiDung::find($id);
 
         if (!$nguoiDung) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Không tìm thấy người dùng!',
-            ]);
+            ], 200);
         }
 
-        $currentStatus = ($nguoiDung->trang_thai == 1 || $nguoiDung->trang_thai === 'hoat_dong') ? 1 : 0;
-        $nguoiDung->trang_thai = $currentStatus == 1 ? 0 : 1;
+        $currentStatus = ((int) $nguoiDung->trang_thai === 1) ? 1 : 0;
+        $nguoiDung->trang_thai = $currentStatus === 1 ? 0 : 1;
         $nguoiDung->save();
 
         return response()->json([
             'status'  => 1,
             'message' => 'Đổi trạng thái thành công'
-        ]);
+        ], 200);
     }
 
     public function changeStatus(Request $request)
@@ -187,18 +324,16 @@ class NguoiDungController extends Controller
         $data = $request->validated();
         $hash = (string) Str::uuid();
 
-        $data['ho_ten']      = $data['ho_va_ten'];
-        $data['mat_khau']    = bcrypt($data['mat_khau']);
-        $data['is_xac_thuc'] = 0;       // Chưa xác thực
-        $data['trang_thai']  = 1;        // Tài khoản hoạt động
-        $data['ma_xac_thuc'] = $hash;   // Mã UUID kích hoạt
-        $data['id_chuc_vu']  = 1;        // Chức vụ mặc định
+        $data['mat_khau']     = bcrypt($data['mat_khau']);
+        $data['is_kich_hoat'] = 0;       // Chưa kích hoạt
+        $data['trang_thai']   = 1;        // Tài khoản hoạt động (1)
+        $data['ma_xac_thuc']  = $hash;   // Mã UUID kích hoạt
         unset($data['xac_nhan_mk']);     // Bỏ trường này, không có trong DB
 
         $nguoiDung = NguoiDung::create($data);
 
         $dataMail = [
-            'ho_va_ten'   => $nguoiDung->ho_va_ten ?? $nguoiDung->ho_ten,
+            'ho_va_ten'   => $nguoiDung->ho_va_ten,
             'ma_xac_thuc' => $nguoiDung->ma_xac_thuc,
         ];
 
@@ -264,19 +399,39 @@ class NguoiDungController extends Controller
     public function dangNhap(DangNhapRequest $request)
     {
         $data = $request->validated();
+        $email = trim($data['email']);
+        $password = $data['mat_khau'];
 
-        // Bước 1: Kiểm tra email + mật khẩu
-        $user = NguoiDung::where('email', $data['email'])->first();
+        // Bước 1: Tìm người dùng theo email trong nguoi_dungs hoặc admins
+        $user = NguoiDung::where('email', $email)->first();
+        $admin = Admin::where('email', $email)->first();
 
-        if (!$user || !Hash::check($data['mat_khau'], $user->mat_khau)) {
+        if (!$user && $admin && $admin->ma_nguoi_dung) {
+            $user = NguoiDung::find($admin->ma_nguoi_dung);
+        }
+
+        if (!$user) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Email hoặc mật khẩu không đúng.',
             ]);
         }
 
-        // Bước 2: Kiểm tra đã xác thực email chưa
-        if ($user->is_xac_thuc == 0) {
+        // Kiểm tra mật khẩu (hỗ trợ cả mật khẩu bảng nguoi_dungs và bảng admins)
+        $passwordValid = Hash::check($password, $user->mat_khau);
+        if (!$passwordValid && $admin && isset($admin->mat_khau)) {
+            $passwordValid = Hash::check($password, $admin->mat_khau);
+        }
+
+        if (!$passwordValid) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Email hoặc mật khẩu không đúng.',
+            ]);
+        }
+
+        // Bước 2: Kiểm tra đã xác thực email chưa (nếu bảng có cột is_xac_thuc)
+        if (isset($user->is_xac_thuc) && (int) $user->is_xac_thuc === 0) {
             return response()->json([
                 'status'       => 0,
                 'not_verified' => true,
@@ -285,8 +440,8 @@ class NguoiDungController extends Controller
             ]);
         }
 
-        // Bước 3: Kiểm tra tài khoản bị khoá không
-        if ($user->trang_thai === 0 || $user->trang_thai === '0' || $user->trang_thai === 'bi_khoa') {
+        // Bước 3: Kiểm tra tài khoản bị khoá không (0 là tắt/khoá, 1 là hoạt động)
+        if ((int) $user->trang_thai === 0) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Tài khoản đã bị vô hiệu hoá. Vui lòng liên hệ Admin.',
@@ -297,18 +452,18 @@ class NguoiDungController extends Controller
         $token = $user->createToken('nguoi_dung_token')->plainTextToken;
 
         // Bước 5: Nhận diện vai trò hệ thống & URL trang đích
-        $adminLinked = Admin::where('ma_nguoi_dung', $user->ma_nguoi_dung)
+        $adminLinked = $admin ?: Admin::where('ma_nguoi_dung', $user->ma_nguoi_dung)
             ->orWhere('email', $user->email)
             ->first();
 
-        $doiTacLinked = HoSoDoiTac::where('ma_nguoi_dung', $user->ma_nguoi_dung)->first();
+        $doiTacLinked = HoSoDoiTac::where('ma_nguoi_dai_dien', $user->ma_nguoi_dung)->first();
 
         $vaiTro = 'khach_hang';
         $redirectUrl = '/client/home';
         $isAdmin = false;
         $isDoiTac = false;
 
-        if ($adminLinked || $user->id_chuc_vu == 1 || str_contains(strtolower($user->email), 'admin')) {
+        if ($adminLinked || str_contains(strtolower($user->email), 'admin')) {
             $vaiTro = 'admin';
             $redirectUrl = '/admin/thong-ke';
             $isAdmin = true;
@@ -318,35 +473,41 @@ class NguoiDungController extends Controller
             $isDoiTac = true;
         }
 
-        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1;
-        $danhSachChucNang = \Illuminate\Support\Facades\DB::table('chuc_vu_chuc_nangs')
-            ->where('ma_chuc_vu', $maChucVuResolved)
-            ->pluck('ma_chuc_nang')
-            ->map(fn($id) => (int) $id)
-            ->toArray();
+        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? null;
+        $danhSachChucNang = [];
+        if ($maChucVuResolved) {
+            $danhSachChucNang = DB::table('chuc_vu_chuc_nangs')
+                ->where('ma_chuc_vu', $maChucVuResolved)
+                ->pluck('ma_chuc_nang')
+                ->map(fn($id) => (int) $id)
+                ->toArray();
+        } elseif ($isAdmin) {
+            $danhSachChucNang = DB::table('chuc_nangs')->pluck('ma_chuc_nang')->map(fn($id) => (int) $id)->toArray();
+        }
 
         return response()->json([
-            'status'             => 1,
-            'message'            => $isAdmin ? 'Đăng nhập thành công với vai trò Quản trị viên!' : 'Đăng nhập thành công!',
-            'token'              => $token,
-            'vai_tro'            => $vaiTro,
-            'is_admin'           => $isAdmin,
-            'is_doi_tac'         => $isDoiTac,
-            'redirect'           => $redirectUrl,
+            'status'              => 1,
+            'message'             => $isAdmin ? 'Đăng nhập thành công với vai trò Quản trị viên!' : 'Đăng nhập thành công!',
+            'token'               => $token,
+            'vai_tro'             => $vaiTro,
+            'is_admin'            => $isAdmin,
+            'is_doi_tac'          => $isDoiTac,
+            'redirect'            => $redirectUrl,
             'danh_sach_chuc_nang' => $danhSachChucNang,
-            'permissions'        => $danhSachChucNang,
+            'permissions'         => $danhSachChucNang,
             'nguoi_dung' => [
-                'id'                 => $user->ma_nguoi_dung,
-                'ma_nguoi_dung'      => $user->ma_nguoi_dung,
-                'ho_va_ten'          => $user->ho_va_ten ?? $user->ho_ten,
-                'ho_ten'             => $user->ho_ten ?? $user->ho_va_ten,
-                'email'              => $user->email,
-                'vai_tro'            => $vaiTro,
-                'is_admin'           => $isAdmin,
-                'is_doi_tac'         => $isDoiTac,
-                'id_chuc_vu'         => $maChucVuResolved,
-                'ma_chuc_vu'         => $maChucVuResolved,
-                'anh_dai_dien'       => $user->anh_dai_dien,
+                'id'                  => $user->ma_nguoi_dung,
+                'ma_nguoi_dung'       => $user->ma_nguoi_dung,
+                'ho_va_ten'           => $user->ho_va_ten,
+                'ho_ten'              => $user->ho_va_ten,
+                'email'               => $user->email,
+                'ngay_sinh'           => $user->ngay_sinh,
+                'vai_tro'             => $vaiTro,
+                'is_admin'            => $isAdmin,
+                'is_doi_tac'          => $isDoiTac,
+                'id_chuc_vu'          => $maChucVuResolved,
+                'ma_chuc_vu'          => $maChucVuResolved,
+                'anh_dai_dien'        => $user->anh_dai_dien,
                 'danh_sach_chuc_nang' => $danhSachChucNang,
             ],
             'admin' => $adminLinked ? [
@@ -384,7 +545,7 @@ class NguoiDungController extends Controller
         $user = $accessToken->tokenable;
 
         // Kiểm tra lại trạng thái tài khoản
-        if ($user->is_xac_thuc == 0 || $user->trang_thai === 0 || $user->trang_thai === '0' || $user->trang_thai === 'bi_khoa') {
+        if ((isset($user->is_xac_thuc) && (int) $user->is_xac_thuc === 0) || (int) $user->trang_thai === 0) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Tài khoản không hợp lệ hoặc đã bị tạm khoá.',
@@ -395,13 +556,13 @@ class NguoiDungController extends Controller
             ->orWhere('email', $user->email)
             ->first();
 
-        $doiTacLinked = HoSoDoiTac::where('ma_nguoi_dung', $user->ma_nguoi_dung)->first();
+        $doiTacLinked = HoSoDoiTac::where('ma_nguoi_dai_dien', $user->ma_nguoi_dung)->first();
 
         $vaiTro = 'khach_hang';
         $isAdmin = false;
         $isDoiTac = false;
 
-        if ($adminLinked || $user->id_chuc_vu == 1 || str_contains(strtolower($user->email), 'admin')) {
+        if ($adminLinked || str_contains(strtolower($user->email), 'admin')) {
             $vaiTro = 'admin';
             $isAdmin = true;
         } elseif ($doiTacLinked || str_contains(strtolower($user->email), 'doitac')) {
@@ -409,33 +570,39 @@ class NguoiDungController extends Controller
             $isDoiTac = true;
         }
 
-        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? $user->id_chuc_vu ?? 1;
-        $danhSachChucNang = \Illuminate\Support\Facades\DB::table('chuc_vu_chuc_nangs')
-            ->where('ma_chuc_vu', $maChucVuResolved)
-            ->pluck('ma_chuc_nang')
-            ->map(fn($id) => (int) $id)
-            ->toArray();
+        $maChucVuResolved = $adminLinked->ma_chuc_vu ?? null;
+        $danhSachChucNang = [];
+        if ($maChucVuResolved) {
+            $danhSachChucNang = DB::table('chuc_vu_chuc_nangs')
+                ->where('ma_chuc_vu', $maChucVuResolved)
+                ->pluck('ma_chuc_nang')
+                ->map(fn($id) => (int) $id)
+                ->toArray();
+        } elseif ($isAdmin) {
+            $danhSachChucNang = DB::table('chuc_nangs')->pluck('ma_chuc_nang')->map(fn($id) => (int) $id)->toArray();
+        }
 
         return response()->json([
-            'status'             => 1,
-            'message'            => 'Đã đăng nhập.',
-            'vai_tro'            => $vaiTro,
-            'is_admin'           => $isAdmin,
-            'is_doi_tac'         => $isDoiTac,
+            'status'              => 1,
+            'message'             => 'Đã đăng nhập.',
+            'vai_tro'             => $vaiTro,
+            'is_admin'            => $isAdmin,
+            'is_doi_tac'          => $isDoiTac,
             'danh_sach_chuc_nang' => $danhSachChucNang,
-            'permissions'        => $danhSachChucNang,
+            'permissions'         => $danhSachChucNang,
             'nguoi_dung' => [
-                'id'                 => $user->ma_nguoi_dung,
-                'ma_nguoi_dung'      => $user->ma_nguoi_dung,
-                'ho_va_ten'          => $user->ho_va_ten ?? $user->ho_ten,
-                'ho_ten'             => $user->ho_ten ?? $user->ho_va_ten,
-                'email'              => $user->email,
-                'vai_tro'            => $vaiTro,
-                'is_admin'           => $isAdmin,
-                'is_doi_tac'         => $isDoiTac,
-                'id_chuc_vu'         => $maChucVuResolved,
-                'ma_chuc_vu'         => $maChucVuResolved,
-                'anh_dai_dien'       => $user->anh_dai_dien,
+                'id'                  => $user->ma_nguoi_dung,
+                'ma_nguoi_dung'       => $user->ma_nguoi_dung,
+                'ho_va_ten'           => $user->ho_va_ten,
+                'ho_ten'              => $user->ho_va_ten,
+                'email'               => $user->email,
+                'ngay_sinh'           => $user->ngay_sinh,
+                'vai_tro'             => $vaiTro,
+                'is_admin'            => $isAdmin,
+                'is_doi_tac'          => $isDoiTac,
+                'id_chuc_vu'          => $maChucVuResolved,
+                'ma_chuc_vu'          => $maChucVuResolved,
+                'anh_dai_dien'        => $user->anh_dai_dien,
                 'danh_sach_chuc_nang' => $danhSachChucNang,
             ],
             'admin' => $adminLinked ? [
@@ -445,6 +612,56 @@ class NguoiDungController extends Controller
                 'email'         => $adminLinked->email,
                 'ma_chuc_vu'    => $adminLinked->ma_chuc_vu,
             ] : null,
+        ]);
+    }
+
+    // ─── GỬI LẠI MÃ XÁC THỰC ─────────────────────────────────────
+    public function guiLaiMa(Request $request)
+    {
+        $email = trim($request->email ?? '');
+        if (!$email) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng cung cấp địa chỉ email.',
+            ]);
+        }
+
+        $nguoiDung = NguoiDung::where('email', $email)->first();
+        if (!$nguoiDung) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Không tìm thấy tài khoản với email này.',
+            ]);
+        }
+
+        if ($nguoiDung->is_xac_thuc == 1) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Tài khoản này đã được xác thực hoàn tất trước đó.',
+            ]);
+        }
+
+        $newOtp = str_pad((string) rand(100000, 999999), 6, '0', STR_PAD_LEFT);
+        $nguoiDung->update(['ma_xac_thuc' => $newOtp]);
+
+        try {
+            sendMailJob::dispatch(
+                $nguoiDung->email,
+                'Gửi lại mã xác thực Smart Travel',
+                'mail.xac_thuc_tai_khoan',
+                [
+                    'ho_va_ten'   => $nguoiDung->ho_va_ten,
+                    'ma_xac_thuc' => $newOtp,
+                ]
+            );
+        } catch (\Throwable $e) {
+            Log::error('Lỗi gửi lại mail: ' . $e->getMessage());
+        }
+
+        return response()->json([
+            'status'      => 1,
+            'message'     => 'Đã gửi lại mã xác thực thành công. Vui lòng kiểm tra hộp thư!',
+            'ma_xac_thuc' => $newOtp,
         ]);
     }
 

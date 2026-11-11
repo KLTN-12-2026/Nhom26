@@ -17,7 +17,7 @@ class DiaDiemThe extends Model
     protected $primaryKey = ['ma_dia_diem', 'ma_the'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

@@ -20,7 +20,6 @@ class DatabaseSeeder extends Seeder
         DB::table('thong_baos')->truncate();
         DB::table('cau_hinh_he_thongs')->truncate();
         DB::table('bao_cao_vi_phams')->truncate();
-        DB::table('hinh_anhs')->truncate();
         DB::table('danh_gias')->truncate();
         DB::table('khach_tham_gia_tours')->truncate();
         DB::table('lich_su_giao_dichs')->truncate();
@@ -46,11 +45,11 @@ class DatabaseSeeder extends Seeder
         DB::table('quan_huyens')->truncate();
         DB::table('tinh_thanhs')->truncate();
         DB::table('phien_dang_nhaps')->truncate();
-        DB::table('xac_thuc_nguoi_dungs')->truncate();
         DB::table('ho_so_doi_tacs')->truncate();
         DB::table('phan_quyens')->truncate();
         DB::table('chuc_vu_chuc_nangs')->truncate();
         DB::table('chuc_nangs')->truncate();
+        DB::table('nhom_chuc_nangs')->truncate();
         DB::table('chuc_vus')->truncate();
         DB::table('nguoi_dungs')->truncate();
 
@@ -60,11 +59,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             NguoiDungSeeder::class,
             ChucVuSeeder::class,
+            NhomChucNangSeeder::class,
             ChucNangSeeder::class,
             ChucVuChucNangSeeder::class,
             PhanQuyenSeeder::class,
             HoSoDoiTacSeeder::class,
-            XacThucNguoiDungSeeder::class,
             PhienDangNhapSeeder::class,
             TinhThanhSeeder::class,
             QuanHuyenSeeder::class,
@@ -90,7 +89,6 @@ class DatabaseSeeder extends Seeder
             LichSuGiaoDichSeeder::class,
             KhachThamGiaTourSeeder::class,
             DanhGiaSeeder::class,
-            HinhAnhSeeder::class,
             BaoCaoViPhamSeeder::class,
             CauHinhHeThongSeeder::class,
             ThongBaoSeeder::class,

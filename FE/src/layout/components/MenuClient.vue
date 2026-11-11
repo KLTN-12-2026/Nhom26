@@ -9,18 +9,18 @@
         <!-- 1. Top Header: Logo & Toggle Button -->
         <div class="capsule-header">
             <router-link to="/client/home" class="brand-box text-decoration-none" title="Trang chủ khách hàng">
-                <!-- Stylized Minimalist Logo (Pure White #E7E9EB) -->
+                <!-- Stylized Coastal Logo -->
                 <div class="brand-logo-circle">
                     <svg viewBox="0 0 32 32" fill="none" class="brand-logo-svg">
-                        <path d="M8 22L14 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
-                        <path d="M15 22L21 10" stroke="#E7E9EB" stroke-width="3" stroke-linecap="round" />
-                        <circle cx="23" cy="8" r="2.5" fill="#E7E9EB" />
+                        <path d="M8 22L14 10" stroke="#17BEBB" stroke-width="3" stroke-linecap="round" />
+                        <path d="M15 22L21 10" stroke="#F5FAFC" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="23" cy="8" r="2.8" fill="#FFB454" />
                     </svg>
                 </div>
 
                 <!-- Brand Name (Visible only when Expanded) -->
                 <div class="brand-text" v-show="isExpanded">
-                    <div class="brand-name">SmartTrip <span class="brand-accent">AI</span></div>
+                    <div class="brand-name">Da Nang <span class="brand-accent">SmartTrip</span></div>
                     <div class="brand-desc">KHÁCH HÀNG PORTAL</div>
                 </div>
             </router-link>
@@ -263,24 +263,24 @@ export default {
 </script>
 
 <style scoped>
-/* Main Capsule Sidebar: Pure Black (#242424) */
+/* Main Capsule Sidebar: Coastal Deep Harbor Navy (#17324D) */
 .capsule-sidebar {
     position: fixed;
     top: 16px;
     bottom: 16px;
     left: 16px;
     width: 68px;
-    background-color: #242424;
+    background: linear-gradient(180deg, #17324D 0%, #104258 100%);
     border-radius: 38px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 32px rgba(23, 50, 77, 0.34);
     display: flex;
     flex-direction: column;
     z-index: 1040;
     transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                 border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid rgba(231, 233, 235, 0.1);
-    color: #E7E9EB;
+    border: 1px solid rgba(23, 190, 187, 0.25);
+    color: #F5FAFC;
 }
 
 /* Expanded state: expands to 260px */
@@ -297,7 +297,7 @@ export default {
     justify-content: space-between;
     padding: 0 14px;
     position: relative;
-    border-bottom: 1px solid rgba(231, 233, 235, 0.08);
+    border-bottom: 1px solid rgba(245, 250, 252, 0.12);
     flex-shrink: 0;
 }
 
@@ -313,7 +313,8 @@ export default {
     height: 38px;
     min-width: 38px;
     border-radius: 50%;
-    background-color: rgba(231, 233, 235, 0.1);
+    background-color: rgba(18, 103, 130, 0.45);
+    border: 1px solid rgba(23, 190, 187, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -332,17 +333,17 @@ export default {
 }
 
 .brand-name {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    color: #E7E9EB;
+    color: #F5FAFC;
     letter-spacing: -0.2px;
 }
 
 .brand-accent {
-    color: #FFFFFF;
-    background: rgba(231, 233, 235, 0.2);
-    padding: 1px 5px;
-    border-radius: 4px;
+    color: #17324D;
+    background: #FFB454;
+    padding: 1px 6px;
+    border-radius: 6px;
     font-size: 0.72rem;
     font-weight: 800;
 }
@@ -350,9 +351,9 @@ export default {
 .brand-desc {
     font-size: 0.58rem;
     font-weight: 700;
-    color: rgba(231, 233, 235, 0.6);
+    color: #17BEBB;
     letter-spacing: 0.8px;
-    margin-top: 2px;
+    margin-top: 3px;
 }
 
 /* Capsule Toggle Tab Button (">" tab sticking out on right edge) */
@@ -364,22 +365,23 @@ export default {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: #242424;
-    border: 1px solid rgba(231, 233, 235, 0.35);
-    color: #E7E9EB;
+    background-color: #126782;
+    border: 1.5px solid #17BEBB;
+    color: #F5FAFC;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     font-size: 15px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 3px 10px rgba(23, 50, 77, 0.4);
     transition: all 0.2s ease;
     z-index: 1050;
 }
 
 .capsule-toggle-tab:hover {
-    background-color: #E7E9EB;
-    color: #242424;
+    background-color: #FFB454;
+    border-color: #FFB454;
+    color: #17324D;
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -395,7 +397,7 @@ export default {
     width: 3px;
 }
 .capsule-scrollable::-webkit-scrollbar-thumb {
-    background-color: rgba(231, 233, 235, 0.2);
+    background-color: rgba(23, 190, 187, 0.3);
     border-radius: 3px;
 }
 
@@ -409,7 +411,7 @@ export default {
 .capsule-section-title {
     font-size: 0.62rem;
     font-weight: 800;
-    color: rgba(231, 233, 235, 0.45);
+    color: rgba(23, 190, 187, 0.85);
     letter-spacing: 0.6px;
     text-transform: uppercase;
     padding: 12px 10px 4px;
@@ -430,7 +432,7 @@ export default {
     display: flex;
     align-items: center;
     text-decoration: none;
-    color: rgba(231, 233, 235, 0.7);
+    color: rgba(245, 250, 252, 0.78);
     border-radius: 22px;
     padding: 0 4px;
     transition: all 0.15s ease;
@@ -442,8 +444,8 @@ export default {
 }
 
 .capsule-nav-link:hover .nav-icon-circle {
-    color: #FFFFFF;
-    background-color: rgba(231, 233, 235, 0.15);
+    color: #FFB454;
+    background-color: rgba(23, 190, 187, 0.2);
 }
 
 /* Icon Circle */
@@ -459,17 +461,23 @@ export default {
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Active Link State: Pure White pill circle + Pure Black icon */
+/* Active Link State: Turquoise/Ocean gradient icon circle + Warm gold outline glow */
 .capsule-nav-link.active,
 .capsule-nav-link.router-link-exact-active {
     color: #FFFFFF;
 }
 
+.capsule-expanded .capsule-nav-link.active,
+.capsule-expanded .capsule-nav-link.router-link-exact-active {
+    background-color: rgba(23, 190, 187, 0.16);
+}
+
 .capsule-nav-link.active .nav-icon-circle,
 .capsule-nav-link.router-link-exact-active .nav-icon-circle {
-    background-color: #E7E9EB;
-    color: #242424;
-    box-shadow: 0 3px 10px rgba(231, 233, 235, 0.35);
+    background: linear-gradient(135deg, #17BEBB 0%, #126782 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 180, 84, 0.55);
+    box-shadow: 0 4px 14px rgba(23, 190, 187, 0.45);
 }
 
 /* Nav Label (Expanded Mode) */
@@ -480,12 +488,12 @@ export default {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #E7E9EB;
+    color: #F5FAFC;
 }
 
 .capsule-nav-link.active .nav-label,
 .capsule-nav-link.router-link-exact-active .nav-label {
-    color: #FFFFFF;
+    color: #FFB454;
     font-weight: 700;
 }
 
@@ -494,8 +502,8 @@ export default {
     position: absolute;
     left: calc(100% + 14px);
     transform: translateY(-50%) translateX(-4px);
-    background-color: #242424;
-    color: #E7E9EB;
+    background-color: #17324D;
+    color: #F5FAFC;
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 11px;
@@ -505,8 +513,8 @@ export default {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(231, 233, 235, 0.25);
+    box-shadow: 0 6px 20px rgba(23, 50, 77, 0.42);
+    border: 1px solid #17BEBB;
     z-index: 1060;
 }
 
@@ -524,29 +532,29 @@ export default {
     transform: translateY(-50%);
     border-width: 5px;
     border-style: solid;
-    border-color: transparent #242424 transparent transparent;
+    border-color: transparent #17324D transparent transparent;
 }
 
 /* Footer Logout */
 .capsule-footer {
     padding: 10px;
-    border-top: 1px solid rgba(231, 233, 235, 0.08);
+    border-top: 1px solid rgba(245, 250, 252, 0.12);
     flex-shrink: 0;
     display: flex;
     justify-content: center;
 }
 
 .logout-link {
-    color: rgba(231, 233, 235, 0.6);
+    color: rgba(245, 250, 252, 0.72);
 }
 
 .logout-link:hover {
-    color: #FFFFFF;
+    color: #FFB454;
 }
 
 .logout-link:hover .nav-icon-circle {
-    background-color: rgba(239, 68, 68, 0.25);
-    color: #EF4444;
+    background-color: rgba(255, 180, 84, 0.2);
+    color: #FFB454;
 }
 
 /* Responsive Mobile Behavior */
@@ -562,7 +570,7 @@ export default {
 
     .capsule-sidebar.capsule-mobile-open {
         transform: translateX(0);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 10px 40px rgba(23, 50, 77, 0.6);
     }
 }
 </style>

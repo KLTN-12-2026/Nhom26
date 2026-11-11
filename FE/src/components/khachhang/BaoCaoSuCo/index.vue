@@ -732,35 +732,68 @@ export default {
 </script>
 
 <style scoped>
+.bao-cao-su-co-page {
+    color: #17324D;
+}
+
+.bao-cao-su-co-page .card {
+    border: 1px solid #D2E5EE !important;
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.05) !important;
+}
+
+.bao-cao-su-co-page .text-dark { color: #17324D !important; }
+.bao-cao-su-co-page .text-secondary { color: #3C5972 !important; }
+.bao-cao-su-co-page .text-muted { color: #5F7A91 !important; }
+.bao-cao-su-co-page .text-primary { color: #126782 !important; }
+.bao-cao-su-co-page .text-success { color: #10B981 !important; }
+.bao-cao-su-co-page .bg-light { background-color: #F5FAFC !important; }
+.bao-cao-su-co-page .bg-dark { background-color: #17324D !important; }
+.bao-cao-su-co-page .border-bottom,
+.bao-cao-su-co-page .border-top { border-color: #D2E5EE !important; }
+.bao-cao-su-co-page .btn-secondary {
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.bao-cao-su-co-page .btn-secondary:hover {
+    background-color: #D2E5EE;
+    color: #17324D;
+}
+
+.border-pink {
+    border-color: #126782 !important;
+    background-color: #F5FAFC !important;
+}
+
 /* ==========================================================================
    1. HERO BANNER STYLING
    ========================================================================== */
 .report-hero-card {
-    background: linear-gradient(135deg, #fff1f5 0%, #fdf4ff 100%);
-    border: 1px solid #fce7f3;
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    border: 1px solid rgba(23, 190, 187, 0.28);
     border-radius: 24px;
     padding: 32px 36px;
-    box-shadow: 0 4px 20px rgba(219, 39, 119, 0.05);
+    box-shadow: 0 10px 30px rgba(23, 50, 77, 0.16);
 }
 
 .hero-badge-pill {
     display: inline-flex;
     align-items: center;
-    background: #ffffff;
-    border: 1px solid #fbcfe8;
-    color: #db2777;
+    background: #FFB454;
+    border: 1px solid #FFB454;
+    color: #17324D;
     font-size: 11.5px;
     font-weight: 800;
     padding: 5px 14px;
     border-radius: 20px;
     letter-spacing: 0.6px;
-    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.08);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, 0.2);
 }
 
 .hero-main-title {
     font-size: 28px;
     font-weight: 800;
-    color: #1e293b;
+    color: #FFFFFF;
     line-height: 1.3;
     margin-bottom: 10px;
 }
@@ -768,32 +801,36 @@ export default {
 .hero-subtitle {
     font-size: 14.5px;
     line-height: 1.6;
-    color: #64748b;
+    color: rgba(245, 250, 252, 0.92);
     max-width: 720px;
 }
 
 .text-pink {
-    color: #db2777 !important;
+    color: #126782 !important;
+}
+
+.report-hero-card .text-pink {
+    color: #FFB454 !important;
 }
 
 /* Stat card floating */
 .stat-response-card {
-    background: #ffffff;
-    border: 1px solid #f1f5f9;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 18px 22px;
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 28px rgba(23, 50, 77, 0.22);
 }
 
 .stat-clock-icon {
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: #e0f2fe;
-    color: #0284c7;
+    background: rgba(23, 190, 187, 0.16);
+    color: #126782;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -805,21 +842,21 @@ export default {
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
-    color: #64748b;
+    color: #5F7A91;
     margin-bottom: 2px;
 }
 
 .stat-number {
     font-size: 22px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.2;
 }
 
 .stat-status {
     font-size: 11px;
     font-weight: 600;
-    color: #0284c7;
+    color: #126782;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -829,7 +866,8 @@ export default {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #0284c7;
+    background: #17BEBB;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.24);
     display: inline-block;
 }
 
@@ -837,15 +875,16 @@ export default {
    2. FORM CARD & TARGET SELECTION
    ========================================================================== */
 .form-report-card {
-    border: 1px solid #f1f5f9;
+    border: 1px solid #D2E5EE;
 }
 
 .header-icon-circle {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #fdf2f8;
-    color: #db2777;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -854,15 +893,15 @@ export default {
 
 .badge-code-identifier {
     font-size: 12px;
-    color: #64748b;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: #5F7A91;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     padding: 4px 12px;
     border-radius: 20px;
 }
 
 .badge-code-identifier code {
-    color: #7c3aed;
+    color: #126782;
     font-weight: 600;
 }
 
@@ -870,7 +909,7 @@ export default {
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.5px;
-    color: #334155;
+    color: #17324D;
     text-transform: uppercase;
 }
 
@@ -882,11 +921,12 @@ export default {
 }
 
 .target-btn-item {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1.5px solid #D2E5EE;
     border-radius: 18px;
     padding: 16px 8px;
     text-align: center;
+    color: #17324D;
     cursor: pointer;
     transition: all 0.25s ease;
     display: flex;
@@ -896,16 +936,17 @@ export default {
 }
 
 .target-btn-item:hover {
-    border-color: #f472b6;
+    border-color: #17BEBB;
+    background: #F5FAFC;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.1);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.1);
 }
 
 .target-btn-item.active {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    border-color: #db2777;
-    color: #ffffff;
-    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border-color: #126782;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(18, 103, 130, 0.28);
 }
 
 .target-icon-wrap {
@@ -935,19 +976,19 @@ export default {
 .custom-select-styled,
 .custom-input-styled,
 .custom-textarea-styled {
-    border: 1.5px solid #e2e8f0;
+    border: 1.5px solid #D2E5EE;
     border-radius: 14px;
     font-size: 13.5px;
     padding: 12px 16px;
-    color: #1e293b;
+    color: #17324D;
     transition: all 0.2s ease;
 }
 
 .custom-select-styled:focus,
 .custom-input-styled:focus,
 .custom-textarea-styled:focus {
-    border-color: #ec4899;
-    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+    border-color: #126782;
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.16);
     outline: none;
 }
 
@@ -957,20 +998,20 @@ export default {
 
 .char-counter-text {
     font-size: 11.5px;
-    color: #94a3b8;
+    color: #5F7A91;
     font-weight: 600;
 }
 
 /* Linked item picker */
 .linked-item-picker {
-    background: #fdf2f8;
-    border-color: #fbcfe8 !important;
+    background: #F5FAFC;
+    border-color: #D2E5EE !important;
 }
 
 .badge-linked-pill {
-    background: #ffffff;
-    border: 1px solid #fbcfe8;
-    color: #1e293b;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 12.5px;
     font-weight: 600;
     padding: 6px 14px;
@@ -978,39 +1019,40 @@ export default {
 }
 
 .btn-pick-order {
-    background: #ffffff;
-    border: 1px solid #f472b6;
-    color: #db2777;
+    background: #FFFFFF;
+    border: 1px solid #126782;
+    color: #126782;
     font-size: 11.5px;
     font-weight: 700;
     transition: all 0.2s ease;
 }
 
 .btn-pick-order:hover {
-    background: #db2777;
-    color: #ffffff;
+    background: #126782;
+    color: #FFFFFF;
 }
 
 /* Dropzone */
 .evidence-dropzone {
-    border: 2px dashed #f472b6;
-    background: #fffbfa;
+    border: 2px dashed #17BEBB;
+    background: #F5FAFC;
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
 .evidence-dropzone:hover,
 .evidence-dropzone.drag-over {
-    background: #fdf2f8;
-    border-color: #db2777;
+    background: rgba(23, 190, 187, 0.1);
+    border-color: #126782;
 }
 
 .dropzone-icon-circle {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #fdf2f8;
-    color: #db2777;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1020,26 +1062,26 @@ export default {
 .dropzone-instruction {
     font-size: 13.5px;
     font-weight: 600;
-    color: #334155;
+    color: #17324D;
 }
 
 .browse-action-link {
-    color: #db2777;
+    color: #126782;
     text-decoration: underline;
     font-weight: 700;
 }
 
 /* Attached file chip */
 .attached-file-chip {
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     font-size: 12.5px;
     max-width: 100%;
 }
 
 .file-chip-name {
     font-weight: 600;
-    color: #1e293b;
+    color: #17324D;
     max-width: 220px;
 }
 
@@ -1050,7 +1092,7 @@ export default {
 .btn-remove-file {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #5F7A91;
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
@@ -1059,20 +1101,20 @@ export default {
 }
 
 .btn-remove-file:hover {
-    color: #ef4444;
+    color: #DC2626;
 }
 
 /* Contact pills */
 .contact-info-pill-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 
 .info-label-small {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.6px;
-    color: #64748b;
+    color: #5F7A91;
     text-transform: uppercase;
     margin-bottom: 4px;
 }
@@ -1080,27 +1122,31 @@ export default {
 .info-value-text {
     font-size: 13px;
     font-weight: 700;
-    color: #1e293b;
+    color: #17324D;
 }
 
 /* Submit Button */
 .btn-submit-emergency {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     font-size: 15px;
     border: none;
-    box-shadow: 0 8px 24px rgba(219, 39, 119, 0.35);
+    box-shadow: 0 8px 24px rgba(18, 103, 130, 0.28);
     transition: all 0.25s ease;
 }
 
 .btn-submit-emergency:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(219, 39, 119, 0.5);
-    background: linear-gradient(135deg, #f472b6 0%, #be185d 100%);
+    box-shadow: 0 12px 28px rgba(23, 50, 77, 0.35);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
 }
 
 .submit-footnote-text {
     font-size: 11.5px;
     line-height: 1.5;
+}
+
+.submit-footnote-text code {
+    color: #126782;
 }
 
 /* ==========================================================================
@@ -1111,8 +1157,8 @@ export default {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: #fee2e2;
-    color: #ef4444;
+    background: #FEE2E2;
+    color: #EF4444;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1123,13 +1169,13 @@ export default {
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
-    color: #ef4444;
+    color: #DC2626;
 }
 
 .badge-sos-pill {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #ef4444;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #DC2626;
     font-size: 10.5px;
     font-weight: 800;
     padding: 3px 10px;
@@ -1137,15 +1183,15 @@ export default {
 }
 
 .sos-contact-item {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     transition: all 0.2s ease;
 }
 
 .sos-contact-item:hover {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    background: #FFFFFF;
+    border-color: #17BEBB;
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.08);
 }
 
 .contact-icon-circle {
@@ -1159,13 +1205,13 @@ export default {
     flex-shrink: 0;
 }
 
-.circle-cyan { background: #e0f2fe; color: #0284c7; }
-.circle-purple { background: #f3e8ff; color: #9333ea; }
-.circle-red { background: #fee2e2; color: #ef4444; }
+.circle-cyan { background: rgba(23, 190, 187, 0.16); color: #126782; }
+.circle-purple { background: rgba(255, 180, 84, 0.24); color: #17324D; }
+.circle-red { background: #FEE2E2; color: #EF4444; }
 
-.text-cyan { color: #0284c7 !important; }
-.text-purple { color: #9333ea !important; }
-.text-red { color: #ef4444 !important; }
+.text-cyan { color: #126782 !important; }
+.text-purple { color: #17324D !important; }
+.text-red { color: #DC2626 !important; }
 
 .contact-name {
     font-size: 12.5px;
@@ -1180,9 +1226,9 @@ export default {
 
 /* Ticket History */
 .badge-recent-pill {
-    background: #ffffff;
-    border: 1px solid #fbcfe8;
-    color: #db2777;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
@@ -1190,18 +1236,19 @@ export default {
 }
 
 .ticket-card-item {
-    background: #ffffff;
-    border-color: #f1f5f9 !important;
+    background: #FFFFFF;
+    border-color: #D2E5EE !important;
 }
 
 .ticket-code-tag {
     font-size: 12px;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .badge-tour-tag {
-    background: #fdf2f8;
-    color: #db2777;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     font-size: 10px;
     font-weight: 700;
     padding: 2px 8px;
@@ -1219,13 +1266,13 @@ export default {
 }
 
 .status-resolved {
-    background: #ede9fe;
-    color: #7c3aed;
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
 }
 
 .status-processing {
-    background: #fdf2f8;
-    color: #db2777;
+    background: #FFB454;
+    color: #17324D;
 }
 
 .status-indicator-dot {
@@ -1241,12 +1288,19 @@ export default {
 }
 
 .ticket-reply-bubble {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 
 .reply-content {
     line-height: 1.5;
+}
+
+.ticket-footer-row .text-warning {
+    background: rgba(255, 180, 84, 0.28);
+    color: #17324D !important;
+    padding: 2px 10px;
+    border-radius: 999px;
 }
 
 /* Danang Safety Banner */
@@ -1264,28 +1318,29 @@ export default {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(15, 23, 42, 0.85) 100%);
-    color: #ffffff;
+    background: linear-gradient(180deg, rgba(18, 103, 130, 0.18) 0%, rgba(23, 50, 77, 0.9) 100%);
+    color: #FFFFFF;
 }
 
 .safety-pin-badge {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(23, 190, 187, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .safety-tag-text {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.8px;
-    color: #93c5fd;
+    color: #FFB454;
     text-transform: uppercase;
     margin-bottom: 2px;
 }
@@ -1293,7 +1348,7 @@ export default {
 .safety-title-text {
     font-size: 13.5px;
     font-weight: 800;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 /* Timeline in Ticket Detail Modal */
@@ -1309,7 +1364,7 @@ export default {
     bottom: 6px;
     left: 6px;
     width: 2px;
-    background: #e2e8f0;
+    background: #D2E5EE;
 }
 
 .timeline-step-item {
@@ -1323,18 +1378,18 @@ export default {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #ffffff;
-    border: 3px solid #cbd5e1;
+    background: #FFFFFF;
+    border: 3px solid #D2E5EE;
 }
 
 .step-dot.active {
-    border-color: #3b82f6;
-    background: #3b82f6;
+    border-color: #126782;
+    background: #17BEBB;
 }
 
 .step-dot.resolved {
-    border-color: #10b981;
-    background: #10b981;
+    border-color: #10B981;
+    background: #10B981;
 }
 
 /* Responsive adjustments */

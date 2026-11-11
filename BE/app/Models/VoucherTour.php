@@ -17,7 +17,7 @@ class VoucherTour extends Model
     protected $primaryKey = ['ma_voucher', 'ma_tour'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

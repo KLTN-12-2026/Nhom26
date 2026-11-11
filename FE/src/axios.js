@@ -33,6 +33,15 @@ const attachToken = (config) => {
         config.headers['Authorization'] = `Bearer ${token}`;
     }
 
+    // Khi gửi FormData (upload file), bỏ Content-Type mặc định để trình duyệt tự gắn boundary multipart/form-data
+    if (config.data instanceof FormData && config.headers) {
+        if (typeof config.headers.setContentType === 'function') {
+            config.headers.setContentType(null);
+        } else {
+            delete config.headers['Content-Type'];
+        }
+    }
+
     return config;
 };
 
