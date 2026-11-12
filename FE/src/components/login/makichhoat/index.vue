@@ -13,11 +13,11 @@
     <div class="activation-card">
       <!-- Header Badges -->
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="badge-pill-pink">
-          <span class="pulse-dot-pink"></span>
+        <div class="badge-pill-cyan">
+          <span class="pulse-dot-cyan"></span>
           <span>XÁC THỰC BẢO MẬT • PHIÊN BẢN 4.0</span>
         </div>
-        <div class="badge-pill-blue">
+        <div class="badge-pill-navy">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
@@ -39,24 +39,24 @@
       <!-- Tiêu Đề Chính -->
       <div class="text-center mb-3">
         <h2 class="auth-heading fw-bold mb-1">
-          Xác Thực <span class="text-gradient-pink">Tài Khoản</span>
+          Xác Thực <span class="text-gradient-ocean">Tài Khoản</span>
         </h2>
-        <p class="auth-subtitle text-muted mx-auto">
-          Mã xác thực đã được gửi đến địa chỉ email của bạn. Vui lòng kiểm tra hộp thư (hoặc thư mục Spam) và nhập mã để kích hoạt tài khoản.
+        <p class="auth-subtitle mx-auto">
+          Mã xác thực gồm <strong>8 chữ số</strong> đã được gửi đến địa chỉ email của bạn. Vui lòng kiểm tra hộp thư (hoặc thư mục Spam) và nhập mã để kích hoạt tài khoản.
         </p>
       </div>
 
       <!-- Hiển thị Email nếu có -->
       <div v-if="email" class="email-badge-box text-center mb-4">
-        <span class="font-12 text-muted">Email xác thực: </span>
-        <span class="fw-bold text-dark font-13">{{ email }}</span>
+        <span class="font-12 text-muted-custom">Hộp thư nhận mã: </span>
+        <span class="fw-bold font-13" style="color: #126782;">{{ email }}</span>
       </div>
 
       <!-- Form Xác Thực Mã -->
       <form @submit.prevent="xacThucTaiKhoan()" class="auth-form">
-        <!-- Input Mã Xác Thực -->
+        <!-- Input Mã Xác Thực 8 Số -->
         <div class="mb-4 text-start">
-          <label class="form-label-custom">MÃ XÁC THỰC</label>
+          <label class="form-label-custom">MÃ XÁC THỰC (8 CHỮ SỐ)</label>
           <div class="input-pill-box">
             <span class="input-icon">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -67,40 +67,41 @@
             <input
               v-model="ma_xac_thuc"
               type="text"
-              class="form-control-pill"
-              placeholder="Dán mã xác thực từ email vào đây..."
+              maxlength="12"
+              class="form-control-pill otp-input-text"
+              placeholder="Nhập mã 8 số..."
               required
             />
           </div>
-          <small class="text-muted font-11 mt-1 d-block ps-2">
-            * Nhập mã kích hoạt 6 chữ số hoặc mã UUID gửi qua email.
+          <small class="font-11 mt-2 d-block ps-2" style="color: #FFB454; font-weight: 600;">
+            * Vui lòng nhập đúng 8 chữ số nhận được trong email tiêu đề "[Đà Nẵng Smart Travel]".
           </small>
         </div>
 
         <!-- Nút Xác Thực -->
-        <button type="submit" class="btn-submit-pink w-100 mb-3" :disabled="loading || !ma_xac_thuc">
+        <button type="submit" class="btn-submit-ocean w-100 mb-3" :disabled="loading || !ma_xac_thuc">
           <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-          <span>XÁC THỰC TÀI KHOẢN</span>
+          <span>XÁC THỰC TÀI KHOẢN NGAY</span>
           <svg class="ms-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
         </button>
 
         <!-- Gửi lại mã & Quay lại -->
-        <div class="text-center font-12 text-muted">
-          <span>Chưa nhận được mã? </span>
-          <a href="#" class="forgot-link fw-semibold" @click.prevent="guiLaiMa()">Gửi lại mã</a>
+        <div class="text-center font-12 text-muted-custom">
+          <span>Chưa nhận được email? </span>
+          <a href="#" class="accent-link fw-semibold" @click.prevent="guiLaiMa()">Gửi lại mã 8 số mới</a>
         </div>
       </form>
 
       <!-- Footer Khối Thẻ Card -->
       <div class="auth-card-footer pt-3 mt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <router-link to="/dang-nhap" class="text-muted font-11 text-decoration-none">
+        <router-link to="/dang-nhap" class="font-11 text-decoration-none" style="color: #126782; font-weight: 600;">
           ← Quay lại đăng nhập
         </router-link>
-        <div class="d-flex align-items-center gap-2 font-11 text-muted">
-          <span class="text-success fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+        <div class="d-flex align-items-center gap-2 font-11 text-muted-custom">
+          <span class="text-teal-status fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
         </div>
       </div>
     </div>
@@ -140,7 +141,7 @@ export default {
     },
     xacThucTaiKhoan() {
       if (!this.ma_xac_thuc || !this.ma_xac_thuc.trim()) {
-        this.showToast('Vui lòng nhập mã xác thực!', 'warning');
+        this.showToast('Vui lòng nhập mã xác thực 8 chữ số!', 'warning');
         return;
       }
 
@@ -171,13 +172,12 @@ export default {
         this.loading = false;
       });
     },
-    // Alias hỗ trợ
     handleVerifyOtp() {
       this.xacThucTaiKhoan();
     },
     guiLaiMa() {
       if (!this.email) {
-        const inputEmail = prompt('Vui lòng nhập email nhận lại mã:', '');
+        const inputEmail = prompt('Vui lòng nhập địa chỉ email nhận lại mã 8 số:', '');
         if (inputEmail && inputEmail.trim()) {
           this.email = inputEmail.trim();
         } else {
@@ -185,11 +185,14 @@ export default {
         }
       }
 
-      this.showToast(`Đang gửi lại mã xác thực tới ${this.email}...`, 'info');
+      this.showToast(`Đang gửi lại mã xác thực 8 số tới ${this.email}...`, 'info');
       api.post('/api/gui-lai-ma', { email: this.email })
         .then(res => {
           if (res.data.status == 1) {
-            this.showToast(res.data.message || 'Đã gửi lại mã xác thực thành công!', 'success');
+            this.showToast(res.data.message || 'Đã gửi lại mã xác thực 8 số thành công! Vui lòng kiểm tra email.', 'success');
+            if (res.data.ma_xac_thuc) {
+              this.ma_xac_thuc = res.data.ma_xac_thuc;
+            }
           } else {
             this.showToast(res.data.message || 'Không thể gửi lại mã!', 'error');
           }
@@ -205,9 +208,18 @@ export default {
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+/* ==========================================================================
+   PALETTE:
+   #126782 (Deep Oceanic Blue / Primary)
+   #17BEBB (Turquoise / Teal / Secondary)
+   #FFB454 (Warm Sunset Amber / Accent)
+   #F5FAFC (Soft Mint Ice / Light Background)
+   #17324D (Deep Navy / Text / Contrast)
+   ========================================================================== */
+
 .activation-page-wrapper {
   min-height: 100vh;
-  background: radial-gradient(circle at 10% 15%, #F7EEFA 0%, #FAF2F8 40%, #EFF4FE 100%);
+  background: radial-gradient(circle at 12% 18%, #F5FAFC 0%, #E6F3F7 45%, #D6ECF2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -216,7 +228,7 @@ export default {
   font-family: 'Montserrat', sans-serif;
 }
 
-/* Nút Về Trang Chủ */
+/* Nút Về Đăng Nhập */
 .back-home-pill {
   position: absolute;
   top: 24px;
@@ -226,27 +238,28 @@ export default {
   gap: 8px;
   padding: 8px 18px;
   background: #FFFFFF;
-  border: 1px solid rgba(220, 205, 240, 0.6);
+  border: 1px solid rgba(18, 103, 130, 0.2);
   border-radius: 50px;
-  color: #475569;
+  color: #126782;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(18, 103, 130, 0.08);
+  transition: all 0.25s ease;
 }
 .back-home-pill:hover {
-  color: #DB2777;
+  background: #126782;
+  color: #FFFFFF;
   transform: translateX(-2px);
-  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.15);
+  box-shadow: 0 6px 18px rgba(18, 103, 130, 0.22);
 }
 
-/* Card Chính */
+/* Card Kích Hoạt */
 .activation-card {
   background: #FFFFFF;
   border-radius: 32px;
-  box-shadow: 0 25px 65px rgba(135, 75, 185, 0.08), 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(235, 225, 248, 0.85);
+  box-shadow: 0 25px 60px rgba(23, 50, 77, 0.1), 0 4px 20px rgba(18, 103, 130, 0.04);
+  border: 1px solid rgba(18, 103, 130, 0.15);
   max-width: 520px;
   width: 100%;
   padding: 38px 46px;
@@ -262,54 +275,54 @@ export default {
 }
 
 /* Badges Header */
-.badge-pill-pink {
+.badge-pill-cyan {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: #FDF2F8;
-  border: 1px solid #FCE7F3;
+  background: #F5FAFC;
+  border: 1px solid rgba(23, 190, 187, 0.35);
   border-radius: 50px;
-  color: #DB2777;
+  color: #126782;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.4px;
 }
 
-.pulse-dot-pink {
+.pulse-dot-cyan {
   width: 7px;
   height: 7px;
-  background-color: #DB2777;
+  background-color: #17BEBB;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.4);
-  animation: pulse-pink 2s infinite;
+  box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.5);
+  animation: pulse-cyan 2s infinite;
 }
 
-@keyframes pulse-pink {
+@keyframes pulse-cyan {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.5);
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.6);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0);
+    box-shadow: 0 0 0 6px rgba(23, 190, 187, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0);
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0);
   }
 }
 
-.badge-pill-blue {
+.badge-pill-navy {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: #E0F2FE;
-  border: 1px solid #BAE6FD;
+  background: rgba(23, 50, 77, 0.05);
+  border: 1px solid rgba(23, 50, 77, 0.15);
   border-radius: 50px;
-  color: #0284C7;
+  color: #17324D;
   font-size: 11px;
   font-weight: 600;
 }
@@ -319,12 +332,12 @@ export default {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #EC4899 0%, #D946EF 50%, #A855F7 100%);
+  background: linear-gradient(135deg, #17324D 0%, #126782 55%, #17BEBB 100%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin: 10px auto 14px;
-  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.35);
+  box-shadow: 0 10px 24px rgba(18, 103, 130, 0.3);
   transition: transform 0.3s ease;
 }
 .brand-icon-circle:hover {
@@ -336,11 +349,11 @@ export default {
   font-size: 26px;
   line-height: 1.35;
   letter-spacing: -0.3px;
-  color: #1E293B;
+  color: #17324D;
 }
 
-.text-gradient-pink {
-  background: linear-gradient(135deg, #DB2777 0%, #9333EA 100%);
+.text-gradient-ocean {
+  background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -348,14 +361,14 @@ export default {
 .auth-subtitle {
   font-size: 12.5px;
   line-height: 1.55;
-  color: #64748B;
+  color: #556B82;
 }
 
 .email-badge-box {
-  background: #F8FAFC;
-  padding: 8px 16px;
+  background: #F5FAFC;
+  padding: 8px 18px;
   border-radius: 50px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid rgba(18, 103, 130, 0.18);
   display: inline-block;
   margin: 0 auto;
 }
@@ -366,15 +379,15 @@ export default {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  color: #475569;
+  color: #17324D;
   margin-bottom: 6px;
 }
 
 .input-pill-box {
   display: flex;
   align-items: center;
-  background: #F7F5F9;
-  border: 1px solid #ECE7F2;
+  background: #F5FAFC;
+  border: 1.5px solid rgba(18, 103, 130, 0.16);
   border-radius: 50px;
   padding: 5px 18px;
   transition: all 0.2s ease;
@@ -382,12 +395,12 @@ export default {
 
 .input-pill-box:focus-within {
   background: #FFFFFF;
-  border-color: #DB2777;
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+  border-color: #17BEBB;
+  box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.2);
 }
 
 .input-icon {
-  color: #94A3B8;
+  color: #126782;
   display: flex;
   align-items: center;
   margin-right: 10px;
@@ -399,35 +412,43 @@ export default {
   background: transparent;
   padding: 9px 0;
   font-size: 13px;
-  color: #1E293B;
+  color: #17324D;
   outline: none;
 }
 
-.form-control-pill::placeholder {
-  color: #94A3B8;
-  font-size: 12.5px;
+.otp-input-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 4px;
 }
 
-.forgot-link {
-  color: #DB2777;
+.form-control-pill::placeholder {
+  color: #8C9EA8;
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+
+.accent-link {
+  color: #126782;
   text-decoration: none;
   transition: all 0.2s ease;
 }
-.forgot-link:hover {
-  color: #BE185D;
+.accent-link:hover {
+  color: #17BEBB;
   text-decoration: underline;
 }
 
 /* Nút Submit Chính */
-.btn-submit-pink {
-  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+.btn-submit-ocean {
+  background: linear-gradient(135deg, #17324D 0%, #126782 50%, #17BEBB 100%);
   color: #FFFFFF;
   border: none;
   border-radius: 50px;
   padding: 13px 28px;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(219, 39, 119, 0.38);
+  box-shadow: 0 10px 24px rgba(18, 103, 130, 0.32);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -435,19 +456,28 @@ export default {
   transition: all 0.25s ease;
 }
 
-.btn-submit-pink:hover:not(:disabled) {
+.btn-submit-ocean:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.48);
+  background: linear-gradient(135deg, #126782 0%, #17BEBB 65%, #FFB454 100%);
+  box-shadow: 0 14px 30px rgba(23, 190, 187, 0.38);
 }
 
-.btn-submit-pink:disabled {
+.btn-submit-ocean:disabled {
   opacity: 0.75;
   cursor: not-allowed;
 }
 
 /* Footer Card */
 .auth-card-footer {
-  border-top: 1px solid #F1EDF8 !important;
+  border-top: 1px solid rgba(18, 103, 130, 0.1) !important;
+}
+
+.text-muted-custom {
+  color: #556B82;
+}
+
+.text-teal-status {
+  color: #17BEBB;
 }
 
 .font-10 { font-size: 10px; }

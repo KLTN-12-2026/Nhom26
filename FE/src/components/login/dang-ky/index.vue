@@ -13,11 +13,11 @@
     <div class="auth-card">
       <!-- Header Badges: Phiên bản & Mã hoá SSL -->
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="badge-pill-pink">
-          <span class="pulse-dot-pink"></span>
+        <div class="badge-pill-cyan">
+          <span class="pulse-dot-cyan"></span>
           <span>DA NANG SMARTTRIP AI • PHIÊN BẢN DU KHÁCH 4.0</span>
         </div>
-        <div class="badge-pill-blue">
+        <div class="badge-pill-navy">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
@@ -39,10 +39,10 @@
       <!-- Tiêu Đề Chính -->
       <div class="text-center mb-3">
         <h2 class="auth-heading fw-bold mb-1">
-          Đăng Ký Tài Khoản <span class="text-gradient-pink">SmartTrip</span><br>
-          <span class="text-gradient-blue">AI Đà Nẵng</span>
+          Đăng Ký Tài Khoản <span class="text-gradient-ocean">SmartTrip</span><br>
+          <span class="text-gradient-teal">AI Đà Nẵng</span>
         </h2>
-        <p class="auth-subtitle text-muted mx-auto">
+        <p class="auth-subtitle mx-auto">
           Khởi tạo tài khoản để trải nghiệm trợ lý du lịch AI cá nhân hóa và khám phá Đà Nẵng theo cách thông minh nhất.
         </p>
       </div>
@@ -59,7 +59,7 @@
             <span>Đăng Nhập</span>
           </router-link>
           <div class="tab-btn active">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
               <circle cx="8.5" cy="7" r="4"></circle>
               <line x1="20" y1="8" x2="20" y2="14"></line>
@@ -194,7 +194,7 @@
                 title="Ẩn / Hiện mật khẩu xác nhận"
               >
                 <svg v-if="!showConfirmPassword" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path>
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
                 <svg v-else viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -208,17 +208,17 @@
 
         <!-- Điều khoản & Chính sách dịch vụ -->
         <div class="mb-4 text-start font-12">
-          <label class="d-flex align-items-center gap-2 cursor-pointer mb-0 select-none text-muted">
+          <label class="d-flex align-items-center gap-2 cursor-pointer mb-0 select-none text-muted-custom">
             <input type="checkbox" v-model="agreeTerms" class="custom-checkbox" />
             <span>
-              Tôi đồng ý với <a href="#" class="forgot-link fw-semibold" @click.prevent="showToast('Chính sách điều khoản đang được áp dụng theo quy định của nền tảng.', 'info')">Điều khoản</a> &amp;
-              <a href="#" class="forgot-link fw-semibold" @click.prevent="showToast('Cam kết bảo vệ dữ liệu cá nhân theo chuẩn mã hoá 256-Bit.', 'info')">Chính sách bảo mật</a>
+              Tôi đồng ý với <a href="#" class="accent-link fw-semibold" @click.prevent="showToast('Chính sách điều khoản đang được áp dụng theo quy định của nền tảng.', 'info')">Điều khoản</a> &amp;
+              <a href="#" class="accent-link fw-semibold" @click.prevent="showToast('Cam kết bảo vệ dữ liệu cá nhân theo chuẩn mã hoá 256-Bit.', 'info')">Chính sách bảo mật</a>
             </span>
           </label>
         </div>
 
         <!-- Nút Đăng Ký Chính -->
-        <button type="submit" class="btn-submit-pink w-100" :disabled="loading">
+        <button type="submit" class="btn-submit-ocean w-100" :disabled="loading">
           <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
           <span>ĐĂNG KÝ TÀI KHOẢN KHÁM PHÁ</span>
           <svg class="ms-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -261,7 +261,7 @@
         <!-- Apple -->
         <div class="col-4">
           <button type="button" class="btn-social w-100" @click="handleSocialLogin('Apple')">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="#000000">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#17324D">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.66-.82 1.11-1.96.99-3.1-.96.04-2.12.64-2.8 1.45-.6.7-1.13 1.85-1 2.96 1.07.08 2.16-.54 2.81-1.31z"/>
             </svg>
             <span>Apple</span>
@@ -272,16 +272,16 @@
       <!-- Footer Khối Thẻ Card: An Ninh & Trạng Thái Hệ Thống -->
       <div class="auth-card-footer pt-3 mt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2 text-start">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#126782" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           </svg>
           <div>
-            <div class="fw-bold text-dark font-11">Trung Tâm Xác Thực & An Ninh Dữ Liệu</div>
-            <div class="text-muted font-10">Bảo mật bằng mã <code>xac_thuc_nguoi_dung</code> và mã hoá SSL 256-Bit.</div>
+            <div class="fw-bold font-11" style="color: #17324D;">Trung Tâm Xác Thực & An Ninh Dữ Liệu</div>
+            <div class="font-10 text-muted-custom">Mã OTP 8 chữ số được gửi bảo mật qua email và mã hoá SSL 256-Bit.</div>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-2 font-11 text-muted">
-          <span class="text-success fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+        <div class="d-flex align-items-center gap-2 font-11 text-muted-custom">
+          <span class="text-teal-status fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
           <span>•</span>
           <span>Đà Nẵng Smart City Gov API Ready</span>
         </div>
@@ -342,7 +342,7 @@ export default {
       api.post('/api/dang-ky', this.dangKy)
         .then(response => {
           if (response.data.status) {
-            this.showToast(response.data.message || 'Đăng ký tài khoản thành công! Vui lòng kiểm tra email để xác thực.', 'success');
+            this.showToast(response.data.message || 'Đăng ký tài khoản thành công! Mã xác thực 8 số đã gửi về email.', 'success');
             setTimeout(() => {
               this.$router.push({
                 path: '/kich-hoat',
@@ -373,12 +373,11 @@ export default {
           this.loading = false;
         });
     },
-    // Alias hỗ trợ
     handleSignUp() {
       this.dangkyTaiKhoan();
     },
     handleSocialLogin(provider) {
-      this.showToast(`Đang chuyển hướng kết nối cổng xác thực an toàn qua ${provider}...`, 'info');
+      this.showToast(`Đang kết nối xác thực an toàn qua ${provider}...`, 'info');
     }
   }
 };
@@ -387,9 +386,18 @@ export default {
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+/* ==========================================================================
+   PALETTE:
+   #126782 (Deep Oceanic Blue / Primary)
+   #17BEBB (Turquoise / Teal / Secondary)
+   #FFB454 (Warm Sunset Amber / Accent)
+   #F5FAFC (Soft Mint Ice / Light Background)
+   #17324D (Deep Navy / Text / Contrast)
+   ========================================================================== */
+
 .auth-page-wrapper {
   min-height: 100vh;
-  background: radial-gradient(circle at 10% 15%, #F7EEFA 0%, #FAF2F8 40%, #EFF4FE 100%);
+  background: radial-gradient(circle at 12% 18%, #F5FAFC 0%, #E6F3F7 45%, #D6ECF2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -408,27 +416,28 @@ export default {
   gap: 8px;
   padding: 8px 18px;
   background: #FFFFFF;
-  border: 1px solid rgba(220, 205, 240, 0.6);
+  border: 1px solid rgba(18, 103, 130, 0.2);
   border-radius: 50px;
-  color: #475569;
+  color: #126782;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(18, 103, 130, 0.08);
+  transition: all 0.25s ease;
 }
 .back-home-pill:hover {
-  color: #DB2777;
+  background: #126782;
+  color: #FFFFFF;
   transform: translateX(-2px);
-  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.15);
+  box-shadow: 0 6px 18px rgba(18, 103, 130, 0.22);
 }
 
 /* Card Chính */
 .auth-card {
   background: #FFFFFF;
   border-radius: 32px;
-  box-shadow: 0 25px 65px rgba(135, 75, 185, 0.08), 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(235, 225, 248, 0.85);
+  box-shadow: 0 25px 60px rgba(23, 50, 77, 0.1), 0 4px 20px rgba(18, 103, 130, 0.04);
+  border: 1px solid rgba(18, 103, 130, 0.15);
   max-width: 680px;
   width: 100%;
   padding: 38px 46px;
@@ -450,54 +459,54 @@ export default {
 }
 
 /* Badges Header */
-.badge-pill-pink {
+.badge-pill-cyan {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: #FDF2F8;
-  border: 1px solid #FCE7F3;
+  background: #F5FAFC;
+  border: 1px solid rgba(23, 190, 187, 0.35);
   border-radius: 50px;
-  color: #DB2777;
+  color: #126782;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.4px;
 }
 
-.pulse-dot-pink {
+.pulse-dot-cyan {
   width: 7px;
   height: 7px;
-  background-color: #DB2777;
+  background-color: #17BEBB;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.4);
-  animation: pulse-pink 2s infinite;
+  box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.5);
+  animation: pulse-cyan 2s infinite;
 }
 
-@keyframes pulse-pink {
+@keyframes pulse-cyan {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.5);
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.6);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0);
+    box-shadow: 0 0 0 6px rgba(23, 190, 187, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(219, 39, 119, 0);
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0);
   }
 }
 
-.badge-pill-blue {
+.badge-pill-navy {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: #E0F2FE;
-  border: 1px solid #BAE6FD;
+  background: rgba(23, 50, 77, 0.05);
+  border: 1px solid rgba(23, 50, 77, 0.15);
   border-radius: 50px;
-  color: #0284C7;
+  color: #17324D;
   font-size: 11px;
   font-weight: 600;
 }
@@ -507,12 +516,12 @@ export default {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #EC4899 0%, #D946EF 50%, #A855F7 100%);
+  background: linear-gradient(135deg, #17324D 0%, #126782 55%, #17BEBB 100%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin: 10px auto 14px;
-  box-shadow: 0 10px 24px rgba(217, 70, 239, 0.35);
+  box-shadow: 0 10px 24px rgba(18, 103, 130, 0.3);
   transition: transform 0.3s ease;
 }
 .brand-icon-circle:hover {
@@ -524,34 +533,35 @@ export default {
   font-size: 26px;
   line-height: 1.35;
   letter-spacing: -0.3px;
-  color: #1E293B;
+  color: #17324D;
 }
 
-.text-gradient-pink {
-  background: linear-gradient(135deg, #DB2777 0%, #9333EA 100%);
+.text-gradient-ocean {
+  background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-blue {
-  color: #0284C7;
+.text-gradient-teal {
+  color: #17BEBB;
 }
 
 .auth-subtitle {
   font-size: 12.5px;
   line-height: 1.55;
-  color: #64748B;
+  color: #556B82;
   max-width: 480px;
 }
 
 /* Tab Capsule Switcher */
 .tab-capsule {
   display: inline-flex;
-  background: #F4F1F8;
+  background: #F5FAFC;
+  border: 1px solid rgba(18, 103, 130, 0.15);
   border-radius: 50px;
   padding: 4px;
   gap: 4px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 1px 3px rgba(18, 103, 130, 0.05);
 }
 
 .tab-btn {
@@ -562,20 +572,20 @@ export default {
   border-radius: 50px;
   font-size: 13px;
   font-weight: 600;
-  color: #64748B;
+  color: #556B82;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+  background: linear-gradient(135deg, #17324D 0%, #126782 55%, #17BEBB 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
+  box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
 }
 
 .tab-btn:not(.active):hover {
-  color: #DB2777;
+  color: #126782;
 }
 
 /* Form Styles */
@@ -584,15 +594,15 @@ export default {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  color: #475569;
+  color: #17324D;
   margin-bottom: 6px;
 }
 
 .input-pill-box {
   display: flex;
   align-items: center;
-  background: #F7F5F9;
-  border: 1px solid #ECE7F2;
+  background: #F5FAFC;
+  border: 1.5px solid rgba(18, 103, 130, 0.16);
   border-radius: 50px;
   padding: 5px 18px;
   transition: all 0.2s ease;
@@ -600,12 +610,12 @@ export default {
 
 .input-pill-box:focus-within {
   background: #FFFFFF;
-  border-color: #DB2777;
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+  border-color: #17BEBB;
+  box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.2);
 }
 
 .input-icon {
-  color: #94A3B8;
+  color: #126782;
   display: flex;
   align-items: center;
   margin-right: 10px;
@@ -617,19 +627,19 @@ export default {
   background: transparent;
   padding: 9px 0;
   font-size: 13px;
-  color: #1E293B;
+  color: #17324D;
   outline: none;
 }
 
 .form-control-pill::placeholder {
-  color: #94A3B8;
+  color: #8C9EA8;
   font-size: 12.5px;
 }
 
 .btn-eye-toggle {
   background: none;
   border: none;
-  color: #94A3B8;
+  color: #8C9EA8;
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -637,38 +647,38 @@ export default {
   transition: color 0.2s ease;
 }
 .btn-eye-toggle:hover {
-  color: #DB2777;
+  color: #126782;
 }
 
 /* Tiện ích */
 .custom-checkbox {
   width: 15px;
   height: 15px;
-  accent-color: #DB2777;
+  accent-color: #126782;
   border-radius: 4px;
   cursor: pointer;
 }
 
-.forgot-link {
-  color: #DB2777;
+.accent-link {
+  color: #126782;
   text-decoration: none;
   transition: all 0.2s ease;
 }
-.forgot-link:hover {
-  color: #BE185D;
+.accent-link:hover {
+  color: #17BEBB;
   text-decoration: underline;
 }
 
 /* Nút Submit Chính */
-.btn-submit-pink {
-  background: linear-gradient(135deg, #E11D48 0%, #DB2777 50%, #C026D3 100%);
+.btn-submit-ocean {
+  background: linear-gradient(135deg, #17324D 0%, #126782 50%, #17BEBB 100%);
   color: #FFFFFF;
   border: none;
   border-radius: 50px;
   padding: 13px 28px;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(219, 39, 119, 0.38);
+  box-shadow: 0 10px 24px rgba(18, 103, 130, 0.32);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -676,12 +686,13 @@ export default {
   transition: all 0.25s ease;
 }
 
-.btn-submit-pink:hover:not(:disabled) {
+.btn-submit-ocean:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.48);
+  background: linear-gradient(135deg, #126782 0%, #17BEBB 65%, #FFB454 100%);
+  box-shadow: 0 14px 30px rgba(23, 190, 187, 0.38);
 }
 
-.btn-submit-pink:disabled {
+.btn-submit-ocean:disabled {
   opacity: 0.75;
   cursor: not-allowed;
 }
@@ -698,7 +709,7 @@ export default {
   left: 0;
   right: 0;
   height: 1px;
-  background: #EDE8F4;
+  background: rgba(18, 103, 130, 0.12);
 }
 .divider-box span {
   position: relative;
@@ -707,13 +718,13 @@ export default {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  color: #94A3B8;
+  color: #8C9EA8;
 }
 
 /* Social Buttons */
 .btn-social {
-  background: #F7F5F9;
-  border: 1px solid #ECE7F2;
+  background: #F5FAFC;
+  border: 1px solid rgba(18, 103, 130, 0.16);
   border-radius: 50px;
   padding: 9px 12px;
   display: inline-flex;
@@ -722,21 +733,29 @@ export default {
   gap: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #334155;
+  color: #17324D;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-social:hover {
   background: #FFFFFF;
-  border-color: #DB2777;
+  border-color: #17BEBB;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(23, 190, 187, 0.15);
 }
 
 /* Footer Card */
 .auth-card-footer {
-  border-top: 1px solid #F1EDF8 !important;
+  border-top: 1px solid rgba(18, 103, 130, 0.1) !important;
+}
+
+.text-muted-custom {
+  color: #556B82;
+}
+
+.text-teal-status {
+  color: #17BEBB;
 }
 
 .font-10 {
