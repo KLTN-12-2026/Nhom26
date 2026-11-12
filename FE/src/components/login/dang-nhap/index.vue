@@ -131,7 +131,6 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 font-12">
           <label class="d-flex align-items-center gap-2 cursor-pointer mb-0 select-none text-muted-custom">
             <input type="checkbox" v-model="rememberMe" class="custom-checkbox" />
-            <span>Duy trì phiên đăng nhập <span class="code-badge">phien_dang_nhap</span></span>
           </label>
           <router-link to="/quen-mat-khau" class="forgot-link fw-semibold">
             Quên mật khẩu? (Nhận OTP 8 số)
@@ -149,47 +148,6 @@
         </button>
       </form>
 
-      <!-- Phân Cách: HOẶC KẾT NỐI TỨC THÌ -->
-      <div class="divider-box my-4">
-        <span>HOẶC KẾT NỐI TỨC THÌ</span>
-      </div>
-
-      <!-- 3 Nút Social Login -->
-      <div class="row g-2 mb-4">
-        <!-- Google -->
-        <div class="col-4">
-          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Google')">
-            <svg viewBox="0 0 24 24" width="18" height="18">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.15z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.15C3.25 21.27 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.27C.46 8.2.0 10.04.0 12c0 1.96.46 3.8 1.27 5.42l4.01-3.15z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.73 1.27 6.58l4.01 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-            </svg>
-            <span>Google</span>
-          </button>
-        </div>
-
-        <!-- Facebook -->
-        <div class="col-4">
-          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Facebook')">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="#1877F2">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            <span>Facebook</span>
-          </button>
-        </div>
-
-        <!-- Apple -->
-        <div class="col-4">
-          <button type="button" class="btn-social w-100" @click="handleSocialLogin('Apple')">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="#17324D">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.66-.82 1.11-1.96.99-3.1-.96.04-2.12.64-2.8 1.45-.6.7-1.13 1.85-1 2.96 1.07.08 2.16-.54 2.81-1.31z"/>
-            </svg>
-            <span>Apple</span>
-          </button>
-        </div>
-      </div>
-
       <!-- Footer Khối Thẻ Card: An Ninh & Trạng Thái Hệ Thống -->
       <div class="auth-card-footer pt-3 mt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2 text-start">
@@ -198,13 +156,12 @@
           </svg>
           <div>
             <div class="fw-bold font-11" style="color: #17324D;">Trung Tâm Xác Thực & An Ninh Dữ Liệu</div>
-            <div class="font-10 text-muted-custom">Bảo mật bằng mã <code>xac_thuc_nguoi_dung</code> và token phiên duy nhất.</div>
           </div>
         </div>
         <div class="d-flex align-items-center gap-2 font-11 text-muted-custom">
-          <span class="text-teal-status fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+          <span class="text-teal-status fw-bold">●</span>
           <span>•</span>
-          <span>Đà Nẵng Smart City Gov API Ready</span>
+          <span>Đà Nẵng Smart Trip Planner</span>
         </div>
       </div>
     </div>

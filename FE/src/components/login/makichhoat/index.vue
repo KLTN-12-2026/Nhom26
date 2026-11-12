@@ -15,14 +15,13 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div class="badge-pill-cyan">
           <span class="pulse-dot-cyan"></span>
-          <span>XÁC THỰC BẢO MẬT • PHIÊN BẢN 4.0</span>
+          <span>XÁC THỰC BẢO MẬT</span>
         </div>
         <div class="badge-pill-navy">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
-          <span>Mã hoá đa tầng SSL 256-Bit</span>
         </div>
       </div>
 
@@ -101,7 +100,7 @@
           ← Quay lại đăng nhập
         </router-link>
         <div class="d-flex align-items-center gap-2 font-11 text-muted-custom">
-          <span class="text-teal-status fw-bold">● Hệ thống Sẵn Sàng 99.9%</span>
+          <span class="text-teal-status fw-bold">●</span>
         </div>
       </div>
     </div>
