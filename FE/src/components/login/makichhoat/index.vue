@@ -53,9 +53,32 @@
 
       <!-- Form Xác Thực Mã -->
       <form @submit.prevent="xacThucTaiKhoan()" class="auth-form">
+        <!-- Input Email Xác Thực -->
+        <div class="mb-3 text-start">
+          <label class="form-label-custom">ĐỊA CHỈ EMAIL TÀI KHOẢN</label>
+          <div class="input-pill-box">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+              </svg>
+            </span>
+            <input
+              v-model="email"
+              type="email"
+              class="form-control-pill"
+              placeholder="nhap-email-cua-ban@gmail.com"
+              required
+            />
+          </div>
+          <small class="font-11 mt-1 d-block ps-2 text-muted-custom">
+            * Email đã đăng ký để hệ thống đối chiếu mã xác thực bảo mật.
+          </small>
+        </div>
+
         <!-- Input Mã Xác Thực 8 Số -->
         <div class="mb-4 text-start">
-          <label class="form-label-custom">MÃ XÁC THỰC (8 CHỮ SỐ)</label>
+          <label class="form-label-custom">MÃ XÁC THỰC (8 CHỮ SỐ TỪ GMAIL)</label>
           <div class="input-pill-box">
             <span class="input-icon">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -66,19 +89,20 @@
             <input
               v-model="ma_xac_thuc"
               type="text"
-              maxlength="12"
+              maxlength="8"
               class="form-control-pill otp-input-text"
-              placeholder="Nhập mã 8 số..."
+              placeholder="Nhập 8 chữ số nhận được trong email..."
+              autocomplete="off"
               required
             />
           </div>
           <small class="font-11 mt-2 d-block ps-2" style="color: #FFB454; font-weight: 600;">
-            * Vui lòng nhập đúng 8 chữ số nhận được trong email tiêu đề "[Đà Nẵng Smart Travel]".
+            * Mở hộp thư Gmail (kể cả mục Spam/Quảng cáo) trên thiết bị của bạn để lấy mã 8 chữ số.
           </small>
         </div>
 
         <!-- Nút Xác Thực -->
-        <button type="submit" class="btn-submit-ocean w-100 mb-3" :disabled="loading || !ma_xac_thuc">
+        <button type="submit" class="btn-submit-ocean w-100 mb-3" :disabled="loading || !ma_xac_thuc || !email">
           <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
           <span>XÁC THỰC TÀI KHOẢN NGAY</span>
           <svg class="ms-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -120,14 +144,11 @@ export default {
     };
   },
   mounted() {
-    if (this.$route && this.$route.query) {
-      if (this.$route.query.email) {
-        this.email = this.$route.query.email;
-      }
-      if (this.$route.query.ma) {
-        this.ma_xac_thuc = this.$route.query.ma;
-      }
+    if (this.$route && this.$route.query && this.$route.query.email) {
+      this.email = this.$route.query.email;
     }
+    // Tuyệt đối không tự động điền mã, người dùng bắt buộc phải mở Gmail trên thiết bị của mình để xem mã OTP 8 số
+    this.ma_xac_thuc = '';
   },
   methods: {
     showToast(message, type = 'info') {
@@ -139,16 +160,24 @@ export default {
       }
     },
     xacThucTaiKhoan() {
+      if (!this.email || !this.email.trim()) {
+        this.showToast('Vui lòng nhập địa chỉ email tài khoản!', 'warning');
+        return;
+      }
       if (!this.ma_xac_thuc || !this.ma_xac_thuc.trim()) {
-        this.showToast('Vui lòng nhập mã xác thực 8 chữ số!', 'warning');
+        this.showToast('Vui lòng nhập mã xác thực 8 chữ số nhận từ email!', 'warning');
+        return;
+      }
+      if (this.ma_xac_thuc.trim().length !== 8) {
+        this.showToast('Mã xác thực phải bao gồm đúng 8 chữ số!', 'warning');
         return;
       }
 
       this.loading = true;
 
       api.post('/api/xac-thuc', {
-        ma_xac_thuc: this.ma_xac_thuc.trim(),
-        email: this.email ? this.email.trim() : null
+        email: this.email.trim(),
+        ma_xac_thuc: this.ma_xac_thuc.trim()
       })
       .then((res) => {
         if (res.data.status == 1) {
@@ -175,23 +204,17 @@ export default {
       this.xacThucTaiKhoan();
     },
     guiLaiMa() {
-      if (!this.email) {
-        const inputEmail = prompt('Vui lòng nhập địa chỉ email nhận lại mã 8 số:', '');
-        if (inputEmail && inputEmail.trim()) {
-          this.email = inputEmail.trim();
-        } else {
-          return;
-        }
+      if (!this.email || !this.email.trim()) {
+        this.showToast('Vui lòng nhập địa chỉ email trước khi yêu cầu gửi lại mã!', 'warning');
+        return;
       }
 
       this.showToast(`Đang gửi lại mã xác thực 8 số tới ${this.email}...`, 'info');
-      api.post('/api/gui-lai-ma', { email: this.email })
+      api.post('/api/gui-lai-ma', { email: this.email.trim() })
         .then(res => {
           if (res.data.status == 1) {
-            this.showToast(res.data.message || 'Đã gửi lại mã xác thực 8 số thành công! Vui lòng kiểm tra email.', 'success');
-            if (res.data.ma_xac_thuc) {
-              this.ma_xac_thuc = res.data.ma_xac_thuc;
-            }
+            this.showToast(res.data.message || 'Đã gửi lại mã xác thực 8 số thành công! Vui lòng mở hộp thư email để kiểm tra.', 'success');
+            this.ma_xac_thuc = '';
           } else {
             this.showToast(res.data.message || 'Không thể gửi lại mã!', 'error');
           }

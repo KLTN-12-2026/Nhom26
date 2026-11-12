@@ -31,6 +31,12 @@ const routes = [
         component: () => import('../components/login/quen-mat-khau/index.vue'),
         meta: { layout: 'blank' }
     },
+    {
+        path: '/ban-do',
+        name: 'BanDo',
+        component: () => import('../components/map/index.vue'),
+        meta: { layout: 'blank' }
+    },
 
     // =========================================================
     // 1. TÁC NHÂN: CLIENT / KHÁCH HÀNG — Layout 'client'

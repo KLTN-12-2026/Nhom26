@@ -252,10 +252,9 @@ export default {
       .then(res => {
         if (res.data.status == 1) {
           this.otpSent = true;
-          this.showToast(res.data.message || 'Mã xác thực 8 số đã gửi về email của bạn!', 'success');
-          if (res.data.ma_xac_thuc) {
-            this.formData.ma_xac_thuc = res.data.ma_xac_thuc;
-          }
+          this.showToast(res.data.message || 'Mã xác thực 8 số đã gửi về email của bạn! Vui lòng mở hộp thư kiểm tra.', 'success');
+          // Tuyệt đối không tự động điền mã, người dùng bắt buộc kiểm tra Gmail để lấy mã
+          this.formData.ma_xac_thuc = '';
           this.startCountdown(60);
         } else {
           this.showToast(res.data.message || 'Không tìm thấy tài khoản với email này.', 'error');

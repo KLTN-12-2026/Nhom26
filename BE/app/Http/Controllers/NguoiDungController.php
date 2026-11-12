@@ -322,6 +322,17 @@ class NguoiDungController extends Controller
     public function dangKy(DangKyRequest $request)
     {
         $data = $request->validated();
+        $email = trim($data['email']);
+
+        // Kiểm tra xem email đã tồn tại trong bảng nguoi_dungs hay chưa
+        $nguoiDungTonTai = NguoiDung::where('email', $email)->first();
+        if ($nguoiDungTonTai) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Địa chỉ email này đã tồn tại trong bảng người dùng! Vui lòng sử dụng email khác hoặc đăng nhập.',
+            ], 200);
+        }
+
         $otp  = (string) random_int(10000000, 99999999);
 
         $data['mat_khau']     = bcrypt($data['mat_khau']);
@@ -348,11 +359,12 @@ class NguoiDungController extends Controller
             Log::error('Lỗi dispatch mail xác thực: ' . $e->getMessage());
         }
 
+        // Tuyệt đối KHÔNG trả về mã OTP trong response JSON.
+        // Người dùng bắt buộc phải mở Gmail trên thiết bị của họ để lấy mã xác thực 8 số.
         return response()->json([
-            'status'      => 1,
-            'message'     => 'Đăng ký tài khoản thành công! Vui lòng kiểm tra email để nhận mã xác thực 8 chữ số.',
-            'ma_xac_thuc' => $otp, // Phục vụ tiện lợi test trực tiếp trên dev
-            'email'       => $nguoiDung->email,
+            'status'  => 1,
+            'message' => 'Đăng ký tài khoản thành công! Mã xác thực 8 chữ số đã được gửi đến email của bạn. Vui lòng kiểm tra hộp thư để kích hoạt tài khoản.',
+            'email'   => $nguoiDung->email,
         ], 200);
     }
 
@@ -360,27 +372,32 @@ class NguoiDungController extends Controller
     public function xacThuc(Request $request)
     {
         $ma = trim($request->input('ma_xac_thuc') ?? $request->input('otp') ?? '');
+        $email = trim($request->input('email') ?? '');
 
         if (!$ma) {
             return response()->json([
                 'status'  => 0,
-                'message' => 'Vui lòng nhập mã xác thực.',
+                'message' => 'Vui lòng nhập mã xác thực gồm 8 chữ số từ email.',
             ]);
         }
 
-        $nguoiDung = NguoiDung::where('ma_xac_thuc', $ma)->first();
+        $query = NguoiDung::where('ma_xac_thuc', $ma);
+        if ($email) {
+            $query->where('email', $email);
+        }
+        $nguoiDung = $query->first();
 
         if (!$nguoiDung) {
             return response()->json([
                 'status'  => 0,
-                'message' => 'Mã xác thực không hợp lệ hoặc đã hết hạn.',
+                'message' => 'Mã xác thực không chính xác hoặc email không khớp. Vui lòng kiểm tra lại email!',
             ]);
         }
 
         if ($nguoiDung->is_kich_hoat == 1) {
             return response()->json([
                 'status'  => 0,
-                'message' => 'Tài khoản này đã được xác thực trước đó.',
+                'message' => 'Tài khoản này đã được xác thực trước đó. Bạn có thể đăng nhập ngay.',
             ]);
         }
 
@@ -659,9 +676,9 @@ class NguoiDungController extends Controller
         }
 
         return response()->json([
-            'status'      => 1,
-            'message'     => 'Đã gửi lại mã xác thực 8 chữ số thành công. Vui lòng kiểm tra hộp thư!',
-            'ma_xac_thuc' => $newOtp,
+            'status'  => 1,
+            'message' => 'Đã gửi lại mã xác thực 8 chữ số thành công. Vui lòng mở hộp thư email để kiểm tra!',
+            'email'   => $nguoiDung->email,
         ]);
     }
 
@@ -704,10 +721,9 @@ class NguoiDungController extends Controller
         }
 
         return response()->json([
-            'status'      => 1,
-            'message'     => 'Đã gửi mã xác thực 8 chữ số đến email của bạn. Vui lòng kiểm tra hộp thư!',
-            'ma_xac_thuc' => $otp,
-            'email'       => $nguoiDung->email,
+            'status'  => 1,
+            'message' => 'Đã gửi mã xác thực 8 chữ số đến email của bạn. Vui lòng mở hộp thư email để kiểm tra!',
+            'email'   => $nguoiDung->email,
         ]);
     }
 

@@ -298,32 +298,33 @@ export default {
 
       api.post('/api/dang-ky', this.dangKy)
         .then(response => {
-          if (response.data.status) {
+          if (response.data.status == 1) {
             this.showToast(response.data.message || 'Đăng ký tài khoản thành công! Mã xác thực 8 số đã gửi về email.', 'success');
             setTimeout(() => {
               this.$router.push({
                 path: '/kich-hoat',
                 query: {
-                  email: this.dangKy.email.trim(),
-                  ma: response.data.ma_xac_thuc || ''
+                  email: this.dangKy.email.trim()
                 }
               });
-            }, 1000);
+            }, 1200);
           } else {
             this.showToast(response.data.message || 'Đăng ký thất bại!', 'error');
           }
         })
         .catch(error => {
           if (error.response && error.response.data) {
-            const errors = error.response.data.errors;
-            if (errors) {
-              const firstKey = Object.keys(errors)[0];
-              this.showToast(errors[firstKey][0], 'error');
+            const resData = error.response.data;
+            if (resData.errors && Object.keys(resData.errors).length > 0) {
+              const firstKey = Object.keys(resData.errors)[0];
+              this.showToast(resData.errors[firstKey][0], 'error');
+            } else if (resData.message) {
+              this.showToast(resData.message, 'error');
             } else {
-              this.showToast(error.response.data.message || 'Đã có lỗi xảy ra, vui lòng thử lại sau!', 'error');
+              this.showToast('Đã có lỗi xảy ra, vui lòng thử lại sau!', 'error');
             }
           } else {
-            this.showToast('Đã có lỗi xảy ra, vui lòng thử lại sau!', 'error');
+            this.showToast('Không thể kết nối đến máy chủ. Vui lòng thử lại sau!', 'error');
           }
         })
         .finally(() => {

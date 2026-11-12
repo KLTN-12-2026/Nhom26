@@ -29,9 +29,10 @@ class DangKyRequest extends FormRequest
             'string'   => ':attribute phải là chuỗi ký tự.',
             'max'      => ':attribute không được vượt quá :max ký tự.',
             'min'      => ':attribute phải có ít nhất :min ký tự.',
-            'email'    => ':attribute không đúng định dạng email.',
-            'unique'   => ':attribute đã được sử dụng trên hệ thống.',
-            'same'     => ':attribute không khớp với mật khẩu.',
+            'email'        => ':attribute không đúng định dạng email.',
+            'unique'       => ':attribute đã tồn tại trên hệ thống.',
+            'email.unique' => 'Địa chỉ email này đã tồn tại trong bảng người dùng! Vui lòng chọn email khác hoặc đăng nhập.',
+            'same'         => ':attribute không khớp với mật khẩu.',
         ];
     }
 
