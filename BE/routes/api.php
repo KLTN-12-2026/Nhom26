@@ -40,6 +40,8 @@ use App\Http\Controllers\PhanQuyenController;
 Route::post('/dang-ky',             [NguoiDungController::class, 'dangKy']);
 Route::post('/xac-thuc',            [NguoiDungController::class, 'xacThuc']);
 Route::post('/gui-lai-ma',          [NguoiDungController::class, 'guiLaiMa']);
+Route::post('/quen-mat-khau',       [NguoiDungController::class, 'quenMatKhau']);
+Route::post('/dat-mat-khau-moi',    [NguoiDungController::class, 'datMatKhauMoi']);
 Route::post('/dang-nhap',           [NguoiDungController::class, 'dangNhap']);
 Route::get('/kiem-tra-dang-nhap',   [NguoiDungController::class, 'kiemTraDangNhap']);
 Route::post('/dang-xuat',           [NguoiDungController::class, 'dangXuat']);

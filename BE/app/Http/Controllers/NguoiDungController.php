@@ -322,12 +322,12 @@ class NguoiDungController extends Controller
     public function dangKy(DangKyRequest $request)
     {
         $data = $request->validated();
-        $hash = (string) Str::uuid();
+        $otp  = (string) random_int(10000000, 99999999);
 
         $data['mat_khau']     = bcrypt($data['mat_khau']);
         $data['is_kich_hoat'] = 0;       // Chưa kích hoạt
         $data['trang_thai']   = 1;        // Tài khoản hoạt động (1)
-        $data['ma_xac_thuc']  = $hash;   // Mã UUID kích hoạt
+        $data['ma_xac_thuc']  = $otp;    // Mã xác thực 8 chữ số
         unset($data['xac_nhan_mk']);     // Bỏ trường này, không có trong DB
 
         $nguoiDung = NguoiDung::create($data);
@@ -340,7 +340,7 @@ class NguoiDungController extends Controller
         try {
             sendMailJob::dispatch(
                 $nguoiDung->email,
-                'Xác thực tài khoản Smart Travel',
+                "[Đà Nẵng Smart Travel] Mã Xác Thực Kích Hoạt Tài Khoản: {$otp}",
                 'mail.xac_thuc_tai_khoan',
                 $dataMail
             );
@@ -350,8 +350,8 @@ class NguoiDungController extends Controller
 
         return response()->json([
             'status'      => 1,
-            'message'     => 'Đăng ký tài khoản thành công! Vui lòng kiểm tra email để xác thực.',
-            'ma_xac_thuc' => $hash, // Phục vụ tiện lợi test trực tiếp trên dev
+            'message'     => 'Đăng ký tài khoản thành công! Vui lòng kiểm tra email để nhận mã xác thực 8 chữ số.',
+            'ma_xac_thuc' => $otp, // Phục vụ tiện lợi test trực tiếp trên dev
             'email'       => $nguoiDung->email,
         ], 200);
     }
@@ -377,7 +377,7 @@ class NguoiDungController extends Controller
             ]);
         }
 
-        if ($nguoiDung->is_xac_thuc == 1) {
+        if ($nguoiDung->is_kich_hoat == 1) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Tài khoản này đã được xác thực trước đó.',
@@ -385,8 +385,8 @@ class NguoiDungController extends Controller
         }
 
         $nguoiDung->update([
-            'is_xac_thuc' => 1,
-            'ma_xac_thuc' => null,
+            'is_kich_hoat' => 1,
+            'ma_xac_thuc'  => null,
         ]);
 
         return response()->json([
@@ -430,13 +430,13 @@ class NguoiDungController extends Controller
             ]);
         }
 
-        // Bước 2: Kiểm tra đã xác thực email chưa (nếu bảng có cột is_xac_thuc)
-        if (isset($user->is_xac_thuc) && (int) $user->is_xac_thuc === 0) {
+        // Bước 2: Kiểm tra đã xác thực email chưa
+        if (isset($user->is_kich_hoat) && (int) $user->is_kich_hoat === 0) {
             return response()->json([
                 'status'       => 0,
                 'not_verified' => true,
                 'email'        => $user->email,
-                'message'      => 'Tài khoản chưa được xác thực. Vui lòng kiểm tra email.',
+                'message'      => 'Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để nhập mã OTP 8 số.',
             ]);
         }
 
@@ -634,20 +634,20 @@ class NguoiDungController extends Controller
             ]);
         }
 
-        if ($nguoiDung->is_xac_thuc == 1) {
+        if ($nguoiDung->is_kich_hoat == 1) {
             return response()->json([
                 'status'  => 0,
                 'message' => 'Tài khoản này đã được xác thực hoàn tất trước đó.',
             ]);
         }
 
-        $newOtp = str_pad((string) rand(100000, 999999), 6, '0', STR_PAD_LEFT);
+        $newOtp = (string) random_int(10000000, 99999999);
         $nguoiDung->update(['ma_xac_thuc' => $newOtp]);
 
         try {
             sendMailJob::dispatch(
                 $nguoiDung->email,
-                'Gửi lại mã xác thực Smart Travel',
+                "[Đà Nẵng Smart Travel] Mã Xác Thực Kích Hoạt Tài Khoản: {$newOtp}",
                 'mail.xac_thuc_tai_khoan',
                 [
                     'ho_va_ten'   => $nguoiDung->ho_va_ten,
@@ -660,8 +660,105 @@ class NguoiDungController extends Controller
 
         return response()->json([
             'status'      => 1,
-            'message'     => 'Đã gửi lại mã xác thực thành công. Vui lòng kiểm tra hộp thư!',
+            'message'     => 'Đã gửi lại mã xác thực 8 chữ số thành công. Vui lòng kiểm tra hộp thư!',
             'ma_xac_thuc' => $newOtp,
+        ]);
+    }
+
+    // ─── QUÊN MẬT KHẨU (GỬI MÃ OTP 8 SỐ) ─────────────────────────
+    public function quenMatKhau(Request $request)
+    {
+        $email = trim($request->email ?? '');
+        if (!$email) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng cung cấp địa chỉ email.',
+            ]);
+        }
+
+        $nguoiDung = NguoiDung::where('email', $email)->first();
+        if (!$nguoiDung) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Không tìm thấy tài khoản liên kết với địa chỉ email này.',
+            ]);
+        }
+
+        $otp = (string) random_int(10000000, 99999999);
+        $nguoiDung->update(['ma_xac_thuc' => $otp]);
+
+        $dataMail = [
+            'ho_va_ten'   => $nguoiDung->ho_va_ten,
+            'ma_xac_thuc' => $otp,
+        ];
+
+        try {
+            sendMailJob::dispatch(
+                $nguoiDung->email,
+                "[Đà Nẵng Smart Travel] Mã Xác Thực Đặt Lại Mật Khẩu: {$otp}",
+                'mail.quen_mat_khau',
+                $dataMail
+            );
+        } catch (\Throwable $e) {
+            Log::error('Lỗi gửi mail quên mật khẩu: ' . $e->getMessage());
+        }
+
+        return response()->json([
+            'status'      => 1,
+            'message'     => 'Đã gửi mã xác thực 8 chữ số đến email của bạn. Vui lòng kiểm tra hộp thư!',
+            'ma_xac_thuc' => $otp,
+            'email'       => $nguoiDung->email,
+        ]);
+    }
+
+    // ─── ĐẶT MẬT KHẨU MỚI BẰNG MÃ 8 SỐ ───────────────────────────
+    public function datMatKhauMoi(Request $request)
+    {
+        $email      = trim($request->email ?? '');
+        $maXacThuc  = trim($request->ma_xac_thuc ?? $request->otp ?? '');
+        $matKhauMoi = $request->mat_khau_moi ?? $request->newPassword ?? $request->mat_khau ?? '';
+
+        if (!$email) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng cung cấp địa chỉ email.',
+            ]);
+        }
+
+        if (!$maXacThuc) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Vui lòng nhập mã xác thực 8 chữ số từ email.',
+            ]);
+        }
+
+        if (strlen($matKhauMoi) < 6) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Mật khẩu mới phải có ít nhất 6 ký tự.',
+            ]);
+        }
+
+        $nguoiDung = NguoiDung::where('email', $email)
+            ->where('ma_xac_thuc', $maXacThuc)
+            ->first();
+
+        if (!$nguoiDung) {
+            return response()->json([
+                'status'  => 0,
+                'message' => 'Mã xác thực không chính xác hoặc đã hết hạn. Vui lòng kiểm tra lại!',
+            ]);
+        }
+
+        $nguoiDung->update([
+            'mat_khau'     => bcrypt($matKhauMoi),
+            'ma_xac_thuc'  => null,
+            'is_kich_hoat' => 1,
+        ]);
+
+        return response()->json([
+            'status'  => 1,
+            'message' => 'Đặt lại mật khẩu thành công! Bạn có thể đăng nhập ngay.',
         ]);
     }
 
