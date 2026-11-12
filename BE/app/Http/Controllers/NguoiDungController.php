@@ -266,12 +266,12 @@ class NguoiDungController extends Controller
     }
 
     /**
-     * Xóa người dùng (Soft Delete)
+     * Xóa vĩnh viễn người dùng khỏi cơ sở dữ liệu (Hard Delete)
      */
     public function destroy(Request $request)
     {
         $id = $request->id ?? $request->ma_nguoi_dung;
-        $user = NguoiDung::find($id);
+        $user = NguoiDung::withTrashed()->find($id);
 
         if (!$user) {
             return response()->json([
@@ -280,11 +280,24 @@ class NguoiDungController extends Controller
             ], 200);
         }
 
-        $user->delete();
+        // Xóa token đăng nhập liên quan nếu có
+        try {
+            $user->tokens()->delete();
+        } catch (\Throwable $e) {
+            // Bỏ qua nếu bảng token không có
+        }
+
+        // Xóa tệp ảnh đại diện vật lý trên ổ đĩa
+        if ($user->anh_dai_dien) {
+            $this->xoaAnhDaiDienCu($user->anh_dai_dien);
+        }
+
+        // Xóa vĩnh viễn khỏi database (biến mất hoàn toàn trong Navicat)
+        $user->forceDelete();
 
         return response()->json([
             'status'  => 1,
-            'message' => 'Xóa người dùng thành công'
+            'message' => 'Xóa vĩnh viễn người dùng thành công!'
         ], 200);
     }
 
