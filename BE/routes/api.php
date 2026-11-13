@@ -40,7 +40,7 @@ use App\Http\Controllers\TrangChuController;
 // ─── TRANG CHỦ PUBLIC API (Không cần middleware) ──────────
 Route::prefix('trang-chu')->group(function () {
     Route::get('/get-data',             [TrangChuController::class, 'getData']);
-    Route::post('/tim-kiem',            [TrangChuController::class, 'timKiem']);
+    Route::match(['get', 'post'], '/tim-kiem', [TrangChuController::class, 'timKiem']);
 });
 
 // ─── AUTHENTICATION (Không cần middleware - Mục 3.1) ──────────

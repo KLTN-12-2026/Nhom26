@@ -400,44 +400,46 @@
                 <div v-else class="text-center py-5">
                     <p class="text-muted">Đang tải danh sách điểm đến biểu tượng...</p>
                 </div>
-
-                <div v-else class="text-center py-5">
-                    <p class="text-muted">Đang tải danh sách điểm đến tiêu biểu từ cơ sở dữ liệu...</p>
-                </div>
             </div>
         </section>
 
-        <!-- 5. SECTION: TOUR TRẢI NGHIỆM TUYỂN CHỌN & BẢO CHỨNG AN TOÀN (LẤY DỮ LIỆU THẬT TỪ DATABASE BE) -->
+        <!-- 5. SECTION: TOP 3 TOUR ĐƯỢC ĐẶT NHIỀU NHẤT (LẤY DỮ LIỆU THẬT TỪ DATABASE BE) -->
         <section class="section-tours" id="danh-muc-tour">
             <div class="landing-content-container">
                 <div class="section-heading-flex">
                     <div>
                         <div class="section-tag-pill">TRẢI NGHIỆM DU LỊCH ĐẲNG CẤP</div>
-                        <h2 class="section-title-large">Tour Trải Nghiệm Tuyển Chọn &amp; Bảo Chứng An Toàn</h2>
+                        <h2 class="section-title-large">Top 3 Tour Được Đặt Nhiều Nhất</h2>
                         <p class="section-desc-text">
-                            Đồng hành cùng các đối tác lữ hành uy tín nhất Đà Nẵng với cam kết chất lượng 5 sao, lịch trình chuẩn và bảo hiểm toàn diện.
+                            Tuyển chọn 3 hành trình khám phá Đà Nẵng dẫn đầu về lượng đặt chỗ và được du khách đánh giá cao nhất trên hệ thống.
                         </p>
                     </div>
                     <router-link to="/client/danh-muc-tour" class="section-header-link">
-                        <span>Xem tất cả {{ tours.length || 10 }} tour</span>
+                        <span>Xem tất cả tour</span>
                         <i class="bx bx-chevron-right ms-1"></i>
                     </router-link>
                 </div>
 
-                <!-- Curated Tour Cards Grid Từ BE -->
-                <div class="row g-4 mt-2" v-if="tours && tours.length > 0">
+                <!-- Curated Top 3 Tour Cards Grid Từ BE (Được Đặt Nhiều Nhất) -->
+                <div class="row g-4 mt-2" v-if="topBookedTours && topBookedTours.length > 0">
                     <div 
-                        v-for="tour in tours" 
+                        v-for="(tour, index) in topBookedTours" 
                         :key="tour.ma_tour" 
                         class="col-12 col-md-6 col-lg-4"
                     >
                         <div class="tour-card-vip">
                             <div class="tour-img-wrap">
                                 <img :src="tour.hinh_anh" :alt="tour.ten_tour" class="tour-img" loading="lazy" />
-                                <span class="tour-badge badge-bestseller">Tour Nổi Bật</span>
+                                <span class="tour-badge badge-bestseller">
+                                    <i class="bx bxs-hot me-1 text-danger"></i>Top {{ index + 1 }} Đặt Nhiều
+                                </span>
                                 <div class="tour-days-tag">{{ tour.so_ngay || 1 }} Ngày</div>
                             </div>
                             <div class="tour-info-body">
+                                <div class="tour-booking-counter" v-if="tour.so_luot_dat !== undefined">
+                                    <i class="bx bx-check-double text-success me-1"></i>
+                                    <span>Đã có <strong>{{ tour.so_luot_dat }} lượt đặt</strong></span>
+                                </div>
                                 <h4 class="tour-title" :title="tour.ten_tour">{{ tour.ten_tour }}</h4>
                                 <ul class="tour-features-list">
                                     <li>
@@ -470,7 +472,7 @@
                 </div>
 
                 <div v-else class="text-center py-5">
-                    <p class="text-muted">Đang tải danh sách tour du lịch tuyển chọn từ hệ thống...</p>
+                    <p class="text-muted">Đang tải danh sách 3 tour được đặt nhiều nhất từ hệ thống...</p>
                 </div>
             </div>
         </section>
@@ -999,6 +1001,11 @@ export default {
         };
     },
     computed: {
+        // Chỉ lấy 3 tour được đặt nhiều nhất từ cơ sở dữ liệu
+        topBookedTours() {
+            if (!this.tours || this.tours.length === 0) return [];
+            return this.tours.slice(0, 3);
+        },
         // Chỉ lấy 3-4 địa điểm tượng trưng từ database theo đúng yêu cầu
         representativeDestinations() {
             if (!this.diaDiems || this.diaDiems.length === 0) return [];
@@ -2209,6 +2216,19 @@ export default {
     display: flex;
     flex-direction: column;
     flex: 1;
+}
+
+.tour-booking-counter {
+    display: inline-flex;
+    align-items: center;
+    background: #E8F8F5;
+    color: #0E7060;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: fit-content;
 }
 
 .tour-title {
