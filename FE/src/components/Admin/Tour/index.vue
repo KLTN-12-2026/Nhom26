@@ -831,6 +831,16 @@ export default {
             return list;
         }
     },
+    watch: {
+        loc_trang_thai() {
+            if (this.list_tour_loc.length > 0) {
+                const exists = this.list_tour_loc.find(t => t.id === this.tour_chon.id);
+                if (!exists) {
+                    this.tour_chon = { ...this.list_tour_loc[0] };
+                }
+            }
+        }
+    },
     mounted() {
         this.loadData();
     },
@@ -962,6 +972,11 @@ export default {
                             };
                         });
 
+                        // Nếu tab đang chọn là pending mà không có tour nào chờ duyệt, tự chuyển sang approved để hiển thị tour có sẵn
+                        if (this.soLuongChoDuyet === 0 && this.soLuongDaDuyet > 0 && this.loc_trang_thai === 'pending') {
+                            this.loc_trang_thai = 'approved';
+                        }
+
                         // Tự động chọn tour đầu tiên trong bộ lọc nếu có
                         if (this.list_tour_loc.length > 0) {
                             const stillExists = this.list_tour_loc.find(t => t.id === this.tour_chon.id);
@@ -970,7 +985,7 @@ export default {
                             } else {
                                 this.tour_chon = { ...this.list_tour_loc[0] };
                             }
-                        } else if (this.list_tour.length > 0 && !this.tour_chon.id) {
+                        } else if (this.list_tour.length > 0) {
                             this.tour_chon = { ...this.list_tour[0] };
                         }
                     }

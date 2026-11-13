@@ -17,6 +17,7 @@ class TourController extends Controller
     public function getData(Request $request)
     {
         $query = TourDuLich::leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
+            ->leftJoin('nguoi_dungs', 'ho_so_doi_tacs.ma_nguoi_dai_dien', '=', 'nguoi_dungs.ma_nguoi_dung')
             ->select(
                 'tour_du_lichs.ma_tour',
                 'tour_du_lichs.ma_tour as id',
@@ -46,8 +47,8 @@ class TourController extends Controller
                 'ho_so_doi_tacs.email_lien_he as email_doi_tac',
                 'ho_so_doi_tacs.so_dien_thoai as so_dien_thoai_doi_tac',
                 'ho_so_doi_tacs.dia_chi as dia_chi_doi_tac',
-                'ho_so_doi_tacs.nguoi_dai_dien as nguoi_dai_dien_doi_tac',
-                'ho_so_doi_tacs.giay_phep_kinh_doanh as giay_phep_doi_tac'
+                'nguoi_dungs.ho_va_ten as nguoi_dai_dien_doi_tac',
+                'ho_so_doi_tacs.giay_phep_kinh_doanh_url as giay_phep_doi_tac'
             )
             ->orderBy('tour_du_lichs.created_at', 'desc');
 
