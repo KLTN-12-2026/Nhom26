@@ -129,9 +129,6 @@
 
         <!-- Hàng Tiện Ích: Ghi nhớ phiên & Quên mật khẩu -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 font-12">
-          <label class="d-flex align-items-center gap-2 cursor-pointer mb-0 select-none text-muted-custom">
-            <input type="checkbox" v-model="rememberMe" class="custom-checkbox" />
-          </label>
           <router-link to="/quen-mat-khau" class="forgot-link fw-semibold">
             Quên mật khẩu? (Nhận OTP 8 số)
           </router-link>
