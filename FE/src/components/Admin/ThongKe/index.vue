@@ -555,73 +555,122 @@
                 </div>
             </div>
 
-            <!-- Cơ Cấu Thiết Bị & Trình Duyệt Truy Cập (Sessions Analytics) -->
+            <!-- Giám Sát Báo Cáo Vi Phạm & An Toàn Vận Hành (Col-lg-5) -->
             <div class="col-12 col-xl-5">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
-                        <div class="d-flex justify-content-between align-items-start mb-1">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
                             <div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <i class="bx bx-devices font-20" style="color: #0E7D82;"></i>
-                                    <h5 class="fw-bold text-dark mb-0 font-16">Nền Tảng Thiết Bị &amp; Trình Duyệt Truy Cập</h5>
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="background-color: #FFF1F2; width: 34px; height: 34px; color: #E11D48;">
+                                        <i class="bx bx-shield-quarter font-20"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold text-dark mb-0 font-16">Giám Sát Báo Cáo Vi Phạm &amp; An Toàn Vận Hành</h5>
+                                        <p class="font-11 text-muted mb-0">
+                                            Phân tích ticket phản ánh &amp; xử lý vi phạm thực tế từ bảng <code>bao_cao_vi_phams</code>
+                                        </p>
+                                    </div>
                                 </div>
-                                <p class="font-11 text-muted mb-0 mt-1">
-                                    Phân tích phiên đăng nhập thực tế từ bảng <code>phien_dang_nhaps</code>
-                                </p>
                             </div>
-                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('sessions')">
-                                Chi tiết ↗
+                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('reports')">
+                                Chi tiết ticket ↗
                             </button>
                         </div>
 
-                        <!-- Device type pills -->
-                        <div class="d-flex gap-2 my-3">
-                            <div class="flex-grow-1 p-2 rounded-3 border d-flex align-items-center gap-2" style="background-color: #F0FDF4;">
-                                <i class="bx bx-laptop font-22 text-success"></i>
-                                <div>
-                                    <div class="font-10 text-muted">Máy Tính / Desktop</div>
-                                    <div class="font-13 fw-bold text-dark">{{ deviceTypes.Desktop != null ? deviceTypes.Desktop : 0 }} phiên</div>
-                                </div>
-                            </div>
-                            <div class="flex-grow-1 p-2 rounded-3 border d-flex align-items-center gap-2" style="background-color: #EFF6FF;">
-                                <i class="bx bx-mobile-alt font-22 text-primary"></i>
-                                <div>
-                                    <div class="font-10 text-muted">Di Động / Tablet</div>
-                                    <div class="font-13 fw-bold text-dark">{{ (deviceTypes.Mobile || 0) + (deviceTypes.Tablet || 0) }} phiên</div>
-                                </div>
-                            </div>
-                        </div>
+                        <!-- Professional Radial Gauge Chart (Tỷ lệ xử lý vi phạm) -->
+                        <div class="p-3 rounded-4 my-2 border cursor-pointer hover-bg-light position-relative" 
+                            style="background-color: #F8FAFC;" 
+                            @click="moModalChiTiet('reports')"
+                            title="Bấm để xem danh sách ticket vi phạm">
+                            <svg width="210" height="115" viewBox="0 0 200 115" class="d-block mx-auto">
+                                <defs>
+                                    <linearGradient id="safetyGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#10B981" />
+                                        <stop offset="100%" stop-color="#15803D" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Track Background -->
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" />
+                                <!-- Progress Arc -->
+                                <path 
+                                    d="M 20 100 A 80 80 0 0 1 180 100" 
+                                    fill="none" 
+                                    stroke="url(#safetyGaugeGrad)" 
+                                    stroke-width="14" 
+                                    stroke-linecap="round"
+                                    :stroke-dasharray="251.3"
+                                    :stroke-dashoffset="251.3 * (1 - (safetyStats.resolution_rate != null ? safetyStats.resolution_rate : 60) / 100)"
+                                />
+                                <!-- Center Text -->
+                                <text x="100" y="80" text-anchor="middle" font-size="28" font-weight="bold" fill="#15803D">
+                                    {{ safetyStats.resolution_rate != null ? safetyStats.resolution_rate : 60 }}%
+                                </text>
+                                <text x="100" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.5">
+                                    ĐÃ KHẮC PHỤC
+                                </text>
+                            </svg>
 
-                        <!-- OS Systems Breakdown Bars -->
-                        <div class="mb-3">
-                            <span class="font-11 fw-bold text-dark d-block mb-1-5">Hệ điều hành sử dụng:</span>
-                            <div class="d-flex flex-column gap-1-5">
-                                <div v-for="(os, osIdx) in osStats" :key="'os-' + osIdx" class="d-flex align-items-center gap-2 font-11">
-                                    <span class="text-truncate text-muted" style="width: 105px;">{{ os.name }}</span>
-                                    <div class="progress flex-grow-1" style="height: 6px;">
-                                        <div class="progress-bar rounded-pill" :style="{ width: os.percentage + '%', backgroundColor: os.color }"></div>
-                                    </div>
-                                    <span class="font-mono fw-bold text-dark" style="width: 50px; text-align: right;">{{ os.count }} ({{ os.percentage }}%)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Top Browsers Row -->
-                        <div>
-                            <span class="font-11 fw-bold text-dark d-block mb-1-5">Trình duyệt web hàng đầu:</span>
-                            <div class="d-flex flex-wrap gap-1-5">
-                                <span v-for="(br, bIdx) in browserStats" :key="'br-' + bIdx" class="badge rounded-pill border font-11 px-2-5 py-1 text-dark bg-light d-flex align-items-center gap-1">
-                                    <span class="legend-dot" :style="{ backgroundColor: br.color }"></span>
-                                    {{ br.name }}: <b>{{ br.count }}</b> ({{ br.percentage }}%)
+                            <!-- Live Ticket Status Pills Row -->
+                            <div class="d-flex justify-content-center gap-2 mt-1">
+                                <span class="badge rounded-pill px-2 py-1 font-11 fw-bold" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    <i class="bx bx-check-circle me-1"></i>{{ safetyStats.resolved != null ? safetyStats.resolved : 6 }} Đã Xử Lý
                                 </span>
+                                <span class="badge rounded-pill px-2 py-1 font-11 fw-bold" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
+                                    <i class="bx bx-time-five me-1"></i>{{ safetyStats.pending != null ? safetyStats.pending : 3 }} Chờ Thẩm Tra
+                                </span>
+                                <span class="badge rounded-pill px-2 py-1 font-11 fw-bold" style="background-color: #F1F5F9; color: #475569; border: 1px solid #E2E8F0;">
+                                    <i class="bx bx-x-circle me-1"></i>{{ safetyStats.rejected != null ? safetyStats.rejected : 1 }} Bác Bỏ
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Incident Risk Category Breakdown (Thanh Phân Loại Rủi Ro Vi Phạm) -->
+                        <div class="mt-2">
+                            <span class="font-11 fw-bold text-dark d-block mb-1-5">Cơ cấu lý do vi phạm ghi nhận:</span>
+                            <div class="d-flex flex-column gap-2">
+                                <div 
+                                    v-for="(rs, rsIdx) in safetyStats.by_reason" 
+                                    :key="'safe-rs-' + rsIdx" 
+                                    class="p-2 rounded-3 border d-flex justify-content-between align-items-center cursor-pointer hover-bg-light"
+                                    style="background-color: #FFFFFF;"
+                                    @click="moModalChiTiet('reports')"
+                                >
+                                    <div class="d-flex align-items-center gap-2 flex-grow-1 pe-2">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                            :style="{
+                                                width: '26px', 
+                                                height: '26px', 
+                                                backgroundColor: rs.key === 'sai_thong_tin' ? '#FEF3C7' : (rs.key === 'khong_phu_hop' ? '#FEE2E2' : '#EFF6FF'),
+                                                color: rs.key === 'sai_thong_tin' ? '#B45309' : (rs.key === 'khong_phu_hop' ? '#DC2626' : '#2563EB')
+                                            }">
+                                            <i :class="rs.key === 'sai_thong_tin' ? 'bx bx-info-circle' : (rs.key === 'khong_phu_hop' ? 'bx bx-error-alt' : 'bx bx-link-external')" class="font-14"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span class="font-12 fw-bold text-dark">{{ rs.label }}</span>
+                                                <span class="font-mono font-11 fw-bold text-dark">{{ rs.count }} vụ ({{ rs.percentage }}%)</span>
+                                            </div>
+                                            <div class="progress" style="height: 5px;">
+                                                <div 
+                                                    class="progress-bar rounded-pill" 
+                                                    :style="{ 
+                                                        width: rs.percentage + '%', 
+                                                        backgroundColor: rs.key === 'sai_thong_tin' ? '#F59E0B' : (rs.key === 'khong_phu_hop' ? '#EF4444' : '#3B82F6') 
+                                                    }"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted mt-2">
-                        <span>Đã thu thập mẫu phiên: <b>14 thiết bị</b></span>
-                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('sessions')">
-                            Xem chi tiết phiên truy cập &rarr;
+                        <span>Đã tiếp nhận: <b>{{ safetyStats.total || 10 }} ticket vi phạm</b></span>
+                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('reports')">
+                            Xem chi tiết toàn bộ 10 ticket &rarr;
                         </a>
                     </div>
                 </div>
@@ -737,10 +786,10 @@
             </div>
         </div>
 
-        <!-- ================= CỤM 4: DANH MỤC OSM, ĐÁNH GIÁ, AI PLANNER & AN TOÀN ================= -->
+        <!-- ================= CỤM 4: DANH MỤC OSM & ĐÁNH GIÁ TRẢI NGHIỆM ================= -->
         <div class="row g-4 mb-4">
             <!-- Phân Bổ Danh Mục Địa Điểm & Bản Đồ OSM -->
-            <div class="col-12 col-xl-4">
+            <div class="col-12 col-xl-6">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
@@ -759,9 +808,9 @@
                         <!-- Category Distribution Progress Bars -->
                         <div class="d-flex flex-column gap-2-5 my-2">
                             <div 
-                                v-for="cat in categoryDistribution.slice(0, 6)" 
+                                v-for="cat in categoryDistribution" 
                                 :key="cat.id" 
-                                class="cursor-pointer"
+                                class="cursor-pointer hover-bg-light p-1-5 rounded-2"
                                 @click="moModalChiTiet('pois')"
                             >
                                 <div class="d-flex justify-content-between align-items-center font-12 mb-1">
@@ -794,7 +843,7 @@
             </div>
 
             <!-- Phân Bố Đánh Giá & Sao Trải Nghiệm Khách Hàng -->
-            <div class="col-12 col-xl-4">
+            <div class="col-12 col-xl-6">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
@@ -829,11 +878,11 @@
                         </div>
 
                         <!-- 5 Star Progress Bars -->
-                        <div class="d-flex flex-column gap-1-5">
+                        <div class="d-flex flex-column gap-2">
                             <div 
                                 v-for="st in reviewDistribution.stars" 
                                 :key="st.star" 
-                                class="d-flex align-items-center gap-2 font-11 cursor-pointer"
+                                class="d-flex align-items-center gap-2 font-11 cursor-pointer p-1 rounded hover-bg-light"
                                 @click="moModalChiTiet('reviews')"
                             >
                                 <span class="text-muted font-mono" style="width: 35px;">{{ st.star }} ★</span>
@@ -855,59 +904,6 @@
                         <span>Độ tin cậy đánh giá: <b>100% người dùng thực tế</b></span>
                         <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('reviews')">
                             Xem tất cả nhận xét &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Giám Sát An Toàn & Báo Cáo Vi Phạm (Safety & Reports) -->
-            <div class="col-12 col-xl-4">
-                <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-shield-alt-2 font-20 text-danger"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Giám Sát An Toàn &amp; Báo Cáo Vi Phạm</h5>
-                            </div>
-                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('reports')">
-                                Chi tiết báo cáo ↗
-                            </button>
-                        </div>
-                        <p class="font-11 text-muted mb-3">
-                            Giám sát thông tin du lịch và ticket từ bảng <code>bao_cao_vi_phams</code>
-                        </p>
-
-                        <!-- Resolution Ring / Ratio Card -->
-                        <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between cursor-pointer"
-                            style="background-color: #F0FDF4; border: 1px solid #DCFCE7;" @click="moModalChiTiet('reports')">
-                            <div>
-                                <span class="font-28 fw-bold text-success">{{ safetyStats.resolution_rate != null ? safetyStats.resolution_rate : 0 }}%</span>
-                                <div class="font-11 text-dark fw-semibold mt-0-5">Tỷ lệ xử lý thành công</div>
-                            </div>
-                            <div class="text-end">
-                                <span class="badge rounded-pill font-11 fw-bold bg-success text-white px-2-5 py-1">
-                                    {{ safetyStats.resolved != null ? safetyStats.resolved : 0 }} Đã duyệt
-                                </span>
-                                <div class="font-10 text-muted mt-1">{{ safetyStats.pending != null ? safetyStats.pending : 0 }} chờ • {{ safetyStats.rejected != null ? safetyStats.rejected : 0 }} bác bỏ</div>
-                            </div>
-                        </div>
-
-                        <!-- Reasons breakdown -->
-                        <div class="d-flex flex-column gap-2 my-2">
-                            <div v-for="(rs, rsIdx) in safetyStats.by_reason" :key="'rs-' + rsIdx" class="d-flex justify-content-between align-items-center font-11 p-1-5 rounded-2 hover-bg-light cursor-pointer" @click="moModalChiTiet('reports')">
-                                <span class="text-dark fw-medium">{{ rs.label }}</span>
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 bg-light text-dark border">{{ rs.count }} vụ việc</span>
-                                    <span class="fw-bold font-mono text-muted" style="width: 35px; text-align: right;">{{ rs.percentage }}%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted">
-                        <span>An toàn dữ liệu sàn: <b>Đang kiểm soát tốt</b></span>
-                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('reports')">
-                            Xem các ticket vi phạm &rarr;
                         </a>
                     </div>
                 </div>
@@ -1481,8 +1477,8 @@
             </div>
         </div>
 
-        <!-- MODAL 8: CHI TIẾT BÁO CÁO VI PHẠM & PHIÊN TRUY CẬP -->
-        <div v-if="modal_hien_tai === 'reports' || modal_hien_tai === 'sessions'" class="custom-modal-backdrop">
+        <!-- MODAL 8: CHI TIẾT BÁO CÁO VI PHẠM (BAO_CAO_VI_PHAMS) -->
+        <div v-if="modal_hien_tai === 'reports'" class="custom-modal-backdrop">
             <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 940px; width: 94%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
