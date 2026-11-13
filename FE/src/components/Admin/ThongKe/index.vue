@@ -195,7 +195,7 @@
                             <i class="bx bx-user font-18" style="color: #1D4ED8;"></i>
                         </div>
                         <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DBEAFE; color: #1E40AF;">
-                            {{ du_lieu_thong_ke.active_users_pct || 96.9 }}% active
+                            {{ du_lieu_thong_ke.active_users_pct != null ? du_lieu_thong_ke.active_users_pct : 100 }}% active
                         </span>
                     </div>
                     <div>
@@ -207,7 +207,7 @@
                     </div>
                     <div class="p-1-5 rounded-3 mt-2 font-10 d-flex justify-content-between align-items-center" style="background-color: #F5FAFC; border: 1px solid #E2E8F0;">
                         <span class="text-muted">Kích hoạt email:</span>
-                        <strong class="text-primary">{{ userStatusStats.verified || 32 }} đã duyệt</strong>
+                        <strong class="text-primary">{{ userStatusStats.verified != null ? userStatusStats.verified : 0 }} đã duyệt</strong>
                     </div>
                 </div>
             </div>
@@ -528,19 +528,19 @@
                             <div class="col-4">
                                 <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
                                     <div class="font-10 text-muted">Đang Hoạt Động</div>
-                                    <div class="font-14 fw-bold text-success">{{ userStatusStats.active || 31 }} user</div>
+                                    <div class="font-14 fw-bold text-success">{{ userStatusStats.active != null ? userStatusStats.active : 0 }} user</div>
                                 </div>
                             </div>
                             <div class="col-4">
                                 <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
                                     <div class="font-10 text-muted">Đã Xác Thực Mail</div>
-                                    <div class="font-14 fw-bold text-primary">{{ userStatusStats.verified || 32 }} user</div>
+                                    <div class="font-14 fw-bold text-primary">{{ userStatusStats.verified != null ? userStatusStats.verified : 0 }} user</div>
                                 </div>
                             </div>
                             <div class="col-4">
                                 <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
                                     <div class="font-10 text-muted">Tạm Khóa</div>
-                                    <div class="font-14 fw-bold text-secondary">{{ userStatusStats.locked || 1 }} user</div>
+                                    <div class="font-14 fw-bold text-secondary">{{ userStatusStats.locked != null ? userStatusStats.locked : 0 }} user</div>
                                 </div>
                             </div>
                         </div>
@@ -580,14 +580,14 @@
                                 <i class="bx bx-laptop font-22 text-success"></i>
                                 <div>
                                     <div class="font-10 text-muted">Máy Tính / Desktop</div>
-                                    <div class="font-13 fw-bold text-dark">{{ deviceTypes.Desktop || 9 }} phiên (64%)</div>
+                                    <div class="font-13 fw-bold text-dark">{{ deviceTypes.Desktop != null ? deviceTypes.Desktop : 0 }} phiên</div>
                                 </div>
                             </div>
                             <div class="flex-grow-1 p-2 rounded-3 border d-flex align-items-center gap-2" style="background-color: #EFF6FF;">
                                 <i class="bx bx-mobile-alt font-22 text-primary"></i>
                                 <div>
                                     <div class="font-10 text-muted">Di Động / Tablet</div>
-                                    <div class="font-13 fw-bold text-dark">{{ (deviceTypes.Mobile || 4) + (deviceTypes.Tablet || 1) }} phiên (36%)</div>
+                                    <div class="font-13 fw-bold text-dark">{{ (deviceTypes.Mobile || 0) + (deviceTypes.Tablet || 0) }} phiên</div>
                                 </div>
                             </div>
                         </div>
@@ -822,9 +822,9 @@
                             </div>
                             <div class="text-end">
                                 <span class="badge rounded-pill font-12 fw-bold px-3 py-1 bg-success text-white">
-                                    {{ reviewDistribution.positive_pct || 90 }}% Hài Lòng
+                                    {{ reviewDistribution.positive_pct != null ? reviewDistribution.positive_pct : 100 }}% Hài Lòng
                                 </span>
-                                <div class="font-11 text-muted mt-1">{{ reviewDistribution.total || 10 }} lượt đánh giá</div>
+                                <div class="font-11 text-muted mt-1">{{ reviewDistribution.total != null ? reviewDistribution.total : 0 }} lượt đánh giá</div>
                             </div>
                         </div>
 
@@ -881,14 +881,14 @@
                         <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between cursor-pointer"
                             style="background-color: #F0FDF4; border: 1px solid #DCFCE7;" @click="moModalChiTiet('reports')">
                             <div>
-                                <span class="font-28 fw-bold text-success">{{ safetyStats.resolution_rate || 60 }}%</span>
+                                <span class="font-28 fw-bold text-success">{{ safetyStats.resolution_rate != null ? safetyStats.resolution_rate : 0 }}%</span>
                                 <div class="font-11 text-dark fw-semibold mt-0-5">Tỷ lệ xử lý thành công</div>
                             </div>
                             <div class="text-end">
                                 <span class="badge rounded-pill font-11 fw-bold bg-success text-white px-2-5 py-1">
-                                    {{ safetyStats.resolved || 6 }} Đã duyệt
+                                    {{ safetyStats.resolved != null ? safetyStats.resolved : 0 }} Đã duyệt
                                 </span>
-                                <div class="font-10 text-muted mt-1">{{ safetyStats.pending || 3 }} chờ • {{ safetyStats.rejected || 1 }} bác bỏ</div>
+                                <div class="font-10 text-muted mt-1">{{ safetyStats.pending != null ? safetyStats.pending : 0 }} chờ • {{ safetyStats.rejected != null ? safetyStats.rejected : 0 }} bác bỏ</div>
                             </div>
                         </div>
 
@@ -964,15 +964,15 @@
                         <div class="p-3 rounded-4 mt-3 border" style="background-color: #F0FDF4;">
                             <div class="d-flex justify-content-between align-items-center mb-1 font-11">
                                 <span class="fw-bold text-dark">Cơ cấu khách tham gia tour:</span>
-                                <span class="text-success fw-bold">{{ guestDemographics.total || 16 }} khách</span>
+                                <span class="text-success fw-bold">{{ guestDemographics.total != null ? guestDemographics.total : 0 }} khách</span>
                             </div>
                             <div class="progress" style="height: 10px;">
-                                <div class="progress-bar bg-success" :style="{ width: (guestDemographics.adult_pct || 93.8) + '%' }" title="Người lớn"></div>
-                                <div class="progress-bar bg-warning" :style="{ width: (guestDemographics.child_pct || 6.2) + '%' }" title="Trẻ em"></div>
+                                <div class="progress-bar bg-success" :style="{ width: (guestDemographics.adult_pct != null ? guestDemographics.adult_pct : 0) + '%' }" title="Người lớn"></div>
+                                <div class="progress-bar bg-warning" :style="{ width: (guestDemographics.child_pct != null ? guestDemographics.child_pct : 0) + '%' }" title="Trẻ em"></div>
                             </div>
                             <div class="d-flex justify-content-between font-10 text-muted mt-1-5">
-                                <span><i class="bx bxs-circle text-success me-1"></i>Người lớn: <b>{{ guestDemographics.adult_count || 15 }} ({{ guestDemographics.adult_pct || 93.8 }}%)</b></span>
-                                <span><i class="bx bxs-circle text-warning me-1"></i>Trẻ em: <b>{{ guestDemographics.child_count || 1 }} ({{ guestDemographics.child_pct || 6.2 }}%)</b></span>
+                                <span><i class="bx bxs-circle text-success me-1"></i>Người lớn: <b>{{ guestDemographics.adult_count != null ? guestDemographics.adult_count : 0 }} ({{ guestDemographics.adult_pct != null ? guestDemographics.adult_pct : 0 }}%)</b></span>
+                                <span><i class="bx bxs-circle text-warning me-1"></i>Trẻ em: <b>{{ guestDemographics.child_count != null ? guestDemographics.child_count : 0 }} ({{ guestDemographics.child_pct != null ? guestDemographics.child_pct : 0 }}%)</b></span>
                             </div>
                         </div>
                     </div>
@@ -1558,23 +1558,23 @@ export default {
 
             // Dữ liệu API trả về
             du_lieu_thong_ke: {
-                gmv: '14.540.000',
-                platform_fee: '1.454.000',
-                total_bookings: 10,
-                total_tourists: 22,
-                total_users: 32,
-                active_users_pct: 96.9,
-                total_partners: 10,
-                total_tours: 10,
-                total_pois: 10,
-                total_itineraries: 10,
-                avg_ai_budget: '3.500.000 đ',
-                avg_match_rate: '98%',
-                avg_score: 4.7,
-                total_reviews: 10,
-                total_wishlists: 12,
-                total_tags: 17,
-                total_reports: 10
+                gmv: '0',
+                platform_fee: '0',
+                total_bookings: 0,
+                total_tourists: 0,
+                total_users: 0,
+                active_users_pct: 100,
+                total_partners: 0,
+                total_tours: 0,
+                total_pois: 0,
+                total_itineraries: 0,
+                avg_ai_budget: '0 đ',
+                avg_match_rate: '100%',
+                avg_score: 5.0,
+                total_reviews: 0,
+                total_wishlists: 0,
+                total_tags: 0,
+                total_reports: 0
             },
 
             // Danh sách các biểu đồ
@@ -1588,14 +1588,14 @@ export default {
 
             // Biểu đồ mở rộng mới
             userGrowthTimeline: [],
-            userStatusStats: { active: 31, locked: 1, verified: 32, unverified: 0 },
+            userStatusStats: { active: 0, locked: 0, verified: 0, unverified: 0 },
             osStats: [],
             browserStats: [],
-            deviceTypes: { Desktop: 9, Mobile: 4, Tablet: 1 },
-            guestDemographics: { total: 16, adult_count: 15, child_count: 1, adult_pct: 93.8, child_pct: 6.2 },
+            deviceTypes: { Desktop: 0, Mobile: 0, Tablet: 0 },
+            guestDemographics: { total: 0, adult_count: 0, child_count: 0, adult_pct: 0, child_pct: 0 },
             interestsDistribution: [],
             favoritedPois: [],
-            safetyStats: { total: 10, resolved: 6, pending: 3, rejected: 1, resolution_rate: 60, by_reason: [] },
+            safetyStats: { total: 0, resolved: 0, pending: 0, rejected: 0, resolution_rate: 100, by_reason: [] },
 
             // Dữ liệu chi tiết cho modals
             detailedList: {
