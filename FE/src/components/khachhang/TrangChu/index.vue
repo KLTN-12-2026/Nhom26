@@ -9,7 +9,7 @@
                         <i class="bx bxs-paper-plane"></i>
                     </div>
                     <div class="brand-text">
-                        <span class="brand-title">SmartTrip <span class="highlight-pink">Đà Nẵng</span></span>
+                        <span class="brand-title">Da Nang <span class="highlight-pink">Smart Trip Planner</span></span>
                     </div>
                 </router-link>
 
@@ -24,14 +24,14 @@
                         <span>Lịch trình AI</span>
                         <span class="badge-mini-hot">Mới</span>
                     </router-link>
-                    <router-link to="/client/kham-pha-dia-diem" class="nav-link-item">
+                    <a href="#kham-pha-dia-diem" class="nav-link-item">
                         <i class="bx bx-compass"></i>
                         <span>Điểm đến</span>
-                    </router-link>
-                    <router-link to="/client/danh-muc-tour" class="nav-link-item">
+                    </a>
+                    <a href="#danh-muc-tour" class="nav-link-item">
                         <i class="bx bx-map-pin"></i>
                         <span>Tour & Trải nghiệm</span>
-                    </router-link>
+                    </a>
                     <a href="#video-danang" class="nav-link-item">
                         <i class="bx bx-play-circle"></i>
                         <span>Video Đà Nẵng</span>
@@ -56,178 +56,122 @@
             </div>
         </header>
 
-        <!-- 2. HERO SECTION -->
-        <section class="landing-hero-section">
-            <div class="hero-bg-overlay"></div>
-            <div class="landing-content-container hero-inner-container">
+        <!-- 2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2) -->
+        <section class="landing-hero-poster">
+            <div class="hero-poster-bg"></div>
+            <div class="hero-poster-overlay"></div>
+
+            <div class="landing-content-container hero-poster-content">
                 <!-- Top Badge Pill -->
-                <div class="hero-top-badge">
+                <div class="hero-poster-badge">
                     <span class="sparkle-icon">✨</span>
                     <span class="badge-text">BƯỚC ĐỘT PHÁ CÔNG NGHỆ DU LỊCH ĐÀ NẴNG</span>
                 </div>
 
                 <!-- Main Hero Headings -->
-                <h1 class="hero-title-main">
-                    ĐÀ NẴNG THÔNG MINH<br />
-                    <span class="gradient-text-vip">HÀNH TRÌNH ĐẲNG CẤP VIP</span>
+                <h1 class="hero-poster-title">
+                    KHÁM PHÁ ĐIỂM ĐẾN<br />
+                    <span class="highlight-hero-text">TUYỆT VỜI & TẬN HƯỞNG</span>
                 </h1>
 
-                <p class="hero-description">
-                    Tận hưởng kỳ nghỉ trọn vẹn tại thành phố biển với hệ thống lập kế hoạch du lịch tự động bằng AI.<br class="d-none d-md-inline" />
-                    Tối ưu thời gian, ngân sách và chuẩn gu cá nhân hóa theo phong cách sống của bạn.
+                <p class="hero-poster-subtitle">
+                    Lên kế hoạch cho chuyến đi mơ ước của bạn tại Đà Nẵng với sự trợ giúp hoàn hảo từ Da Nang Smart Trip Planner.
                 </p>
 
-                <!-- AI PLANNER SEARCH / GENERATE CARD -->
-                <div class="hero-planner-card">
-                    <!-- Card Top Header -->
-                    <div class="planner-card-header">
-                        <div class="planner-header-left">
-                            <div class="sparkle-pink-circle">
-                                <i class="bx bx-sparkles"></i>
-                            </div>
-                            <div class="planner-title-group">
-                                <div class="planner-title-text">Trợ lý AI Planner thông minh: Tự động tối ưu lộ trình</div>
-                                <div class="planner-subtitle-text">Tự động cân bằng chi phí vé, khách sạn, di chuyển và thời gian tham quan</div>
-                            </div>
-                        </div>
-                        <div class="planner-header-right">
-                            <span class="badge-free-ai">⚡ 100% MIỄN PHÍ</span>
-                            <span class="badge-tag-algo">Thuật toán Knapsack & TSP</span>
-                        </div>
-                    </div>
-
-                    <!-- 3 Input Selectors -->
-                    <div class="planner-inputs-grid">
-                        <!-- Field 1: Thời gian -->
-                        <div class="planner-field-box">
-                            <label class="field-label">
-                                <i class="bx bx-calendar text-pink me-1"></i>
-                                <span>Thời gian chuyến đi</span>
-                            </label>
-                            <div class="field-input-wrapper">
-                                <select class="field-select" v-model="plannerForm.duration">
-                                    <option value="1 Ngày">1 Ngày (Khám phá nhanh)</option>
-                                    <option value="2 Ngày 1 Đêm">2 Ngày 1 Đêm (Cuối tuần)</option>
-                                    <option value="3 Ngày 2 Đêm">3 Ngày 2 Đêm (Gợi ý tối ưu)</option>
-                                    <option value="4 Ngày 3 Đêm">4 Ngày 3 Đêm (Trọn vẹn Đà Nẵng)</option>
-                                    <option value="5 Ngày 4 Đêm">5 Ngày 4 Đêm (Nghỉ dưỡng & Hội An)</option>
-                                </select>
-                                <i class="bx bx-chevron-down select-arrow-icon"></i>
-                            </div>
-                        </div>
-
-                        <!-- Field 2: Phong cách du lịch -->
-                        <div class="planner-field-box">
-                            <label class="field-label">
-                                <i class="bx bx-compass text-pink me-1"></i>
-                                <span>Phong cách du lịch</span>
-                            </label>
-                            <div class="field-input-wrapper">
-                                <select class="field-select" v-model="plannerForm.style">
-                                    <option value="Nghỉ dưỡng sang trọng & Check-in">Nghỉ dưỡng sang trọng & Check-in</option>
-                                    <option value="Check-in sống ảo & Tọa độ hot">Check-in sống ảo & Tọa độ hot</option>
-                                    <option value="Ẩm thực đường phố & Food tour">Ẩm thực đường phố & Food tour</option>
-                                    <option value="Văn hóa, Di sản & Thiên nhiên">Văn hóa, Di sản & Thiên nhiên</option>
-                                    <option value="Trải nghiệm mạo hiểm & Thể thao biển">Trải nghiệm mạo hiểm & Thể thao biển</option>
-                                </select>
-                                <i class="bx bx-chevron-down select-arrow-icon"></i>
-                            </div>
-                        </div>
-
-                        <!-- Field 3: Ngân sách dự kiến -->
-                        <div class="planner-field-box">
-                            <label class="field-label">
-                                <i class="bx bx-wallet text-pink me-1"></i>
-                                <span>Ngân sách dự kiến</span>
-                            </label>
-                            <div class="field-input-wrapper">
-                                <select class="field-select" v-model="plannerForm.budget">
-                                    <option value="Tiết kiệm (Dưới 3tr/người)">Tiết kiệm (Dưới 3.000.000đ/người)</option>
-                                    <option value="Tiêu chuẩn (3tr - 5tr/người)">Tiêu chuẩn (3.000.000đ - 5.000.000đ)</option>
-                                    <option value="Cao cấp (5tr - 10tr/người)">Cao cấp (5.000.000đ - 10.000.000đ)</option>
-                                    <option value="VIP Thượng lưu (> 10tr/người)">VIP Thượng lưu (> 10.000.000đ)</option>
-                                </select>
-                                <i class="bx bx-chevron-down select-arrow-icon"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Sở thích ưu tiên Tags -->
-                    <div class="planner-tags-row">
-                        <span class="tags-label">Sở thích ưu tiên (AI sẽ ưu tiên các điểm này):</span>
-                        <div class="tags-container">
-                            <button 
-                                v-for="(tag, index) in availableTags" 
-                                :key="index"
-                                type="button"
-                                class="tag-pill-btn"
-                                :class="{ active: selectedTags.includes(tag) }"
-                                @click="toggleTag(tag)"
-                            >
-                                <i class="bx" :class="selectedTags.includes(tag) ? 'bx-check' : 'bx-plus'"></i>
-                                <span>{{ tag }}</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Big CTA Button -->
-                    <div class="planner-cta-row">
-                        <button type="button" class="btn-hero-generate" @click="handleGenerateAI">
-                            <i class="bx bx-bot font-22 me-2"></i>
-                            <span>Khám Phá & Lập Lịch Trình Bằng AI Ngay</span>
-                            <i class="bx bx-right-arrow-alt font-22 ms-2"></i>
-                        </button>
-                        <button type="button" class="btn-hero-reset" @click="resetForm">
-                            <i class="bx bx-reset me-1"></i> Đặt lại
-                        </button>
-                    </div>
+                <!-- 2 Action Buttons -->
+                <div class="hero-poster-buttons">
+                    <button type="button" class="btn-poster-primary" @click="goToAiPlanner">
+                        Bắt đầu hành trình
+                    </button>
+                    <a href="#kham-pha-dia-diem" class="btn-poster-secondary">
+                        Khám phá ngay
+                    </a>
                 </div>
 
-                <!-- STATS COUNTER STRIP -->
-                <div class="hero-stats-strip">
-                    <div class="stat-item">
-                        <div class="stat-icon-wrapper">
-                            <i class="bx bx-user-check"></i>
-                        </div>
-                        <div class="stat-text-group">
-                            <div class="stat-value">150.000+</div>
-                            <div class="stat-label">Du khách tin dùng</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-divider"></div>
-
-                    <div class="stat-item">
-                        <div class="stat-icon-wrapper">
-                            <i class="bx bx-calendar-star"></i>
-                        </div>
-                        <div class="stat-text-group">
-                            <div class="stat-value">50.000+</div>
-                            <div class="stat-label">Lịch trình được tạo</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-divider"></div>
-
-                    <div class="stat-item">
-                        <div class="stat-icon-wrapper">
+                <!-- Floating Glassmorphic Search / Capsule Bar -->
+                <div class="hero-capsule-bar">
+                    <!-- Field 1: Điểm đến -->
+                    <div class="capsule-field">
+                        <div class="capsule-icon">
                             <i class="bx bx-map-pin"></i>
                         </div>
-                        <div class="stat-text-group">
-                            <div class="stat-value">450+ POI</div>
-                            <div class="stat-label">Điểm đến xác thực</div>
+                        <div class="capsule-info">
+                            <span class="capsule-label">ĐIỂM ĐẾN</span>
+                            <span class="capsule-value">Đà Nẵng</span>
                         </div>
                     </div>
 
-                    <div class="stat-divider"></div>
+                    <div class="capsule-divider"></div>
 
-                    <div class="stat-item">
-                        <div class="stat-icon-wrapper">
-                            <i class="bx bx-like"></i>
+                    <!-- Field 2: Ngân sách -->
+                    <div class="capsule-field">
+                        <div class="capsule-icon">
+                            <i class="bx bx-wallet"></i>
                         </div>
-                        <div class="stat-text-group">
-                            <div class="stat-value">98.4%</div>
-                            <div class="stat-label">Đánh giá hài lòng</div>
+                        <div class="capsule-info">
+                            <span class="capsule-label">NGÂN SÁCH</span>
+                            <select class="capsule-select" v-model="plannerForm.budget">
+                                <option value="Tiết kiệm (Dưới 3tr/người)">Tiết kiệm (&lt; 3.000.000đ)</option>
+                                <option value="Tiêu chuẩn (3tr - 5tr/người)">Tiêu chuẩn (3.000.000đ - 5.000.000đ)</option>
+                                <option value="Cao cấp (5tr - 10tr/người)">Cao cấp (5.000.000đ - 10.000.000đ)</option>
+                                <option value="VIP Thượng lưu (> 10tr/người)">VIP Thượng lưu (&gt; 10.000.000đ)</option>
+                            </select>
+                        </div>
+                        <span class="capsule-unit">VNĐ</span>
+                    </div>
+
+                    <div class="capsule-divider"></div>
+
+                    <!-- Field 3: Số khách & Thời gian -->
+                    <div class="capsule-field">
+                        <div class="capsule-icon">
+                            <i class="bx bx-group"></i>
+                        </div>
+                        <div class="capsule-info">
+                            <span class="capsule-label">SỐ KHÁCH / THỜI GIAN</span>
+                            <select class="capsule-select" v-model="plannerForm.duration">
+                                <option value="1 Ngày">1 Ngày · 1 khách</option>
+                                <option value="2 Ngày 1 Đêm">2N1Đ · 2 khách</option>
+                                <option value="3 Ngày 2 Đêm">3N2Đ · Gia đình / Cặp đôi</option>
+                                <option value="4 Ngày 3 Đêm">4N3Đ · Nhóm bạn</option>
+                                <option value="5 Ngày 4 Đêm">5N4Đ · Nghỉ dưỡng</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Search Button -->
+                    <button type="button" class="btn-capsule-search" @click="handleCapsuleSearch" title="Khám phá và Lập lịch trình ngay">
+                        <i class="bx bx-search font-20"></i>
+                    </button>
+                </div>
+
+                <!-- Suggestion Pill & Quick Stats Underneath Capsule -->
+                <div class="hero-under-capsule-flex">
+                    <div class="hero-suggestion-box" @click="selectPopularSuggestion('Đà Nẵng')">
+                        <span class="suggestion-tag">GỢI Ý ĐIỂM ĐẾN PHỔ BIẾN</span>
+                        <div class="suggestion-item">
+                            <div class="suggestion-mini-icon">
+                                <i class="bx bx-water"></i>
+                            </div>
+                            <div class="suggestion-text">
+                                <strong>Đà Nẵng</strong>
+                                <span>Thành phố của những cây cầu &amp; bãi biển quyến rũ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-stats-capsules">
+                        <div class="stat-pill">
+                            <span class="stat-num">{{ stats.so_du_khach || '150K+' }}</span>
+                            <span class="stat-lbl">DU KHÁCH</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-num">4.9 ★</span>
+                            <span class="stat-lbl">ĐÁNH GIÁ</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-num">{{ stats.so_dia_diem || 10 }}+</span>
+                            <span class="stat-lbl">ĐIỂM ĐẾN</span>
                         </div>
                     </div>
                 </div>
@@ -242,7 +186,7 @@
                         <div class="section-tag-pill">TÍNH NĂNG ĐỘT PHÁ CỦA AI PLANNER</div>
                         <h2 class="section-title-large">Đặc Quyền Công Nghệ Lập Trình AI Thông Minh</h2>
                         <p class="section-desc-text">
-                            Hệ thống AI phân tích thời tiết thực tế, khoảng cách di chuyển, sở thích và ngân sách để kiến tạo hành trình tối ưu nhất cho bạn.
+                            Hệ thống AI Da Nang Smart Trip Planner phân tích thời tiết thực tế, khoảng cách di chuyển, sở thích và ngân sách để kiến tạo hành trình tối ưu nhất cho bạn.
                         </p>
                     </div>
                     <router-link to="/client/ai-travel-planner" class="section-header-link d-none d-md-inline-flex">
@@ -253,7 +197,6 @@
 
                 <!-- 4 Feature Cards -->
                 <div class="row g-4 mt-2">
-                    <!-- Feature 1 -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="feature-card-vip">
                             <div class="feature-icon-circle icon-pink">
@@ -270,7 +213,6 @@
                         </div>
                     </div>
 
-                    <!-- Feature 2 -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="feature-card-vip">
                             <div class="feature-icon-circle icon-purple">
@@ -287,24 +229,22 @@
                         </div>
                     </div>
 
-                    <!-- Feature 3 -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="feature-card-vip">
                             <div class="feature-icon-circle icon-cyan">
                                 <i class="bx bx-shield-quarter"></i>
                             </div>
-                            <h3 class="feature-card-title">Khảo Sát Thực Địa (450+ POI)</h3>
+                            <h3 class="feature-card-title">Khảo Sát Thực Địa POI</h3>
                             <p class="feature-card-desc">
-                                Thông tin giá vé, giờ mở cửa, menu và mẹo check-in được thẩm định liên tục bởi đội ngũ chuyên gia du lịch bản địa Đà Nẵng.
+                                Thông tin giá vé, giờ mở cửa, menu và mẹo check-in được thẩm định liên tục từ cơ sở dữ liệu đối tác lữ hành Đà Nẵng chính thống.
                             </p>
-                            <router-link to="/client/kham-pha-dia-diem" class="feature-card-link text-cyan">
-                                <span>Khám phá 450+ POI</span>
+                            <a href="#kham-pha-dia-diem" class="feature-card-link text-cyan">
+                                <span>Xem {{ stats.so_dia_diem || 10 }} điểm xác thực</span>
                                 <i class="bx bx-right-arrow-alt ms-1"></i>
-                            </router-link>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Feature 4 -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="feature-card-vip">
                             <div class="feature-icon-circle icon-rose">
@@ -324,149 +264,22 @@
             </div>
         </section>
 
-        <!-- 4. SECTION: LỊCH TRÌNH MẪU ĐƯỢC YÊU THÍCH NHẤT -->
-        <section class="section-sample-itineraries">
-            <div class="landing-content-container">
-                <div class="section-heading-flex">
-                    <div>
-                        <div class="section-tag-pill">LỊCH TRÌNH GỢI Ý PHỔ BIẾN NHẤT</div>
-                        <h2 class="section-title-large">Lịch Trình Mẫu Được Yêu Thích Nhất</h2>
-                        <p class="section-desc-text">
-                            Hàng nghìn du khách đã khởi hành với các lộ trình hoàn hảo này. Bạn có thể sao chép hoặc tùy biến lại theo ý thích.
-                        </p>
-                    </div>
-                    <router-link to="/client/ai-travel-planner" class="section-header-link">
-                        <span>Xem tất cả 20+ lịch trình</span>
-                        <i class="bx bx-chevron-right ms-1"></i>
-                    </router-link>
-                </div>
-
-                <!-- 3 Itinerary Cards -->
-                <div class="row g-4 mt-2">
-                    <!-- Itinerary 1 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="itinerary-card-luxury">
-                            <div class="itinerary-image-box">
-                                <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800&auto=format&fit=crop&q=80" alt="Đà Nẵng Sơn Trà" class="itinerary-img" />
-                                <div class="itinerary-badge-floating badge-top-trending">
-                                    <i class="bx bxs-hot me-1"></i> Top 1 Trending
-                                </div>
-                                <div class="itinerary-duration-tag">3N2Đ</div>
-                            </div>
-                            <div class="itinerary-card-body">
-                                <h4 class="itinerary-title">DIFF Trọn Vẹn Đà Nẵng - Sơn Trà - Cầu Rồng Về Đêm</h4>
-                                <p class="itinerary-summary">
-                                    Hành trình khám phá trọn vẹn tinh hoa Đà Nẵng kết hợp xem bắn pháo hoa quốc tế DIFF bên bờ sông Hàn thơ mộng.
-                                </p>
-
-                                <ul class="itinerary-highlights">
-                                    <li><i class="bx bx-check-circle text-pink"></i> Khách sạn biển 4 sao view trọn sông Hàn</li>
-                                    <li><i class="bx bx-check-circle text-pink"></i> Thưởng thức đặc sản mì Quảng, hải sản tươi sống</li>
-                                    <li><i class="bx bx-check-circle text-pink"></i> Vé du thuyền xem Cầu Rồng phun lửa & pháo hoa</li>
-                                </ul>
-
-                                <div class="itinerary-card-footer">
-                                    <div class="itinerary-price-box">
-                                        <span class="price-prefix">Ước tính từ:</span>
-                                        <div class="price-number">2.650.000đ <span class="price-unit">/ khách</span></div>
-                                    </div>
-                                    <button type="button" class="btn-itinerary-action btn-pink" @click="selectSamplePlan('DIFF Trọn Vẹn Đà Nẵng (3N2Đ)')">
-                                        Chọn Lịch Trình
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Itinerary 2 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="itinerary-card-luxury">
-                            <div class="itinerary-image-box">
-                                <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&auto=format&fit=crop&q=80" alt="DIFF Pháo hoa Đà Nẵng" class="itinerary-img" />
-                                <div class="itinerary-badge-floating badge-food-tour">
-                                    <i class="bx bx-dish me-1"></i> Ẩm Thực & DIFF
-                                </div>
-                                <div class="itinerary-duration-tag">2N1Đ</div>
-                            </div>
-                            <div class="itinerary-card-body">
-                                <h4 class="itinerary-title">DIFF 2026: Đêm Ánh Sáng, Lạc Vào Ẩm Thực Đà Nẵng</h4>
-                                <p class="itinerary-summary">
-                                    Lịch trình ngắn ngày bùng nổ năng lượng, thưởng thức ẩm thực đường phố tại chợ Cồn và ngắm pháo hoa rực rỡ sông Hàn.
-                                </p>
-
-                                <ul class="itinerary-highlights">
-                                    <li><i class="bx bx-check-circle text-purple"></i> Food tour chợ Cồn & chợ đêm Helio</li>
-                                    <li><i class="bx bx-check-circle text-purple"></i> Xem pháo hoa DIFF khán đài VIP sông Hàn</li>
-                                    <li><i class="bx bx-check-circle text-purple"></i> Khám phá cà phê view biển Sơn Trà cực chill</li>
-                                </ul>
-
-                                <div class="itinerary-card-footer">
-                                    <div class="itinerary-price-box">
-                                        <span class="price-prefix">Ước tính từ:</span>
-                                        <div class="price-number">1.750.000đ <span class="price-unit">/ khách</span></div>
-                                    </div>
-                                    <button type="button" class="btn-itinerary-action btn-purple" @click="selectSamplePlan('DIFF Ẩm Thực Đà Nẵng (2N1Đ)')">
-                                        Chọn Lịch Trình
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Itinerary 3 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="itinerary-card-luxury">
-                            <div class="itinerary-image-box">
-                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Biển Mỹ Khê Bà Nà" class="itinerary-img" />
-                                <div class="itinerary-badge-floating badge-luxury-resort">
-                                    <i class="bx bx-diamond me-1"></i> Nghỉ Dưỡng Sang Chảnh
-                                </div>
-                                <div class="itinerary-duration-tag">4N3Đ</div>
-                            </div>
-                            <div class="itinerary-card-body">
-                                <h4 class="itinerary-title">Kỳ Nghỉ Thượng Lưu: Bà Nà Hills & Bán Đảo Sơn Trà</h4>
-                                <p class="itinerary-summary">
-                                    Nghỉ dưỡng resort 5 sao ven biển Mỹ Khê, check-in Cầu Vàng Bà Nà Hills và vi vu trải nghiệm lặn biển bán đảo Sơn Trà.
-                                </p>
-
-                                <ul class="itinerary-highlights">
-                                    <li><i class="bx bx-check-circle text-cyan"></i> Vé cáp treo Bà Nà Hills & Buffet 5 sao</li>
-                                    <li><i class="bx bx-check-circle text-cyan"></i> Resort ven biển chuẩn quốc tế & xe riêng</li>
-                                    <li><i class="bx bx-check-circle text-cyan"></i> Chèo SUP ngắm san hô bãi Bụt bình minh</li>
-                                </ul>
-
-                                <div class="itinerary-card-footer">
-                                    <div class="itinerary-price-box">
-                                        <span class="price-prefix">Ước tính từ:</span>
-                                        <div class="price-number">4.850.000đ <span class="price-unit">/ khách</span></div>
-                                    </div>
-                                    <button type="button" class="btn-itinerary-action btn-cyan" @click="selectSamplePlan('Kỳ Nghỉ Thượng Lưu Bà Nà (4N3Đ)')">
-                                        Chọn Lịch Trình
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. SECTION: ĐIỂM ĐẾN NỔI BẬT THÀNH PHỐ ĐÀ NẴNG -->
-        <section class="section-destinations">
+        <!-- 4. SECTION: ĐIỂM ĐẾN NỔI BẬT THÀNH PHỐ ĐÀ NẴNG (LẤY DỮ LIỆU THẬT TỪ DATABASE BE) -->
+        <section class="section-destinations" id="kham-pha-dia-diem">
             <div class="landing-content-container">
                 <div class="section-heading-flex">
                     <div>
                         <div class="section-tag-pill">TỌA ĐỘ CHECK-IN HOT NHẤT ĐÀ NẴNG</div>
                         <h2 class="section-title-large">Điểm Đến Nổi Bật Thành Phố Đà Nẵng</h2>
                         <p class="section-desc-text">
-                            Tổng hợp những tọa độ check-in, ẩm thực, văn hóa không thể bỏ lỡ tại thành phố đáng sống nhất Việt Nam.
+                            Tổng hợp những danh thắng kỳ vĩ, bãi biển và tọa độ di sản văn hóa đã được kiểm duyệt trong cơ sở dữ liệu hệ thống.
                         </p>
                     </div>
 
-                    <!-- Category Tabs Filter -->
+                    <!-- Category Tabs Filter (Lấy từ bảng danh_muc_dia_diems) -->
                     <div class="dest-tabs-wrapper">
                         <button 
-                            v-for="cat in destCategories" 
+                            v-for="cat in destCategoriesList" 
                             :key="cat.id" 
                             type="button" 
                             class="dest-tab-btn" 
@@ -478,20 +291,20 @@
                     </div>
                 </div>
 
-                <!-- 6 Destination Cards Grid -->
-                <div class="row g-4 mt-2">
+                <!-- 8 Destination Cards Grid Từ BE -->
+                <div class="row g-4 mt-2" v-if="filteredDestinations && filteredDestinations.length > 0">
                     <div 
                         v-for="item in filteredDestinations" 
-                        :key="item.id" 
-                        class="col-12 col-md-6 col-lg-4"
+                        :key="item.ma_dia_diem" 
+                        class="col-12 col-md-6 col-lg-4 col-xl-3"
                     >
                         <div class="dest-card-vip">
                             <div class="dest-img-box">
-                                <img :src="item.image" :alt="item.name" class="dest-img" />
+                                <img :src="item.hinh_anh" :alt="item.ten_dia_diem" class="dest-img" loading="lazy" />
                                 <div class="dest-top-badges">
-                                    <span class="dest-badge badge-cat">{{ item.categoryName }}</span>
-                                    <span class="dest-badge badge-ticket" :class="item.isFree ? 'badge-free' : 'badge-paid'">
-                                        {{ item.ticketInfo }}
+                                    <span class="dest-badge badge-cat">{{ item.ten_danh_muc || 'Điểm đến Đà Nẵng' }}</span>
+                                    <span class="dest-badge" :class="(!item.gia_tham_khao || item.gia_tham_khao == 0) ? 'badge-free' : 'badge-paid'">
+                                        {{ formatVND(item.gia_tham_khao) }}
                                     </span>
                                 </div>
                             </div>
@@ -500,68 +313,91 @@
                                 <div class="dest-meta-row">
                                     <div class="dest-rating">
                                         <i class="bx bxs-star star-filled"></i>
-                                        <span class="rating-val">{{ item.rating }}</span>
-                                        <span class="reviews-count">({{ item.reviews }} đánh giá)</span>
+                                        <span class="rating-val">4.9</span>
+                                        <span class="reviews-count">(Đánh giá tốt)</span>
                                     </div>
                                     <div class="dest-location">
-                                        <i class="bx bx-map-pin me-1"></i>
-                                        <span>{{ item.location }}</span>
+                                        <i class="bx bx-time me-1"></i>
+                                        <span>{{ item.gio_mo_cua && item.gio_dong_cua ? (item.gio_mo_cua + ' - ' + item.gio_dong_cua) : 'Mở cả ngày' }}</span>
                                     </div>
                                 </div>
 
-                                <h4 class="dest-name">{{ item.name }}</h4>
-                                <p class="dest-desc-short">{{ item.description }}</p>
+                                <h4 class="dest-name" :title="item.ten_dia_diem">{{ item.ten_dia_diem }}</h4>
+                                <div class="dest-address-text">
+                                    <i class="bx bx-map-pin me-1 text-pink"></i>
+                                    <span>{{ item.dia_chi || 'Đà Nẵng' }}</span>
+                                </div>
+                                <p class="dest-desc-short">{{ item.mo_ta || 'Tọa độ du lịch hấp dẫn hàng đầu Đà Nẵng với cảnh quan thiên nhiên và trải nghiệm đặc sắc.' }}</p>
 
                                 <div class="dest-card-actions">
-                                    <button type="button" class="btn-add-dest-trip" @click="addDestinationToTrip(item.name)">
+                                    <button type="button" class="btn-add-dest-trip" @click="addDestinationToTrip(item.ten_dia_diem)">
                                         <i class="bx bx-plus-circle me-1 font-16"></i>
-                                        <span>Thêm vào lịch trình</span>
+                                        <span>Thêm vào lịch trình AI</span>
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <div v-else class="text-center py-5">
+                    <p class="text-muted">Đang tải danh sách điểm đến từ hệ thống Da Nang Smart Trip Planner...</p>
+                </div>
             </div>
         </section>
 
-        <!-- 6. SECTION: TOUR TRẢI NGHIỆM TUYỂN CHỌN & BẢO CHỨNG AN TOÀN -->
-        <section class="section-tours">
+        <!-- 5. SECTION: TOUR TRẢI NGHIỆM TUYỂN CHỌN & BẢO CHỨNG AN TOÀN (LẤY DỮ LIỆU THẬT TỪ DATABASE BE) -->
+        <section class="section-tours" id="danh-muc-tour">
             <div class="landing-content-container">
                 <div class="section-heading-flex">
                     <div>
                         <div class="section-tag-pill">TRẢI NGHIỆM DU LỊCH ĐẲNG CẤP</div>
-                        <h2 class="section-title-large">Tour Trải Nghiệm Tuyển Chọn & Bảo Chứng An Toàn</h2>
+                        <h2 class="section-title-large">Tour Trải Nghiệm Tuyển Chọn &amp; Bảo Chứng An Toàn</h2>
                         <p class="section-desc-text">
-                            Đồng hành cùng các đối tác uy tín nhất Đà Nẵng với cam kết chất lượng 5 sao và bảo hiểm toàn diện.
+                            Đồng hành cùng các đối tác lữ hành uy tín nhất Đà Nẵng với cam kết chất lượng 5 sao, lịch trình chuẩn và bảo hiểm toàn diện.
                         </p>
                     </div>
                     <router-link to="/client/danh-muc-tour" class="section-header-link">
-                        <span>Xem tất cả 35+ tour</span>
+                        <span>Xem tất cả {{ tours.length || 10 }} tour</span>
                         <i class="bx bx-chevron-right ms-1"></i>
                     </router-link>
                 </div>
 
-                <!-- 3 Curated Tour Cards -->
-                <div class="row g-4 mt-2">
-                    <!-- Tour 1 -->
-                    <div class="col-12 col-lg-4">
+                <!-- Curated Tour Cards Grid Từ BE -->
+                <div class="row g-4 mt-2" v-if="tours && tours.length > 0">
+                    <div 
+                        v-for="tour in tours" 
+                        :key="tour.ma_tour" 
+                        class="col-12 col-md-6 col-lg-4"
+                    >
                         <div class="tour-card-vip">
                             <div class="tour-img-wrap">
-                                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop&q=80" alt="Du Thuyền Sông Hàn" class="tour-img" />
-                                <span class="tour-badge badge-bestseller">Bán chạy nhất</span>
+                                <img :src="tour.hinh_anh" :alt="tour.ten_tour" class="tour-img" loading="lazy" />
+                                <span class="tour-badge badge-bestseller">Tour Nổi Bật</span>
+                                <div class="tour-days-tag">{{ tour.so_ngay || 1 }} Ngày</div>
                             </div>
                             <div class="tour-info-body">
-                                <h4 class="tour-title">Tour Du Thuyền Sông Hàn VIP: Xem Cầu Rồng Phun Lửa</h4>
+                                <h4 class="tour-title" :title="tour.ten_tour">{{ tour.ten_tour }}</h4>
                                 <ul class="tour-features-list">
-                                    <li><i class="bx bx-time text-pink me-1"></i> Thời lượng: 90 phút du ngoạn sông Hàn</li>
-                                    <li><i class="bx bx-wine text-pink me-1"></i> Thưởng thức trà chiều, hoa quả tươi & múa Champa</li>
-                                    <li><i class="bx bx-show text-pink me-1"></i> Vị trí khán đài đẹp nhất ngắm Cầu Rồng & Cầu Quay</li>
+                                    <li>
+                                        <i class="bx bx-buildings text-pink me-1"></i> 
+                                        <span>Đơn vị tổ chức: <strong>{{ tour.ten_doi_tac || 'Đối tác lữ hành Đà Nẵng' }}</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="bx bx-map-pin text-pink me-1"></i> 
+                                        <span>Tập trung: {{ tour.diem_tap_trung || 'Đà Nẵng' }}</span>
+                                    </li>
+                                    <li>
+                                        <i class="bx bx-check-shield text-pink me-1"></i> 
+                                        <span>{{ tour.noi_dung_bao_gom || 'Bao gồm hướng dẫn viên, bảo hiểm & xe đưa đón' }}</span>
+                                    </li>
                                 </ul>
                                 <div class="tour-footer-box">
                                     <div class="tour-pricing">
-                                        <span class="old-price">320.000đ</span>
-                                        <div class="sale-price">250.000đ <span class="unit">/ vé</span></div>
+                                        <span class="old-price" v-if="tour.gia_nguoi_lon">
+                                            {{ formatVND(Number(tour.gia_nguoi_lon) * 1.15) }}
+                                        </span>
+                                        <div class="sale-price">{{ formatVND(tour.gia_nguoi_lon) }} <span class="unit">/ vé</span></div>
                                     </div>
                                     <router-link to="/client/danh-muc-tour" class="btn-book-tour btn-pink">
                                         Đặt Ngay
@@ -570,65 +406,15 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Tour 2 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="tour-card-vip">
-                            <div class="tour-img-wrap">
-                                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Chèo SUP Bán Đảo Sơn Trà" class="tour-img" />
-                                <span class="tour-badge badge-experience">Trải nghiệm hot</span>
-                            </div>
-                            <div class="tour-info-body">
-                                <h4 class="tour-title">Chèo SUP Bán Đảo Sơn Trà: Lặn Ngắm San Hô & Bình Minh</h4>
-                                <ul class="tour-features-list">
-                                    <li><i class="bx bx-time text-cyan me-1"></i> Thời lượng: Nửa ngày (5h00 - 9h00 sáng)</li>
-                                    <li><i class="bx bx-camera text-cyan me-1"></i> Có HLV hướng dẫn chuyên nghiệp & chụp ảnh flycam</li>
-                                    <li><i class="bx bx-shield-alt text-cyan me-1"></i> Trang bị áo phao, kính lặn & ăn sáng nhẹ ven biển</li>
-                                </ul>
-                                <div class="tour-footer-box">
-                                    <div class="tour-pricing">
-                                        <span class="old-price">500.000đ</span>
-                                        <div class="sale-price">390.000đ <span class="unit">/ vé</span></div>
-                                    </div>
-                                    <router-link to="/client/danh-muc-tour" class="btn-book-tour btn-cyan">
-                                        Đặt Ngay
-                                    </router-link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tour 3 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="tour-card-vip">
-                            <div class="tour-img-wrap">
-                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Tour Bà Nà Hills Cầu Vàng" class="tour-img" />
-                                <span class="tour-badge badge-premium">Tour Trọn Gói VIP</span>
-                            </div>
-                            <div class="tour-info-body">
-                                <h4 class="tour-title">Tour Bà Nà Hills Trọn Gói: Cáp Treo, Cầu Vàng & Buffet 5 Sao</h4>
-                                <ul class="tour-features-list">
-                                    <li><i class="bx bx-car text-purple me-1"></i> Xe đưa đón tận nơi tại khách sạn trung tâm</li>
-                                    <li><i class="bx bx-food-menu text-purple me-1"></i> Vé cáp treo khứ hồi & Buffet trưa 5 sao thượng hạng</li>
-                                    <li><i class="bx bx-smile text-purple me-1"></i> Hướng dẫn viên vui vẻ, nhiệt tình suốt hành trình</li>
-                                </ul>
-                                <div class="tour-footer-box">
-                                    <div class="tour-pricing">
-                                        <span class="old-price">1.450.000đ</span>
-                                        <div class="sale-price">1.250.000đ <span class="unit">/ vé</span></div>
-                                    </div>
-                                    <router-link to="/client/danh-muc-tour" class="btn-book-tour btn-purple">
-                                        Đặt Ngay
-                                    </router-link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div v-else class="text-center py-5">
+                    <p class="text-muted">Đang tải danh sách tour du lịch tuyển chọn từ hệ thống...</p>
                 </div>
             </div>
         </section>
 
-        <!-- 7. VIDEO SHOWCASE: VÌ SAO ĐÀ NẴNG LÀ THÀNH PHỐ ĐÁNG SỐNG NHẤT VIỆT NAM -->
+        <!-- 6. VIDEO SHOWCASE: VÌ SAO ĐÀ NẴNG LÀ THÀNH PHỐ ĐÁNG SỐNG NHẤT VIỆT NAM -->
         <section class="section-video-banner" id="video-danang">
             <div class="landing-content-container">
                 <div class="video-card-banner">
@@ -652,7 +438,7 @@
                                         <i class="bx bx-check-shield"></i>
                                     </div>
                                     <div class="highlight-text">
-                                        <strong>Đô thị kiểu mẫu & an toàn:</strong> Không gian sống trong lành, người dân thân thiện, mến khách bậc nhất.
+                                        <strong>Đô thị kiểu mẫu &amp; an toàn:</strong> Không gian sống trong lành, người dân thân thiện, mến khách bậc nhất.
                                     </div>
                                 </div>
                                 <div class="video-highlight-item">
@@ -660,7 +446,7 @@
                                         <i class="bx bx-water"></i>
                                     </div>
                                     <div class="highlight-text">
-                                        <strong>Cảnh quan biển & núi kỳ vĩ:</strong> Biển Mỹ Khê ngập tràn nắng ấm, bán đảo Sơn Trà và Ngũ Hành Sơn hùng vĩ.
+                                        <strong>Cảnh quan biển &amp; núi kỳ vĩ:</strong> Biển Mỹ Khê ngập tràn nắng ấm, bán đảo Sơn Trà và Ngũ Hành Sơn hùng vĩ.
                                     </div>
                                 </div>
                                 <div class="video-highlight-item">
@@ -668,7 +454,7 @@
                                         <i class="bx bx-sparkles"></i>
                                     </div>
                                     <div class="highlight-text">
-                                        <strong>Trợ lý AI SmartTrip:</strong> Tự động cá nhân hóa lộ trình khám phá từng góc phố đẹp nhất theo sở thích bạn.
+                                        <strong>Trợ lý Da Nang Smart Trip Planner:</strong> Tự động cá nhân hóa lộ trình khám phá từng góc phố đẹp nhất theo sở thích bạn.
                                     </div>
                                 </div>
                             </div>
@@ -679,10 +465,10 @@
                                     <span>Lên Lịch Trình Khám Phá Ngay</span>
                                     <i class="bx bx-right-arrow-alt font-20 ms-1"></i>
                                 </router-link>
-                                <router-link to="/client/kham-pha-dia-diem" class="btn-video-secondary">
+                                <a href="#kham-pha-dia-diem" class="btn-video-secondary">
                                     <i class="bx bx-compass me-1"></i>
                                     <span>Xem Điểm Đến</span>
-                                </router-link>
+                                </a>
                             </div>
                         </div>
 
@@ -702,7 +488,7 @@
                                 <div class="video-player-caption">
                                     <div class="video-badge-live">
                                         <span class="live-dot"></span>
-                                        <span>VIDEO 4K TOÀN CẢNH</span>
+                                        <span>VIDEO 4K TOÀN CẢNH ĐÀ NẴNG</span>
                                     </div>
                                     <a 
                                         href="https://youtu.be/hWx-wpo04Kk?si=rOBcaQuPOR-c93pj" 
@@ -722,82 +508,36 @@
             </div>
         </section>
 
-        <!-- 8. SECTION: ĐÁNH GIÁ TỪ DU KHÁCH (TESTIMONIALS) -->
+        <!-- 7. SECTION: ĐÁNH GIÁ TỪ DU KHÁCH (LẤY DỮ LIỆU THẬT TỪ BẢNG danh_gias BE) -->
         <section class="section-testimonials">
             <div class="landing-content-container">
                 <div class="section-header-center">
-                    <div class="section-tag-pill">ĐÁNH GIÁ TỪ NGƯỜI DÙNG</div>
+                    <div class="section-tag-pill">ĐÁNH GIÁ TỪ DU KHÁCH THỰC TẾ</div>
                     <h2 class="section-title-large">Hơn 150.000 Du Khách Hài Lòng Tuyệt Đối</h2>
                     <p class="section-desc-text">
-                        Những chia sẻ chân thật từ cộng đồng xê dịch sau khi trải nghiệm hệ thống lên lịch trình tự động cùng Smart Travel AI.
+                        Những chia sẻ chân thật từ cộng đồng xê dịch sau khi trải nghiệm hệ thống lên lịch trình tự động cùng Da Nang Smart Trip Planner.
                     </p>
                 </div>
 
-                <div class="row g-4 mt-3">
-                    <!-- Review 1 -->
-                    <div class="col-12 col-lg-4">
+                <div class="row g-4 mt-3" v-if="danhGias && danhGias.length > 0">
+                    <div 
+                        v-for="dg in danhGias" 
+                        :key="dg.ma_danh_gia" 
+                        class="col-12 col-md-6 col-lg-4"
+                    >
                         <div class="testimonial-card-vip">
                             <div class="review-stars">
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
+                                <i v-for="star in (dg.so_sao || 5)" :key="'star-' + star" class="bx bxs-star"></i>
                             </div>
-                            <p class="review-text">
-                                "Nhờ AI Planner mà chuyến đi 3N2Đ cùng gia đình mình diễn ra cực kỳ suôn sẻ! Lộ trình tối ưu không bị kẹt xe, các quán ăn gợi ý đều ngon đúng vị người bản địa mà chi phí lại rất tiết kiệm."
-                            </p>
+                            <p class="review-text">"{{ dg.noi_dung }}"</p>
                             <div class="review-user-info">
-                                <div class="user-avatar-circle circle-pink">HA</div>
-                                <div>
-                                    <h5 class="user-name">Chị Hoàng Anh (Hà Nội)</h5>
-                                    <span class="user-role">Du lịch gia đình 4 người · Tháng 6/2026</span>
+                                <div class="user-avatar-circle circle-pink">
+                                    <img v-if="dg.anh_dai_dien" :src="dg.anh_dai_dien" class="avatar-img-circle" :alt="dg.ho_va_ten" />
+                                    <span v-else>{{ getInitials(dg.ho_va_ten) }}</span>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 2 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="testimonial-card-vip">
-                            <div class="review-stars">
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                            </div>
-                            <p class="review-text">
-                                "Cực kỳ ấn tượng với tính năng đổi lịch trình chỉ trong 30 giây khi trời đổ mưa bất chợt. AI gợi ý ngay các quán cà phê ngắm mưa và bảo tàng nghệ thuật gần nhất cực chill!"
-                            </p>
-                            <div class="review-user-info">
-                                <div class="user-avatar-circle circle-purple">MĐ</div>
                                 <div>
-                                    <h5 class="user-name">Minh Đức & Tú Uyên</h5>
-                                    <span class="user-role">Cặp đôi trải nghiệm · Tháng 7/2026</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 3 -->
-                    <div class="col-12 col-lg-4">
-                        <div class="testimonial-card-vip">
-                            <div class="review-stars">
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                                <i class="bx bxs-star"></i>
-                            </div>
-                            <p class="review-text">
-                                "Mình là người thích du lịch tự túc, trước giờ lên plan mất cả tuần. Dùng thử Smart Travel AI chỉ 1 phút là có lịch trình chi tiết từ sáng đến đêm, book luôn tour du thuyền sông Hàn giá cực hời!"
-                            </p>
-                            <div class="review-user-info">
-                                <div class="user-avatar-circle circle-cyan">QH</div>
-                                <div>
-                                    <h5 class="user-name">Trần Quang Huy (TP.HCM)</h5>
-                                    <span class="user-role">Du lịch tự túc (Solo Traveler)</span>
+                                    <h5 class="user-name">{{ dg.ho_va_ten || 'Du khách Đà Nẵng' }}</h5>
+                                    <span class="user-role">{{ dg.ten_dia_diem || dg.ten_tour || 'Trải nghiệm du lịch thực tế' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -806,67 +546,87 @@
             </div>
         </section>
 
-        <!-- 9. SECTION: AUTO SLIDER HÌNH ẢNH ĐÀ NẴNG (CHỈ HÌNH ẢNH NGUYÊN BẢN, TỰ ĐỘNG TRƯỢT) -->
-        <section class="section-cta section-auto-slider">
-            <div class="landing-content-container">
-                <div 
-                    class="pure-image-slider-card"
-                    @mouseenter="pauseAutoSlider" 
-                    @mouseleave="resumeAutoSlider"
-                >
-                    <!-- Slide Viewport & Track -->
-                    <div class="slider-viewport">
+        <!-- 8. SECTION: AUTO SLIDER HÌNH ẢNH ĐÀ NẴNG (100% CHIỀU RỘNG CHẠM VIỀN TỪ CƠ SỞ DỮ LIỆU) -->
+        <section class="section-edge-slider">
+            <!-- Header for Slider -->
+            <div class="landing-content-container text-center mb-4">
+                <div class="section-tag-pill">THƯ VIỆN THẮNG CẢNH ĐÀ NẴNG</div>
+                <h2 class="section-title-large">Khám Phá Toàn Cảnh Đà Nẵng Tuyệt Đẹp</h2>
+                <p class="section-desc-text">
+                    Hình ảnh chân thực các danh thắng, bãi biển và công trình biểu tượng được lấy trực tiếp từ cơ sở dữ liệu hệ thống.
+                </p>
+            </div>
+
+            <!-- Edge-to-Edge Slider Container (100% chiều rộng chạm cả 2 mép màn hình) -->
+            <div 
+                class="pure-edge-slider"
+                @mouseenter="pauseAutoSlider" 
+                @mouseleave="resumeAutoSlider"
+            >
+                <div class="slider-viewport-full">
+                    <div 
+                        class="slider-track-full" 
+                        :style="{ transform: `translateX(-${currentAutoSlide * 100}%)` }"
+                    >
                         <div 
-                            class="slider-track" 
-                            :style="{ transform: `translateX(-${currentAutoSlide * 100}%)` }"
+                            v-for="(img, idx) in activeSliderList" 
+                            :key="'slide-' + idx"
+                            class="slider-slide-full"
                         >
-                            <div 
-                                v-for="(img, idx) in autoSlideImages" 
-                                :key="'slide-' + idx"
-                                class="slider-slide-item"
-                            >
-                                <img :src="img.url" :alt="'Đà Nẵng ' + (idx + 1)" class="pure-slide-img" />
+                            <img :src="img.hinh_anh || img.url" :alt="img.ten_dia_diem || ('Thắng cảnh Đà Nẵng ' + (idx + 1))" class="slide-full-img" />
+                            
+                            <!-- Sleek Gradient Bottom Overlay Info -->
+                            <div class="slide-full-caption">
+                                <div class="caption-content">
+                                    <span class="caption-tag">
+                                        <i class="bx bx-map-pin me-1"></i> {{ img.dia_chi || 'Thành phố Đà Nẵng' }}
+                                    </span>
+                                    <h3 class="caption-name">{{ img.ten_dia_diem || 'Điểm Đến Tuyệt Đẹp Đà Nẵng' }}</h3>
+                                    <div class="caption-price-pill" v-if="img.gia_tham_khao !== undefined">
+                                        <span>Giá tham khảo: <strong>{{ formatVND(img.gia_tham_khao) }}</strong></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Prev & Next Controls -->
-                        <button 
-                            type="button" 
-                            class="slider-nav-btn prev-btn" 
-                            @click="prevAutoSlide" 
-                            aria-label="Hình trước"
-                            title="Hình trước"
-                        >
-                            <i class="bx bx-chevron-left"></i>
-                        </button>
-                        <button 
-                            type="button" 
-                            class="slider-nav-btn next-btn" 
-                            @click="nextAutoSlide" 
-                            aria-label="Hình tiếp theo"
-                            title="Hình tiếp theo"
-                        >
-                            <i class="bx bx-chevron-right"></i>
-                        </button>
+                    <!-- Prev & Next Controls -->
+                    <button 
+                        type="button" 
+                        class="edge-nav-btn prev-btn" 
+                        @click="prevAutoSlide" 
+                        aria-label="Hình trước"
+                        title="Hình trước"
+                    >
+                        <i class="bx bx-chevron-left"></i>
+                    </button>
+                    <button 
+                        type="button" 
+                        class="edge-nav-btn next-btn" 
+                        @click="nextAutoSlide" 
+                        aria-label="Hình tiếp theo"
+                        title="Hình tiếp theo"
+                    >
+                        <i class="bx bx-chevron-right"></i>
+                    </button>
 
-                        <!-- Indicator Dots -->
-                        <div class="slider-dots-container">
-                            <button 
-                                v-for="(_, idx) in autoSlideImages" 
-                                :key="'dot-' + idx"
-                                type="button"
-                                class="slider-dot"
-                                :class="{ active: currentAutoSlide === idx }"
-                                @click="goToAutoSlide(idx)"
-                                :aria-label="'Chuyển đến hình ' + (idx + 1)"
-                            ></button>
-                        </div>
+                    <!-- Indicator Dots -->
+                    <div class="edge-dots-container">
+                        <button 
+                            v-for="(_, idx) in activeSliderList" 
+                            :key="'dot-' + idx"
+                            type="button"
+                            class="edge-slider-dot"
+                            :class="{ active: currentAutoSlide === idx }"
+                            @click="goToAutoSlide(idx)"
+                            :aria-label="'Chuyển đến hình ' + (idx + 1)"
+                        ></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 10. MODERN FOOTER -->
+        <!-- 9. MODERN FOOTER -->
         <footer class="landing-footer-vip" id="ho-tro">
             <div class="landing-content-container">
                 <div class="row g-4 pb-4">
@@ -876,7 +636,7 @@
                             <div class="brand-icon-box">
                                 <i class="bx bxs-paper-plane"></i>
                             </div>
-                            <span class="footer-brand-title">SmartTrip <span class="highlight-pink">Đà Nẵng</span></span>
+                            <span class="footer-brand-title">Da Nang <span class="highlight-pink">Smart Trip Planner</span></span>
                         </div>
                         <p class="footer-about-text">
                             Nền tảng du lịch thông minh số 1 tại Đà Nẵng, ứng dụng công nghệ trí tuệ nhân tạo để mang đến trải nghiệm du lịch trọn vẹn, tối ưu chi phí và đậm đà bản sắc địa phương.
@@ -887,11 +647,11 @@
                     <div class="col-6 col-md-3 col-lg-2">
                         <h6 class="footer-heading">KHÁM PHÁ ĐÀ NẴNG</h6>
                         <ul class="footer-links">
-                            <li><router-link to="/client/kham-pha-dia-diem">Bán đảo Sơn Trà</router-link></li>
-                            <li><router-link to="/client/kham-pha-dia-diem">Bà Nà Hills & Cầu Vàng</router-link></li>
-                            <li><router-link to="/client/kham-pha-dia-diem">Bãi biển Mỹ Khê</router-link></li>
-                            <li><router-link to="/client/kham-pha-dia-diem">Cầu Rồng sông Hàn</router-link></li>
-                            <li><router-link to="/client/kham-pha-dia-diem">Ẩm thực đường phố</router-link></li>
+                            <li><a href="#kham-pha-dia-diem">Bán đảo Sơn Trà</a></li>
+                            <li><a href="#kham-pha-dia-diem">Bà Nà Hills &amp; Cầu Vàng</a></li>
+                            <li><a href="#kham-pha-dia-diem">Bãi biển Mỹ Khê</a></li>
+                            <li><a href="#kham-pha-dia-diem">Cầu Rồng sông Hàn</a></li>
+                            <li><a href="#kham-pha-dia-diem">Ẩm thực đường phố</a></li>
                             <li><a href="#video-danang">Video khám phá Đà Nẵng</a></li>
                         </ul>
                     </div>
@@ -944,13 +704,13 @@
                 <!-- Footer Bottom Bar -->
                 <div class="footer-bottom-flex">
                     <div class="footer-copyright">
-                        © 2026 <strong>SmartTrip Đà Nẵng AI</strong>. Bản quyền thuộc về hệ thống Đà Nẵng Smart Travel.
+                        &copy; 2026 <strong>Da Nang Smart Trip Planner</strong>. Bản quyền thuộc về hệ thống Đà Nẵng Smart Travel.
                     </div>
                     <div class="footer-legal-links">
                         <a href="javascript:;">Quy chế hoạt động</a>
-                        <span class="dot-sep">•</span>
+                        <span class="dot-sep">&bull;</span>
                         <a href="javascript:;">Chính sách quyền riêng tư</a>
-                        <span class="dot-sep">•</span>
+                        <span class="dot-sep">&bull;</span>
                         <a href="javascript:;">Điều khoản sử dụng</a>
                     </div>
                 </div>
@@ -967,17 +727,17 @@
                         </div>
                         <h5 class="fw-bold text-dark mb-2">Trợ Lý AI Đang Phân Tích Lịch Trình</h5>
                         <p class="text-muted small mb-4">
-                            Đang áp dụng thuật toán tối ưu lộ trình cho chuyến đi <strong>"{{ plannerForm.duration }}"</strong> theo phong cách <strong>"{{ plannerForm.style }}"</strong> với ngân sách <strong>"{{ plannerForm.budget }}"</strong>.
+                            Đang áp dụng thuật toán tối ưu lộ trình cho chuyến đi <strong>"{{ plannerForm.duration }}"</strong> với ngân sách <strong>"{{ plannerForm.budget }}"</strong>.
                         </p>
                         
                         <div class="ai-steps-box text-start bg-light rounded-3 p-3 mb-4">
                             <div class="d-flex align-items-center mb-2 small" :class="aiStep >= 1 ? 'text-pink fw-bold' : 'text-muted'">
                                 <i class="bx" :class="aiStep >= 1 ? 'bx-check-circle text-pink' : 'bx-loader-circle bx-spin'"></i>
-                                <span class="ms-2">1. Khảo sát tọa độ địa điểm & thời gian di chuyển tránh kẹt xe</span>
+                                <span class="ms-2">1. Khảo sát tọa độ địa điểm &amp; thời gian di chuyển tránh kẹt xe</span>
                             </div>
                             <div class="d-flex align-items-center mb-2 small" :class="aiStep >= 2 ? 'text-pink fw-bold' : 'text-muted'">
                                 <i class="bx" :class="aiStep >= 2 ? 'bx-check-circle text-pink' : 'bx-loader-circle bx-spin'"></i>
-                                <span class="ms-2">2. Phân tích ưu tiên sở thích cá nhân: {{ selectedTags.slice(0, 2).join(', ') || 'Check-in, Ẩm thực' }}</span>
+                                <span class="ms-2">2. Cân bằng ngân sách và thời gian tham quan tối ưu</span>
                             </div>
                             <div class="d-flex align-items-center small" :class="aiStep >= 3 ? 'text-pink fw-bold' : 'text-muted'">
                                 <i class="bx" :class="aiStep >= 3 ? 'bx-check-circle text-pink' : 'bx-loader-circle bx-spin'"></i>
@@ -1014,155 +774,71 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'ClientTrangChuLandingPage',
     data() {
         return {
             plannerForm: {
+                destination: 'Đà Nẵng',
                 duration: '3 Ngày 2 Đêm',
                 style: 'Nghỉ dưỡng sang trọng & Check-in',
                 budget: 'Tiêu chuẩn (3tr - 5tr/người)'
             },
-            availableTags: [
-                'Check-in sống ảo',
-                'Ẩm thực Đà Nẵng',
-                'Biển & Nghỉ dưỡng',
-                'Văn hóa & Di sản',
-                'Vui chơi giải trí',
-                'Du lịch về đêm & Bar'
-            ],
-            selectedTags: ['Check-in sống ảo', 'Ẩm thực Đà Nẵng', 'Biển & Nghỉ dưỡng'],
             quickPrompt: '',
             activeCategory: 'all',
-            destCategories: [
-                { id: 'all', name: 'Tất cả điểm' },
-                { id: 'beach', name: 'Biển & Nghỉ dưỡng' },
-                { id: 'checkin', name: 'Check-in sống ảo' },
-                { id: 'culture', name: 'Văn hóa - Lịch sử' },
-                { id: 'food', name: 'Ẩm thực & Chợ đêm' }
-            ],
-            destinations: [
-                {
-                    id: 1,
-                    category: 'checkin',
-                    categoryName: 'Check-in / Thiên nhiên',
-                    name: 'Bán Đảo Sơn Trà & Chùa Linh Ứng',
-                    image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.9',
-                    reviews: '1.2k',
-                    location: 'Thọ Quang, Sơn Trà',
-                    ticketInfo: 'Miễn phí vé',
-                    isFree: true,
-                    description: 'Bán đảo hoang sơ với Chùa Linh Ứng uy nghiêm, tượng Phật Bà cao 67m ngắm trọn vịnh biển Đà Nẵng.'
-                },
-                {
-                    id: 2,
-                    category: 'beach',
-                    categoryName: 'Biển & Thể thao nước',
-                    name: 'Bãi Biển Mỹ Khê - Đà Nẵng',
-                    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.8',
-                    reviews: '2.5k',
-                    location: 'Võ Nguyên Giáp, Sơn Trà',
-                    ticketInfo: 'Top 6 Biển Đẹp Nhất TG',
-                    isFree: true,
-                    description: 'Bãi cát trắng mịn màng, sóng hiền hòa, nước biển ấm quanh năm với nhiều hoạt động dù bay, chèo SUP.'
-                },
-                {
-                    id: 3,
-                    category: 'checkin',
-                    categoryName: 'Biểu tượng thành phố',
-                    name: 'Cầu Rồng & Cầu Tình Yêu Sông Hàn',
-                    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.9',
-                    reviews: '3.8k',
-                    location: 'Bờ Đông Sông Hàn, Đà Nẵng',
-                    ticketInfo: 'Phun lửa Thứ 7 & CN',
-                    isFree: true,
-                    description: 'Biểu tượng kiến trúc tự hào của người Đà Nẵng với màn trình diễn phun lửa, phun nước đặc sắc lúc 21h cuối tuần.'
-                },
-                {
-                    id: 4,
-                    category: 'culture',
-                    categoryName: 'Di tích quốc gia đặc biệt',
-                    name: 'Quần Thể Danh Thắng Ngũ Hành Sơn',
-                    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.7',
-                    reviews: '950',
-                    location: 'Hòa Hải, Ngũ Hành Sơn',
-                    ticketInfo: 'Vé 40.000đ',
-                    isFree: false,
-                    description: '5 ngọn núi đá vôi kỳ vĩ huyền bí với hệ thống hang động Huyền Không, Động Tàng Chơn và chùa Tam Thai cổ kính.'
-                },
-                {
-                    id: 5,
-                    category: 'food',
-                    categoryName: 'Ẩm thực đường phố',
-                    name: 'Chợ Đêm Helio & Thiên Đường Ẩm Thực',
-                    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.8',
-                    reviews: '1.6k',
-                    location: '2 Tháng 9, Hải Châu',
-                    ticketInfo: 'Mở cửa 17h - 23h',
-                    isFree: true,
-                    description: 'Tổ hợp vui chơi, ẩm thực sầm uất nhất về đêm với hàng trăm món ngon Đà thành, hải sản, bia tươi và âm nhạc sôi động.'
-                },
-                {
-                    id: 6,
-                    category: 'checkin',
-                    categoryName: 'Khu du lịch hàng đầu',
-                    name: 'Sun World Bà Nà Hills & Cầu Vàng',
-                    image: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=700&auto=format&fit=crop&q=80',
-                    rating: '4.9',
-                    reviews: '5.2k',
-                    location: 'Hòa Ninh, Hòa Vang',
-                    ticketInfo: 'Cầu Vàng Thế Giới',
-                    isFree: false,
-                    description: 'Đường lên tiên cảnh với cây Cầu Vàng huyền thoại, làng Pháp cổ kính và tổ hợp vui chơi giải trí hàng đầu Việt Nam.'
-                }
-            ],
-            countdown: {
-                days: 45,
-                hours: 14,
-                minutes: 38,
-                seconds: 20
+
+            // Dữ liệu lấy thực tế từ Backend Database
+            diaDiems: [],
+            tours: [],
+            danhMucs: [],
+            danhGias: [],
+            sliderDiaDiems: [],
+            stats: {
+                so_du_khach: '150.000+',
+                so_dia_diem: 10,
+                so_tour: 10,
+                so_danh_gia: 10,
+                ty_le_hai_long: '98.6%'
             },
-            countdownInterval: null,
+
+            // Slider state
+            currentAutoSlide: 0,
+            sliderTimer: null,
+            isSliderPaused: false,
+
+            // Modal & Toast
             aiStep: 1,
             toastMessage: '',
             modalInstance: null,
-            toastInstance: null,
-
-            // Auto-sliding 4 hình ảnh Đà Nẵng chất lượng cao (HD, rõ nét, không bị mờ)
-            autoSlideImages: [
-                {
-                    id: 1,
-                    url: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&auto=format&fit=crop&q=85'
-                },
-                {
-                    id: 2,
-                    url: 'https://upload.wikimedia.org/wikipedia/commons/b/b9/Golden_Bridge_Da-Nang.jpg'
-                },
-                {
-                    id: 3,
-                    url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&auto=format&fit=crop&q=85'
-                },
-                {
-                    id: 4,
-                    url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1600&auto=format&fit=crop&q=85'
-                }
-            ],
-            currentAutoSlide: 0,
-            sliderTimer: null,
-            isSliderPaused: false
+            toastInstance: null
         };
     },
     computed: {
+        destCategoriesList() {
+            const list = [{ id: 'all', name: 'Tất cả điểm' }];
+            if (this.danhMucs && this.danhMucs.length > 0) {
+                this.danhMucs.slice(0, 7).forEach(dm => {
+                    list.push({
+                        id: dm.ma_danh_muc,
+                        name: dm.ten_danh_muc
+                    });
+                });
+            }
+            return list;
+        },
         filteredDestinations() {
             if (this.activeCategory === 'all') {
-                return this.destinations;
+                return this.diaDiems;
             }
-            return this.destinations.filter(d => d.category === this.activeCategory);
+            return this.diaDiems.filter(d => d.ma_danh_muc == this.activeCategory);
+        },
+        activeSliderList() {
+            if (this.sliderDiaDiems && this.sliderDiaDiems.length > 0) {
+                return this.sliderDiaDiems;
+            }
+            return this.diaDiems;
         }
     },
     mounted() {
@@ -1175,46 +851,56 @@ export default {
             }
         }
 
-        // Khởi chạy auto slider tự động lướt qua các ảnh
-        this.startAutoSlider();
+        // Tải toàn bộ dữ liệu thật từ Backend API
+        this.fetchTrangChuData();
 
-        // Live countdown timer
-        this.countdownInterval = setInterval(() => {
-            if (this.countdown.seconds > 0) {
-                this.countdown.seconds--;
-            } else {
-                this.countdown.seconds = 59;
-                if (this.countdown.minutes > 0) {
-                    this.countdown.minutes--;
-                } else {
-                    this.countdown.minutes = 59;
-                    if (this.countdown.hours > 0) {
-                        this.countdown.hours--;
-                    } else {
-                        this.countdown.hours = 23;
-                        if (this.countdown.days > 0) {
-                            this.countdown.days--;
-                        }
-                    }
-                }
-            }
-        }, 1000);
+        // Bắt đầu chạy slider tự động
+        this.startAutoSlider();
     },
     beforeUnmount() {
-        if (this.countdownInterval) {
-            clearInterval(this.countdownInterval);
-        }
         this.stopAutoSlider();
     },
     methods: {
-        // Methods điều khiển Slider tự trượt
+        fetchTrangChuData() {
+            api.get('/api/trang-chu/get-data')
+                .then(res => {
+                    if (res.data && res.data.status) {
+                        const d = res.data.data;
+                        this.diaDiems = d.dia_diem_noi_bat || [];
+                        this.tours = d.tour_noi_bat || [];
+                        this.danhMucs = d.danh_muc || [];
+                        this.danhGias = d.danh_gia || [];
+                        this.sliderDiaDiems = d.slider_dia_diem || [];
+                        if (d.thong_ke) {
+                            this.stats = d.thong_ke;
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi khi tải dữ liệu trang chủ:', err);
+                });
+        },
+        formatVND(value) {
+            if (value === null || value === undefined || value === '' || Number(value) === 0) {
+                return 'Miễn phí vé';
+            }
+            return Number(value).toLocaleString('vi-VN') + 'đ';
+        },
+        getInitials(name) {
+            if (!name) return 'KH';
+            const parts = name.trim().split(' ');
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        },
+
+        // Slider controls
         startAutoSlider() {
             this.stopAutoSlider();
             this.sliderTimer = setInterval(() => {
-                if (!this.isSliderPaused) {
+                if (!this.isSliderPaused && this.activeSliderList.length > 0) {
                     this.nextAutoSlide();
                 }
-            }, 3200);
+            }, 3500);
         },
         stopAutoSlider() {
             if (this.sliderTimer) {
@@ -1223,10 +909,16 @@ export default {
             }
         },
         nextAutoSlide() {
-            this.currentAutoSlide = (this.currentAutoSlide + 1) % this.autoSlideImages.length;
+            const total = this.activeSliderList.length;
+            if (total > 0) {
+                this.currentAutoSlide = (this.currentAutoSlide + 1) % total;
+            }
         },
         prevAutoSlide() {
-            this.currentAutoSlide = (this.currentAutoSlide - 1 + this.autoSlideImages.length) % this.autoSlideImages.length;
+            const total = this.activeSliderList.length;
+            if (total > 0) {
+                this.currentAutoSlide = (this.currentAutoSlide - 1 + total) % total;
+            }
         },
         goToAutoSlide(index) {
             this.currentAutoSlide = index;
@@ -1237,20 +929,14 @@ export default {
         resumeAutoSlider() {
             this.isSliderPaused = false;
         },
-        toggleTag(tag) {
-            const index = this.selectedTags.indexOf(tag);
-            if (index > -1) {
-                this.selectedTags.splice(index, 1);
-            } else {
-                this.selectedTags.push(tag);
-            }
+
+        handleCapsuleSearch() {
+            this.handleGenerateAI();
         },
-        resetForm() {
-            this.plannerForm.duration = '3 Ngày 2 Đêm';
-            this.plannerForm.style = 'Nghỉ dưỡng sang trọng & Check-in';
-            this.plannerForm.budget = 'Tiêu chuẩn (3tr - 5tr/người)';
-            this.selectedTags = ['Check-in sống ảo', 'Ẩm thực Đà Nẵng', 'Biển & Nghỉ dưỡng'];
-            this.showToast('Đã đặt lại thông số tìm kiếm mặc định!');
+        selectPopularSuggestion(name) {
+            this.plannerForm.destination = name;
+            this.showToast(`Đã chọn điểm đến: ${name}. Khởi tạo hành trình ngay!`);
+            this.handleGenerateAI();
         },
         handleGenerateAI() {
             this.aiStep = 1;
@@ -1262,19 +948,6 @@ export default {
                 this.goToAiPlanner();
             }
         },
-        handleQuickSubmit() {
-            if (!this.quickPrompt.trim()) {
-                this.handleGenerateAI();
-                return;
-            }
-            this.showToast(`AI đang ghi nhận yêu cầu: "${this.quickPrompt}"...`);
-            setTimeout(() => {
-                this.$router.push({
-                    path: '/client/ai-travel-planner',
-                    query: { prompt: this.quickPrompt }
-                });
-            }, 500);
-        },
         goToAiPlanner() {
             if (this.modalInstance) {
                 this.modalInstance.hide();
@@ -1282,24 +955,15 @@ export default {
             this.$router.push({
                 path: '/client/ai-travel-planner',
                 query: {
+                    destination: this.plannerForm.destination,
                     duration: this.plannerForm.duration,
                     style: this.plannerForm.style,
-                    budget: this.plannerForm.budget,
-                    tags: this.selectedTags.join(',')
+                    budget: this.plannerForm.budget
                 }
             });
         },
-        selectSamplePlan(planName) {
-            this.showToast(`Đã chọn mẫu "${planName}". Đang chuyển đến AI Planner...`);
-            setTimeout(() => {
-                this.$router.push({
-                    path: '/client/ai-travel-planner',
-                    query: { samplePlan: planName }
-                });
-            }, 600);
-        },
         addDestinationToTrip(destName) {
-            this.showToast(`Đã thêm "${destName}" vào danh sách ưu tiên của bạn!`);
+            this.showToast(`Đã thêm "${destName}" vào danh sách gợi ý AI của bạn!`);
         },
         showToast(msg) {
             this.toastMessage = msg;
@@ -1310,16 +974,7 @@ export default {
             }
         },
         openSupportModal() {
-            alert("Hotline hỗ trợ du khách Đà Nẵng 24/7:\n📞 1900 6868 92 hoặc (0236) 3868 999\n✉️ Email: hotro@smartdanang.vn\n🏢 Địa chỉ: 254 Nguyễn Văn Linh, Q. Hải Châu, TP. Đà Nẵng");
-        },
-        openDiffInfo() {
-            alert("Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng DIFF 2026:\n- Khai mạc: Tháng 6/2026\n- Địa điểm: Cảng sông Hàn, đường Bạch Đằng / Trần Hưng Đạo\n- Các đội thi đấu: Việt Nam, Pháp, Ý, Mỹ, Úc, Nhật Bản\n- Liên hệ hotline 1900 6868 92 để giữ vé khán đài VIP sớm!");
-        },
-        subscribeDiff() {
-            this.showToast("Cảm ơn bạn! Hệ thống sẽ gửi thông báo lịch bắn & bảng giá vé DIFF 2026 sớm nhất!");
-        },
-        openAppNotify(store) {
-            this.showToast(`Ứng dụng SmartTrip Đà Nẵng trên ${store} sẽ chính thức ra mắt vào mùa hè 2026!`);
+            alert("Hotline hỗ trợ du khách Da Nang Smart Trip Planner 24/7:\n📞 1900 6868 92 hoặc (0236) 3868 999\n✉️ Email: hotro@smartdanang.vn\n🏢 Địa chỉ: 254 Nguyễn Văn Linh, Q. Hải Châu, TP. Đà Nẵng");
         },
         openPolicyModal(title) {
             alert(`${title}: Chúng tôi cam kết bảo vệ dữ liệu du khách và cung cấp dịch vụ du lịch minh bạch, uy tín nhất tại Đà Nẵng.`);
@@ -1437,14 +1092,6 @@ export default {
     line-height: 1.2;
 }
 
-.brand-subtitle {
-    font-size: 11px;
-    font-weight: 600;
-    color: #5F7A91;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
 .nav-menu {
     display: flex;
     align-items: center;
@@ -1498,7 +1145,6 @@ export default {
     padding: 1px 6px;
     border-radius: 10px;
     font-weight: 800;
-    letter-spacing: 0.5px;
 }
 
 .nav-actions {
@@ -1508,25 +1154,24 @@ export default {
 }
 
 .btn-create-itinerary-header {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
-    padding: 10px 20px;
+    padding: 9px 20px;
     border-radius: 30px;
     text-decoration: none;
-    box-shadow: 0 4px 16px rgba(18, 103, 130, 0.34);
-    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.35);
+    transition: all 0.2s ease;
 }
 
 .btn-create-itinerary-header:hover {
     background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(23, 50, 77, 0.35);
-    color: #FFB454;
+    box-shadow: 0 6px 18px rgba(23, 50, 77, 0.4);
 }
 
 .btn-user-avatar {
@@ -1550,401 +1195,378 @@ export default {
 }
 
 /* ==========================================================================
-   2. HERO SECTION
+   2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2)
    ========================================================================== */
-.landing-hero-section {
+.landing-hero-poster {
     position: relative;
-    background: radial-gradient(circle at 50% 18%, #126782 0%, #17324D 62%, #0F2337 100%);
-    padding: 60px 0 70px 0;
+    min-height: 640px;
+    padding: 70px 0 85px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #FFFFFF;
     overflow: hidden;
+    background: #17324D;
 }
 
-.hero-bg-overlay {
+.hero-poster-bg {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(23, 190, 187, 0.22) 1px, transparent 1px);
-    background-size: 28px 28px;
-    opacity: 0.6;
-    pointer-events: none;
+    background-image: url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1920&auto=format&fit=crop&q=85');
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
 }
 
-.hero-inner-container {
+.hero-poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(23, 50, 77, 0.5) 0%, rgba(23, 50, 77, 0.72) 55%, rgba(15, 35, 55, 0.94) 100%);
+    backdrop-filter: blur(1.5px);
+}
+
+.hero-poster-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
-.hero-top-badge {
+.hero-poster-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(245, 250, 252, 0.1);
+    background: rgba(245, 250, 252, 0.12);
     border: 1px solid rgba(255, 180, 84, 0.6);
     padding: 6px 18px;
     border-radius: 30px;
     backdrop-filter: blur(8px);
-    margin-bottom: 24px;
-    box-shadow: 0 0 20px rgba(23, 190, 187, 0.22);
+    margin-bottom: 22px;
 }
 
-.hero-top-badge .badge-text {
-    font-size: 12.5px;
+.hero-poster-badge .badge-text {
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
     color: #FFB454;
 }
 
-.hero-title-main {
-    font-size: 46px;
+.hero-poster-title {
+    font-size: 48px;
     font-weight: 900;
     line-height: 1.15;
-    letter-spacing: -0.5px;
-    margin-bottom: 18px;
-    color: #FFFFFF;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 16px;
 }
 
-.gradient-text-vip {
-    background: linear-gradient(135deg, #17BEBB 0%, #F5FAFC 48%, #FFB454 100%);
+.highlight-hero-text {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E7F5F9 50%, #FFB454 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.hero-description {
-    font-size: 16px;
+.hero-poster-subtitle {
+    font-size: 16.5px;
     line-height: 1.6;
-    color: rgba(245, 250, 252, 0.85);
-    max-width: 820px;
-    margin: 0 auto 40px auto;
+    color: rgba(245, 250, 252, 0.92);
+    max-width: 760px;
+    margin: 0 auto 32px auto;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* AI PLANNER SEARCH CARD */
-.hero-planner-card {
-    background: rgba(255, 255, 255, 0.98);
-    border-radius: 24px;
-    padding: 28px 32px;
-    box-shadow: 0 20px 50px rgba(23, 50, 77, 0.35), 0 0 0 1px rgba(23, 190, 187, 0.2);
-    text-align: left;
-    color: #17324D;
-    max-width: 1040px;
-    margin: 0 auto;
-}
-
-.planner-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #E3EFF4;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.planner-header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.sparkle-pink-circle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #E7F5F9;
-    color: #126782;
+.hero-poster-buttons {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    gap: 16px;
+    margin-bottom: 42px;
+    flex-wrap: wrap;
 }
 
-.planner-title-text {
-    font-size: 17px;
-    font-weight: 800;
+.btn-poster-primary {
+    background: #FFFFFF;
     color: #17324D;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s ease;
 }
 
-.planner-subtitle-text {
-    font-size: 12.5px;
+.btn-poster-primary:hover {
+    transform: translateY(-2px);
+    background: #F5FAFC;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.25);
+    color: #126782;
+}
+
+.btn-poster-secondary {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+}
+
+.btn-poster-secondary:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Floating Glassmorphic Capsule Bar (Hình 2) */
+.hero-capsule-bar {
+    width: 100%;
+    max-width: 860px;
+    background: rgba(23, 50, 77, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 8px 12px 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    margin-bottom: 24px;
+}
+
+.capsule-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: background 0.2s ease;
+}
+
+.capsule-field:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.capsule-icon {
+    font-size: 22px;
+    color: #17BEBB;
+    display: flex;
+    align-items: center;
+}
+
+.capsule-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    flex: 1;
+}
+
+.capsule-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #17BEBB;
+    letter-spacing: 0.6px;
+    margin-bottom: 2px;
+}
+
+.capsule-value {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.capsule-select {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+    padding: 0;
+}
+
+.capsule-select option {
+    background: #17324D;
+    color: #FFFFFF;
+}
+
+.capsule-unit {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #17BEBB;
+    margin-left: 4px;
+}
+
+.capsule-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.18);
+    margin: 0 6px;
+}
+
+.btn-capsule-search {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border: none;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(23, 190, 187, 0.45);
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.btn-capsule-search:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(23, 190, 187, 0.6);
+}
+
+.hero-under-capsule-flex {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 10px;
+}
+
+.hero-suggestion-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 12px 18px;
+    color: #17324D;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.hero-suggestion-box:hover {
+    transform: translateY(-2px);
+}
+
+.suggestion-tag {
+    font-size: 10.5px;
+    font-weight: 800;
     color: #5F7A91;
+    letter-spacing: 0.5px;
 }
 
-.planner-header-right {
+.suggestion-item {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.badge-free-ai {
-    background: rgba(255, 180, 84, 0.22);
-    color: #17324D;
-    border: 1px solid #FFB454;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 20px;
-}
-
-.badge-tag-algo {
-    background: #F5FAFC;
-    color: #126782;
-    border: 1px solid #D2E5EE;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-}
-
-.planner-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 20px;
-}
-
-.planner-field-box {
-    background: #F5FAFC;
-    border: 1px solid #D2E5EE;
-    border-radius: 14px;
-    padding: 12px 16px;
-    transition: all 0.2s ease;
-}
-
-.planner-field-box:focus-within {
-    border-color: #126782;
-    background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.2);
-}
-
-.field-label {
-    display: flex;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: #3C5972;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
-}
-
-.field-input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.field-select {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #17324D;
-    outline: none;
-    cursor: pointer;
-    appearance: none;
-    padding-right: 24px;
-}
-
-.select-arrow-icon {
-    position: absolute;
-    right: 0;
-    pointer-events: none;
-    color: #5F7A91;
-    font-size: 18px;
-}
-
-/* Tags row */
-.planner-tags-row {
-    padding-top: 14px;
-    border-top: 1px solid #E3EFF4;
-    margin-bottom: 22px;
-}
-
-.tags-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #3C5972;
-    margin-bottom: 10px;
-}
-
-.tags-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tag-pill-btn {
-    border: 1px solid #D2E5EE;
-    background: #FFFFFF;
-    color: #3C5972;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 20px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-}
-
-.tag-pill-btn:hover {
-    border-color: #17BEBB;
-    color: #126782;
-    background: #F5FAFC;
-}
-
-.tag-pill-btn.active {
+.suggestion-mini-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     background: #E7F5F9;
-    border-color: #126782;
     color: #126782;
-    font-weight: 700;
-}
-
-/* CTA Row */
-.planner-cta-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-}
-
-.btn-hero-generate {
-    flex: 1;
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
-    color: #FFFFFF;
+    justify-content: center;
     font-size: 16px;
+}
+
+.suggestion-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestion-text strong {
+    font-size: 13.5px;
     font-weight: 800;
-    padding: 15px 28px;
-    border-radius: 40px;
-    border: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 24px rgba(18, 103, 130, 0.38);
-    transition: all 0.25s ease;
-}
-
-.btn-hero-generate:hover {
-    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(23, 50, 77, 0.42);
-}
-
-.btn-hero-reset {
-    background: #F5FAFC;
-    border: 1px solid #D2E5EE;
-    color: #3C5972;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 15px 22px;
-    border-radius: 40px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-hero-reset:hover {
-    background: #E7F5F9;
     color: #17324D;
-    border-color: #126782;
 }
 
-/* Stats counter strip */
-.hero-stats-strip {
+.suggestion-text span {
+    font-size: 11.5px;
+    color: #5F7A91;
+}
+
+.hero-stats-capsules {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    background: rgba(23, 50, 77, 0.82);
-    border: 1px solid rgba(23, 190, 187, 0.28);
-    border-radius: 20px;
-    padding: 18px 36px;
-    max-width: 1040px;
-    margin: 36px auto 0 auto;
-    backdrop-filter: blur(10px);
+    gap: 20px;
 }
 
-.stat-item {
+.stat-pill {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    text-align: left;
+    color: #FFFFFF;
 }
 
-.stat-icon-wrapper {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(23, 190, 187, 0.16);
-    border: 1px solid rgba(255, 180, 84, 0.45);
-    color: #FFB454;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-}
-
-.stat-value {
+.stat-pill .stat-num {
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 900;
     color: #FFFFFF;
     line-height: 1.2;
 }
 
-.stat-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(245, 250, 252, 0.78);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.stat-divider {
-    width: 1px;
-    height: 38px;
-    background: rgba(245, 250, 252, 0.18);
+.stat-pill .stat-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(245, 250, 252, 0.7);
+    letter-spacing: 0.6px;
 }
 
 /* ==========================================================================
-   COMMON SECTION STYLES
+   3. SECTION: TÍNH NĂNG ĐẶC QUYỀN AI
    ========================================================================== */
-.section-features,
-.section-sample-itineraries,
-.section-destinations,
-.section-tours,
-.section-video-banner,
-.section-diff-banner,
-.section-testimonials,
-.section-cta {
+.section-features {
     padding: 70px 0;
-}
-
-.section-features,
-.section-destinations,
-.section-testimonials {
     background: #FFFFFF;
 }
 
-.section-sample-itineraries,
-.section-tours {
-    background: #F5FAFC;
+.section-heading-flex {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 20px;
 }
 
 .section-tag-pill {
     display: inline-block;
     background: #E7F5F9;
-    border: 1px solid rgba(18, 103, 130, 0.25);
     color: #126782;
-    font-size: 11.5px;
+    border: 1px solid #D2E5EE;
+    font-size: 11px;
     font-weight: 800;
     padding: 4px 12px;
     border-radius: 20px;
     letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .section-title-large {
@@ -1953,60 +1575,37 @@ export default {
     color: #17324D;
     line-height: 1.25;
     margin-bottom: 10px;
-    letter-spacing: -0.5px;
 }
 
 .section-desc-text {
-    font-size: 15px;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: #5F7A91;
     max-width: 680px;
-    line-height: 1.6;
     margin: 0;
-}
-
-.section-heading-flex {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-    gap: 18px;
 }
 
 .section-header-link {
     display: inline-flex;
     align-items: center;
-    font-size: 14.5px;
-    font-weight: 700;
     color: #126782;
+    font-weight: 700;
+    font-size: 14px;
     text-decoration: none;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .section-header-link:hover {
-    transform: translateX(4px);
     color: #17BEBB;
+    transform: translateX(3px);
 }
 
-.section-header-center {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 36px auto;
-}
-
-.section-header-center .section-desc-text {
-    margin: 0 auto;
-}
-
-/* ==========================================================================
-   3. SECTION FEATURES CARDS
-   ========================================================================== */
 .feature-card-vip {
-    background: #FFFFFF;
+    background: #F5FAFC;
     border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 28px 24px;
-    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.04);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -2014,44 +1613,30 @@ export default {
 }
 
 .feature-card-vip:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(18, 103, 130, 0.12);
+    background: #FFFFFF;
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(18, 103, 130, 0.12);
     border-color: #17BEBB;
 }
 
 .feature-icon-circle {
     width: 52px;
     height: 52px;
-    border-radius: 16px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
-.icon-pink {
-    background: #E7F5F9;
-    color: #126782;
-}
-
-.icon-purple {
-    background: #17324D;
-    color: #FFB454;
-}
-
-.icon-cyan {
-    background: #E3F7F6;
-    color: #0E8F96;
-}
-
-.icon-rose {
-    background: rgba(255, 180, 84, 0.22);
-    color: #17324D;
-}
+.icon-pink { background: #E7F5F9; color: #126782; }
+.icon-purple { background: #17324D; color: #FFB454; }
+.icon-cyan { background: #E3F7F6; color: #0E8F96; }
+.icon-rose { background: #E7F5F9; color: #126782; }
 
 .feature-card-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     color: #17324D;
     margin-bottom: 10px;
@@ -2061,12 +1646,12 @@ export default {
     font-size: 13.5px;
     line-height: 1.6;
     color: #5F7A91;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     flex: 1;
 }
 
 .feature-card-link {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     display: inline-flex;
@@ -2079,217 +1664,27 @@ export default {
 }
 
 /* ==========================================================================
-   4. SAMPLE ITINERARIES
+   4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG
    ========================================================================== */
-.itinerary-card-luxury {
-    background: #FFFFFF;
-    border: 1px solid #D2E5EE;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.3s ease;
+.section-destinations {
+    padding: 70px 0;
+    background: #F5FAFC;
 }
 
-.itinerary-card-luxury:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(18, 103, 130, 0.14);
-    border-color: #17BEBB;
-}
-
-.itinerary-image-box {
-    position: relative;
-    height: 220px;
-    overflow: hidden;
-}
-
-.itinerary-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.itinerary-card-luxury:hover .itinerary-img {
-    transform: scale(1.05);
-}
-
-.itinerary-badge-floating {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 20px;
-    display: inline-flex;
-    align-items: center;
-    color: #FFFFFF;
-    backdrop-filter: blur(8px);
-}
-
-.badge-top-trending {
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
-    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.4);
-}
-
-.badge-food-tour {
-    background: #FFB454;
-    color: #17324D;
-    box-shadow: 0 4px 12px rgba(255, 180, 84, 0.42);
-}
-
-.badge-luxury-resort {
-    background: #17324D;
-    color: #F5FAFC;
-    border: 1px solid rgba(23, 190, 187, 0.45);
-    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.35);
-}
-
-.itinerary-duration-tag {
-    position: absolute;
-    bottom: 14px;
-    right: 14px;
-    background: rgba(23, 50, 77, 0.88);
-    color: #F5FAFC;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 20px;
-    backdrop-filter: blur(6px);
-}
-
-.itinerary-card-body {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.itinerary-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #17324D;
-    line-height: 1.35;
-    margin-bottom: 8px;
-}
-
-.itinerary-summary {
-    font-size: 13.5px;
-    color: #5F7A91;
-    line-height: 1.55;
-    margin-bottom: 16px;
-}
-
-.itinerary-highlights {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-}
-
-.itinerary-highlights li {
-    font-size: 13px;
-    color: #3C5972;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.itinerary-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid #E3EFF4;
-}
-
-.price-prefix {
-    font-size: 11px;
-    color: #5F7A91;
-    text-transform: uppercase;
-    font-weight: 700;
-    display: block;
-}
-
-.price-number {
-    font-size: 17px;
-    font-weight: 800;
-    color: #17324D;
-}
-
-.price-unit {
-    font-size: 12px;
-    font-weight: 600;
-    color: #5F7A91;
-}
-
-.btn-itinerary-action {
-    border: none;
-    color: #FFFFFF;
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 9px 18px;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.btn-pink {
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
-    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.35);
-}
-
-.btn-pink:hover {
-    background: #17324D;
-    box-shadow: 0 6px 18px rgba(23, 50, 77, 0.4);
-    transform: translateY(-2px);
-}
-
-.btn-purple {
-    background: #17324D;
-    color: #F5FAFC;
-    box-shadow: 0 4px 14px rgba(23, 50, 77, 0.3);
-}
-
-.btn-purple:hover {
-    background: #126782;
-    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.4);
-    transform: translateY(-2px);
-}
-
-.btn-cyan {
-    background: linear-gradient(135deg, #17BEBB 0%, #126782 100%);
-    box-shadow: 0 4px 14px rgba(23, 190, 187, 0.35);
-}
-
-.btn-cyan:hover {
-    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
-    transform: translateY(-2px);
-}
-
-/* ==========================================================================
-   5. DESTINATIONS SECTION
-   ========================================================================== */
 .dest-tabs-wrapper {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .dest-tab-btn {
+    background: #FFFFFF;
     border: 1px solid #D2E5EE;
-    background: #F5FAFC;
     color: #3C5972;
     font-size: 13px;
-    font-weight: 600;
-    padding: 7px 16px;
-    border-radius: 24px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 20px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -2350,6 +1745,7 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
 }
 
 .dest-badge {
@@ -2358,6 +1754,10 @@ export default {
     padding: 4px 10px;
     border-radius: 16px;
     backdrop-filter: blur(8px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
 }
 
 .badge-cat {
@@ -2377,7 +1777,7 @@ export default {
 }
 
 .dest-card-content {
-    padding: 20px;
+    padding: 18px 20px 20px 20px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -2408,6 +1808,7 @@ export default {
 
 .reviews-count {
     color: #5F7A91;
+    font-size: 11.5px;
 }
 
 .dest-location {
@@ -2415,22 +1816,41 @@ export default {
     font-weight: 600;
     display: flex;
     align-items: center;
+    font-size: 12px;
 }
 
 .dest-name {
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
     color: #17324D;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dest-address-text {
+    font-size: 12px;
+    color: #5F7A91;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .dest-desc-short {
     font-size: 13px;
     color: #5F7A91;
-    line-height: 1.55;
-    margin-bottom: 18px;
+    line-height: 1.5;
+    margin-bottom: 16px;
     flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .dest-card-actions {
@@ -2454,20 +1874,25 @@ export default {
 }
 
 .btn-add-dest-trip:hover {
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    background: #126782;
     color: #FFFFFF;
     border-color: #126782;
 }
 
 /* ==========================================================================
-   6. CURATED TOURS SECTION
+   5. SECTION: TOUR DU LỊCH ĐÀ NẴNG
    ========================================================================== */
+.section-tours {
+    padding: 70px 0;
+    background: #FFFFFF;
+}
+
 .tour-card-vip {
     background: #FFFFFF;
     border: 1px solid #D2E5EE;
-    border-radius: 22px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.04);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -2475,8 +1900,8 @@ export default {
 }
 
 .tour-card-vip:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(18, 103, 130, 0.14);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(18, 103, 130, 0.12);
     border-color: #17BEBB;
 }
 
@@ -2499,33 +1924,31 @@ export default {
 
 .tour-badge {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: 12px;
+    left: 12px;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 4px 12px;
     border-radius: 20px;
-    color: #FFFFFF;
     backdrop-filter: blur(8px);
 }
 
 .badge-bestseller {
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
-    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.38);
-}
-
-.badge-experience {
     background: #FFB454;
     color: #17324D;
-    font-weight: 800;
-    box-shadow: 0 4px 12px rgba(255, 180, 84, 0.42);
 }
 
-.badge-premium {
-    background: #17324D;
-    color: #F5FAFC;
-    border: 1px solid rgba(23, 190, 187, 0.45);
-    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.35);
+.tour-days-tag {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(23, 50, 77, 0.85);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
 }
 
 .tour-info-body {
@@ -2536,11 +1959,15 @@ export default {
 }
 
 .tour-title {
-    font-size: 18px;
+    font-size: 16.5px;
     font-weight: 800;
     color: #17324D;
+    margin-bottom: 12px;
     line-height: 1.35;
-    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .tour-features-list {
@@ -2550,14 +1977,21 @@ export default {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    font-size: 13px;
+    color: #5F7A91;
     flex: 1;
 }
 
 .tour-features-list li {
-    font-size: 13px;
-    color: #3C5972;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+}
+
+.tour-features-list li span {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .tour-footer-box {
@@ -2568,110 +2002,90 @@ export default {
     border-top: 1px solid #E3EFF4;
 }
 
-.tour-pricing {
-    display: flex;
-    flex-direction: column;
-}
-
-.old-price {
+.tour-pricing .old-price {
     font-size: 12px;
-    color: #5F7A91;
+    color: #A0B3C2;
     text-decoration: line-through;
+    display: block;
 }
 
-.sale-price {
-    font-size: 18px;
-    font-weight: 800;
+.tour-pricing .sale-price {
+    font-size: 19px;
+    font-weight: 900;
     color: #126782;
+    line-height: 1.1;
 }
 
-.sale-price .unit {
-    font-size: 12px;
+.tour-pricing .unit {
+    font-size: 11.5px;
     font-weight: 600;
     color: #5F7A91;
 }
 
 .btn-book-tour {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 20px;
     font-size: 13.5px;
     font-weight: 700;
-    padding: 9px 22px;
-    border-radius: 30px;
     text-decoration: none;
-    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.btn-pink {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
+}
+
+.btn-pink:hover {
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    color: #FFFFFF;
+    transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   7. VIDEO SHOWCASE BANNER
+   6. VIDEO BANNER
    ========================================================================== */
 .section-video-banner {
-    padding: 60px 0;
-    background: #FFFFFF;
+    padding: 70px 0;
+    background: #17324D;
+    color: #FFFFFF;
 }
 
 .video-card-banner {
-    background: linear-gradient(135deg, #17324D 0%, #126782 65%, #0E4B63 100%);
-    border: 1px solid rgba(23, 190, 187, 0.35);
-    border-radius: 28px;
-    padding: 44px 44px;
-    color: #FFFFFF;
-    box-shadow: 0 25px 60px rgba(23, 50, 77, 0.35), 0 0 35px rgba(23, 190, 187, 0.14);
     position: relative;
-    overflow: hidden;
-}
-
-.video-card-banner::before {
-    content: '';
-    position: absolute;
-    top: -120px;
-    right: -100px;
-    width: 450px;
-    height: 450px;
-    background: radial-gradient(circle, rgba(23, 190, 187, 0.25) 0%, transparent 70%);
-    pointer-events: none;
-    border-radius: 50%;
-}
-
-.video-card-banner::after {
-    content: '';
-    position: absolute;
-    bottom: -150px;
-    left: -100px;
-    width: 450px;
-    height: 450px;
-    background: radial-gradient(circle, rgba(255, 180, 84, 0.18) 0%, transparent 70%);
-    pointer-events: none;
-    border-radius: 50%;
+    background: radial-gradient(circle at 10% 20%, #1a3c5d 0%, #17324D 70%, #0F2337 100%);
+    border-radius: 28px;
+    padding: 40px;
+    border: 1px solid rgba(23, 190, 187, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 .video-tag-pill {
     display: inline-flex;
     align-items: center;
-    background: rgba(255, 180, 84, 0.18);
-    border: 1px solid rgba(255, 180, 84, 0.5);
-    color: #FFB454;
-    font-size: 12px;
+    background: rgba(23, 190, 187, 0.2);
+    border: 1px solid #17BEBB;
+    color: #17BEBB;
+    font-size: 11.5px;
     font-weight: 800;
-    padding: 6px 14px;
+    padding: 4px 14px;
     border-radius: 20px;
     letter-spacing: 0.8px;
-    margin-bottom: 16px;
-    backdrop-filter: blur(8px);
+    margin-bottom: 14px;
 }
 
 .video-banner-title {
     font-size: 34px;
     font-weight: 900;
-    line-height: 1.25;
-    margin-bottom: 14px;
+    line-height: 1.2;
     color: #FFFFFF;
+    margin-bottom: 14px;
 }
 
 .highlight-video-gradient {
-    background: linear-gradient(135deg, #17BEBB 0%, #F5FAFC 52%, #FFB454 100%);
+    background: linear-gradient(135deg, #17BEBB 0%, #F5FAFC 50%, #FFB454 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -2679,15 +2093,15 @@ export default {
 .video-banner-desc {
     font-size: 14.5px;
     line-height: 1.6;
-    color: rgba(245, 250, 252, 0.88);
-    margin-bottom: 22px;
+    color: rgba(245, 250, 252, 0.85);
+    margin-bottom: 24px;
 }
 
 .video-highlights-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: 26px;
+    margin-bottom: 28px;
 }
 
 .video-highlight-item {
@@ -2697,57 +2111,54 @@ export default {
 }
 
 .highlight-icon {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    border-radius: 10px;
-    background: rgba(23, 190, 187, 0.18);
-    border: 1px solid rgba(23, 190, 187, 0.4);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(23, 190, 187, 0.2);
+    color: #17BEBB;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #17BEBB;
-    font-size: 18px;
+    font-size: 16px;
+    flex-shrink: 0;
     margin-top: 2px;
 }
 
 .highlight-text {
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.5;
-    color: rgba(245, 250, 252, 0.86);
+    color: rgba(245, 250, 252, 0.88);
 }
 
 .highlight-text strong {
     color: #FFFFFF;
-    font-weight: 700;
 }
 
 .video-banner-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 .btn-video-primary {
     display: inline-flex;
     align-items: center;
-    background: #FFB454;
-    color: #17324D;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     font-size: 14px;
-    font-weight: 800;
-    padding: 12px 22px;
+    font-weight: 700;
+    padding: 11px 22px;
     border-radius: 30px;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(255, 180, 84, 0.35);
     transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(18, 103, 130, 0.45);
 }
 
 .btn-video-primary:hover {
-    background: #17BEBB;
+    background: linear-gradient(135deg, #FFB454 0%, #FFA229 100%);
     color: #17324D;
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(23, 190, 187, 0.45);
 }
 
 .btn-video-secondary {
@@ -2756,9 +2167,9 @@ export default {
     background: rgba(245, 250, 252, 0.12);
     border: 1px solid rgba(245, 250, 252, 0.28);
     color: #F5FAFC;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
-    padding: 11px 20px;
+    padding: 11px 22px;
     border-radius: 30px;
     text-decoration: none;
     transition: all 0.25s ease;
@@ -2772,18 +2183,12 @@ export default {
     transform: translateY(-2px);
 }
 
-/* Video Player Right Frame */
 .video-player-wrapper {
     position: relative;
     border-radius: 22px;
     padding: 8px;
     background: linear-gradient(135deg, rgba(23, 190, 187, 0.55), rgba(255, 180, 84, 0.45));
     box-shadow: 0 20px 50px rgba(23, 50, 77, 0.45);
-    transition: transform 0.3s ease;
-}
-
-.video-player-wrapper:hover {
-    transform: translateY(-3px);
 }
 
 .video-player-frame {
@@ -2834,14 +2239,8 @@ export default {
 }
 
 @keyframes livePulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.3);
-        opacity: 0.6;
-    }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
 }
 
 .video-source-link {
@@ -2860,17 +2259,24 @@ export default {
 }
 
 /* ==========================================================================
-   8. TESTIMONIALS SECTION
+   7. TESTIMONIALS SECTION (ĐÁNH GIÁ THỰC TẾ)
    ========================================================================== */
 .section-testimonials {
+    padding: 70px 0;
     background: #F5FAFC;
+}
+
+.section-header-center {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px auto;
 }
 
 .testimonial-card-vip {
     background: #FFFFFF;
     border: 1px solid #D2E5EE;
     border-radius: 20px;
-    padding: 28px 24px;
+    padding: 26px 24px;
     box-shadow: 0 4px 20px rgba(23, 50, 77, 0.04);
     height: 100%;
     display: flex;
@@ -2887,13 +2293,13 @@ export default {
 .review-stars {
     color: #FFB454;
     font-size: 18px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     display: flex;
     gap: 2px;
 }
 
 .review-text {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.65;
     color: #3C5972;
     margin-bottom: 20px;
@@ -2905,8 +2311,6 @@ export default {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid #E3EFF4;
 }
 
 .user-avatar-circle {
@@ -2918,6 +2322,13 @@ export default {
     justify-content: center;
     font-size: 15px;
     font-weight: 800;
+    overflow: hidden;
+}
+
+.avatar-img-circle {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .circle-pink {
@@ -2926,20 +2337,8 @@ export default {
     border: 2px solid #17BEBB;
 }
 
-.circle-purple {
-    background: #17324D;
-    color: #FFB454;
-    border: 2px solid #FFB454;
-}
-
-.circle-cyan {
-    background: #E3F7F6;
-    color: #0E8F96;
-    border: 2px solid #126782;
-}
-
 .user-name {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     color: #17324D;
     margin-bottom: 2px;
@@ -2948,41 +2347,49 @@ export default {
 .user-role {
     font-size: 12px;
     color: #5F7A91;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* ==========================================================================
-   9. AUTO SLIDER HÌNH ẢNH ĐÀ NẴNG
+   8. AUTO SLIDER HÌNH ẢNH ĐÀ NẴNG (100% CHIỀU RỘNG CHẠM VIỀN ĐÚNG YÊU CẦU)
    ========================================================================== */
-.section-auto-slider {
-    padding: 40px 0 60px 0;
+.section-edge-slider {
+    padding: 60px 0 0 0;
     background: #F5FAFC;
-}
-
-.pure-image-slider-card {
-    background: #17324D;
-    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 16px 40px rgba(23, 50, 77, 0.16);
-    position: relative;
-    border: 1px solid rgba(18, 103, 130, 0.25);
 }
 
-.slider-viewport {
+/* 100% Edge-to-edge container chạm cả 2 mép màn hình */
+.pure-edge-slider {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background: #17324D;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.08);
+}
+
+.slider-viewport-full {
     position: relative;
     width: 100%;
-    height: 480px;
+    height: 540px;
     overflow: hidden;
     background: #17324D;
 }
 
-.slider-track {
+.slider-track-full {
     display: flex;
     width: 100%;
     height: 100%;
     transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.slider-slide-item {
+.slider-slide-full {
     flex: 0 0 100%;
     width: 100%;
     height: 100%;
@@ -2991,9 +2398,10 @@ export default {
     align-items: center;
     justify-content: center;
     background: #17324D;
+    overflow: hidden;
 }
 
-.pure-slide-img {
+.slide-full-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -3001,76 +2409,124 @@ export default {
     display: block;
     user-select: none;
     -webkit-user-drag: none;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: high-quality;
-    transition: transform 0.6s ease;
+    transition: transform 0.8s ease;
 }
 
-.pure-image-slider-card:hover .pure-slide-img {
-    transform: scale(1.02);
+.pure-edge-slider:hover .slide-full-img {
+    transform: scale(1.03);
 }
 
-/* Nav controls (Prev/Next) */
-.slider-nav-btn {
+/* Overlay gradient và thông tin địa điểm thật dưới chân slide */
+.slide-full-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 70px 40px 30px 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(23, 50, 77, 0.8) 60%, rgba(15, 35, 55, 0.98) 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: flex-end;
+}
+
+.caption-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.caption-tag {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(23, 190, 187, 0.25);
+    border: 1px solid #17BEBB;
+    color: #17BEBB;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    backdrop-filter: blur(8px);
+}
+
+.caption-name {
+    font-size: 28px;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.caption-price-pill {
+    font-size: 13px;
+    color: #FFB454;
+}
+
+.caption-price-pill strong {
+    color: #FFFFFF;
+    font-size: 14.5px;
+}
+
+/* Nav Controls Prev / Next */
+.edge-nav-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: rgba(245, 250, 252, 0.9);
+    background: rgba(245, 250, 252, 0.85);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     color: #17324D;
-    font-size: 28px;
+    font-size: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 5;
-    box-shadow: 0 6px 20px rgba(23, 50, 77, 0.25);
+    box-shadow: 0 6px 20px rgba(23, 50, 77, 0.35);
     transition: all 0.25s ease;
     opacity: 0;
 }
 
-.pure-image-slider-card:hover .slider-nav-btn {
+.pure-edge-slider:hover .edge-nav-btn {
     opacity: 1;
 }
 
-.slider-nav-btn.prev-btn {
-    left: 20px;
+.edge-nav-btn.prev-btn {
+    left: 24px;
 }
 
-.slider-nav-btn.next-btn {
-    right: 20px;
+.edge-nav-btn.next-btn {
+    right: 24px;
 }
 
-.slider-nav-btn:hover {
+.edge-nav-btn:hover {
     background: #126782;
     color: #FFFFFF;
     border-color: #17BEBB;
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: 0 8px 25px rgba(23, 190, 187, 0.55);
+    transform: translateY(-50%) scale(1.08);
 }
 
-/* Indicators (Dots) */
-.slider-dots-container {
+/* Indicator Dots */
+.edge-dots-container {
     position: absolute;
-    bottom: 20px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 8px;
     z-index: 5;
-    background: rgba(23, 50, 77, 0.55);
+    background: rgba(23, 50, 77, 0.65);
     backdrop-filter: blur(8px);
-    padding: 6px 14px;
+    padding: 6px 16px;
     border-radius: 20px;
     border: 1px solid rgba(245, 250, 252, 0.25);
 }
 
-.slider-dot {
+.edge-slider-dot {
     width: 9px;
     height: 9px;
     border-radius: 50%;
@@ -3081,15 +2537,15 @@ export default {
     transition: all 0.3s ease;
 }
 
-.slider-dot.active {
-    width: 26px;
+.edge-slider-dot.active {
+    width: 28px;
     border-radius: 10px;
     background: #FFB454;
     box-shadow: 0 0 10px rgba(255, 180, 84, 0.8);
 }
 
 /* ==========================================================================
-   10. MODERN COASTAL FOOTER
+   9. FOOTER
    ========================================================================== */
 .landing-footer-vip {
     background: linear-gradient(180deg, #17324D 0%, #10253A 100%);
@@ -3105,7 +2561,7 @@ export default {
 }
 
 .footer-brand-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     color: #FFFFFF;
 }
@@ -3115,32 +2571,6 @@ export default {
     line-height: 1.65;
     color: rgba(245, 250, 252, 0.76);
     margin-bottom: 20px;
-}
-
-.app-badges-group {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.app-badge-btn {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(18, 103, 130, 0.45);
-    border: 1px solid rgba(23, 190, 187, 0.35);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.app-badge-btn:hover {
-    background: #126782;
-    color: #FFFFFF;
-    border-color: #17BEBB;
 }
 
 .footer-heading {
@@ -3282,55 +2712,60 @@ export default {
    RESPONSIVE DESIGN (MOBILE & TABLET)
    ========================================================================== */
 @media (max-width: 991.98px) {
-    .hero-title-main {
+    .hero-poster-title {
         font-size: 32px;
     }
 
-    .planner-inputs-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-stats-strip {
+    .hero-capsule-bar {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        padding: 20px;
+        border-radius: 24px;
+        padding: 16px;
+        gap: 12px;
     }
 
-    .stat-divider {
+    .capsule-divider {
         display: none;
     }
 
-    .video-banner-title {
-        font-size: 26px;
+    .capsule-field {
+        width: 100%;
     }
 
-    .video-card-banner {
-        padding: 30px 20px;
+    .btn-capsule-search {
+        width: 100%;
+        border-radius: 30px;
+        height: 44px;
     }
 
-    .slider-viewport {
-        height: 280px;
+    .hero-under-capsule-flex {
+        flex-direction: column;
+        align-items: center;
     }
 
-    .slider-nav-btn {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
+    .hero-suggestion-box {
+        width: 100%;
+    }
+
+    .slider-viewport-full {
+        height: 320px;
+    }
+
+    .caption-name {
+        font-size: 20px;
+    }
+
+    .slide-full-caption {
+        padding: 40px 20px 20px 20px;
+    }
+
+    .edge-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
         opacity: 1;
     }
 
-    .slider-nav-btn.prev-btn {
-        left: 10px;
-    }
-
-    .slider-nav-btn.next-btn {
-        right: 10px;
-    }
-
-    .slider-dots-container {
-        bottom: 12px;
-        padding: 4px 10px;
-    }
+    .edge-nav-btn.prev-btn { left: 10px; }
+    .edge-nav-btn.next-btn { right: 10px; }
 }
 </style>

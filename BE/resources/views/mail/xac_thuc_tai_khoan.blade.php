@@ -20,7 +20,7 @@
                                 <tr>
                                     <td style="background-color: rgba(255, 180, 84, 0.2); border: 1px solid #FFB454; border-radius: 50px; padding: 5px 16px;">
                                         <span style="color: #FFB454; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;">
-                                            ✦ ĐÀ NẴNG SMARTTRIP AI • DU KHÁCH 4.0
+                                            ✦ DA NANG SMART TRIP PLANNER • DU KHÁCH 4.0
                                         </span>
                                     </td>
                                 </tr>
