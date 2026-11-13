@@ -67,7 +67,6 @@ class ThongKeController extends Controller
         $totalTourists = (int) $allBookings->sum('so_nguoi');
 
         // --- 2. BIỂU ĐỒ 1: DOANH THU & ĐƠN ĐẶT THEO THỜI GIAN (TIMELINE) ---
-        // Nhóm theo ngày hoặc tháng từ dữ liệu thực tế
         $timelineGrouped = $allBookings->groupBy(function ($item) {
             return date('d/m', strtotime($item->created_at));
         });
@@ -86,7 +85,7 @@ class ThongKeController extends Controller
             ];
         }
 
-        // Nếu ít hơn 3 mốc, nhóm theo tháng
+        // Nhóm theo tháng
         $monthlyRevenue = [];
         $byMonthGroup = $allBookings->groupBy(function ($item) {
             return 'T' . date('m', strtotime($item->created_at));
@@ -133,7 +132,7 @@ class ThongKeController extends Controller
             ];
         }
 
-        // --- 4. BIỂU ĐỒ 3: PHÂN BỔ ĐỊA ĐIỂM THEO DANH MỤC (DANH_MUC_DIA_DIEMS & DIA_DIEMS) ---
+        // --- 4. BIỂU ĐỒ 3: PHÂN BỔ ĐỊA ĐIỂM THEO DANH MỤC & OSM (DANH_MUC_DIA_DIEMS & DIA_DIEMS) ---
         $categories = DB::table('danh_muc_dia_diems')
             ->leftJoin('dia_diems', 'danh_muc_dia_diems.ma_danh_muc', '=', 'dia_diems.ma_danh_muc')
             ->select(
@@ -147,6 +146,7 @@ class ThongKeController extends Controller
             ->get();
 
         $totalPois = (int) DB::table('dia_diems')->whereNull('deleted_at')->count();
+        $totalOsmLinked = (int) DB::table('dia_diems')->whereNull('deleted_at')->whereNotNull('osm_id')->count();
         $categoryDistribution = [];
         $catColors = ['#126782', '#17BEBB', '#102A43', '#1D4ED8', '#FFB454', '#15803D', '#B45309', '#C2410C', '#64748B', '#0284C7'];
 
@@ -224,9 +224,7 @@ class ThongKeController extends Controller
         // --- 7. BẢNG XẾP HẠNG TOP TOUR THEO DOANH THU THỰC TẾ ---
         $tourBookingsGroup = $allBookings->groupBy('ma_tour');
         $topTours = [];
-        $rank = 1;
 
-        // Lấy tất cả tour để xếp hạng (tour có đơn trước, sau đó là tour chưa có đơn)
         $allTours = TourDuLich::leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
             ->select(
                 'tour_du_lichs.ma_tour',
@@ -249,54 +247,238 @@ class ThongKeController extends Controller
                 'agency'      => $t->agency ?? 'Doanh nghiệp Lữ Hành Đà Nẵng',
                 'price'       => (float) $t->price,
                 'price_str'   => number_format((float) $t->price, 0, ',', '.') . ' đ',
-                'orders'      => $tCount,
-                'seats'       => $tSeats,
-                'revenue_raw' => $tRevenue,
-                'revenue'     => number_format($tRevenue, 0, ',', '.') . ' đ',
-                'rating'      => '5.0★',
-                'image'       => $t->hinh_anh ?? 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=100&auto=format&fit=crop'
+                'sold_seats'  => $tSeats,
+                'orders_count'=> $tCount,
+                'revenue'     => $tRevenue,
+                'revenue_str' => number_format($tRevenue, 0, ',', '.') . ' đ',
+                'image'       => $t->hinh_anh ?? 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=400&q=80'
             ];
         }
 
-        // Sắp xếp top tour theo doanh thu thực tế giảm dần
         usort($topTours, function ($a, $b) {
-            return $b['revenue_raw'] <=> $a['revenue_raw'];
+            return $b['revenue'] <=> $a['revenue'];
         });
 
-        // Gán rank 1, 2, 3...
-        foreach ($topTours as $i => &$tt) {
-            $tt['rank'] = $i + 1;
+        $rank = 1;
+        foreach ($topTours as &$tt) {
+            $tt['rank'] = $rank++;
         }
         unset($tt);
 
-        // --- 8. TỔNG HỢP KPI HỆ THỐNG ---
-        $totalUsers = NguoiDung::whereNull('deleted_at')->count();
-        $totalPartners = HoSoDoiTac::whereNull('deleted_at')->count();
-        $totalTours = TourDuLich::whereNull('deleted_at')->count();
-        $totalCategories = DanhMucDiaDiem::count();
+        // --- 8. BIỂU ĐỒ 6: TĂNG TRƯỞNG NGƯỜI DÙNG ĐĂNG KÝ MỚI (NGUOI_DUNGS) ---
+        $allUsersList = DB::table('nguoi_dungs')->whereNull('deleted_at')->orderBy('created_at', 'asc')->get();
+        $totalRegisteredUsers = $allUsersList->count();
+        $activeUsersCount = $allUsersList->where('trang_thai', 1)->count();
+        $lockedUsersCount = $allUsersList->where('trang_thai', 0)->count();
+        $verifiedUsersCount = $allUsersList->where('is_kich_hoat', 1)->count();
+        $unverifiedUsersCount = $totalRegisteredUsers - $verifiedUsersCount;
 
-        // --- 9. CHI TIẾT ĐỂ HIỂN THỊ KHI BẤM VÀO BIỂU ĐỒ (DRILL-DOWN MODALS) ---
-        // 9.1 Chi tiết tất cả đơn đặt tour
-        $detailedBookings = $allBookings->map(function ($item) {
+        // Nhóm đăng ký người dùng theo tháng
+        $usersByMonth = $allUsersList->groupBy(function ($u) {
+            return date('m/Y', strtotime($u->created_at));
+        });
+
+        $userGrowthTimeline = [];
+        $cumulativeUsers = 0;
+        foreach ($usersByMonth as $mKey => $uList) {
+            $monthCount = $uList->count();
+            $cumulativeUsers += $monthCount;
+            $userGrowthTimeline[] = [
+                'period'           => 'T' . $mKey,
+                'month_name'       => 'Tháng ' . $mKey,
+                'new_users'        => $monthCount,
+                'cumulative_users' => $cumulativeUsers,
+            ];
+        }
+
+        // --- 9. BIỂU ĐỒ 7: THẺ SỞ THÍCH DU KHÁCH (SO_THICH_DU_KHACHS + THE_SO_THICHS) ---
+        $rawInterests = DB::table('so_thich_du_khachs')
+            ->leftJoin('the_so_thichs', 'so_thich_du_khachs.ma_the', '=', 'the_so_thichs.ma_the')
+            ->select('the_so_thichs.ten_the', DB::raw('count(*) as count'))
+            ->groupBy('the_so_thichs.ten_the')
+            ->orderBy('count', 'desc')
+            ->get();
+
+        $totalInterestTags = $rawInterests->sum('count');
+        $tagPalette = ['#126782', '#17BEBB', '#102A43', '#1D4ED8', '#FFB454', '#15803D', '#B45309', '#C2410C', '#64748B', '#0284C7'];
+        $interestsDistribution = [];
+        foreach ($rawInterests as $tIdx => $tRow) {
+            $tCount = (int) $tRow->count;
+            $interestsDistribution[] = [
+                'name'       => $tRow->ten_the ?? 'Chưa xác định',
+                'count'      => $tCount,
+                'percentage' => $totalInterestTags > 0 ? round(($tCount / $totalInterestTags) * 100, 1) : 0,
+                'color'      => $tagPalette[$tIdx % count($tagPalette)]
+            ];
+        }
+
+        // --- 10. BIỂU ĐỒ 8: TOP ĐỊA ĐIỂM YÊU THÍCH / WISHLIST (DIA_DIEM_YEU_THICHS) ---
+        $rawFavorites = DB::table('dia_diem_yeu_thichs')
+            ->leftJoin('dia_diems', 'dia_diem_yeu_thichs.ma_dia_diem', '=', 'dia_diems.ma_dia_diem')
+            ->leftJoin('danh_muc_dia_diems', 'dia_diems.ma_danh_muc', '=', 'danh_muc_dia_diems.ma_danh_muc')
+            ->select(
+                'dia_diems.ma_dia_diem',
+                'dia_diems.ten_dia_diem',
+                'dia_diems.osm_id',
+                'danh_muc_dia_diems.ten_danh_muc',
+                DB::raw('count(*) as fav_count')
+            )
+            ->groupBy('dia_diems.ma_dia_diem', 'dia_diems.ten_dia_diem', 'dia_diems.osm_id', 'danh_muc_dia_diems.ten_danh_muc')
+            ->orderBy('fav_count', 'desc')
+            ->get();
+
+        $totalWishlists = $rawFavorites->sum('fav_count');
+        $favoritedPois = [];
+        foreach ($rawFavorites as $fRow) {
+            $favoritedPois[] = [
+                'id'         => $fRow->ma_dia_diem,
+                'name'       => $fRow->ten_dia_diem,
+                'category'   => $fRow->ten_danh_muc ?? 'Thắng cảnh',
+                'osm_id'     => $fRow->osm_id,
+                'count'      => (int) $fRow->fav_count,
+                'percentage' => $totalWishlists > 0 ? round(($fRow->fav_count / $totalWishlists) * 100, 1) : 0
+            ];
+        }
+
+        // --- 11. BIỂU ĐỒ 9: THIẾT BỊ & NỀN TẢNG TRUY CẬP (PHIEN_DANG_NHAPS) ---
+        $sessions = DB::table('phien_dang_nhaps')->get();
+        $totalSessions = $sessions->count();
+        $osCounts = [];
+        $browserCounts = [];
+        $deviceTypes = ['Desktop' => 0, 'Mobile' => 0, 'Tablet' => 0];
+
+        foreach ($sessions as $s) {
+            $dev = $s->thiet_bi ?? 'Khác';
+            // Phân loại Hệ điều hành & Loại thiết bị
+            if (stripos($dev, 'Windows') !== false) {
+                $osCounts['Windows'] = ($osCounts['Windows'] ?? 0) + 1;
+                $deviceTypes['Desktop']++;
+            } elseif (stripos($dev, 'macOS') !== false) {
+                $osCounts['macOS'] = ($osCounts['macOS'] ?? 0) + 1;
+                $deviceTypes['Desktop']++;
+            } elseif (stripos($dev, 'iPhone') !== false) {
+                $osCounts['iOS (iPhone)'] = ($osCounts['iOS (iPhone)'] ?? 0) + 1;
+                $deviceTypes['Mobile']++;
+            } elseif (stripos($dev, 'iPad') !== false) {
+                $osCounts['iPadOS'] = ($osCounts['iPadOS'] ?? 0) + 1;
+                $deviceTypes['Tablet']++;
+            } elseif (stripos($dev, 'Android') !== false) {
+                $osCounts['Android'] = ($osCounts['Android'] ?? 0) + 1;
+                $deviceTypes['Mobile']++;
+            } elseif (stripos($dev, 'Ubuntu') !== false || stripos($dev, 'Linux') !== false) {
+                $osCounts['Linux'] = ($osCounts['Linux'] ?? 0) + 1;
+                $deviceTypes['Desktop']++;
+            } else {
+                $osCounts['Khác'] = ($osCounts['Khác'] ?? 0) + 1;
+                $deviceTypes['Desktop']++;
+            }
+
+            // Phân loại Trình duyệt
+            if (stripos($dev, 'Chrome') !== false) {
+                $browserCounts['Google Chrome'] = ($browserCounts['Google Chrome'] ?? 0) + 1;
+            } elseif (stripos($dev, 'Safari') !== false) {
+                $browserCounts['Apple Safari'] = ($browserCounts['Apple Safari'] ?? 0) + 1;
+            } elseif (stripos($dev, 'Edge') !== false) {
+                $browserCounts['Microsoft Edge'] = ($browserCounts['Microsoft Edge'] ?? 0) + 1;
+            } elseif (stripos($dev, 'Firefox') !== false) {
+                $browserCounts['Mozilla Firefox'] = ($browserCounts['Mozilla Firefox'] ?? 0) + 1;
+            } else {
+                $browserCounts['Trình duyệt khác'] = ($browserCounts['Trình duyệt khác'] ?? 0) + 1;
+            }
+        }
+
+        $osStats = [];
+        $osPalette = ['#126782', '#17BEBB', '#102A43', '#1D4ED8', '#FFB454', '#64748B'];
+        $idxOs = 0;
+        foreach ($osCounts as $osName => $cnt) {
+            $osStats[] = [
+                'name'       => $osName,
+                'count'      => $cnt,
+                'percentage' => $totalSessions > 0 ? round(($cnt / $totalSessions) * 100, 1) : 0,
+                'color'      => $osPalette[$idxOs % count($osPalette)]
+            ];
+            $idxOs++;
+        }
+
+        $browserStats = [];
+        $idxBr = 0;
+        foreach ($browserCounts as $brName => $bCnt) {
+            $browserStats[] = [
+                'name'       => $brName,
+                'count'      => $bCnt,
+                'percentage' => $totalSessions > 0 ? round(($bCnt / $totalSessions) * 100, 1) : 0,
+                'color'      => $catColors[$idxBr % count($catColors)]
+            ];
+            $idxBr++;
+        }
+
+        // --- 12. BIỂU ĐỒ 10: CƠ CẤU ĐỘ TUỔI KHÁCH THAM GIA TOUR (KHACH_THAM_GIA_TOURS) ---
+        $guestRows = DB::table('khach_tham_gia_tours')->get();
+        $totalGuests = $guestRows->count();
+        $adultCount = $guestRows->where('loai_khach', 'nguoi_lon')->count();
+        $childCount = $guestRows->where('loai_khach', 'tre_em')->count();
+
+        $guestDemographics = [
+            'total'          => $totalGuests,
+            'adult_count'    => $adultCount,
+            'child_count'    => $childCount,
+            'adult_pct'      => $totalGuests > 0 ? round(($adultCount / $totalGuests) * 100, 1) : 0,
+            'child_pct'      => $totalGuests > 0 ? round(($childCount / $totalGuests) * 100, 1) : 0,
+        ];
+
+        // --- 13. BIỂU ĐỒ 11: AN TOÀN & BÁO CÁO VI PHẠM (BAO_CAO_VI_PHAMS) ---
+        $reportRows = DB::table('bao_cao_vi_phams')->whereNull('deleted_at')->get();
+        $totalReports = $reportRows->count();
+        $resolvedReports = $reportRows->where('trang_thai_xu_ly', 'da_xu_ly')->count();
+        $pendingReports = $reportRows->where('trang_thai_xu_ly', 'cho_xu_ly')->count();
+        $rejectedReports = $reportRows->where('trang_thai_xu_ly', 'bac_bo')->count();
+
+        $reasonNames = [
+            'sai_thong_tin' => 'Sai lệch thông tin',
+            'khong_phu_hop' => 'Nội dung không phù hợp',
+            'spam'          => 'Spam & Quảng cáo',
+        ];
+        $reportsByReason = [];
+        foreach ($reportRows->groupBy('loai_ly_do') as $rKey => $rGroup) {
+            $reportsByReason[] = [
+                'key'        => $rKey,
+                'label'      => $reasonNames[$rKey] ?? ucfirst($rKey),
+                'count'      => $rGroup->count(),
+                'percentage' => $totalReports > 0 ? round(($rGroup->count() / $totalReports) * 100, 1) : 0
+            ];
+        }
+
+        $safetyStats = [
+            'total'           => $totalReports,
+            'resolved'        => $resolvedReports,
+            'pending'         => $pendingReports,
+            'rejected'        => $rejectedReports,
+            'resolution_rate' => $totalReports > 0 ? round(($resolvedReports / $totalReports) * 100, 1) : 100,
+            'by_reason'       => $reportsByReason
+        ];
+
+        // --- 14. DỮ LIỆU DRILL-DOWN CHI TIẾT ---
+        $detailedBookings = $allBookings->map(function ($b) use ($statusLabels) {
             return [
-                'id'              => $item->ma_dat_tour,
-                'order_code'      => $item->ma_don_hang ?? ('ORD-' . $item->ma_dat_tour),
-                'tour_name'       => $item->ten_tour,
-                'partner_name'    => $item->ten_doi_tac,
-                'customer_name'   => $item->ten_khach_hang,
-                'customer_phone'  => $item->sdt_khach_hang,
-                'customer_email'  => $item->email_khach_hang,
-                'guests'          => $item->so_nguoi,
-                'total_amount'    => number_format($item->tong_tien, 0, ',', '.') . ' đ',
-                'discount_amount' => number_format($item->so_tien_giam, 0, ',', '.') . ' đ',
-                'net_amount'      => number_format($item->thanh_tien, 0, ',', '.') . ' đ',
-                'status'          => $item->trang_thai,
-                'note'            => $item->ghi_chu,
-                'created_at'      => date('d/m/Y H:i', strtotime($item->created_at))
+                'id'              => $b->ma_dat_tour,
+                'code'            => $b->ma_don_hang ?? ('DH-' . str_pad($b->ma_dat_tour, 6, '0', STR_PAD_LEFT)),
+                'tour_name'       => $b->ten_tour ?? 'Tour Khám Phá Đà Nẵng',
+                'customer_name'   => $b->ten_khach_hang ?? 'Khách vãng lai',
+                'customer_email'  => $b->email_khach_hang ?? 'N/A',
+                'customer_phone'  => $b->sdt_khach_hang ?? 'N/A',
+                'partner_name'    => $b->ten_doi_tac ?? 'Trung tâm Du Lịch Đà Nẵng',
+                'guests'          => $b->so_nguoi,
+                'original_amount' => number_format($b->tong_tien, 0, ',', '.') . ' đ',
+                'discount_amount' => number_format($b->so_tien_giam, 0, ',', '.') . ' đ',
+                'final_amount'    => number_format($b->thanh_tien, 0, ',', '.') . ' đ',
+                'raw_final'       => (float) $b->thanh_tien,
+                'status'          => $b->trang_thai,
+                'status_label'    => $statusLabels[$b->trang_thai] ?? $b->trang_thai,
+                'notes'           => $b->ghi_chu ?? 'Không có ghi chú thêm',
+                'created_at'      => date('d/m/Y H:i', strtotime($b->created_at))
             ];
         });
 
-        // 9.2 Chi tiết tất cả địa điểm POI
         $detailedPois = DB::table('dia_diems')
             ->leftJoin('danh_muc_dia_diems', 'dia_diems.ma_danh_muc', '=', 'danh_muc_dia_diems.ma_danh_muc')
             ->select(
@@ -325,7 +507,6 @@ class ThongKeController extends Controller
                 ];
             });
 
-        // 9.3 Chi tiết các kế hoạch AI Planner
         $detailedItineraries = DB::table('lich_trinhs')
             ->leftJoin('nguoi_dungs', 'lich_trinhs.ma_nguoi_dung', '=', 'nguoi_dungs.ma_nguoi_dung')
             ->select(
@@ -353,48 +534,116 @@ class ThongKeController extends Controller
                 ];
             });
 
+        $detailedUsers = $allUsersList->map(function ($u) {
+            return [
+                'id'          => $u->ma_nguoi_dung,
+                'name'        => $u->ho_va_ten,
+                'email'       => $u->email,
+                'phone'       => $u->so_dien_thoai ?? 'N/A',
+                'address'     => $u->dia_chi ?? 'Đà Nẵng',
+                'avatar'      => $u->anh_dai_dien ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+                'status'      => $u->trang_thai == 1 ? 'Hoạt động' : 'Tạm khóa',
+                'is_active'   => (bool) $u->trang_thai,
+                'is_verified' => (bool) $u->is_kich_hoat,
+                'created_at'  => date('d/m/Y H:i', strtotime($u->created_at))
+            ];
+        });
+
+        $detailedReports = DB::table('bao_cao_vi_phams')
+            ->leftJoin('nguoi_dungs as reporters', 'bao_cao_vi_phams.nguoi_bao_cao_id', '=', 'reporters.ma_nguoi_dung')
+            ->leftJoin('dia_diems', 'bao_cao_vi_phams.ma_dia_diem', '=', 'dia_diems.ma_dia_diem')
+            ->select(
+                'bao_cao_vi_phams.ma_bao_cao',
+                'bao_cao_vi_phams.loai_ly_do',
+                'bao_cao_vi_phams.mo_ta',
+                'bao_cao_vi_phams.trang_thai_xu_ly',
+                'bao_cao_vi_phams.ket_qua_xu_ly',
+                'bao_cao_vi_phams.created_at',
+                'reporters.ho_va_ten as reporter_name',
+                'dia_diems.ten_dia_diem as target_name'
+            )
+            ->whereNull('bao_cao_vi_phams.deleted_at')
+            ->get()
+            ->map(function ($rep) use ($reasonNames) {
+                return [
+                    'id'          => $rep->ma_bao_cao,
+                    'reporter'    => $rep->reporter_name ?? 'Người dùng',
+                    'target'      => $rep->target_name ?? 'Địa điểm du lịch',
+                    'reason'      => $reasonNames[$rep->loai_ly_do] ?? $rep->loai_ly_do,
+                    'description' => $rep->mo_ta,
+                    'status'      => $rep->trang_thai_xu_ly,
+                    'result'      => $rep->ket_qua_xu_ly ?? 'Chờ thẩm tra',
+                    'created_at'  => date('d/m/Y H:i', strtotime($rep->created_at))
+                ];
+            });
+
+        $totalPartners = (int) DB::table('ho_so_doi_tacs')->whereNull('deleted_at')->count();
+        $totalTours = (int) DB::table('tour_du_lichs')->whereNull('deleted_at')->count();
+        $totalCategories = (int) DB::table('danh_muc_dia_diems')->count();
+
         return response()->json([
             'status'               => true,
             'period'               => $period,
             'stats'                => [
-                'gmv'               => number_format($totalGMVNum, 0, ',', '.'),
-                'gmv_raw'           => $totalGMVNum,
-                'original_revenue'  => number_format($totalOriginalRevenue, 0, ',', '.'),
-                'total_discount'    => number_format($totalDiscount, 0, ',', '.'),
-                'platform_fee'      => number_format($platformFeeNum, 0, ',', '.'),
-                'platform_fee_raw'  => $platformFeeNum,
-                'total_bookings'    => $totalBookings,
-                'total_tourists'    => $totalTourists,
-                'total_users'       => $totalUsers,
-                'total_partners'    => $totalPartners,
-                'total_tours'       => $totalTours,
-                'total_pois'        => $totalPois,
-                'total_categories'  => $totalCategories,
-                'total_itineraries' => $totalItineraries,
-                'avg_ai_budget'     => number_format($avgAiBudget, 0, ',', '.') . ' đ',
-                'avg_match_rate'    => round($avgMatchRate, 1) . '%',
-                'avg_score'         => $avgScore,
-                'total_reviews'     => $totalReviews
+                'gmv'                  => number_format($totalGMVNum, 0, ',', '.'),
+                'gmv_raw'              => $totalGMVNum,
+                'original_revenue'     => number_format($totalOriginalRevenue, 0, ',', '.'),
+                'total_discount'       => number_format($totalDiscount, 0, ',', '.'),
+                'platform_fee'         => number_format($platformFeeNum, 0, ',', '.'),
+                'platform_fee_raw'     => $platformFeeNum,
+                'total_bookings'       => $totalBookings,
+                'total_tourists'       => $totalTourists,
+                'total_users'          => $totalRegisteredUsers,
+                'active_users_pct'     => $totalRegisteredUsers > 0 ? round(($activeUsersCount / $totalRegisteredUsers) * 100, 1) : 100,
+                'total_partners'       => $totalPartners,
+                'total_tours'          => $totalTours,
+                'total_pois'           => $totalPois,
+                'total_osm_linked'     => $totalOsmLinked,
+                'total_categories'     => $totalCategories,
+                'total_itineraries'    => $totalItineraries,
+                'avg_ai_budget'        => number_format($avgAiBudget, 0, ',', '.') . ' đ',
+                'avg_match_rate'       => round($avgMatchRate, 1) . '%',
+                'avg_score'            => $avgScore,
+                'total_reviews'        => $totalReviews,
+                'total_wishlists'      => $totalWishlists,
+                'total_tags'           => $totalInterestTags,
+                'total_reports'        => $totalReports,
+                'resolution_rate'      => $safetyStats['resolution_rate']
             ],
-            // Biểu đồ 1
+            // Bộ biểu đồ kinh doanh & tài chính
             'timelineRevenue'      => $timelineRevenue,
             'monthlyRevenue'       => $monthlyRevenue,
-            // Biểu đồ 2
             'statusDistribution'   => $statusDistribution,
-            // Biểu đồ 3
-            'categoryDistribution' => $categoryDistribution,
-            // Biểu đồ 4
-            'reviewDistribution'   => $reviewDistribution,
-            // Biểu đồ 5
-            'transportStats'       => $transportStats,
-            // Biểu đồ 6 / Bảng xếp hạng
             'topTours'             => $topTours,
+            // Bộ biểu đồ người dùng & hệ thống chung
+            'userGrowthTimeline'   => $userGrowthTimeline,
+            'userStatusStats'      => [
+                'active'     => $activeUsersCount,
+                'locked'     => $lockedUsersCount,
+                'verified'   => $verifiedUsersCount,
+                'unverified' => $unverifiedUsersCount
+            ],
+            'osStats'              => $osStats,
+            'browserStats'         => $browserStats,
+            'deviceTypes'          => $deviceTypes,
+            'guestDemographics'    => $guestDemographics,
+            // Bộ biểu đồ sở thích & điểm đến
+            'interestsDistribution'=> $interestsDistribution,
+            'favoritedPois'        => $favoritedPois,
+            'categoryDistribution' => $categoryDistribution,
+            'reviewDistribution'   => $reviewDistribution,
+            'transportStats'       => $transportStats,
+            'safetyStats'          => $safetyStats,
             // Dữ liệu chi tiết cho modal drill-down
             'details'              => [
                 'bookings'    => $detailedBookings,
                 'tours'       => $topTours,
                 'pois'        => $detailedPois,
-                'itineraries' => $detailedItineraries
+                'itineraries' => $detailedItineraries,
+                'users'       => $detailedUsers,
+                'reports'     => $detailedReports,
+                'favorites'   => $favoritedPois,
+                'interests'   => $interestsDistribution
             ]
         ]);
     }
