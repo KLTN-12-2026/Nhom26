@@ -1065,7 +1065,7 @@
 
         <!-- MODAL 1: CHI TIẾT ĐƠN ĐẶT TOUR & DÒNG TIỀN -->
         <div v-if="modal_hien_tai === 'bookings'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 960px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 1050px; width: 95%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 36px; height: 36px;">
@@ -1081,8 +1081,8 @@
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
+                <div class="table-responsive mb-3 border rounded-3" style="max-height: 480px; overflow: auto;">
+                    <table class="table table-bordered table-hover font-11 mb-0 align-middle" style="min-width: 960px; width: 100%;">
                         <thead style="background-color: #F8FAFC;" class="sticky-top">
                             <tr>
                                 <th>Mã Đơn</th>
@@ -1131,7 +1131,7 @@
 
         <!-- MODAL 2: CHI TIẾT TÀI KHOẢN NGƯỜI DÙNG ĐĂNG KÝ HỆ THỐNG -->
         <div v-if="modal_hien_tai === 'users'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 960px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 1050px; width: 95%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #EFF6FF; width: 36px; height: 36px;">
@@ -1147,8 +1147,8 @@
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
+                <div class="table-responsive mb-3 border rounded-3" style="max-height: 480px; overflow: auto;">
+                    <table class="table table-bordered table-hover font-11 mb-0 align-middle" style="min-width: 960px; width: 100%;">
                         <thead style="background-color: #F8FAFC;" class="sticky-top">
                             <tr>
                                 <th style="width: 50px;" class="text-center">Mã</th>
@@ -1198,7 +1198,7 @@
 
         <!-- MODAL 3: CHI TIẾT BẢNG XẾP HẠNG TOUR & DOANH THU -->
         <div v-if="modal_hien_tai === 'tours'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 960px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 1050px; width: 95%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 36px; height: 36px;">
@@ -1214,8 +1214,8 @@
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
+                <div class="table-responsive mb-3 border rounded-3" style="max-height: 480px; overflow: auto;">
+                    <table class="table table-bordered table-hover font-11 mb-0 align-middle" style="min-width: 960px; width: 100%;">
                         <thead style="background-color: #F8FAFC;" class="sticky-top">
                             <tr>
                                 <th style="width: 50px;" class="text-center">Hạng</th>
@@ -1255,7 +1255,7 @@
 
         <!-- MODAL 4: CHI TIẾT ĐỊA ĐIỂM OSM & TỌA ĐỘ GPS -->
         <div v-if="modal_hien_tai === 'pois'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 960px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 1050px; width: 95%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 36px; height: 36px;">
@@ -1271,8 +1271,8 @@
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
+                <div class="table-responsive mb-3 border rounded-3" style="max-height: 480px; overflow: auto;">
+                    <table class="table table-bordered table-hover font-11 mb-0 align-middle" style="min-width: 960px; width: 100%;">
                         <thead style="background-color: #F8FAFC;" class="sticky-top">
                             <tr>
                                 <th style="width: 50px;" class="text-center">Mã</th>
@@ -1352,7 +1352,7 @@
 
         <!-- MODAL 6: CHI TIẾT KẾ HOẠCH AI TRAVEL PLANNER -->
         <div v-if="modal_hien_tai === 'itineraries'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 900px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 1050px; width: 95%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 36px; height: 36px;">
@@ -1368,8 +1368,8 @@
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
+                <div class="table-responsive mb-3 border rounded-3" style="max-height: 480px; overflow: auto;">
+                    <table class="table table-bordered table-hover font-11 mb-0 align-middle" style="min-width: 960px; width: 100%;">
                         <thead style="background-color: #F8FAFC;" class="sticky-top">
                             <tr>
                                 <th style="width: 50px;" class="text-center">Mã</th>
@@ -1479,58 +1479,124 @@
 
         <!-- MODAL 8: CHI TIẾT BÁO CÁO VI PHẠM (BAO_CAO_VI_PHAMS) -->
         <div v-if="modal_hien_tai === 'reports'" class="custom-modal-backdrop">
-            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border" style="max-width: 940px; width: 94%;">
+            <div class="custom-modal-content bg-white rounded-4 shadow-lg p-4 border d-flex flex-column" style="max-width: 1280px; width: 96%; max-height: 90vh;">
+                <!-- Header Modal -->
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFF1F2; width: 36px; height: 36px;">
-                            <i class="bx bx-shield-quarter font-20 text-danger"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFF1F2; width: 38px; height: 38px;">
+                            <i class="bx bx-shield-quarter font-22 text-danger"></i>
                         </div>
                         <div>
-                            <h5 class="fw-bold text-dark mb-0 font-16">Chi Tiết Báo Cáo Vi Phạm &amp; An Toàn Hệ Thống (bao_cao_vi_phams)</h5>
-                            <small class="text-muted font-11">Toàn bộ 10 ticket phản ánh nội dung, bảng giá từ du khách</small>
+                            <div class="d-flex align-items-center gap-2">
+                                <h5 class="fw-bold text-dark mb-0 font-16">Chi Tiết Báo Cáo Vi Phạm &amp; An Toàn Vận Hành</h5>
+                                <span class="badge rounded-pill bg-light text-secondary border font-10">bao_cao_vi_phams</span>
+                            </div>
+                            <small class="text-muted font-11">Toàn bộ 10 ticket phản ánh nội dung, điểm đến &amp; kết quả xử lý từ cơ sở dữ liệu</small>
                         </div>
                     </div>
                     <button class="btn btn-sm btn-light rounded-circle p-1" @click="modal_hien_tai = null">
-                        <i class="bx bx-x font-18 text-muted"></i>
+                        <i class="bx bx-x font-20 text-muted"></i>
                     </button>
                 </div>
 
-                <div class="table-responsive mb-3" style="max-height: 440px; overflow-y: auto;">
-                    <table class="table table-bordered table-hover font-11 mb-0 align-middle">
-                        <thead style="background-color: #F8FAFC;" class="sticky-top">
-                            <tr>
-                                <th style="width: 50px;" class="text-center">Mã</th>
-                                <th>Người Báo Cáo</th>
-                                <th>Đối Tượng</th>
-                                <th>Lý Do</th>
-                                <th>Mô Tả Chi Tiết</th>
-                                <th class="text-center">Trạng Thái</th>
-                                <th>Kết Quả Xử Lý</th>
-                                <th>Thời Gian</th>
+                <!-- Thẻ Tóm Tắt Tình Trạng Ticket -->
+                <div class="row g-2 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="p-2-5 rounded-3 border bg-light d-flex align-items-center justify-content-between">
+                            <span class="text-muted font-11">Tổng ticket ghi nhận:</span>
+                            <span class="fw-bold text-dark font-13 font-mono">{{ detailedList.reports?.length || 10 }}</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2-5 rounded-3 border d-flex align-items-center justify-content-between" style="background-color: #F0FDF4; border-color: #BBF7D0 !important;">
+                            <span class="font-11" style="color: #15803D;">Đã xử lý &amp; khắc phục:</span>
+                            <span class="fw-bold font-13 font-mono" style="color: #15803D;">{{ safetyStats.resolved != null ? safetyStats.resolved : 6 }}</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2-5 rounded-3 border d-flex align-items-center justify-content-between" style="background-color: #FEFCE8; border-color: #FDE047 !important;">
+                            <span class="font-11" style="color: #854D0E;">Đang thẩm tra / Chờ:</span>
+                            <span class="fw-bold font-13 font-mono" style="color: #854D0E;">{{ safetyStats.pending != null ? safetyStats.pending : 3 }}</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2-5 rounded-3 border bg-light d-flex align-items-center justify-content-between">
+                            <span class="text-muted font-11">Tỷ lệ giải quyết:</span>
+                            <span class="fw-bold text-success font-13 font-mono">{{ safetyStats.resolution_rate != null ? safetyStats.resolution_rate : 60 }}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng Dữ Liệu Báo Cáo Vi Phạm (Rộng rãi, không đè chữ) -->
+                <div class="table-responsive flex-grow-1 border rounded-3 mb-3" style="max-height: 480px; overflow: auto; white-space: normal;">
+                    <table class="table table-bordered table-hover font-12 mb-0 align-middle" style="min-width: 1180px; width: 100%; table-layout: fixed; white-space: normal;">
+                        <colgroup>
+                            <col style="width: 55px;">   <!-- Mã -->
+                            <col style="width: 145px;">  <!-- Người Báo Cáo -->
+                            <col style="width: 175px;">  <!-- Đối Tượng -->
+                            <col style="width: 150px;">  <!-- Lý Do -->
+                            <col style="width: 290px;">  <!-- Mô Tả Chi Tiết -->
+                            <col style="width: 110px;">  <!-- Trạng Thái -->
+                            <col style="width: 270px;">  <!-- Kết Quả Xử Lý -->
+                            <col style="width: 115px;">  <!-- Thời Gian -->
+                        </colgroup>
+                        <thead class="sticky-top" style="background-color: #F8FAFC; z-index: 2;">
+                            <tr class="text-secondary font-11 text-uppercase tracking-wider">
+                                <th class="text-center py-2-5">Mã</th>
+                                <th class="py-2-5">Người Báo Cáo</th>
+                                <th class="py-2-5">Đối Tượng Phản Ánh</th>
+                                <th class="py-2-5">Lý Do</th>
+                                <th class="py-2-5">Nội Dung Chi Tiết</th>
+                                <th class="text-center py-2-5">Trạng Thái</th>
+                                <th class="py-2-5">Kết Quả Xử Lý</th>
+                                <th class="text-center py-2-5">Thời Gian</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody style="white-space: normal;">
                             <tr v-for="rep in detailedList.reports" :key="rep.id">
-                                <td class="text-center font-mono text-muted">#{{ rep.id }}</td>
-                                <td class="fw-bold text-dark">{{ rep.reporter }}</td>
-                                <td class="text-truncate" style="max-width: 140px;" :title="rep.target">{{ rep.target }}</td>
-                                <td><span class="badge rounded-pill bg-light text-dark border">{{ rep.reason }}</span></td>
-                                <td class="text-muted" style="max-width: 200px;">{{ rep.description }}</td>
+                                <td class="text-center font-mono text-muted fw-bold">#{{ rep.id }}</td>
+                                <td>
+                                    <div class="fw-bold text-dark font-12">{{ rep.reporter }}</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark font-12" style="white-space: normal; word-break: break-word; line-height: 1.4;">
+                                        {{ rep.target }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill bg-light text-dark border px-2 py-1 font-11" style="white-space: normal; line-height: 1.3;">
+                                        {{ rep.reason }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="text-dark font-11" style="white-space: normal; word-break: break-word; line-height: 1.45;">
+                                        {{ rep.description }}
+                                    </div>
+                                </td>
                                 <td class="text-center">
-                                    <span class="badge rounded-pill font-10 px-2 py-0-5"
+                                    <span class="badge rounded-pill font-11 px-2-5 py-1"
                                         :class="rep.status === 'da_xu_ly' ? 'bg-success' : (rep.status === 'cho_xu_ly' ? 'bg-warning text-dark' : 'bg-secondary')">
                                         {{ rep.status === 'da_xu_ly' ? 'Đã xử lý' : (rep.status === 'cho_xu_ly' ? 'Chờ xử lý' : 'Bác bỏ') }}
                                     </span>
                                 </td>
-                                <td class="text-muted font-10">{{ rep.result }}</td>
-                                <td class="font-mono text-muted font-10">{{ rep.created_at }}</td>
+                                <td>
+                                    <div class="text-muted font-11" style="white-space: normal; word-break: break-word; line-height: 1.45;">
+                                        <i class="bx bx-check-circle text-success me-1" v-if="rep.status === 'da_xu_ly'"></i>
+                                        <i class="bx bx-time text-warning me-1" v-else-if="rep.status === 'cho_xu_ly'"></i>
+                                        <i class="bx bx-x-circle text-secondary me-1" v-else></i>
+                                        {{ rep.result || 'Đang thẩm tra nội dung' }}
+                                    </div>
+                                </td>
+                                <td class="text-center font-mono text-muted font-10" style="white-space: normal;">
+                                    {{ rep.created_at }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                    <span class="font-11 text-muted">Tỷ lệ xử lý hiện tại đạt {{ safetyStats.resolution_rate || 60 }}%</span>
+                    <span class="font-11 text-muted">Hệ thống giám sát và kiểm duyệt an toàn du lịch Smart Trip</span>
                     <button class="btn btn-secondary font-12 rounded-pill px-4 py-1" @click="modal_hien_tai = null">Đóng</button>
                 </div>
             </div>
@@ -1907,6 +1973,22 @@ export default {
 
 .custom-modal-content {
     animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Đảm bảo toàn bộ bảng trong modal hiển thị chữ rõ ràng, không bị tràn hay đè chữ */
+.custom-modal-backdrop .table-responsive {
+    white-space: normal !important;
+}
+
+.custom-modal-backdrop table {
+    white-space: normal !important;
+}
+
+.custom-modal-backdrop th,
+.custom-modal-backdrop td {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
 }
 
 @keyframes modalScaleIn {
