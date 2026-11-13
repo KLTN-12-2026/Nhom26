@@ -16,10 +16,11 @@ use App\Http\Controllers\DiaDiemController;
 use App\Http\Controllers\DanhMucDiaDiemController;
 use App\Http\Controllers\CauHinhHeThongController;
 use App\Http\Controllers\PhanQuyenController;
+use App\Http\Controllers\TrangChuController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — SmartTrip Đà Nẵng
+| API Routes — Da Nang Smart Trip Planner
 |--------------------------------------------------------------------------
 |
 | Tuân thủ tuyệt đối quy chuẩn BE/CODING_STYLE.md & BE/GIT_WORKFLOW.md:
@@ -35,6 +36,12 @@ use App\Http\Controllers\PhanQuyenController;
 | 5. Bảo vệ route bằng middleware checkLogin:{id_chuc_nang} phân quyền theo vai trò
 |
 */
+
+// ─── TRANG CHỦ PUBLIC API (Không cần middleware) ──────────
+Route::prefix('trang-chu')->group(function () {
+    Route::get('/get-data',             [TrangChuController::class, 'getData']);
+    Route::post('/tim-kiem',            [TrangChuController::class, 'timKiem']);
+});
 
 // ─── AUTHENTICATION (Không cần middleware - Mục 3.1) ──────────
 Route::post('/dang-ky',             [NguoiDungController::class, 'dangKy']);
