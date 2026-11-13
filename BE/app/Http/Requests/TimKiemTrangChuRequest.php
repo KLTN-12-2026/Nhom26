@@ -17,8 +17,9 @@ class TimKiemTrangChuRequest extends FormRequest
             'tu_khoa'     => 'nullable|string|max:255',
             'ma_danh_muc' => 'nullable|integer|exists:danh_muc_dia_diems,ma_danh_muc',
             'ngan_sach'   => 'nullable|string|max:100',
-            'so_ngay'     => 'nullable|integer|min:1|max:30',
-            'so_khach'    => 'nullable|integer|min:1|max:100',
+            'so_ngay'     => 'nullable|string|max:50',
+            'so_khach'    => 'nullable|string|max:50',
+            'so_thich'    => 'nullable|string|max:255',
         ];
     }
 
@@ -40,6 +41,7 @@ class TimKiemTrangChuRequest extends FormRequest
             'ngan_sach'   => 'Ngân sách',
             'so_ngay'     => 'Số ngày',
             'so_khach'    => 'Số khách',
+            'so_thich'    => 'Sở thích du lịch',
         ];
     }
 }

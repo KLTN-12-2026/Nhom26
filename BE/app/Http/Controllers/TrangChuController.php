@@ -98,7 +98,8 @@ class TrangChuController extends Controller
 
         // 6. Thống kê KPI hoạt động
         $stats = [
-            'so_du_khach'     => NguoiDung::count() > 0 ? (NguoiDung::count() . '+') : '150.000+',
+            'so_nguoi_dung'   => NguoiDung::count(),
+            'so_du_khach'     => NguoiDung::count() . '+',
             'so_dia_diem'     => DiaDiem::count(),
             'so_tour'         => TourDuLich::count(),
             'so_danh_gia'     => DanhGia::count(),

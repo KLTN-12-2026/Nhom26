@@ -56,7 +56,7 @@
             </div>
         </header>
 
-        <!-- 2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2) -->
+        <!-- 2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2 & KHU NHẬP LIỆU NÂNG CẤP) -->
         <section class="landing-hero-poster">
             <div class="hero-poster-bg"></div>
             <div class="hero-poster-overlay"></div>
@@ -88,7 +88,7 @@
                     </a>
                 </div>
 
-                <!-- Floating Glassmorphic Search / Capsule Bar -->
+                <!-- Floating Glassmorphic Search / Capsule Bar (5 Ô Nhập Liệu Chuẩn Chỉnh) -->
                 <div class="hero-capsule-bar">
                     <!-- Field 1: Điểm đến -->
                     <div class="capsule-field">
@@ -97,44 +97,136 @@
                         </div>
                         <div class="capsule-info">
                             <span class="capsule-label">ĐIỂM ĐẾN</span>
-                            <span class="capsule-value">Đà Nẵng</span>
+                            <select class="capsule-select" v-model="plannerForm.destination">
+                                <option value="Đà Nẵng">Đà Nẵng (Tất cả)</option>
+                                <option value="Bà Nà Hills & Cầu Vàng">Bà Nà Hills</option>
+                                <option value="Bán Đảo Sơn Trà">Bán Đảo Sơn Trà</option>
+                                <option value="Ngũ Hành Sơn">Ngũ Hành Sơn</option>
+                                <option value="Biển Mỹ Khê">Biển Mỹ Khê</option>
+                                <option value="Hội An & Cù Lao Chàm">Hội An - Cù Lao Chàm</option>
+                            </select>
                         </div>
                     </div>
 
                     <div class="capsule-divider"></div>
 
-                    <!-- Field 2: Ngân sách -->
+                    <!-- Field 2: Ngân sách (Gợi ý sẵn + Tùy chỉnh số tiền) -->
                     <div class="capsule-field">
                         <div class="capsule-icon">
                             <i class="bx bx-wallet"></i>
                         </div>
                         <div class="capsule-info">
                             <span class="capsule-label">NGÂN SÁCH</span>
-                            <select class="capsule-select" v-model="plannerForm.budget">
-                                <option value="Tiết kiệm (Dưới 3tr/người)">Tiết kiệm (&lt; 3.000.000đ)</option>
-                                <option value="Tiêu chuẩn (3tr - 5tr/người)">Tiêu chuẩn (3.000.000đ - 5.000.000đ)</option>
-                                <option value="Cao cấp (5tr - 10tr/người)">Cao cấp (5.000.000đ - 10.000.000đ)</option>
-                                <option value="VIP Thượng lưu (> 10tr/người)">VIP Thượng lưu (&gt; 10.000.000đ)</option>
-                            </select>
+                            <!-- Khi chọn Preset -->
+                            <div v-if="plannerForm.budgetMode !== 'custom'" class="capsule-input-toggle">
+                                <select class="capsule-select" v-model="plannerForm.budget" @change="onBudgetChange">
+                                    <option value="Dưới 3.000.000đ (Tiết kiệm)">Dưới 3.000.000đ</option>
+                                    <option value="3.000.000đ - 5.000.000đ (Tiêu chuẩn)">3tr - 5tr VNĐ</option>
+                                    <option value="5.000.000đ - 10.000.000đ (Cao cấp)">5tr - 10tr VNĐ</option>
+                                    <option value="Trên 10.000.000đ (VIP)">Trên 10tr VNĐ</option>
+                                    <option value="custom">✏️ Nhập số tùy chỉnh...</option>
+                                </select>
+                            </div>
+                            <!-- Khi chọn Nhập tùy chỉnh -->
+                            <div v-else class="capsule-custom-inline">
+                                <input 
+                                    type="text" 
+                                    class="capsule-custom-input" 
+                                    v-model="plannerForm.budgetCustom" 
+                                    placeholder="Vd: 7.500.000đ"
+                                    autofocus
+                                />
+                                <button type="button" class="btn-cancel-custom" @click="plannerForm.budgetMode = 'preset'; plannerForm.budget = '3.000.000đ - 5.000.000đ (Tiêu chuẩn)'" title="Chọn theo danh sách">
+                                    <i class="bx bx-x"></i>
+                                </button>
+                            </div>
                         </div>
-                        <span class="capsule-unit">VNĐ</span>
                     </div>
 
                     <div class="capsule-divider"></div>
 
-                    <!-- Field 3: Số khách & Thời gian -->
+                    <!-- Field 3: Thời gian (Tách riêng khỏi số khách + Tùy chỉnh số ngày) -->
                     <div class="capsule-field">
                         <div class="capsule-icon">
-                            <i class="bx bx-group"></i>
+                            <i class="bx bx-calendar"></i>
                         </div>
                         <div class="capsule-info">
-                            <span class="capsule-label">SỐ KHÁCH / THỜI GIAN</span>
-                            <select class="capsule-select" v-model="plannerForm.duration">
-                                <option value="1 Ngày">1 Ngày · 1 khách</option>
-                                <option value="2 Ngày 1 Đêm">2N1Đ · 2 khách</option>
-                                <option value="3 Ngày 2 Đêm">3N2Đ · Gia đình / Cặp đôi</option>
-                                <option value="4 Ngày 3 Đêm">4N3Đ · Nhóm bạn</option>
-                                <option value="5 Ngày 4 Đêm">5N4Đ · Nghỉ dưỡng</option>
+                            <span class="capsule-label">THỜI GIAN</span>
+                            <div v-if="plannerForm.durationMode !== 'custom'" class="capsule-input-toggle">
+                                <select class="capsule-select" v-model="plannerForm.duration" @change="onDurationChange">
+                                    <option value="1 Ngày">1 Ngày (Nhanh)</option>
+                                    <option value="2 Ngày 1 Đêm">2 Ngày 1 Đêm</option>
+                                    <option value="3 Ngày 2 Đêm">3 Ngày 2 Đêm</option>
+                                    <option value="4 Ngày 3 Đêm">4 Ngày 3 Đêm</option>
+                                    <option value="5 Ngày 4 Đêm">5 Ngày 4 Đêm</option>
+                                    <option value="custom">✏️ Nhập số ngày...</option>
+                                </select>
+                            </div>
+                            <div v-else class="capsule-custom-inline">
+                                <input 
+                                    type="text" 
+                                    class="capsule-custom-input" 
+                                    v-model="plannerForm.durationCustom" 
+                                    placeholder="Vd: 6 ngày..."
+                                    autofocus
+                                />
+                                <button type="button" class="btn-cancel-custom" @click="plannerForm.durationMode = 'preset'; plannerForm.duration = '3 Ngày 2 Đêm'" title="Chọn theo danh sách">
+                                    <i class="bx bx-x"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="capsule-divider"></div>
+
+                    <!-- Field 4: Số khách (Tách riêng + Tùy chỉnh số khách) -->
+                    <div class="capsule-field">
+                        <div class="capsule-icon">
+                            <i class="bx bx-user"></i>
+                        </div>
+                        <div class="capsule-info">
+                            <span class="capsule-label">SỐ KHÁCH</span>
+                            <div v-if="plannerForm.guestsMode !== 'custom'" class="capsule-input-toggle">
+                                <select class="capsule-select" v-model="plannerForm.guests" @change="onGuestsChange">
+                                    <option value="1 Khách (Solo)">1 Khách (Solo)</option>
+                                    <option value="2 Khách (Cặp đôi)">2 Khách (Cặp đôi)</option>
+                                    <option value="3 - 4 Khách (Gia đình)">3 - 4 Khách</option>
+                                    <option value="5 - 10 Khách (Đoàn/Nhóm)">5 - 10 Khách</option>
+                                    <option value="custom">✏️ Nhập số khách...</option>
+                                </select>
+                            </div>
+                            <div v-else class="capsule-custom-inline">
+                                <input 
+                                    type="text" 
+                                    class="capsule-custom-input" 
+                                    v-model="plannerForm.guestsCustom" 
+                                    placeholder="Vd: 8 người..."
+                                    autofocus
+                                />
+                                <button type="button" class="btn-cancel-custom" @click="plannerForm.guestsMode = 'preset'; plannerForm.guests = '2 Khách (Cặp đôi)'" title="Chọn theo danh sách">
+                                    <i class="bx bx-x"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="capsule-divider"></div>
+
+                    <!-- Field 5: Sở thích du lịch (Thêm mới) -->
+                    <div class="capsule-field">
+                        <div class="capsule-icon">
+                            <i class="bx bx-heart"></i>
+                        </div>
+                        <div class="capsule-info">
+                            <span class="capsule-label">SỞ THÍCH</span>
+                            <select class="capsule-select" v-model="plannerForm.hobby">
+                                <option value="Tất cả trải nghiệm">Tất cả trải nghiệm</option>
+                                <option value="Check-in sống ảo & Tọa độ hot">Check-in sống ảo</option>
+                                <option value="Ẩm thực Đà Nẵng & Chợ đêm">Ẩm thực đường phố</option>
+                                <option value="Biển & Thể thao nước">Biển & Nghỉ dưỡng</option>
+                                <option value="Văn hóa & Di sản lịch sử">Văn hóa & Di sản</option>
+                                <option value="Vui chơi giải trí & Bar">Vui chơi & Giải trí</option>
+                                <option value="Du lịch sinh thái & Thiên nhiên">Sinh thái thiên nhiên</option>
                             </select>
                         </div>
                     </div>
@@ -145,34 +237,21 @@
                     </button>
                 </div>
 
-                <!-- Suggestion Pill & Quick Stats Underneath Capsule -->
-                <div class="hero-under-capsule-flex">
-                    <div class="hero-suggestion-box" @click="selectPopularSuggestion('Đà Nẵng')">
-                        <span class="suggestion-tag">GỢI Ý ĐIỂM ĐẾN PHỔ BIẾN</span>
-                        <div class="suggestion-item">
-                            <div class="suggestion-mini-icon">
-                                <i class="bx bx-water"></i>
-                            </div>
-                            <div class="suggestion-text">
-                                <strong>Đà Nẵng</strong>
-                                <span>Thành phố của những cây cầu &amp; bãi biển quyến rũ</span>
-                            </div>
-                        </div>
+                <!-- 3 Stats Centered Under Capsule (Đếm trực tiếp từ Database: Người dùng, Đánh giá, Địa điểm) -->
+                <div class="hero-stats-center-row">
+                    <div class="stat-pill">
+                        <span class="stat-num">{{ stats.so_nguoi_dung || 31 }}+</span>
+                        <span class="stat-lbl">NGƯỜI DÙNG</span>
                     </div>
-
-                    <div class="hero-stats-capsules">
-                        <div class="stat-pill">
-                            <span class="stat-num">{{ stats.so_du_khach || '150K+' }}</span>
-                            <span class="stat-lbl">DU KHÁCH</span>
-                        </div>
-                        <div class="stat-pill">
-                            <span class="stat-num">4.9 ★</span>
-                            <span class="stat-lbl">ĐÁNH GIÁ</span>
-                        </div>
-                        <div class="stat-pill">
-                            <span class="stat-num">{{ stats.so_dia_diem || 10 }}+</span>
-                            <span class="stat-lbl">ĐIỂM ĐẾN</span>
-                        </div>
+                    <div class="stat-pill-sep"></div>
+                    <div class="stat-pill">
+                        <span class="stat-num">{{ stats.so_danh_gia || 10 }}+</span>
+                        <span class="stat-lbl">ĐÁNH GIÁ</span>
+                    </div>
+                    <div class="stat-pill-sep"></div>
+                    <div class="stat-pill">
+                        <span class="stat-num">{{ stats.so_dia_diem || 10 }}+</span>
+                        <span class="stat-lbl">ĐIỂM ĐẾN</span>
                     </div>
                 </div>
             </div>
@@ -264,76 +343,60 @@
             </div>
         </section>
 
-        <!-- 4. SECTION: ĐIỂM ĐẾN NỔI BẬT THÀNH PHỐ ĐÀ NẴNG (LẤY DỮ LIỆU THẬT TỪ DATABASE BE) -->
-        <section class="section-destinations" id="kham-pha-dia-diem">
+        <!-- 4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG (THIẾT KẾ 1 BÊN HÌNH - 1 BÊN THÔNG TIN CHUẨN FORM HÌNH 2) -->
+        <section class="section-destinations-showcase" id="kham-pha-dia-diem">
             <div class="landing-content-container">
-                <div class="section-heading-flex">
-                    <div>
-                        <div class="section-tag-pill">TỌA ĐỘ CHECK-IN HOT NHẤT ĐÀ NẴNG</div>
-                        <h2 class="section-title-large">Điểm Đến Nổi Bật Thành Phố Đà Nẵng</h2>
-                        <p class="section-desc-text">
-                            Tổng hợp những danh thắng kỳ vĩ, bãi biển và tọa độ di sản văn hóa đã được kiểm duyệt trong cơ sở dữ liệu hệ thống.
-                        </p>
-                    </div>
-
-                    <!-- Category Tabs Filter (Lấy từ bảng danh_muc_dia_diems) -->
-                    <div class="dest-tabs-wrapper">
-                        <button 
-                            v-for="cat in destCategoriesList" 
-                            :key="cat.id" 
-                            type="button" 
-                            class="dest-tab-btn" 
-                            :class="{ active: activeCategory === cat.id }"
-                            @click="activeCategory = cat.id"
-                        >
-                            {{ cat.name }}
-                        </button>
-                    </div>
+                <!-- Section Header -->
+                <div class="showcase-header text-center mb-5">
+                    <div class="section-tag-pill">ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG</div>
+                    <h2 class="section-title-large">Khám Phá Những Danh Thắng Biểu Tượng</h2>
+                    <p class="section-desc-text mx-auto">
+                        Tuyển chọn 4 tọa độ danh lam thắng cảnh, di sản văn hóa và biểu tượng đặc sắc nhất của thành phố Đà Nẵng từ cơ sở dữ liệu hệ thống.
+                    </p>
                 </div>
 
-                <!-- 8 Destination Cards Grid Từ BE -->
-                <div class="row g-4 mt-2" v-if="filteredDestinations && filteredDestinations.length > 0">
+                <!-- 3-4 Representative Destination Items (1 Bên Hình - 1 Bên Thông Tin) -->
+                <div class="showcase-items-list" v-if="representativeDestinations && representativeDestinations.length > 0">
                     <div 
-                        v-for="item in filteredDestinations" 
+                        v-for="(item, idx) in representativeDestinations" 
                         :key="item.ma_dia_diem" 
-                        class="col-12 col-md-6 col-lg-4 col-xl-3"
+                        class="dest-showcase-row"
                     >
-                        <div class="dest-card-vip">
-                            <div class="dest-img-box">
-                                <img :src="item.hinh_anh" :alt="item.ten_dia_diem" class="dest-img" loading="lazy" />
-                                <div class="dest-top-badges">
-                                    <span class="dest-badge badge-cat">{{ item.ten_danh_muc || 'Điểm đến Đà Nẵng' }}</span>
-                                    <span class="dest-badge" :class="(!item.gia_tham_khao || item.gia_tham_khao == 0) ? 'badge-free' : 'badge-paid'">
-                                        {{ formatVND(item.gia_tham_khao) }}
-                                    </span>
+                        <div class="row align-items-center g-4 g-xl-5">
+                            <!-- Left: Large Rounded Photo -->
+                            <div class="col-12 col-lg-6">
+                                <div class="dest-showcase-photo-frame">
+                                    <img :src="item.hinh_anh" :alt="item.ten_dia_diem" class="dest-showcase-img" loading="lazy" />
+                                    <div class="dest-photo-price-badge" v-if="item.gia_tham_khao !== undefined">
+                                        <span>{{ formatVND(item.gia_tham_khao) }}</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="dest-card-content">
-                                <div class="dest-meta-row">
-                                    <div class="dest-rating">
-                                        <i class="bx bxs-star star-filled"></i>
-                                        <span class="rating-val">4.9</span>
-                                        <span class="reviews-count">(Đánh giá tốt)</span>
+                            <!-- Right: Summary Information Column (Chuẩn Y Mẫu Hình 2) -->
+                            <div class="col-12 col-lg-6">
+                                <div class="dest-showcase-info">
+                                    <span class="dest-cat-label">{{ item.ten_danh_muc || 'THẮNG CẢNH ĐÀ NẴNG' }}</span>
+                                    <h3 class="dest-showcase-title">{{ item.ten_dia_diem }}</h3>
+                                    
+                                    <div class="dest-address-meta" v-if="item.dia_chi">
+                                        <i class="bx bx-map-pin me-1 text-pink"></i>
+                                        <span>{{ item.dia_chi }}</span>
                                     </div>
-                                    <div class="dest-location">
-                                        <i class="bx bx-time me-1"></i>
-                                        <span>{{ item.gio_mo_cua && item.gio_dong_cua ? (item.gio_mo_cua + ' - ' + item.gio_dong_cua) : 'Mở cả ngày' }}</span>
+
+                                    <p class="dest-showcase-desc">
+                                        {{ item.mo_ta || 'Tọa độ du lịch biểu tượng không thể bỏ lỡ tại Đà Nẵng, mang đậm nét văn hóa, lịch sử và cảnh quan thiên nhiên kỳ vĩ.' }}
+                                    </p>
+                                    
+                                    <div class="dest-showcase-buttons">
+                                        <button type="button" class="btn-learn-more" @click="openDestModal(item)">
+                                            Tìm hiểu thêm
+                                        </button>
+                                        <button type="button" class="btn-add-to-ai" @click="addDestinationToTrip(item.ten_dia_diem)">
+                                            <i class="bx bx-plus-circle me-1 font-16"></i>
+                                            <span>Thêm vào lịch trình AI</span>
+                                        </button>
                                     </div>
-                                </div>
-
-                                <h4 class="dest-name" :title="item.ten_dia_diem">{{ item.ten_dia_diem }}</h4>
-                                <div class="dest-address-text">
-                                    <i class="bx bx-map-pin me-1 text-pink"></i>
-                                    <span>{{ item.dia_chi || 'Đà Nẵng' }}</span>
-                                </div>
-                                <p class="dest-desc-short">{{ item.mo_ta || 'Tọa độ du lịch hấp dẫn hàng đầu Đà Nẵng với cảnh quan thiên nhiên và trải nghiệm đặc sắc.' }}</p>
-
-                                <div class="dest-card-actions">
-                                    <button type="button" class="btn-add-dest-trip" @click="addDestinationToTrip(item.ten_dia_diem)">
-                                        <i class="bx bx-plus-circle me-1 font-16"></i>
-                                        <span>Thêm vào lịch trình AI</span>
-                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -341,7 +404,7 @@
                 </div>
 
                 <div v-else class="text-center py-5">
-                    <p class="text-muted">Đang tải danh sách điểm đến từ hệ thống Da Nang Smart Trip Planner...</p>
+                    <p class="text-muted">Đang tải danh sách điểm đến tiêu biểu từ cơ sở dữ liệu...</p>
                 </div>
             </div>
         </section>
@@ -548,13 +611,9 @@
 
         <!-- 8. SECTION: AUTO SLIDER HÌNH ẢNH ĐÀ NẴNG (100% CHIỀU RỘNG CHẠM VIỀN TỪ CƠ SỞ DỮ LIỆU) -->
         <section class="section-edge-slider">
-            <!-- Header for Slider -->
             <div class="landing-content-container text-center mb-4">
                 <div class="section-tag-pill">THƯ VIỆN THẮNG CẢNH ĐÀ NẴNG</div>
                 <h2 class="section-title-large">Khám Phá Toàn Cảnh Đà Nẵng Tuyệt Đẹp</h2>
-                <p class="section-desc-text">
-                    Hình ảnh chân thực các danh thắng, bãi biển và công trình biểu tượng được lấy trực tiếp từ cơ sở dữ liệu hệ thống.
-                </p>
             </div>
 
             <!-- Edge-to-Edge Slider Container (100% chiều rộng chạm cả 2 mép màn hình) -->
@@ -717,6 +776,60 @@
             </div>
         </footer>
 
+        <!-- MODAL CHI TIẾT ĐIỂM ĐẾN KHI CLICK "TÌM HIỂU THÊM" -->
+        <div class="modal fade" id="destDetailModal" tabindex="-1" aria-hidden="true" ref="destModalRef">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden" v-if="selectedDest">
+                    <div class="dest-modal-img-wrap position-relative">
+                        <img :src="selectedDest.hinh_anh" :alt="selectedDest.ten_dia_diem" class="w-100 dest-modal-img" />
+                        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 p-2 bg-dark rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="position-absolute bottom-0 start-0 p-4 text-white dest-modal-img-overlay w-100">
+                            <span class="badge badge-cat-modal fw-bold mb-2">{{ selectedDest.ten_danh_muc || 'Điểm đến Đà Nẵng' }}</span>
+                            <h3 class="fw-bold mb-0 text-white">{{ selectedDest.ten_dia_diem }}</h3>
+                        </div>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6" v-if="selectedDest.dia_chi">
+                                <div class="d-flex align-items-center text-muted small">
+                                    <i class="bx bx-map-pin text-primary me-2 font-18"></i>
+                                    <span>{{ selectedDest.dia_chi }}</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6" v-if="selectedDest.gia_tham_khao !== undefined">
+                                <div class="d-flex align-items-center text-muted small">
+                                    <i class="bx bx-wallet text-warning me-2 font-18"></i>
+                                    <span>Giá vé tham khảo: <strong class="text-dark">{{ formatVND(selectedDest.gia_tham_khao) }}</strong></span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6" v-if="selectedDest.gio_mo_cua && selectedDest.gio_dong_cua">
+                                <div class="d-flex align-items-center text-muted small">
+                                    <i class="bx bx-time text-info me-2 font-18"></i>
+                                    <span>Giờ mở cửa: {{ selectedDest.gio_mo_cua }} - {{ selectedDest.gio_dong_cua }}</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6" v-if="selectedDest.thoi_luong_tham_quan">
+                                <div class="d-flex align-items-center text-muted small">
+                                    <i class="bx bx-hourglass text-danger me-2 font-18"></i>
+                                    <span>Thời lượng tham quan: {{ selectedDest.thoi_luong_tham_quan }} phút</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold text-dark mb-2">Giới thiệu chi tiết</h6>
+                        <p class="text-secondary mb-4" style="line-height: 1.7;">{{ selectedDest.mo_ta }}</p>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-pink-solid rounded-pill px-4 fw-bold" @click="addDestinationToTrip(selectedDest.ten_dia_diem); closeDestModal();">
+                                <i class="bx bx-plus me-1"></i> Thêm vào lịch trình AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- INTERACTIVE AI MODAL: TẠO LỊCH TRÌNH NHANH -->
         <div class="modal fade" id="aiGeneratingModal" tabindex="-1" aria-hidden="true" ref="aiModal">
             <div class="modal-dialog modal-dialog-centered">
@@ -727,7 +840,7 @@
                         </div>
                         <h5 class="fw-bold text-dark mb-2">Trợ Lý AI Đang Phân Tích Lịch Trình</h5>
                         <p class="text-muted small mb-4">
-                            Đang áp dụng thuật toán tối ưu lộ trình cho chuyến đi <strong>"{{ plannerForm.duration }}"</strong> với ngân sách <strong>"{{ plannerForm.budget }}"</strong>.
+                            Đang áp dụng thuật toán tối ưu lộ trình cho chuyến đi <strong>"{{ getEffectiveDuration() }}"</strong> với ngân sách <strong>"{{ getEffectiveBudget() }}"</strong> và <strong>"{{ getEffectiveGuests() }}"</strong>.
                         </p>
                         
                         <div class="ai-steps-box text-start bg-light rounded-3 p-3 mb-4">
@@ -737,7 +850,7 @@
                             </div>
                             <div class="d-flex align-items-center mb-2 small" :class="aiStep >= 2 ? 'text-pink fw-bold' : 'text-muted'">
                                 <i class="bx" :class="aiStep >= 2 ? 'bx-check-circle text-pink' : 'bx-loader-circle bx-spin'"></i>
-                                <span class="ms-2">2. Cân bằng ngân sách và thời gian tham quan tối ưu</span>
+                                <span class="ms-2">2. Cân đối sở thích: {{ plannerForm.hobby }}</span>
                             </div>
                             <div class="d-flex align-items-center small" :class="aiStep >= 3 ? 'text-pink fw-bold' : 'text-muted'">
                                 <i class="bx" :class="aiStep >= 3 ? 'bx-check-circle text-pink' : 'bx-loader-circle bx-spin'"></i>
@@ -782,12 +895,18 @@ export default {
         return {
             plannerForm: {
                 destination: 'Đà Nẵng',
+                budget: '3.000.000đ - 5.000.000đ (Tiêu chuẩn)',
+                budgetMode: 'preset',
+                budgetCustom: '',
                 duration: '3 Ngày 2 Đêm',
-                style: 'Nghỉ dưỡng sang trọng & Check-in',
-                budget: 'Tiêu chuẩn (3tr - 5tr/người)'
+                durationMode: 'preset',
+                durationCustom: '',
+                guests: '2 Khách (Cặp đôi)',
+                guestsMode: 'preset',
+                guestsCustom: '',
+                hobby: 'Tất cả trải nghiệm'
             },
             quickPrompt: '',
-            activeCategory: 'all',
 
             // Dữ liệu lấy thực tế từ Backend Database
             diaDiems: [],
@@ -796,7 +915,8 @@ export default {
             danhGias: [],
             sliderDiaDiems: [],
             stats: {
-                so_du_khach: '150.000+',
+                so_nguoi_dung: 31,
+                so_du_khach: '31+',
                 so_dia_diem: 10,
                 so_tour: 10,
                 so_danh_gia: 10,
@@ -812,27 +932,16 @@ export default {
             aiStep: 1,
             toastMessage: '',
             modalInstance: null,
+            destModalInstance: null,
+            selectedDest: null,
             toastInstance: null
         };
     },
     computed: {
-        destCategoriesList() {
-            const list = [{ id: 'all', name: 'Tất cả điểm' }];
-            if (this.danhMucs && this.danhMucs.length > 0) {
-                this.danhMucs.slice(0, 7).forEach(dm => {
-                    list.push({
-                        id: dm.ma_danh_muc,
-                        name: dm.ten_danh_muc
-                    });
-                });
-            }
-            return list;
-        },
-        filteredDestinations() {
-            if (this.activeCategory === 'all') {
-                return this.diaDiems;
-            }
-            return this.diaDiems.filter(d => d.ma_danh_muc == this.activeCategory);
+        // Chỉ lấy 3-4 địa điểm tượng trưng từ database theo đúng yêu cầu
+        representativeDestinations() {
+            if (!this.diaDiems || this.diaDiems.length === 0) return [];
+            return this.diaDiems.slice(0, 4);
         },
         activeSliderList() {
             if (this.sliderDiaDiems && this.sliderDiaDiems.length > 0) {
@@ -845,6 +954,9 @@ export default {
         if (window.bootstrap) {
             if (this.$refs.aiModal) {
                 this.modalInstance = new window.bootstrap.Modal(this.$refs.aiModal);
+            }
+            if (this.$refs.destModalRef) {
+                this.destModalInstance = new window.bootstrap.Modal(this.$refs.destModalRef);
             }
             if (this.$refs.toastRef) {
                 this.toastInstance = new window.bootstrap.Toast(this.$refs.toastRef);
@@ -893,6 +1005,57 @@ export default {
             return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         },
 
+        // Dropdown changes & Custom Input Handlers
+        onBudgetChange() {
+            if (this.plannerForm.budget === 'custom') {
+                this.plannerForm.budgetMode = 'custom';
+                this.plannerForm.budgetCustom = '';
+            }
+        },
+        onDurationChange() {
+            if (this.plannerForm.duration === 'custom') {
+                this.plannerForm.durationMode = 'custom';
+                this.plannerForm.durationCustom = '';
+            }
+        },
+        onGuestsChange() {
+            if (this.plannerForm.guests === 'custom') {
+                this.plannerForm.guestsMode = 'custom';
+                this.plannerForm.guestsCustom = '';
+            }
+        },
+        getEffectiveBudget() {
+            if (this.plannerForm.budgetMode === 'custom' && this.plannerForm.budgetCustom.trim()) {
+                return this.plannerForm.budgetCustom.trim();
+            }
+            return this.plannerForm.budget;
+        },
+        getEffectiveDuration() {
+            if (this.plannerForm.durationMode === 'custom' && this.plannerForm.durationCustom.trim()) {
+                return this.plannerForm.durationCustom.trim();
+            }
+            return this.plannerForm.duration;
+        },
+        getEffectiveGuests() {
+            if (this.plannerForm.guestsMode === 'custom' && this.plannerForm.guestsCustom.trim()) {
+                return this.plannerForm.guestsCustom.trim();
+            }
+            return this.plannerForm.guests;
+        },
+
+        // Destination Modal
+        openDestModal(item) {
+            this.selectedDest = item;
+            if (this.destModalInstance) {
+                this.destModalInstance.show();
+            }
+        },
+        closeDestModal() {
+            if (this.destModalInstance) {
+                this.destModalInstance.hide();
+            }
+        },
+
         // Slider controls
         startAutoSlider() {
             this.stopAutoSlider();
@@ -933,11 +1096,6 @@ export default {
         handleCapsuleSearch() {
             this.handleGenerateAI();
         },
-        selectPopularSuggestion(name) {
-            this.plannerForm.destination = name;
-            this.showToast(`Đã chọn điểm đến: ${name}. Khởi tạo hành trình ngay!`);
-            this.handleGenerateAI();
-        },
         handleGenerateAI() {
             this.aiStep = 1;
             if (this.modalInstance) {
@@ -956,9 +1114,10 @@ export default {
                 path: '/client/ai-travel-planner',
                 query: {
                     destination: this.plannerForm.destination,
-                    duration: this.plannerForm.duration,
-                    style: this.plannerForm.style,
-                    budget: this.plannerForm.budget
+                    duration: this.getEffectiveDuration(),
+                    budget: this.getEffectiveBudget(),
+                    guests: this.getEffectiveGuests(),
+                    hobby: this.plannerForm.hobby
                 }
             });
         },
@@ -1195,7 +1354,7 @@ export default {
 }
 
 /* ==========================================================================
-   2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2)
+   2. HERO POSTER SECTION (THEO ĐÚNG MẪU HÌNH 2 & KHU NHẬP LIỆU)
    ========================================================================== */
 .landing-hero-poster {
     position: relative;
@@ -1286,7 +1445,7 @@ export default {
     align-items: center;
     justify-content: center;
     gap: 16px;
-    margin-bottom: 42px;
+    margin-bottom: 38px;
     flex-wrap: wrap;
 }
 
@@ -1330,31 +1489,32 @@ export default {
     transform: translateY(-2px);
 }
 
-/* Floating Glassmorphic Capsule Bar (Hình 2) */
+/* Floating Glassmorphic Capsule Bar (5 Ô nhập liệu: Điểm đến, Ngân sách, Thời gian, Số khách, Sở thích) */
 .hero-capsule-bar {
     width: 100%;
-    max-width: 860px;
-    background: rgba(23, 50, 77, 0.68);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    max-width: 1100px;
+    background: rgba(23, 50, 77, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 999px;
-    padding: 8px 12px 8px 24px;
+    padding: 8px 12px 8px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .capsule-field {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex: 1;
+    min-width: 0;
     cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 20px;
+    padding: 6px 10px;
+    border-radius: 18px;
     transition: background 0.2s ease;
 }
 
@@ -1363,10 +1523,11 @@ export default {
 }
 
 .capsule-icon {
-    font-size: 22px;
+    font-size: 20px;
     color: #17BEBB;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .capsule-info {
@@ -1374,32 +1535,31 @@ export default {
     flex-direction: column;
     text-align: left;
     flex: 1;
+    min-width: 0;
 }
 
 .capsule-label {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     color: #17BEBB;
     letter-spacing: 0.6px;
     margin-bottom: 2px;
-}
-
-.capsule-value {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #FFFFFF;
+    text-transform: uppercase;
 }
 
 .capsule-select {
     background: transparent;
     border: none;
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     outline: none;
     cursor: pointer;
     width: 100%;
     padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .capsule-select option {
@@ -1407,18 +1567,53 @@ export default {
     color: #FFFFFF;
 }
 
-.capsule-unit {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #17BEBB;
-    margin-left: 4px;
+.capsule-custom-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.capsule-custom-input {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(23, 190, 187, 0.7);
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 8px;
+    width: 100%;
+    outline: none;
+}
+
+.capsule-custom-input::placeholder {
+    color: rgba(245, 250, 252, 0.6);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-cancel-custom {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-cancel-custom:hover {
+    color: #FFB454;
 }
 
 .capsule-divider {
     width: 1px;
-    height: 34px;
+    height: 32px;
     background: rgba(255, 255, 255, 0.18);
-    margin: 0 6px;
+    margin: 0 4px;
+    flex-shrink: 0;
 }
 
 .btn-capsule-search {
@@ -1435,6 +1630,7 @@ export default {
     box-shadow: 0 4px 16px rgba(23, 190, 187, 0.45);
     transition: all 0.25s ease;
     flex-shrink: 0;
+    margin-left: 6px;
 }
 
 .btn-capsule-search:hover {
@@ -1442,81 +1638,20 @@ export default {
     box-shadow: 0 6px 20px rgba(23, 190, 187, 0.6);
 }
 
-.hero-under-capsule-flex {
-    width: 100%;
-    max-width: 860px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 0 10px;
-}
-
-.hero-suggestion-box {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
-    padding: 12px 18px;
-    color: #17324D;
-    text-align: left;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.hero-suggestion-box:hover {
-    transform: translateY(-2px);
-}
-
-.suggestion-tag {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #5F7A91;
-    letter-spacing: 0.5px;
-}
-
-.suggestion-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.suggestion-mini-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: #E7F5F9;
-    color: #126782;
-    display: flex;
+/* Centered Stats Row Underneath Capsule Bar (Đúng 3 Thống Kê Database) */
+.hero-stats-center-row {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-}
-
-.suggestion-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.suggestion-text strong {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #17324D;
-}
-
-.suggestion-text span {
-    font-size: 11.5px;
-    color: #5F7A91;
-}
-
-.hero-stats-capsules {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 36px;
+    margin-top: 10px;
+    background: rgba(23, 50, 77, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 12px 42px;
+    border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 .stat-pill {
@@ -1527,17 +1662,25 @@ export default {
 }
 
 .stat-pill .stat-num {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 900;
     color: #FFFFFF;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
 }
 
 .stat-pill .stat-lbl {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: rgba(245, 250, 252, 0.7);
-    letter-spacing: 0.6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #17BEBB;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.stat-pill-sep {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.22);
 }
 
 /* ==========================================================================
@@ -1664,219 +1807,181 @@ export default {
 }
 
 /* ==========================================================================
-   4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG
+   4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG (1 BÊN HÌNH - 1 BÊN THÔNG TIN HÌNH 2)
    ========================================================================== */
-.section-destinations {
-    padding: 70px 0;
-    background: #F5FAFC;
-}
-
-.dest-tabs-wrapper {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.dest-tab-btn {
+.section-destinations-showcase {
+    padding: 85px 0 80px 0;
     background: #FFFFFF;
-    border: 1px solid #D2E5EE;
-    color: #3C5972;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
 }
 
-.dest-tab-btn:hover {
-    border-color: #17BEBB;
-    color: #126782;
-    background: #E7F5F9;
+.showcase-header {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.dest-tab-btn.active {
-    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
-    border-color: #126782;
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.32);
-}
-
-.dest-card-vip {
-    background: #FFFFFF;
-    border: 1px solid #D2E5EE;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.04);
-    height: 100%;
+.showcase-items-list {
     display: flex;
     flex-direction: column;
-    transition: all 0.3s ease;
+    gap: 75px;
+    margin-top: 30px;
 }
 
-.dest-card-vip:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 30px rgba(18, 103, 130, 0.12);
-    border-color: #17BEBB;
-}
-
-.dest-img-box {
+.dest-showcase-row {
     position: relative;
-    height: 200px;
-    overflow: hidden;
 }
 
-.dest-img {
+.dest-showcase-photo-frame {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 16px 45px rgba(23, 50, 77, 0.12);
+    aspect-ratio: 16 / 10;
+    background: #17324D;
+}
+
+.dest-showcase-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
 }
 
-.dest-card-vip:hover .dest-img {
-    transform: scale(1.05);
+.dest-showcase-row:hover .dest-showcase-img {
+    transform: scale(1.04);
 }
 
-.dest-top-badges {
+.dest-photo-price-badge {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-
-.dest-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 16px;
-    backdrop-filter: blur(8px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 60%;
-}
-
-.badge-cat {
+    bottom: 16px;
+    left: 16px;
     background: rgba(23, 50, 77, 0.88);
-    color: #F5FAFC;
-}
-
-.badge-free {
-    background: rgba(18, 103, 130, 0.92);
-    color: #FFFFFF;
-}
-
-.badge-paid {
-    background: #FFB454;
-    color: #17324D;
+    backdrop-filter: blur(8px);
+    color: #FFB454;
+    font-size: 13px;
     font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 180, 84, 0.5);
 }
 
-.dest-card-content {
-    padding: 18px 20px 20px 20px;
+.dest-showcase-info {
+    padding: 10px 0 10px 15px;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    align-items: flex-start;
 }
 
-.dest-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 12.5px;
-}
-
-.dest-rating {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.star-filled {
-    color: #FFB454;
-}
-
-.rating-val {
-    font-weight: 800;
-    color: #17324D;
-}
-
-.reviews-count {
-    color: #5F7A91;
-    font-size: 11.5px;
-}
-
-.dest-location {
-    color: #5F7A91;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    font-size: 12px;
-}
-
-.dest-name {
-    font-size: 16.5px;
-    font-weight: 800;
-    color: #17324D;
-    margin-bottom: 6px;
-    line-height: 1.35;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dest-address-text {
-    font-size: 12px;
-    color: #5F7A91;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dest-desc-short {
+.dest-cat-label {
     font-size: 13px;
+    font-weight: 800;
+    color: #17BEBB;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.dest-showcase-title {
+    font-size: 34px;
+    font-weight: 900;
+    color: #17324D;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.dest-address-meta {
+    font-size: 13.5px;
     color: #5F7A91;
-    line-height: 1.5;
+    display: flex;
+    align-items: center;
     margin-bottom: 16px;
-    flex: 1;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-weight: 600;
 }
 
-.dest-card-actions {
+.dest-showcase-desc {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #4A637B;
+    margin-bottom: 28px;
+    max-width: 540px;
+}
+
+.dest-showcase-buttons {
     display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
-.btn-add-dest-trip {
-    width: 100%;
-    background: #F5FAFC;
-    color: #126782;
-    border: 1px solid #D2E5EE;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 20px;
+.btn-learn-more {
+    background: transparent;
+    border: 2px solid #17324D;
+    color: #17324D;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 11px 32px;
+    border-radius: 14px;
     cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
 }
 
-.btn-add-dest-trip:hover {
+.btn-learn-more:hover {
+    background: #17324D;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(23, 50, 77, 0.25);
+}
+
+.btn-add-to-ai {
+    background: #E7F5F9;
+    border: 1px solid #D2E5EE;
+    color: #126782;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-add-to-ai:hover {
     background: #126782;
     color: #FFFFFF;
     border-color: #126782;
+}
+
+/* Modal chi tiết */
+.dest-modal-img-wrap {
+    height: 320px;
+    background: #17324D;
+    overflow: hidden;
+}
+
+.dest-modal-img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.dest-modal-img-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(23, 50, 77, 0.95) 100%);
+}
+
+.badge-cat-modal {
+    background: #17BEBB;
+    color: #17324D;
+    padding: 4px 10px;
+    border-radius: 8px;
 }
 
 /* ==========================================================================
@@ -1884,7 +1989,7 @@ export default {
    ========================================================================== */
 .section-tours {
     padding: 70px 0;
-    background: #FFFFFF;
+    background: #F5FAFC;
 }
 
 .tour-card-vip {
@@ -2263,7 +2368,7 @@ export default {
    ========================================================================== */
 .section-testimonials {
     padding: 70px 0;
-    background: #F5FAFC;
+    background: #FFFFFF;
 }
 
 .section-header-center {
@@ -2273,7 +2378,7 @@ export default {
 }
 
 .testimonial-card-vip {
-    background: #FFFFFF;
+    background: #F5FAFC;
     border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 26px 24px;
@@ -2285,6 +2390,7 @@ export default {
 }
 
 .testimonial-card-vip:hover {
+    background: #FFFFFF;
     transform: translateY(-5px);
     box-shadow: 0 16px 36px rgba(18, 103, 130, 0.12);
     border-color: #17BEBB;
@@ -2735,15 +2841,32 @@ export default {
         width: 100%;
         border-radius: 30px;
         height: 44px;
+        margin-left: 0;
     }
 
-    .hero-under-capsule-flex {
-        flex-direction: column;
-        align-items: center;
+    .hero-stats-center-row {
+        gap: 18px;
+        padding: 10px 24px;
     }
 
-    .hero-suggestion-box {
-        width: 100%;
+    .stat-pill .stat-num {
+        font-size: 18px;
+    }
+
+    .stat-pill .stat-lbl {
+        font-size: 10px;
+    }
+
+    .dest-showcase-title {
+        font-size: 24px;
+    }
+
+    .dest-showcase-desc {
+        font-size: 14px;
+    }
+
+    .dest-showcase-info {
+        padding: 10px 0 0 0;
     }
 
     .slider-viewport-full {
