@@ -355,26 +355,24 @@
                     </p>
                 </div>
 
-                <!-- 3-4 Representative Destination Items (1 Bên Hình - 1 Bên Thông Tin) -->
+                <!-- 3-4 Representative Destination Items (Xen kẽ 1 bên hình 1 bên thông tin + Animation 2 bên vào) -->
                 <div class="showcase-items-list" v-if="representativeDestinations && representativeDestinations.length > 0">
                     <div 
                         v-for="(item, idx) in representativeDestinations" 
                         :key="item.ma_dia_diem" 
                         class="dest-showcase-row"
+                        :class="{ 'is-reverse': idx % 2 === 1 }"
                     >
-                        <div class="row align-items-center g-4 g-xl-5">
-                            <!-- Left: Large Rounded Photo -->
-                            <div class="col-12 col-lg-6">
+                        <div class="row align-items-center g-4 g-xl-5" :class="{ 'flex-lg-row-reverse': idx % 2 === 1 }">
+                            <!-- Large Rounded Photo Column (Ảnh Trái hoặc Phải theo xen kẽ) -->
+                            <div class="col-12 col-lg-6 dest-col-side dest-col-photo">
                                 <div class="dest-showcase-photo-frame">
                                     <img :src="item.hinh_anh" :alt="item.ten_dia_diem" class="dest-showcase-img" loading="lazy" />
-                                    <div class="dest-photo-price-badge" v-if="item.gia_tham_khao !== undefined">
-                                        <span>{{ formatVND(item.gia_tham_khao) }}</span>
-                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Right: Summary Information Column (Chuẩn Y Mẫu Hình 2) -->
-                            <div class="col-12 col-lg-6">
+                            <!-- Summary Information Column (Chuẩn Y Mẫu Hình 2) -->
+                            <div class="col-12 col-lg-6 dest-col-side dest-col-info">
                                 <div class="dest-showcase-info">
                                     <span class="dest-cat-label">{{ item.ten_danh_muc || 'THẮNG CẢNH ĐÀ NẴNG' }}</span>
                                     <h3 class="dest-showcase-title">{{ item.ten_dia_diem }}</h3>
@@ -392,15 +390,15 @@
                                         <button type="button" class="btn-learn-more" @click="openDestModal(item)">
                                             Tìm hiểu thêm
                                         </button>
-                                        <button type="button" class="btn-add-to-ai" @click="addDestinationToTrip(item.ten_dia_diem)">
-                                            <i class="bx bx-plus-circle me-1 font-16"></i>
-                                            <span>Thêm vào lịch trình AI</span>
-                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div v-else class="text-center py-5">
+                    <p class="text-muted">Đang tải danh sách điểm đến biểu tượng...</p>
                 </div>
 
                 <div v-else class="text-center py-5">
@@ -571,41 +569,101 @@
             </div>
         </section>
 
-        <!-- 7. SECTION: ĐÁNH GIÁ TỪ DU KHÁCH (LẤY DỮ LIỆU THẬT TỪ BẢNG danh_gias BE) -->
+        <!-- 7. SECTION: ĐÁNH GIÁ TỪ DU KHÁCH (LẤY DỮ LIỆU THẬT TỪ BẢNG danh_gias BE - MARQUEE 2 CHIỀU ĐỐI XỨNG) -->
         <section class="section-testimonials">
-            <div class="landing-content-container">
-                <div class="section-header-center">
-                    <div class="section-tag-pill">ĐÁNH GIÁ TỪ DU KHÁCH THỰC TẾ</div>
-                    <h2 class="section-title-large">Hơn 150.000 Du Khách Hài Lòng Tuyệt Đối</h2>
-                    <p class="section-desc-text">
-                        Những chia sẻ chân thật từ cộng đồng xê dịch sau khi trải nghiệm hệ thống lên lịch trình tự động cùng Da Nang Smart Trip Planner.
-                    </p>
-                </div>
+            <div class="landing-content-container text-center mb-4">
+                <div class="section-tag-pill">ĐÁNH GIÁ TỪ DU KHÁCH THỰC TẾ</div>
+                <h2 class="section-title-large">Hơn 150.000 Du Khách Hài Lòng Tuyệt Đối</h2>
+                <p class="section-desc-text mx-auto">
+                    Những chia sẻ chân thật từ cộng đồng xê dịch sau khi trải nghiệm hệ thống lên lịch trình tự động cùng Da Nang Smart Trip Planner.
+                </p>
+            </div>
 
-                <div class="row g-4 mt-3" v-if="danhGias && danhGias.length > 0">
-                    <div 
-                        v-for="dg in danhGias" 
-                        :key="dg.ma_danh_gia" 
-                        class="col-12 col-md-6 col-lg-4"
-                    >
-                        <div class="testimonial-card-vip">
-                            <div class="review-stars">
-                                <i v-for="star in (dg.so_sao || 5)" :key="'star-' + star" class="bx bxs-star"></i>
-                            </div>
-                            <p class="review-text">"{{ dg.noi_dung }}"</p>
-                            <div class="review-user-info">
-                                <div class="user-avatar-circle circle-pink">
-                                    <img v-if="dg.anh_dai_dien" :src="dg.anh_dai_dien" class="avatar-img-circle" :alt="dg.ho_va_ten" />
-                                    <span v-else>{{ getInitials(dg.ho_va_ten) }}</span>
+            <!-- Double-deck Continuous Marquee Container (Chạy 2 chiều đối xứng) -->
+            <div class="reviews-marquee-section" v-if="danhGias && danhGias.length > 0">
+                <!-- Hàng trên: Chạy từ Trái sang Phải (LTR) -->
+                <div class="marquee-row-wrapper" title="Rê chuột để dừng đọc đánh giá">
+                    <div class="marquee-track marquee-track-ltr">
+                        <template v-for="n in 4" :key="'top-dup-' + n">
+                            <div 
+                                v-for="(dg, idx) in reviewsRowTop" 
+                                :key="'top-' + n + '-' + (dg.ma_danh_gia || idx)" 
+                                class="marquee-review-card"
+                            >
+                                <div class="review-stars-row">
+                                    <i v-for="star in (dg.so_sao || 5)" :key="'star-' + star" class="bx bxs-star"></i>
                                 </div>
-                                <div>
-                                    <h5 class="user-name">{{ dg.ho_va_ten || 'Du khách Đà Nẵng' }}</h5>
-                                    <span class="user-role">{{ dg.ten_dia_diem || dg.ten_tour || 'Trải nghiệm du lịch thực tế' }}</span>
+                                <p class="review-quote-text">
+                                    “{{ dg.noi_dung }}”
+                                </p>
+                                <div class="review-author-row">
+                                    <div class="author-avatar-wrap">
+                                        <img 
+                                            v-if="dg.anh_dai_dien" 
+                                            :src="dg.anh_dai_dien" 
+                                            class="author-avatar-img" 
+                                            :alt="dg.ho_va_ten" 
+                                            loading="lazy" 
+                                        />
+                                        <div v-else class="author-avatar-fallback">
+                                            {{ getInitials(dg.ho_va_ten) }}
+                                        </div>
+                                    </div>
+                                    <div class="author-meta-info">
+                                        <h5 class="author-name">{{ dg.ho_va_ten || 'Du khách Đà Nẵng' }}</h5>
+                                        <span class="author-location" :title="dg.ten_tour || dg.ten_dia_diem">
+                                            {{ dg.ten_tour || dg.ten_dia_diem || 'Trải nghiệm du lịch thực tế' }}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </template>
                     </div>
                 </div>
+
+                <!-- Hàng dưới: Chạy từ Phải sang Trái (RTL - Chiều ngược lại) -->
+                <div class="marquee-row-wrapper mt-3" title="Rê chuột để dừng đọc đánh giá">
+                    <div class="marquee-track marquee-track-rtl">
+                        <template v-for="n in 4" :key="'bot-dup-' + n">
+                            <div 
+                                v-for="(dg, idx) in reviewsRowBottom" 
+                                :key="'bot-' + n + '-' + (dg.ma_danh_gia || idx)" 
+                                class="marquee-review-card"
+                            >
+                                <div class="review-stars-row">
+                                    <i v-for="star in (dg.so_sao || 5)" :key="'star-' + star" class="bx bxs-star"></i>
+                                </div>
+                                <p class="review-quote-text">
+                                    “{{ dg.noi_dung }}”
+                                </p>
+                                <div class="review-author-row">
+                                    <div class="author-avatar-wrap">
+                                        <img 
+                                            v-if="dg.anh_dai_dien" 
+                                            :src="dg.anh_dai_dien" 
+                                            class="author-avatar-img" 
+                                            :alt="dg.ho_va_ten" 
+                                            loading="lazy" 
+                                        />
+                                        <div v-else class="author-avatar-fallback">
+                                            {{ getInitials(dg.ho_va_ten) }}
+                                        </div>
+                                    </div>
+                                    <div class="author-meta-info">
+                                        <h5 class="author-name">{{ dg.ho_va_ten || 'Du khách Đà Nẵng' }}</h5>
+                                        <span class="author-location" :title="dg.ten_tour || dg.ten_dia_diem">
+                                            {{ dg.ten_tour || dg.ten_dia_diem || 'Trải nghiệm du lịch thực tế' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <div v-else class="text-center py-5">
+                <p class="text-muted">Đang đồng bộ đánh giá du khách từ hệ thống...</p>
             </div>
         </section>
 
@@ -934,7 +992,10 @@ export default {
             modalInstance: null,
             destModalInstance: null,
             selectedDest: null,
-            toastInstance: null
+            toastInstance: null,
+
+            // Observer cho animation 2 bên chạy vào
+            revealObserver: null
         };
     },
     computed: {
@@ -943,11 +1004,32 @@ export default {
             if (!this.diaDiems || this.diaDiems.length === 0) return [];
             return this.diaDiems.slice(0, 4);
         },
+        // Phân tách đánh giá thành 2 hàng cho Marquee 2 chiều đối xứng
+        reviewsRowTop() {
+            if (!this.danhGias || this.danhGias.length === 0) return [];
+            const mid = Math.ceil(this.danhGias.length / 2);
+            return this.danhGias.slice(0, mid);
+        },
+        reviewsRowBottom() {
+            if (!this.danhGias || this.danhGias.length === 0) return [];
+            const mid = Math.ceil(this.danhGias.length / 2);
+            return this.danhGias.slice(mid);
+        },
         activeSliderList() {
             if (this.sliderDiaDiems && this.sliderDiaDiems.length > 0) {
                 return this.sliderDiaDiems;
             }
             return this.diaDiems;
+        }
+    },
+    watch: {
+        representativeDestinations: {
+            handler() {
+                this.$nextTick(() => {
+                    this.initScrollReveal();
+                });
+            },
+            deep: true
         }
     },
     mounted() {
@@ -968,9 +1050,18 @@ export default {
 
         // Bắt đầu chạy slider tự động
         this.startAutoSlider();
+
+        // Kích hoạt scroll reveal cho 4 điểm đến
+        this.$nextTick(() => {
+            this.initScrollReveal();
+        });
     },
     beforeUnmount() {
         this.stopAutoSlider();
+        if (this.revealObserver) {
+            this.revealObserver.disconnect();
+            this.revealObserver = null;
+        }
     },
     methods: {
         fetchTrangChuData() {
@@ -986,11 +1077,44 @@ export default {
                         if (d.thong_ke) {
                             this.stats = d.thong_ke;
                         }
+
+                        this.$nextTick(() => {
+                            this.initScrollReveal();
+                        });
                     }
                 })
                 .catch(err => {
                     console.error('Lỗi khi tải dữ liệu trang chủ:', err);
                 });
+        },
+        initScrollReveal() {
+            if (typeof window === 'undefined') return;
+
+            // Nếu trình duyệt không hỗ trợ IntersectionObserver, mở toàn bộ
+            if (!('IntersectionObserver' in window)) {
+                const rows = document.querySelectorAll('.dest-showcase-row');
+                rows.forEach(r => r.classList.add('is-revealed'));
+                return;
+            }
+
+            if (this.revealObserver) {
+                this.revealObserver.disconnect();
+            }
+
+            this.revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        this.revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            const rows = document.querySelectorAll('.dest-showcase-row');
+            rows.forEach(row => this.revealObserver.observe(row));
         },
         formatVND(value) {
             if (value === null || value === undefined || value === '' || Number(value) === 0) {
@@ -1807,11 +1931,12 @@ export default {
 }
 
 /* ==========================================================================
-   4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG (1 BÊN HÌNH - 1 BÊN THÔNG TIN HÌNH 2)
+   4. SECTION: ĐIỂM ĐẾN NỔI BẬT ĐÀ NẴNG (SHOWCASE XEN KẼ + SCROLL REVEAL 2 BÊN)
    ========================================================================== */
 .section-destinations-showcase {
     padding: 85px 0 80px 0;
     background: #FFFFFF;
+    overflow: hidden; /* Ngăn hiện scrollbar ngang khi các phần tử translateX */
 }
 
 .showcase-header {
@@ -1824,11 +1949,68 @@ export default {
     display: flex;
     flex-direction: column;
     gap: 75px;
-    margin-top: 30px;
+    margin-top: 35px;
 }
 
 .dest-showcase-row {
     position: relative;
+}
+
+/* --- HIỆU ỨNG CHẠY TỪ 2 BÊN VÀO KHI CUỘN ĐẾN (DESKTOP) --- */
+@media (min-width: 992px) {
+    /* Dòng Chẵn (idx = 0, 2): Ảnh TRÁI chạy vào từ bên trái (-90px), Chữ PHẢI chạy vào từ bên phải (+90px) */
+    .dest-showcase-row:not(.is-reverse) .dest-col-photo {
+        opacity: 0;
+        transform: translateX(-90px);
+        transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+        will-change: transform, opacity;
+    }
+
+    .dest-showcase-row:not(.is-reverse) .dest-col-info {
+        opacity: 0;
+        transform: translateX(90px);
+        transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, opacity 0.85s ease 0.08s;
+        will-change: transform, opacity;
+    }
+
+    /* Dòng Lẻ (idx = 1, 3): Chữ TRÁI chạy vào từ bên trái (-90px), Ảnh PHẢI chạy vào từ bên phải (+90px) */
+    .dest-showcase-row.is-reverse .dest-col-info {
+        opacity: 0;
+        transform: translateX(-90px);
+        transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+        will-change: transform, opacity;
+    }
+
+    .dest-showcase-row.is-reverse .dest-col-photo {
+        opacity: 0;
+        transform: translateX(90px);
+        transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, opacity 0.85s ease 0.08s;
+        will-change: transform, opacity;
+    }
+
+    /* Khi cuộn tới (.is-revealed): Cả 2 phía trượt mượt mà về vị trí chuẩn */
+    .dest-showcase-row.is-revealed .dest-col-photo,
+    .dest-showcase-row.is-revealed .dest-col-info {
+        opacity: 1 !important;
+        transform: translateX(0) !important;
+    }
+}
+
+/* Mobile & Tablet (< 992px): Trượt nhẹ nhàng từ dưới lên */
+@media (max-width: 991.98px) {
+    .dest-showcase-row .dest-col-photo,
+    .dest-showcase-row .dest-col-info {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+        will-change: transform, opacity;
+    }
+
+    .dest-showcase-row.is-revealed .dest-col-photo,
+    .dest-showcase-row.is-revealed .dest-col-info {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
 }
 
 .dest-showcase-photo-frame {
@@ -1851,20 +2033,6 @@ export default {
 
 .dest-showcase-row:hover .dest-showcase-img {
     transform: scale(1.04);
-}
-
-.dest-photo-price-badge {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    background: rgba(23, 50, 77, 0.88);
-    backdrop-filter: blur(8px);
-    color: #FFB454;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 180, 84, 0.5);
 }
 
 .dest-showcase-info {
@@ -1939,26 +2107,6 @@ export default {
     color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(23, 50, 77, 0.25);
-}
-
-.btn-add-to-ai {
-    background: #E7F5F9;
-    border: 1px solid #D2E5EE;
-    color: #126782;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 12px 22px;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-}
-
-.btn-add-to-ai:hover {
-    background: #126782;
-    color: #FFFFFF;
-    border-color: #126782;
 }
 
 /* Modal chi tiết */
@@ -2364,11 +2512,12 @@ export default {
 }
 
 /* ==========================================================================
-   7. TESTIMONIALS SECTION (ĐÁNH GIÁ THỰC TẾ)
+   7. TESTIMONIALS SECTION (ĐÁNH GIÁ THỰC TẾ - MARQUEE 2 CHIỀU ĐỐI XỨNG)
    ========================================================================== */
 .section-testimonials {
-    padding: 70px 0;
+    padding: 80px 0 85px 0;
     background: #FFFFFF;
+    overflow: hidden;
 }
 
 .section-header-center {
@@ -2377,86 +2526,163 @@ export default {
     margin: 0 auto 36px auto;
 }
 
-.testimonial-card-vip {
-    background: #F5FAFC;
-    border: 1px solid #D2E5EE;
-    border-radius: 20px;
-    padding: 26px 24px;
-    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.04);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.3s ease;
+.reviews-marquee-section {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
 }
 
-.testimonial-card-vip:hover {
+.marquee-row-wrapper {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+    padding: 8px 0;
+    /* Hiệu ứng mờ biên hai mép sang trọng */
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    will-change: transform;
+}
+
+/* Rê chuột để dừng đọc bất cứ đánh giá nào */
+.marquee-row-wrapper:hover .marquee-track {
+    animation-play-state: paused !important;
+}
+
+/* Hàng trên: Chạy từ Trái sang Phải (LTR) */
+.marquee-track-ltr {
+    animation: marquee-scroll-ltr 50s linear infinite;
+}
+
+/* Hàng dưới: Chạy từ Phải sang Trái (RTL - Chiều ngược lại) */
+.marquee-track-rtl {
+    animation: marquee-scroll-rtl 50s linear infinite;
+}
+
+@keyframes marquee-scroll-ltr {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes marquee-scroll-rtl {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Card Đánh Giá Chuẩn Form Ảnh User Gửi (media_1794571616383_57ced115) */
+.marquee-review-card {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
     background: #FFFFFF;
-    transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(18, 103, 130, 0.12);
+    border: 1.5px solid #E2EEF5;
+    border-radius: 22px;
+    padding: 26px 26px 22px 26px;
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: default;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.marquee-review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(18, 103, 130, 0.12);
     border-color: #17BEBB;
 }
 
-.review-stars {
+.review-stars-row {
     color: #FFB454;
-    font-size: 18px;
-    margin-bottom: 12px;
+    font-size: 19px;
+    margin-bottom: 14px;
     display: flex;
-    gap: 2px;
+    gap: 3px;
 }
 
-.review-text {
-    font-size: 13.5px;
+.review-quote-text {
+    font-size: 14px;
     line-height: 1.65;
-    color: #3C5972;
+    color: #4A637B;
     margin-bottom: 20px;
-    flex: 1;
     font-style: italic;
-}
-
-.review-user-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.user-avatar-circle {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 800;
+    min-height: 70px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.avatar-img-circle {
+.review-author-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-top: 14px;
+    border-top: 1px dashed #EBF2F7;
+}
+
+.author-avatar-wrap {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #E7F5F9;
+    border: 1.5px solid #D2E5EE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.author-avatar-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.circle-pink {
-    background: #E7F5F9;
+.author-avatar-fallback {
+    font-size: 14px;
+    font-weight: 800;
     color: #126782;
-    border: 2px solid #17BEBB;
 }
 
-.user-name {
-    font-size: 14.5px;
+.author-meta-info {
+    overflow: hidden;
+    flex: 1;
+}
+
+.author-name {
+    font-size: 15px;
     font-weight: 800;
     color: #17324D;
     margin-bottom: 2px;
+    line-height: 1.3;
 }
 
-.user-role {
+.author-location {
     font-size: 12px;
-    color: #5F7A91;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
+    color: #6B869B;
+    display: block;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* ==========================================================================

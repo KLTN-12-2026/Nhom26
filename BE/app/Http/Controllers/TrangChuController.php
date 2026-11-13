@@ -81,7 +81,6 @@ class TrangChuController extends Controller
                 'tour_du_lichs.ten_tour'
             )
             ->orderBy('danh_gias.ma_danh_gia', 'desc')
-            ->take(6)
             ->get();
 
         // 5. Hình ảnh địa điểm thực tế từ cơ sở dữ liệu cho thanh Auto Slider chạm viền 100%
