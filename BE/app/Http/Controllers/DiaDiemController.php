@@ -17,18 +17,23 @@ class DiaDiemController extends Controller
     {
         $query = DiaDiem::leftJoin('ho_so_doi_tacs', 'dia_diems.nguoi_tao_id', '=', 'ho_so_doi_tacs.ma_nguoi_dai_dien')
             ->leftJoin('danh_muc_dia_diems', 'dia_diems.ma_danh_muc', '=', 'danh_muc_dia_diems.ma_danh_muc')
+            ->leftJoin('nguoi_dungs', 'dia_diems.nguoi_tao_id', '=', 'nguoi_dungs.ma_nguoi_dung')
+            ->leftJoin('xa_phuongs', 'dia_diems.ma_xa', '=', 'xa_phuongs.ma_xa')
             ->select(
                 'dia_diems.ma_dia_diem',
                 'dia_diems.ma_dia_diem as id',
                 'dia_diems.ma_danh_muc',
                 'danh_muc_dia_diems.ten_danh_muc',
                 'dia_diems.ma_xa',
+                'xa_phuongs.ten_xa as ten_phuong_xa',
                 'dia_diems.nguoi_tao_id',
+                'nguoi_dungs.ho_va_ten as ten_nguoi_tao',
                 'dia_diems.ten_dia_diem',
                 'dia_diems.hinh_anh',
                 'dia_diems.hinh_anh as hinh_anh_dai_dien',
                 'dia_diems.mo_ta',
                 'dia_diems.dia_chi',
+                'dia_diems.osm_id',
                 'dia_diems.kinh_do',
                 'dia_diems.vi_do',
                 'dia_diems.gio_mo_cua',
@@ -51,12 +56,27 @@ class DiaDiemController extends Controller
 
         $list = $query->orderBy('dia_diems.created_at', 'desc')->get();
 
+        $diaDiemIds = $list->pluck('ma_dia_diem')->all();
+
+        // Lấy danh sách thẻ sở thích gắn liền với địa điểm
+        $tags = DB::table('dia_diem_thes')
+            ->join('the_so_thichs', 'dia_diem_thes.ma_the', '=', 'the_so_thichs.ma_the')
+            ->whereIn('dia_diem_thes.ma_dia_diem', $diaDiemIds)
+            ->select('dia_diem_thes.ma_dia_diem', 'the_so_thichs.ma_the', 'the_so_thichs.ten_the', 'the_so_thichs.nhom_the')
+            ->get()
+            ->groupBy('ma_dia_diem');
+
+        foreach ($list as $item) {
+            $item->the_so_thich = $tags->get($item->ma_dia_diem, []);
+        }
+
         // Thống kê nhanh KPI
         $stats = [
-            'tong_so'   => DiaDiem::count(),
-            'da_duyet'  => DiaDiem::where('trang_thai_duyet', 'da_duyet')->orWhere('trang_thai_duyet', 'DaDuyet')->count(),
-            'cho_duyet' => DiaDiem::where('trang_thai_duyet', 'cho_duyet')->orWhere('trang_thai_duyet', 'ChoDuyet')->count(),
-            'tu_choi'   => DiaDiem::where('trang_thai_duyet', 'tu_choi')->orWhere('trang_thai_duyet', 'TuChoi')->count(),
+            'tong_so'     => DiaDiem::count(),
+            'da_duyet'    => DiaDiem::whereIn('trang_thai_duyet', ['da_duyet', 'DaDuyet', 'approved'])->count(),
+            'cho_duyet'   => DiaDiem::whereIn('trang_thai_duyet', ['cho_duyet', 'ChoDuyet', 'pending'])->count(),
+            'can_bo_sung' => DiaDiem::whereIn('trang_thai_duyet', ['can_bo_sung', 'CanBoSung', 'supplement'])->count(),
+            'tu_choi'     => DiaDiem::whereIn('trang_thai_duyet', ['tu_choi', 'TuChoi', 'rejected'])->count(),
         ];
 
         return response()->json([
@@ -81,23 +101,33 @@ class DiaDiemController extends Controller
             ]);
         }
 
-        $trang_thai = strtolower($request->trang_thai_duyet); // 'da_duyet' hoặc 'tu_choi'
-        if (!in_array($trang_thai, ['da_duyet', 'tu_choi', 'cho_duyet'])) {
-            return response()->json([
-                'status'  => false,
-                'message' => 'Trạng thái kiểm duyệt không hợp lệ!',
-            ]);
+        $trang_thai = strtolower($request->trang_thai_duyet ?? 'da_duyet');
+        if (in_array($trang_thai, ['approved', 'da_duyet', 'daduyet'])) {
+            $trang_thai = 'da_duyet';
+        } elseif (in_array($trang_thai, ['supplement', 'can_bo_sung', 'canbosung'])) {
+            $trang_thai = 'can_bo_sung';
+        } elseif (in_array($trang_thai, ['rejected', 'tu_choi', 'tuchoi'])) {
+            $trang_thai = 'tu_choi';
+        } elseif (in_array($trang_thai, ['pending', 'cho_duyet', 'choduyet'])) {
+            $trang_thai = 'cho_duyet';
         }
 
         $diaDiem->trang_thai_duyet = $trang_thai;
         if ($trang_thai === 'tu_choi') {
             $diaDiem->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Thông tin hồ sơ địa điểm chưa đầy đủ hoặc không đạt chuẩn.';
+        } else if ($trang_thai === 'can_bo_sung') {
+            $diaDiem->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Cần bổ sung thêm thông tin tọa độ OSM, ảnh thực tế hoặc giấy phép.';
         } else if ($trang_thai === 'da_duyet') {
             $diaDiem->ly_do_tu_choi = null;
         }
         $diaDiem->save();
 
-        $actionText = $trang_thai === 'da_duyet' ? 'Phê duyệt' : ($trang_thai === 'tu_choi' ? 'Từ chối' : 'Cập nhật');
+        $actionText = match ($trang_thai) {
+            'da_duyet' => 'Phê duyệt',
+            'tu_choi' => 'Từ chối / Thu hồi',
+            'can_bo_sung' => 'Yêu cầu bổ sung',
+            default => 'Cập nhật',
+        };
 
         return response()->json([
             'status'  => true,
