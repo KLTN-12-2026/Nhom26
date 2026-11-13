@@ -63,10 +63,11 @@ class DoiTacController extends Controller
         $data = $query->get();
 
         $stats = [
-            'tong_so'   => HoSoDoiTac::count(),
-            'da_duyet'  => HoSoDoiTac::where('trang_thai_duyet', 'da_duyet')->orWhere('trang_thai_duyet', 'DaDuyet')->count(),
-            'cho_duyet' => HoSoDoiTac::where('trang_thai_duyet', 'cho_duyet')->orWhere('trang_thai_duyet', 'ChoDuyet')->count(),
-            'tu_choi'   => HoSoDoiTac::where('trang_thai_duyet', 'tu_choi')->orWhere('trang_thai_duyet', 'TuChoi')->count(),
+            'tong_so'     => HoSoDoiTac::count(),
+            'da_duyet'    => HoSoDoiTac::whereIn('trang_thai_duyet', ['da_duyet', 'DaDuyet'])->count(),
+            'cho_duyet'   => HoSoDoiTac::whereIn('trang_thai_duyet', ['cho_duyet', 'ChoDuyet'])->count(),
+            'cho_bo_sung' => HoSoDoiTac::whereIn('trang_thai_duyet', ['cho_bo_sung', 'can_bo_sung', 'ChoBoSung'])->count(),
+            'tu_choi'     => HoSoDoiTac::whereIn('trang_thai_duyet', ['tu_choi', 'TuChoi'])->count(),
         ];
 
         return response()->json([
@@ -206,21 +207,34 @@ class DoiTacController extends Controller
         $doiTac = HoSoDoiTac::where('ma_doi_tac', $id)->first();
 
         if ($doiTac) {
-            $trang_thai = strtolower($request->trang_thai_duyet ?? 'da_duyet');
-            $doiTac->trang_thai_duyet = $trang_thai;
-            if ($trang_thai === 'tu_choi') {
-                $doiTac->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Hồ sơ pháp nhân chưa đạt điều kiện.';
+            $trang_thai = strtolower(trim($request->trang_thai_duyet ?? 'da_duyet'));
+            $lyDo = trim($request->ly_do_tu_choi ?? $request->noi_dung_bo_sung ?? $request->ly_do ?? '');
+
+            if ($trang_thai === 'tu_choi' || $trang_thai === 'thu_hoi') {
+                $doiTac->trang_thai_duyet = 'tu_choi';
+                $doiTac->ly_do_tu_choi = $lyDo ?: 'Từ chối / thu hồi quyền hoạt động hồ sơ đối tác.';
+                $doiTac->ngay_duyet = null;
+                $actionText = 'Từ chối / Thu hồi';
+            } else if ($trang_thai === 'cho_bo_sung' || $trang_thai === 'can_bo_sung') {
+                $doiTac->trang_thai_duyet = 'cho_bo_sung';
+                $doiTac->ly_do_tu_choi = $lyDo ?: 'Yêu cầu đối tác bổ sung thêm giấy tờ / thông tin pháp nhân.';
+                $doiTac->ngay_duyet = null;
+                $actionText = 'Gửi yêu cầu bổ sung thông tin cho';
             } else if ($trang_thai === 'da_duyet') {
+                $doiTac->trang_thai_duyet = 'da_duyet';
                 $doiTac->ly_do_tu_choi = null;
                 $doiTac->ngay_duyet = now();
+                $actionText = 'Phê duyệt';
+            } else {
+                $doiTac->trang_thai_duyet = $trang_thai;
+                $actionText = 'Cập nhật trạng thái';
             }
-            $doiTac->save();
 
-            $actionText = $trang_thai === 'da_duyet' ? 'Phê duyệt' : ($trang_thai === 'tu_choi' ? 'Từ chối' : 'Cập nhật');
+            $doiTac->save();
 
             return response()->json([
                 'status'  => 1,
-                'message' => "{$actionText} hồ sơ đối tác {$doiTac->ten_cong_ty} thành công!",
+                'message' => "{$actionText} hồ sơ đối tác \"{$doiTac->ten_cong_ty}\" thành công!",
                 'data'    => $doiTac,
             ]);
         }
