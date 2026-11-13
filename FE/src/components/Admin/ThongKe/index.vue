@@ -293,7 +293,7 @@
 
         <!-- ================= CỤM 1: KINH DOANH, DÒNG TIỀN & ĐƠN HÀNG ================= -->
         <div class="row g-4 mb-4">
-            <!-- Biểu Đồ 1 (Col-lg-8): Xu Hướng Doanh Thu & Đơn Đặt Tour Theo Dữ Liệu Thực Tế -->
+            <!-- Xu Hướng Doanh Thu & Đơn Đặt Tour Theo Dữ Liệu Thực Tế -->
             <div class="col-12 col-xl-8">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -302,7 +302,7 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="badge-dot-pink"></span>
-                                    <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 1: Xu Hướng Doanh Thu &amp; Dòng Tiền Đặt Tour</h5>
+                                    <h5 class="fw-bold text-dark mb-0 font-16">Xu Hướng Doanh Thu &amp; Dòng Tiền Đặt Tour</h5>
                                 </div>
                                 <p class="font-11 text-muted mb-0 mt-1">
                                     Thống kê dòng tiền thực tế từ bảng <code>dat_tours</code> (Bấm từng cột hoặc nút chi tiết để xem đối soát)
@@ -386,7 +386,7 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 2 (Col-lg-4): Cơ Cấu Trạng Thái Đơn Hàng (Donut Chart) -->
+            <!-- Cơ Cấu Trạng Thái Đơn Hàng (Donut Chart) -->
             <div class="col-12 col-xl-4">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -394,7 +394,7 @@
                         <div class="d-flex justify-content-between align-items-start mb-1">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="legend-dot" style="background-color: #17BEBB;"></span>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 2: Trạng Thái Đơn Hàng</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Cơ Cấu Trạng Thái Đơn Hàng</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('bookings')">
                                 Chi tiết ↗
@@ -461,7 +461,7 @@
 
         <!-- ================= CỤM 2: TĂNG TRƯỞNG NGƯỜI DÙNG & HỆ THỐNG THIẾT BỊ ================= -->
         <div class="row g-4 mb-4">
-            <!-- Biểu Đồ 3 (Col-lg-7): Tốc Độ Tăng Trưởng Người Dùng Mới (User Growth Timeline) -->
+            <!-- Tốc Độ Tăng Trưởng Người Dùng Mới (User Growth Timeline) -->
             <div class="col-12 col-xl-7">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -469,7 +469,7 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2">
                                     <i class="bx bx-user-plus font-20 text-primary"></i>
-                                    <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 3: Tốc Độ Tăng Trưởng Người Dùng Mới Theo Tháng</h5>
+                                    <h5 class="fw-bold text-dark mb-0 font-16">Tốc Độ Tăng Trưởng Người Dùng Mới</h5>
                                 </div>
                                 <p class="font-11 text-muted mb-0 mt-1">
                                     Thống kê lượng du khách đăng ký mới thực tế từ bảng <code>nguoi_dungs</code> (Tổng: {{ du_lieu_thong_ke.total_users }} tài khoản)
@@ -555,7 +555,7 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 4 & 5 (Col-lg-5): Cơ Cấu Thiết Bị & Trình Duyệt Truy Cập (Sessions Analytics) -->
+            <!-- Cơ Cấu Thiết Bị & Trình Duyệt Truy Cập (Sessions Analytics) -->
             <div class="col-12 col-xl-5">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -563,7 +563,7 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2">
                                     <i class="bx bx-devices font-20" style="color: #0E7D82;"></i>
-                                    <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 4: Nền Tảng Thiết Bị &amp; Trình Duyệt</h5>
+                                    <h5 class="fw-bold text-dark mb-0 font-16">Nền Tảng Thiết Bị &amp; Trình Duyệt Truy Cập</h5>
                                 </div>
                                 <p class="font-11 text-muted mb-0 mt-1">
                                     Phân tích phiên đăng nhập thực tế từ bảng <code>phien_dang_nhaps</code>
@@ -630,14 +630,14 @@
 
         <!-- ================= CỤM 3: HÀNH VI, SỞ THÍCH & ĐỊA ĐIỂM DU LỊCH ================= -->
         <div class="row g-4 mb-4">
-            <!-- Biểu Đồ 6 (Col-lg-6): Thẻ Sở Thích Du Khách Hàng Đầu (Travel Interests & Tags) -->
+            <!-- Thẻ Sở Thích Du Khách Hàng Đầu (Travel Interests & Tags) -->
             <div class="col-12 col-xl-6">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-1">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bx bx-purchase-tag-alt font-20" style="color: #126782;"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 5: Thẻ Sở Thích Du Khách Quan Tâm Nhất</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Thẻ Sở Thích Du Khách Quan Tâm Nhất</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('interests')">
                                 Chi tiết thẻ ↗
@@ -682,14 +682,14 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 7 (Col-lg-6): Top Địa Điểm Được Wishlist / Thả Tim Nhiều Nhất -->
+            <!-- Top Địa Điểm Được Wishlist / Thả Tim Nhiều Nhất -->
             <div class="col-12 col-xl-6">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-1">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bx bx-heart font-20 text-danger"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 6: Top Địa Điểm Được Thả Tim / Wishlist</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Top Địa Điểm Được Yêu Thích / Wishlist</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('favorites')">
                                 Chi tiết danh sách ↗
@@ -739,14 +739,14 @@
 
         <!-- ================= CỤM 4: DANH MỤC OSM, ĐÁNH GIÁ, AI PLANNER & AN TOÀN ================= -->
         <div class="row g-4 mb-4">
-            <!-- Biểu Đồ 8 (Col-lg-4): Phân Bổ Danh Mục Địa Điểm & Bản Đồ OSM -->
+            <!-- Phân Bổ Danh Mục Địa Điểm & Bản Đồ OSM -->
             <div class="col-12 col-xl-4">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="legend-dot" style="background-color: #126782;"></span>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 7: Phân Bổ Danh Mục &amp; Bản Đồ OSM</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Phân Bổ Danh Mục &amp; Bản Đồ OSM</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('pois')">
                                 Chi tiết OSM ↗
@@ -793,14 +793,14 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 9 (Col-lg-4): Phân Bố Đánh Giá & Sao Trải Nghiệm Khách Hàng -->
+            <!-- Phân Bố Đánh Giá & Sao Trải Nghiệm Khách Hàng -->
             <div class="col-12 col-xl-4">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="legend-dot" style="background-color: #FFB454;"></span>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 8: Đánh Giá &amp; Sao Trải Nghiệm</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Đánh Giá &amp; Sao Trải Nghiệm Du Khách</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('reviews')">
                                 Chi tiết sao ↗
@@ -860,14 +860,14 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 10 (Col-lg-4): Giám Sát An Toàn & Báo Cáo Vi Phạm (Safety & Reports) -->
+            <!-- Giám Sát An Toàn & Báo Cáo Vi Phạm (Safety & Reports) -->
             <div class="col-12 col-xl-4">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bx bx-shield-alt-2 font-20 text-danger"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 9: Giám Sát An Toàn &amp; Báo Cáo</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Giám Sát An Toàn &amp; Báo Cáo Vi Phạm</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('reports')">
                                 Chi tiết báo cáo ↗
@@ -916,14 +916,14 @@
 
         <!-- ================= CỤM 5: AI TRAVEL PLANNER & BẢNG XẾP HẠNG TOP TOUR ================= -->
         <div class="row g-4 mb-4">
-            <!-- Biểu Đồ 11 (Col-lg-5): Thống Kê AI Travel Planner (lich_trinhs) & Cơ Cấu Khách -->
+            <!-- Thống Kê AI Travel Planner (lich_trinhs) & Cơ Cấu Khách -->
             <div class="col-12 col-xl-5">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="legend-dot" style="background-color: #17BEBB;"></span>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 10: Thói Quen AI Planner &amp; Đối Tượng Khách</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Thói Quen AI Planner &amp; Đối Tượng Khách</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('itineraries')">
                                 Chi tiết AI ↗
@@ -960,7 +960,7 @@
                             </div>
                         </div>
 
-                        <!-- Guest Demographics Pill (Biểu đồ 11) -->
+                        <!-- Cơ Cấu Đối Tượng Khách Tham Gia Tour -->
                         <div class="p-3 rounded-4 mt-3 border" style="background-color: #F0FDF4;">
                             <div class="d-flex justify-content-between align-items-center mb-1 font-11">
                                 <span class="fw-bold text-dark">Cơ cấu khách tham gia tour:</span>
@@ -986,14 +986,14 @@
                 </div>
             </div>
 
-            <!-- Biểu Đồ 12 (Col-lg-7): Bảng Xếp Hạng Top Tour Doanh Thu Cao Nhất Thực Tế -->
+            <!-- Bảng Xếp Hạng Top Tour Doanh Thu Cao Nhất Thực Tế -->
             <div class="col-12 col-xl-7">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bx bx-trophy font-20" style="color: #FFB454;"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Biểu Đồ 12: Bảng Xếp Hạng Doanh Thu Tour Lữ Hành</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Bảng Xếp Hạng Doanh Thu Tour Lữ Hành</h5>
                             </div>
                             <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('tours')">
                                 Xem tất cả tour ↗
