@@ -459,103 +459,183 @@
             </div>
         </div>
 
-        <!-- ================= CỤM 2: TĂNG TRƯỞNG NGƯỜI DÙNG & HỆ THỐNG THIẾT BỊ ================= -->
+        <!-- ================= CỤM 2: HÀNH VI, SỞ THÍCH & ĐỊA ĐIỂM DU LỊCH ================= -->
         <div class="row g-4 mb-4">
-            <!-- Tốc Độ Tăng Trưởng Người Dùng Mới (User Growth Timeline) -->
-            <div class="col-12 col-xl-7">
+            <!-- Thẻ Sở Thích Du Khách Hàng Đầu (Travel Interests & Tags) -->
+            <div class="col-12 col-xl-6">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-1">
-                            <div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bx bx-user-plus font-20 text-primary"></i>
-                                    <h5 class="fw-bold text-dark mb-0 font-16">Tốc Độ Tăng Trưởng Người Dùng Mới</h5>
-                                </div>
-                                <p class="font-11 text-muted mb-0 mt-1">
-                                    Thống kê lượng du khách đăng ký mới thực tế từ bảng <code>nguoi_dungs</code> (Tổng: {{ du_lieu_thong_ke.total_users }} tài khoản)
-                                </p>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bx bx-purchase-tag-alt font-20" style="color: #126782;"></i>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Thẻ Sở Thích Du Khách Quan Tâm Nhất</h5>
                             </div>
-                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('users')">
-                                Chi tiết tài khoản ↗
+                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('interests')">
+                                Chi tiết thẻ ↗
                             </button>
                         </div>
+                        <p class="font-11 text-muted mb-2">
+                            Khảo sát từ bảng <code>so_thich_du_khachs</code> và <code>the_so_thichs</code> (Tổng: {{ du_lieu_thong_ke.total_tags }} lượt quan tâm)
+                        </p>
 
-                        <!-- User Growth SVG Chart -->
+                        <!-- Interests SVG Horizontal Bar Chart -->
                         <div class="position-relative my-3" style="min-height: 200px;">
-                            <svg width="100%" height="180" viewBox="0 0 640 180" preserveAspectRatio="none">
-                                <line x1="0" y1="30" x2="640" y2="30" stroke="#F1F5F9" stroke-width="1" />
-                                <line x1="0" y1="80" x2="640" y2="80" stroke="#F1F5F9" stroke-width="1" />
-                                <line x1="0" y1="130" x2="640" y2="130" stroke="#F1F5F9" stroke-width="1" />
-                                <line x1="0" y1="165" x2="640" y2="165" stroke="#E2E8F0" stroke-width="1" />
+                            <svg width="100%" height="195" viewBox="0 0 540 195" preserveAspectRatio="none">
+                                <!-- Horizontal Grid Lines -->
+                                <line x1="140" y1="20" x2="520" y2="20" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="140" y1="75" x2="520" y2="75" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="140" y1="130" x2="520" y2="130" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="140" y1="180" x2="520" y2="180" stroke="#E2E8F0" stroke-width="1" />
 
-                                <!-- Bars for New Users per month -->
-                                <g v-for="(ug, uIdx) in userGrowthTimeline" :key="'ug-' + uIdx" class="cursor-pointer" @click="moModalChiTiet('users')">
+                                <g v-for="(itg, itgIdx) in interestsDistribution.slice(0, 6)" :key="'itg-svg-' + itgIdx" class="cursor-pointer" @click="moModalChiTiet('interests')">
+                                    <!-- Label -->
+                                    <text x="130" :y="22 + itgIdx * 28" text-anchor="end" font-size="11" font-weight="600" fill="#334155">
+                                        {{ itg.name }}
+                                    </text>
+                                    <!-- Background Bar -->
+                                    <rect x="140" :y="10 + itgIdx * 28" width="280" height="16" rx="8" fill="#F1F5F9" />
+                                    <!-- Active Fill Bar -->
                                     <rect 
-                                        :x="calcUserBarX(uIdx, userGrowthTimeline.length)" 
-                                        :y="calcUserBarY(ug.new_users)" 
-                                        :width="calcUserBarWidth(userGrowthTimeline.length)" 
-                                        :height="calcUserBarHeight(ug.new_users)" 
-                                        rx="4" 
-                                        fill="#1D4ED8"
+                                        x="140" 
+                                        :y="10 + itgIdx * 28" 
+                                        :width="calcInterestBarWidth(itg.percentage)" 
+                                        height="16" 
+                                        rx="8" 
+                                        :fill="itg.color" 
                                         class="bar-rect"
                                     >
-                                        <title>{{ ug.month_name }}: +{{ ug.new_users }} người dùng mới (Tích lũy: {{ ug.cumulative_users }})</title>
+                                        <title>{{ itg.name }}: {{ itg.count }} du khách quan tâm ({{ itg.percentage }}%)</title>
                                     </rect>
-                                    <!-- Value on top of bar -->
+                                    <!-- Value text -->
                                     <text 
-                                        :x="calcUserBarX(uIdx, userGrowthTimeline.length) + (calcUserBarWidth(userGrowthTimeline.length) / 2)" 
-                                        :y="calcUserBarY(ug.new_users) - 5" 
-                                        text-anchor="middle" 
+                                        :x="140 + calcInterestBarWidth(itg.percentage) + 8" 
+                                        :y="22 + itgIdx * 28" 
                                         font-size="10" 
                                         font-weight="bold" 
-                                        fill="#1E40AF"
+                                        :fill="itg.color"
                                     >
-                                        +{{ ug.new_users }}
+                                        {{ itg.count }} khách ({{ itg.percentage }}%)
                                     </text>
                                 </g>
                             </svg>
-
-                            <!-- Labels row -->
-                            <div class="d-flex justify-content-between font-11 text-muted mt-2 pt-1 border-top">
-                                <span v-for="(ug, uIdx) in userGrowthTimeline" :key="'lbl-' + uIdx" class="text-center font-mono">
-                                    {{ ug.period }}
-                                </span>
-                            </div>
                         </div>
 
-                        <!-- User Status Badges Row -->
-                        <div class="row g-2 mt-2">
-                            <div class="col-4">
-                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
-                                    <div class="font-10 text-muted">Đang Hoạt Động</div>
-                                    <div class="font-14 fw-bold text-success">{{ userStatusStats.active != null ? userStatusStats.active : 0 }} user</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
-                                    <div class="font-10 text-muted">Đã Xác Thực Mail</div>
-                                    <div class="font-14 fw-bold text-primary">{{ userStatusStats.verified != null ? userStatusStats.verified : 0 }} user</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
-                                    <div class="font-10 text-muted">Tạm Khóa</div>
-                                    <div class="font-14 fw-bold text-secondary">{{ userStatusStats.locked != null ? userStatusStats.locked : 0 }} user</div>
-                                </div>
-                            </div>
+                        <!-- Compact tags pills row -->
+                        <div class="d-flex flex-wrap gap-1-5 mt-2 pt-2 border-top">
+                            <span v-for="(itg, itgIdx) in interestsDistribution.slice(0, 7)" :key="'itg-badge-' + itgIdx" 
+                                class="badge rounded-pill font-11 px-2-5 py-1 cursor-pointer hover-bg-light"
+                                :style="{ backgroundColor: '#F8FAFC', color: itg.color, border: '1px solid #E2E8F0' }"
+                                @click="moModalChiTiet('interests')">
+                                <span class="legend-dot me-1" :style="{ backgroundColor: itg.color }"></span>
+                                {{ itg.name }}: <b>{{ itg.count }}</b>
+                            </span>
                         </div>
                     </div>
 
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted mt-2">
-                        <span>Tỷ lệ tài khoản thực: <b>100% người dùng định danh</b></span>
-                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('users')">
-                            Xem danh sách 32 người dùng &rarr;
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted">
+                        <span>Nhóm dẫn đầu: <b>Nghỉ dưỡng &amp; Cafe, Biển đảo</b></span>
+                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('interests')">
+                            Xem tất cả 10 sở thích &rarr;
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Giám Sát Báo Cáo Vi Phạm & An Toàn Vận Hành (Col-lg-5) -->
+            <!-- Top Địa Điểm Được Wishlist / Thả Tim Nhiều Nhất -->
+            <div class="col-12 col-xl-6">
+                <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bx bx-heart font-20 text-danger"></i>
+                                <h5 class="fw-bold text-dark mb-0 font-16">Top Địa Điểm Được Yêu Thích / Wishlist</h5>
+                            </div>
+                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('favorites')">
+                                Chi tiết danh sách ↗
+                            </button>
+                        </div>
+                        <p class="font-11 text-muted mb-2">
+                            Điểm đến du khách lưu vào yêu thích thực tế từ bảng <code>dia_diem_yeu_thichs</code>
+                        </p>
+
+                        <!-- Wishlist SVG Ranking Bar Chart -->
+                        <div class="position-relative my-3" style="min-height: 200px;">
+                            <svg width="100%" height="195" viewBox="0 0 540 195" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="heartWishlistGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#FB7185" />
+                                        <stop offset="100%" stop-color="#E11D48" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Horizontal grid lines -->
+                                <line x1="165" y1="20" x2="520" y2="20" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="165" y1="75" x2="520" y2="75" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="165" y1="130" x2="520" y2="130" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="165" y1="180" x2="520" y2="180" stroke="#E2E8F0" stroke-width="1" />
+
+                                <g v-for="(fav, fIdx) in favoritedPois.slice(0, 6)" :key="'fav-svg-' + fIdx" class="cursor-pointer" @click="moModalChiTiet('favorites')">
+                                    <!-- Rank badge -->
+                                    <rect x="5" :y="9 + fIdx * 28" width="22" height="18" rx="4" :fill="fIdx < 3 ? '#FFE4E6' : '#F1F5F9'" />
+                                    <text x="16" :y="22 + fIdx * 28" text-anchor="middle" font-size="10" font-weight="bold" :fill="fIdx < 3 ? '#E11D48' : '#64748B'">
+                                        #{{ fIdx + 1 }}
+                                    </text>
+                                    <!-- Destination Name (truncated) -->
+                                    <text x="34" :y="22 + fIdx * 28" font-size="11" font-weight="600" fill="#1E293B">
+                                        {{ fav.name.length > 17 ? fav.name.slice(0, 17) + '...' : fav.name }}
+                                    </text>
+                                    <!-- Background Bar -->
+                                    <rect x="165" :y="10 + fIdx * 28" width="240" height="16" rx="8" fill="#FFF1F2" />
+                                    <!-- Active Fill Bar -->
+                                    <rect 
+                                        x="165" 
+                                        :y="10 + fIdx * 28" 
+                                        :width="calcWishlistBarWidth(fav.percentage)" 
+                                        height="16" 
+                                        rx="8" 
+                                        fill="url(#heartWishlistGrad)" 
+                                        class="bar-rect"
+                                    >
+                                        <title>{{ fav.name }} ({{ fav.category }}): {{ fav.count }} lượt lưu ({{ fav.percentage }}% thị phần)</title>
+                                    </rect>
+                                    <!-- Value text -->
+                                    <text 
+                                        :x="165 + calcWishlistBarWidth(fav.percentage) + 8" 
+                                        :y="22 + fIdx * 28" 
+                                        font-size="10" 
+                                        font-weight="bold" 
+                                        fill="#E11D48"
+                                    >
+                                        {{ fav.count }} ❤️ ({{ fav.percentage }}%)
+                                    </text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Compact destination pills row -->
+                        <div class="d-flex flex-wrap gap-1-5 mt-2 pt-2 border-top">
+                            <span v-for="(fav, fIdx) in favoritedPois.slice(0, 4)" :key="'fav-pill-' + fIdx"
+                                class="badge rounded-pill font-11 px-2-5 py-1 cursor-pointer hover-bg-light"
+                                style="background-color: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3;"
+                                @click="moModalChiTiet('favorites')">
+                                <i class="bx bxs-heart me-1 text-danger font-11"></i>
+                                {{ fav.name.length > 18 ? fav.name.slice(0, 18) + '...' : fav.name }}: <b>{{ fav.count }}</b>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted">
+                        <span>Tổng số lượt lưu yêu thích: <b>{{ du_lieu_thong_ke.total_wishlists || 12 }} lượt</b></span>
+                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('favorites')">
+                            Xem tất cả điểm đến &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CỤM 3: AN TOÀN VẬN HÀNH & TĂNG TRƯỞNG NGƯỜI DÙNG ================= -->
+        <div class="row g-4 mb-4">
+            <!-- Giám Sát Báo Cáo Vi Phạm & An Toàn Vận Hành (Bên Trái - Col-xl-5) -->
             <div class="col-12 col-xl-5">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -675,111 +755,96 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- ================= CỤM 3: HÀNH VI, SỞ THÍCH & ĐỊA ĐIỂM DU LỊCH ================= -->
-        <div class="row g-4 mb-4">
-            <!-- Thẻ Sở Thích Du Khách Hàng Đầu (Travel Interests & Tags) -->
-            <div class="col-12 col-xl-6">
+            <!-- Tốc Độ Tăng Trưởng Người Dùng Mới (Bên Phải - Col-xl-7) -->
+            <div class="col-12 col-xl-7">
                 <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-1">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-purchase-tag-alt font-20" style="color: #126782;"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Thẻ Sở Thích Du Khách Quan Tâm Nhất</h5>
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bx bx-user-plus font-20 text-primary"></i>
+                                    <h5 class="fw-bold text-dark mb-0 font-16">Tốc Độ Tăng Trưởng Người Dùng Mới</h5>
+                                </div>
+                                <p class="font-11 text-muted mb-0 mt-1">
+                                    Thống kê lượng du khách đăng ký mới thực tế từ bảng <code>nguoi_dungs</code> (Tổng: {{ du_lieu_thong_ke.total_users }} tài khoản)
+                                </p>
                             </div>
-                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('interests')">
-                                Chi tiết thẻ ↗
+                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('users')">
+                                Chi tiết tài khoản ↗
                             </button>
                         </div>
-                        <p class="font-11 text-muted mb-3">
-                            Khảo sát từ bảng <code>so_thich_du_khachs</code> và <code>the_so_thichs</code> (Tổng: {{ du_lieu_thong_ke.total_tags }} lượt quan tâm)
-                        </p>
 
-                        <!-- Interests Horizontal Bars -->
-                        <div class="d-flex flex-column gap-2 my-2">
-                            <div 
-                                v-for="(itg, itgIdx) in interestsDistribution.slice(0, 7)" 
-                                :key="'itg-' + itgIdx" 
-                                class="p-2 rounded-3 border d-flex justify-content-between align-items-center cursor-pointer hover-bg-light"
-                                style="background-color: #F8FAFC;"
-                                @click="moModalChiTiet('interests')"
-                            >
-                                <div class="d-flex align-items-center gap-2 flex-grow-1 pe-3">
-                                    <span class="legend-dot" :style="{ backgroundColor: itg.color }"></span>
-                                    <span class="fw-bold font-12 text-dark" style="min-width: 140px;">{{ itg.name }}</span>
-                                    <div class="progress flex-grow-1 d-none d-sm-block" style="height: 6px;">
-                                        <div class="progress-bar rounded-pill" :style="{ width: itg.percentage + '%', backgroundColor: itg.color }"></div>
-                                    </div>
+                        <!-- User Growth SVG Chart -->
+                        <div class="position-relative my-3" style="min-height: 200px;">
+                            <svg width="100%" height="180" viewBox="0 0 640 180" preserveAspectRatio="none">
+                                <line x1="0" y1="30" x2="640" y2="30" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="0" y1="80" x2="640" y2="80" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="0" y1="130" x2="640" y2="130" stroke="#F1F5F9" stroke-width="1" />
+                                <line x1="0" y1="165" x2="640" y2="165" stroke="#E2E8F0" stroke-width="1" />
+
+                                <!-- Bars for New Users per month -->
+                                <g v-for="(ug, uIdx) in userGrowthTimeline" :key="'ug-' + uIdx" class="cursor-pointer" @click="moModalChiTiet('users')">
+                                    <rect 
+                                        :x="calcUserBarX(uIdx, userGrowthTimeline.length)" 
+                                        :y="calcUserBarY(ug.new_users)" 
+                                        :width="calcUserBarWidth(userGrowthTimeline.length)" 
+                                        :height="calcUserBarHeight(ug.new_users)" 
+                                        rx="4" 
+                                        fill="#1D4ED8"
+                                        class="bar-rect"
+                                    >
+                                        <title>{{ ug.month_name }}: +{{ ug.new_users }} người dùng mới (Tích lũy: {{ ug.cumulative_users }})</title>
+                                    </rect>
+                                    <!-- Value on top of bar -->
+                                    <text 
+                                        :x="calcUserBarX(uIdx, userGrowthTimeline.length) + (calcUserBarWidth(userGrowthTimeline.length) / 2)" 
+                                        :y="calcUserBarY(ug.new_users) - 5" 
+                                        text-anchor="middle" 
+                                        font-size="10" 
+                                        font-weight="bold" 
+                                        fill="#1E40AF"
+                                    >
+                                        +{{ ug.new_users }}
+                                    </text>
+                                </g>
+                            </svg>
+
+                            <!-- Labels row -->
+                            <div class="d-flex justify-content-between font-11 text-muted mt-2 pt-1 border-top">
+                                <span v-for="(ug, uIdx) in userGrowthTimeline" :key="'lbl-' + uIdx" class="text-center font-mono">
+                                    {{ ug.period }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- User Status Badges Row -->
+                        <div class="row g-2 mt-2">
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
+                                    <div class="font-10 text-muted">Đang Hoạt Động</div>
+                                    <div class="font-14 fw-bold text-success">{{ userStatusStats.active != null ? userStatusStats.active : 0 }} user</div>
                                 </div>
-                                <div class="text-end">
-                                    <span class="badge rounded-pill font-11 fw-bold" :style="{ backgroundColor: '#E6F4F8', color: '#126782' }">
-                                        {{ itg.count }} du khách
-                                    </span>
-                                    <small class="text-muted font-10 ms-1 font-mono">({{ itg.percentage }}%)</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
+                                    <div class="font-10 text-muted">Đã Xác Thực Mail</div>
+                                    <div class="font-14 fw-bold text-primary">{{ userStatusStats.verified != null ? userStatusStats.verified : 0 }} user</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 text-center border" style="background-color: #F8FAFC;">
+                                    <div class="font-10 text-muted">Tạm Khóa</div>
+                                    <div class="font-14 fw-bold text-secondary">{{ userStatusStats.locked != null ? userStatusStats.locked : 0 }} user</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted">
-                        <span>Nhóm dẫn đầu: <b>Nghỉ dưỡng &amp; Cafe, Biển đảo</b></span>
-                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('interests')">
-                            Xem tất cả 10 sở thích &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Top Địa Điểm Được Wishlist / Thả Tim Nhiều Nhất -->
-            <div class="col-12 col-xl-6">
-                <div class="card border-0 shadow-xs rounded-4 p-4 bg-white h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start mb-1">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-heart font-20 text-danger"></i>
-                                <h5 class="fw-bold text-dark mb-0 font-16">Top Địa Điểm Được Yêu Thích / Wishlist</h5>
-                            </div>
-                            <button class="btn btn-sm btn-light border rounded-pill px-2-5 py-0-5 font-10 fw-bold" @click="moModalChiTiet('favorites')">
-                                Chi tiết danh sách ↗
-                            </button>
-                        </div>
-                        <p class="font-11 text-muted mb-3">
-                            Điểm đến du khách lưu vào yêu thích thực tế từ bảng <code>dia_diem_yeu_thichs</code>
-                        </p>
-
-                        <!-- Favorited Places List -->
-                        <div class="d-flex flex-column gap-2 my-2">
-                            <div 
-                                v-for="(fav, fIdx) in favoritedPois.slice(0, 6)" 
-                                :key="'fav-' + fIdx" 
-                                class="p-2-5 rounded-3 border d-flex justify-content-between align-items-center cursor-pointer hover-bg-light"
-                                style="background-color: #F8FAFC;"
-                                @click="moModalChiTiet('favorites')"
-                            >
-                                <div class="d-flex align-items-center gap-2 text-truncate pe-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="background-color: #FEE2E2; width: 30px; height: 30px; min-width: 30px; color: #DC2626;">
-                                        <i class="bx bxs-heart font-16"></i>
-                                    </div>
-                                    <div class="text-truncate">
-                                        <div class="fw-bold font-12 text-dark text-truncate">{{ fav.name }}</div>
-                                        <small class="text-muted font-10">{{ fav.category }} • OSM ID: {{ fav.osm_id || 'Đã liên kết' }}</small>
-                                    </div>
-                                </div>
-                                <div class="text-end" style="min-width: 90px;">
-                                    <span class="badge rounded-pill font-11 fw-bold bg-danger text-white">
-                                        {{ fav.count }} ❤️
-                                    </span>
-                                    <div class="font-10 text-muted mt-0-5">{{ fav.percentage }}% thị phần</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted">
-                        <span>Tổng số lượt lưu yêu thích: <b>{{ du_lieu_thong_ke.total_wishlists || 12 }} lượt</b></span>
-                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('favorites')">
-                            Xem tất cả điểm đến &rarr;
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center font-11 text-muted mt-2">
+                        <span>Tỷ lệ tài khoản thực: <b>100% người dùng định danh</b></span>
+                        <a href="javascript:void(0)" class="fw-semibold text-decoration-none" style="color: #126782;" @click="moModalChiTiet('users')">
+                            Xem danh sách 32 người dùng &rarr;
                         </a>
                     </div>
                 </div>
@@ -805,29 +870,57 @@
                             Phân loại điểm đến du lịch thực tế từ <code>dia_diems</code> liên kết tọa độ OpenStreetMap
                         </p>
 
-                        <!-- Category Distribution Progress Bars -->
-                        <div class="d-flex flex-column gap-2-5 my-2">
-                            <div 
-                                v-for="cat in categoryDistribution" 
-                                :key="cat.id" 
-                                class="cursor-pointer hover-bg-light p-1-5 rounded-2"
-                                @click="moModalChiTiet('pois')"
-                            >
-                                <div class="d-flex justify-content-between align-items-center font-12 mb-1">
-                                    <div class="d-flex align-items-center gap-1-5">
-                                        <span class="legend-dot" :style="{ backgroundColor: cat.color }"></span>
-                                        <span class="fw-medium text-dark">{{ cat.name }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="badge rounded-pill font-10" style="background-color: #E6F4F8; color: #126782;">{{ cat.osm_linked }} OSM</span>
-                                        <span class="fw-bold font-mono text-dark">{{ cat.count }} POI</span>
-                                    </div>
+                        <!-- Category Distribution Dual Chart: Donut SVG + Item Breakdown -->
+                        <div class="d-flex flex-column flex-md-row align-items-center gap-3 my-2">
+                            <!-- Category Donut SVG Chart -->
+                            <div class="position-relative d-flex align-items-center justify-content-center cursor-pointer flex-shrink-0"
+                                @click="moModalChiTiet('pois')" title="Bấm để xem danh sách điểm đến OSM">
+                                <svg width="150" height="150" viewBox="0 0 150 150">
+                                    <circle cx="75" cy="75" r="52" fill="none" stroke="#F1F5F9" stroke-width="18" />
+                                    <circle 
+                                        v-for="(cat, cIdx) in categoryDistribution" 
+                                        :key="'cat-c-' + cIdx" 
+                                        cx="75" 
+                                        cy="75" 
+                                        r="52" 
+                                        fill="none" 
+                                        :stroke="cat.color" 
+                                        stroke-width="18" 
+                                        :stroke-dasharray="calcCategoryDonutDash(cat.percentage)" 
+                                        :stroke-dashoffset="calcCategoryDonutOffset(cIdx)" 
+                                        transform="rotate(-90 75 75)"
+                                    />
+                                </svg>
+                                <div class="position-absolute text-center">
+                                    <span class="font-20 fw-bold text-dark d-block">{{ du_lieu_thong_ke.total_pois || 0 }}</span>
+                                    <span class="font-9 text-muted text-uppercase tracking-wider fw-bold">POI / OSM</span>
                                 </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div 
-                                        class="progress-bar rounded-pill" 
-                                        :style="{ width: cat.percentage + '%', backgroundColor: cat.color }"
-                                    ></div>
+                            </div>
+
+                            <!-- Category Bars List -->
+                            <div class="flex-grow-1 w-100 d-flex flex-column gap-2">
+                                <div 
+                                    v-for="cat in categoryDistribution.slice(0, 5)" 
+                                    :key="cat.id" 
+                                    class="cursor-pointer hover-bg-light p-1-5 rounded-2"
+                                    @click="moModalChiTiet('pois')"
+                                >
+                                    <div class="d-flex justify-content-between align-items-center font-11 mb-1">
+                                        <div class="d-flex align-items-center gap-1-5">
+                                            <span class="legend-dot" :style="{ backgroundColor: cat.color }"></span>
+                                            <span class="fw-medium text-dark">{{ cat.name }}</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1-5">
+                                            <span class="badge rounded-pill font-9" style="background-color: #E6F4F8; color: #126782;">{{ cat.osm_linked }} OSM</span>
+                                            <span class="fw-bold font-mono text-dark font-11">{{ cat.count }} ({{ cat.percentage }}%)</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div 
+                                            class="progress-bar rounded-pill" 
+                                            :style="{ width: cat.percentage + '%', backgroundColor: cat.color }"
+                                        ></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -860,7 +953,7 @@
                         </p>
 
                         <!-- Large Score Card -->
-                        <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between cursor-pointer"
+                        <div class="p-3 rounded-4 mb-2 d-flex align-items-center justify-content-between cursor-pointer"
                             style="background-color: #FFFBEB; border: 1px solid #FEF3C7;" @click="moModalChiTiet('reviews')">
                             <div>
                                 <span class="font-32 fw-bold text-dark">{{ reviewDistribution.avg_score || '4.7' }}</span>
@@ -877,26 +970,40 @@
                             </div>
                         </div>
 
-                        <!-- 5 Star Progress Bars -->
-                        <div class="d-flex flex-column gap-2">
-                            <div 
-                                v-for="st in reviewDistribution.stars" 
-                                :key="st.star" 
-                                class="d-flex align-items-center gap-2 font-11 cursor-pointer p-1 rounded hover-bg-light"
-                                @click="moModalChiTiet('reviews')"
-                            >
-                                <span class="text-muted font-mono" style="width: 35px;">{{ st.star }} ★</span>
-                                <div class="progress flex-grow-1" style="height: 6px;">
-                                    <div 
-                                        class="progress-bar rounded-pill" 
-                                        :style="{ 
-                                            width: st.pct + '%', 
-                                            backgroundColor: st.star >= 4 ? '#15803D' : (st.star === 3 ? '#FFB454' : '#B91C1C') 
-                                        }"
-                                    ></div>
-                                </div>
-                                <span class="text-muted font-mono" style="width: 45px; text-align: right;">{{ st.count }} ({{ st.pct }}%)</span>
-                            </div>
+                        <!-- SVG Rating Distribution Histogram Chart -->
+                        <div class="position-relative my-2 cursor-pointer" @click="moModalChiTiet('reviews')" title="Bấm để xem danh sách đánh giá chi tiết">
+                            <svg width="100%" height="135" viewBox="0 0 380 135" preserveAspectRatio="none">
+                                <g v-for="(st, sIdx) in reviewDistribution.stars" :key="'st-svg-' + st.star">
+                                    <!-- Star Label -->
+                                    <text x="35" :y="18 + sIdx * 25" text-anchor="end" font-size="11" font-weight="bold" fill="#64748B" font-family="monospace">
+                                        {{ st.star }} ★
+                                    </text>
+                                    <!-- Background Bar -->
+                                    <rect x="45" :y="6 + sIdx * 25" width="240" height="14" rx="7" fill="#F1F5F9" />
+                                    <!-- Colored Bar -->
+                                    <rect 
+                                        x="45" 
+                                        :y="6 + sIdx * 25" 
+                                        :width="calcStarBarWidth(st.pct)" 
+                                        height="14" 
+                                        rx="7" 
+                                        :fill="st.star >= 4 ? '#15803D' : (st.star === 3 ? '#FFB454' : '#DC2626')" 
+                                        class="bar-rect"
+                                    >
+                                        <title>{{ st.star }} sao: {{ st.count }} đánh giá ({{ st.pct }}%)</title>
+                                    </rect>
+                                    <!-- Value text -->
+                                    <text 
+                                        :x="45 + calcStarBarWidth(st.pct) + 8" 
+                                        :y="17 + sIdx * 25" 
+                                        font-size="10" 
+                                        font-weight="bold" 
+                                        :fill="st.star >= 4 ? '#15803D' : (st.star === 3 ? '#B45309' : '#DC2626')"
+                                    >
+                                        {{ st.count }} ({{ st.pct }}%)
+                                    </text>
+                                </g>
+                            </svg>
                         </div>
                     </div>
 
@@ -925,39 +1032,77 @@
                                 Chi tiết AI ↗
                             </button>
                         </div>
-                        <p class="font-11 text-muted mb-3">
+                        <p class="font-11 text-muted mb-2">
                             Dữ liệu từ <code>lich_trinhs</code> và cơ cấu độ tuổi <code>khach_tham_gia_tours</code>
                         </p>
 
-                        <!-- Transport Vehicles Breakdown -->
-                        <div class="d-flex flex-column gap-2 my-2">
-                            <div 
-                                v-for="(v, idx) in transportStats" 
-                                :key="idx" 
-                                class="p-2-5 rounded-3 border d-flex justify-content-between align-items-center cursor-pointer hover-bg-light"
-                                style="background-color: #F8FAFC;"
-                                @click="moModalChiTiet('itineraries')"
-                            >
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 32px; height: 32px; color: #126782;">
-                                        <i :class="v.vehicle === 'xe_may' ? 'bx bx-cycling' : 'bx bx-car'" class="font-18"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold font-12 text-dark">{{ v.name }}</div>
-                                        <small class="text-muted font-10">Ngân sách TB: {{ v.avg_budget }}</small>
-                                    </div>
+                        <!-- Transport Donut SVG Chart & Breakdown -->
+                        <div class="d-flex flex-column flex-sm-row align-items-center gap-3 my-2">
+                            <!-- Transport Donut SVG Chart -->
+                            <div class="position-relative d-flex align-items-center justify-content-center cursor-pointer flex-shrink-0"
+                                @click="moModalChiTiet('itineraries')" title="Bấm để xem các lịch trình AI">
+                                <svg width="125" height="125" viewBox="0 0 125 125">
+                                    <circle cx="62.5" cy="62.5" r="44" fill="none" stroke="#F1F5F9" stroke-width="15" />
+                                    <circle 
+                                        v-for="(v, vIdx) in transportStats" 
+                                        :key="'v-donut-' + vIdx" 
+                                        cx="62.5" 
+                                        cy="62.5" 
+                                        r="44" 
+                                        fill="none" 
+                                        :stroke="v.vehicle === 'xe_may' ? '#126782' : '#FFB454'" 
+                                        stroke-width="15" 
+                                        :stroke-dasharray="calcTransportDonutDash(v.percentage)" 
+                                        :stroke-dashoffset="calcTransportDonutOffset(vIdx)" 
+                                        transform="rotate(-90 62.5 62.5)"
+                                    />
+                                </svg>
+                                <div class="position-absolute text-center">
+                                    <span class="font-16 fw-bold text-dark d-block">{{ du_lieu_thong_ke.total_itineraries || 0 }}</span>
+                                    <span class="font-8 text-muted text-uppercase tracking-wider fw-bold">AI Lộ Trình</span>
                                 </div>
-                                <div class="text-end">
-                                    <span class="badge rounded-pill font-11 fw-bold" style="background-color: #E6F4F8; color: #126782;">
-                                        {{ v.percentage }}%
-                                    </span>
-                                    <div class="font-10 text-muted mt-0-5">{{ v.count }} lịch trình</div>
+                            </div>
+
+                            <!-- Transport Vehicles Breakdown List -->
+                            <div class="flex-grow-1 w-100 d-flex flex-column gap-2">
+                                <div 
+                                    v-for="(v, idx) in transportStats" 
+                                    :key="idx" 
+                                    class="p-2 rounded-3 border d-flex justify-content-between align-items-center cursor-pointer hover-bg-light"
+                                    style="background-color: #F8FAFC;"
+                                    @click="moModalChiTiet('itineraries')"
+                                >
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                                            :style="{ 
+                                                backgroundColor: v.vehicle === 'xe_may' ? '#E6F4F8' : '#FEF3C7', 
+                                                width: '28px', 
+                                                height: '28px', 
+                                                color: v.vehicle === 'xe_may' ? '#126782' : '#B45309' 
+                                            }">
+                                            <i :class="v.vehicle === 'xe_may' ? 'bx bx-cycling' : 'bx bx-car'" class="font-16"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold font-11 text-dark">{{ v.name }}</div>
+                                            <small class="text-muted font-9">Ngân sách TB: {{ v.avg_budget }}</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge rounded-pill font-10 fw-bold" 
+                                            :style="{ 
+                                                backgroundColor: v.vehicle === 'xe_may' ? '#E6F4F8' : '#FEF3C7', 
+                                                color: v.vehicle === 'xe_may' ? '#126782' : '#B45309' 
+                                            }">
+                                            {{ v.percentage }}%
+                                        </span>
+                                        <div class="font-9 text-muted mt-0-5">{{ v.count }} lịch trình</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Cơ Cấu Đối Tượng Khách Tham Gia Tour -->
-                        <div class="p-3 rounded-4 mt-3 border" style="background-color: #F0FDF4;">
+                        <div class="p-3 rounded-4 mt-2 border" style="background-color: #F0FDF4;">
                             <div class="d-flex justify-content-between align-items-center mb-1 font-11">
                                 <span class="fw-bold text-dark">Cơ cấu khách tham gia tour:</span>
                                 <span class="text-success fw-bold">{{ guestDemographics.total != null ? guestDemographics.total : 0 }} khách</span>
@@ -1830,6 +1975,53 @@ export default {
             let acc = 0;
             for (let i = 0; i < idx; i++) {
                 acc += (this.statusDistribution[i]?.percentage || 0);
+            }
+            return -((acc / 100) * circum);
+        },
+
+        // Helper tính toán độ rộng thanh SVG Bar cho Thẻ Sở Thích
+        calcInterestBarWidth(pct) {
+            const max = Math.max(...(this.interestsDistribution || []).map(i => i.percentage), 20);
+            return Math.max(12, (pct / max) * 280);
+        },
+
+        // Helper tính toán độ rộng thanh SVG Bar cho Top Địa Điểm Wishlist
+        calcWishlistBarWidth(pct) {
+            const max = Math.max(...(this.favoritedPois || []).map(f => f.percentage), 20);
+            return Math.max(14, (pct / max) * 240);
+        },
+
+        // Helper Donut Chart cho Phân Bổ Danh Mục OSM
+        calcCategoryDonutDash(pct) {
+            const circum = 2 * Math.PI * 52; // ~326.72
+            const dash = (pct / 100) * circum;
+            return `${dash} ${circum - dash}`;
+        },
+        calcCategoryDonutOffset(idx) {
+            const circum = 2 * Math.PI * 52;
+            let acc = 0;
+            for (let i = 0; i < idx; i++) {
+                acc += (this.categoryDistribution[i]?.percentage || 0);
+            }
+            return -((acc / 100) * circum);
+        },
+
+        // Helper SVG Bar cho Star rating distribution (Đánh giá & Sao)
+        calcStarBarWidth(pct) {
+            return Math.max(6, (pct / 100) * 240);
+        },
+
+        // Helper Donut Chart cho Phương Tiện AI Planner
+        calcTransportDonutDash(pct) {
+            const circum = 2 * Math.PI * 44; // ~276.46
+            const dash = (pct / 100) * circum;
+            return `${dash} ${circum - dash}`;
+        },
+        calcTransportDonutOffset(idx) {
+            const circum = 2 * Math.PI * 44;
+            let acc = 0;
+            for (let i = 0; i < idx; i++) {
+                acc += (this.transportStats[i]?.percentage || 0);
             }
             return -((acc / 100) * circum);
         }
