@@ -2,20 +2,15 @@ import { createRouter, createWebHistory } from "vue-router";
 
 const routes = [
     // =========================================================
-    // AUTHENTICATION (ĐĂNG NHẬP / ĐĂNG KÝ) — Layout 'blank'
+    // AUTHENTICATION (ĐĂNG NHẬP / ĐĂNG KÝ / XÁC THỰC) — Layout 'blank'
     // =========================================================
-    {
-        path: '/login',
-        name: 'Login',
-        component: () => import('../components/login/dang-nhap/index.vue'),
-        meta: { layout: 'blank' }
-    },
     {
         path: '/dang-nhap',
         name: 'DangNhap',
         component: () => import('../components/login/dang-nhap/index.vue'),
         meta: { layout: 'blank' }
     },
+    { path: '/login', redirect: '/dang-nhap' },
     {
         path: '/dang-ky',
         name: 'DangKy',
@@ -28,22 +23,18 @@ const routes = [
         component: () => import('../components/login/makichhoat/index.vue'),
         meta: { layout: 'blank' }
     },
-    {
-        path: '/xac-thuc',
-        name: 'XacThuc',
-        component: () => import('../components/login/makichhoat/index.vue'),
-        meta: { layout: 'blank' }
-    },
-    {
-        path: '/ma-kich-hoat',
-        name: 'MaKichHoat',
-        component: () => import('../components/login/makichhoat/index.vue'),
-        meta: { layout: 'blank' }
-    },
+    { path: '/xac-thuc', redirect: '/kich-hoat' },
+    { path: '/ma-kich-hoat', redirect: '/kich-hoat' },
     {
         path: '/quen-mat-khau',
         name: 'QuenMatKhau',
         component: () => import('../components/login/quen-mat-khau/index.vue'),
+        meta: { layout: 'blank' }
+    },
+    {
+        path: '/ban-do',
+        name: 'BanDo',
+        component: () => import('../components/map/index.vue'),
         meta: { layout: 'blank' }
     },
 
@@ -60,8 +51,9 @@ const routes = [
         component: () => import('../components/khachhang/TrangChu/index.vue'),
         meta: { layout: 'blank' }
     },
+    { path: '/khach-hang', redirect: '/client/home' },
 
-    // 1.1 — Khám Phá & Bản Đồ
+    // 1.1 — Khám Phá & Đánh Giá
     {
         path: '/client/kham-pha-dia-diem',
         component: () => import('../components/khachhang/KhamPhaDiaDiem/index.vue'),
@@ -69,11 +61,6 @@ const routes = [
     },
     {
         path: '/client/chi-tiet-danh-gia',
-        component: () => import('../components/khachhang/ChiTietDanhGia/index.vue'),
-        meta: { layout: 'client' }
-    },
-    {
-        path: '/client/ban-do-tuong-tac',
         component: () => import('../components/khachhang/ChiTietDanhGia/index.vue'),
         meta: { layout: 'client' }
     },
@@ -117,16 +104,12 @@ const routes = [
         meta: { layout: 'client' }
     },
     {
-        path: '/client/danh-gia-gop-y',
-        redirect: '/client/quan-ly-don-dat-tour'
-    },
-    {
         path: '/client/bao-cao-su-co',
         component: () => import('../components/khachhang/BaoCaoSuCo/index.vue'),
         meta: { layout: 'client' }
     },
 
-    // 1.4 — Cá Nhân
+    // 1.4 — Cá Nhân & Bảo Mật
     {
         path: '/client/ho-so-so-thich',
         component: () => import('../components/khachhang/HoSoSoThich/index.vue'),
@@ -138,45 +121,10 @@ const routes = [
         meta: { layout: 'client' }
     },
 
-    // Aliases & Fallbacks (hỗ trợ cả /client/... và /khach-hang/...)
-    { path: '/khach-hang', redirect: '/' },
-    { path: '/khach-hang/trang-chu', redirect: '/' },
-    { path: '/khach-hang/home', redirect: '/' },
-    { path: '/khach-hang/kham-pha-dia-diem', redirect: '/client/kham-pha-dia-diem' },
-    { path: '/khach-hang/chi-tiet-danh-gia', redirect: '/client/chi-tiet-danh-gia' },
-    { path: '/khach-hang/ban-do-tuong-tac', redirect: '/client/ban-do-tuong-tac' },
-    { path: '/khach-hang/danh-muc-tour', redirect: '/client/danh-muc-tour' },
-    { path: '/khach-hang/ai-travel-planner', redirect: '/client/ai-travel-planner' },
-    { path: '/khach-hang/lich-trinh-toi-uu', redirect: '/client/lich-trinh-toi-uu' },
-    { path: '/khach-hang/lich-su-ke-hoach', redirect: '/client/lich-su-ke-hoach' },
-    { path: '/khach-hang/don-dat-thanh-toan', redirect: '/client/don-dat-thanh-toan' },
-    { path: '/khach-hang/diem-den-yeu-thich', redirect: '/client/diem-den-yeu-thich' },
-    { path: '/khach-hang/quan-ly-don-dat-tour', redirect: '/client/quan-ly-don-dat-tour' },
-    { path: '/khach-hang/danh-gia-gop-y', redirect: '/client/quan-ly-don-dat-tour' },
-    { path: '/khach-hang/bao-cao-su-co', redirect: '/client/bao-cao-su-co' },
-    { path: '/khach-hang/ho-so-so-thich', redirect: '/client/ho-so-so-thich' },
-    { path: '/khach-hang/bao-mat-tai-khoan', redirect: '/client/bao-mat-tai-khoan' },
-
-    // Aliases & Fallbacks
-    { path: '/client/tim-kiem-dia-diem', redirect: '/client/kham-pha-dia-diem' },
-    { path: '/client/chi-tiet-dia-diem', redirect: '/client/kham-pha-dia-diem' },
-    { path: '/client/lap-ke-hoach-ai', redirect: '/client/ai-travel-planner' },
-    { path: '/client/ke-hoach', redirect: '/client/lich-su-ke-hoach' },
-    { path: '/client/tour', redirect: '/client/danh-muc-tour' },
-    { path: '/client/dat-tour', redirect: '/client/don-dat-thanh-toan' },
-    { path: '/client/lich-su', redirect: '/client/don-dat-thanh-toan' },
-    { path: '/client/yeu-thich', redirect: '/client/diem-den-yeu-thich' },
-    { path: '/client/quan-ly-don-tour', redirect: '/client/quan-ly-don-dat-tour' },
-    { path: '/client/danh-gia', redirect: '/client/quan-ly-don-dat-tour' },
-    { path: '/client/bao-cao-loi', redirect: '/client/bao-cao-su-co' },
-    { path: '/client/profile', redirect: '/client/ho-so-so-thich' },
-    { path: '/client/tai-khoan', redirect: '/client/ho-so-so-thich' },
-
     // =========================================================
     // 2. TÁC NHÂN: DOITAC (ĐỐI TÁC) — Layout 'doitac'
     // =========================================================
     { path: '/doitac', redirect: '/doitac/thong-ke' },
-    { path: '/doitac/login', redirect: '/login' },
 
     // Nhóm 1: TỔNG QUAN
     {
@@ -184,7 +132,6 @@ const routes = [
         component: () => import('../components/doitac/ThongKeKinhDoanh/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/dashboard', redirect: '/doitac/thong-ke' },
 
     // Nhóm 2: SẢN PHẨM & DỊCH VỤ
     {
@@ -192,7 +139,6 @@ const routes = [
         component: () => import('../components/doitac/QuanLyTourDuLich/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/tour-dich-vu', redirect: '/doitac/tour-du-lich' },
     {
         path: '/doitac/tuyen-diem-tap-trung',
         component: () => import('../components/doitac/TuyenDiemTapTrung/index.vue'),
@@ -208,7 +154,6 @@ const routes = [
         component: () => import('../components/doitac/DeXuatDiaDiem/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/dia-diem', redirect: '/doitac/de-xuat-dia-diem' },
 
     // Nhóm 3: VẬN HÀNH & KHÁCH HÀNG
     {
@@ -216,7 +161,6 @@ const routes = [
         component: () => import('../components/doitac/XuLyDatTour/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/don-hang', redirect: '/doitac/xu-ly-dat-tour' },
     {
         path: '/doitac/khach-hang',
         component: () => import('../components/doitac/KhachHang/index.vue'),
@@ -232,48 +176,24 @@ const routes = [
         component: () => import('../components/doitac/DanhGiaNhanXet/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/thanh-toan', redirect: '/doitac/thong-ke' },
 
-    // Nhóm 4: DOANH NGHIỆP
+    // Nhóm 4: DOANH NGHIỆP & BẢO MẬT
     {
         path: '/doitac/ho-so-doanh-nghiep',
         component: () => import('../components/doitac/HoSoDoanhNghiep/index.vue'),
         meta: { layout: 'doitac' }
     },
-    { path: '/doitac/thong-tin-cong-ty', redirect: '/doitac/ho-so-doanh-nghiep' },
-    { path: '/doitac/ho-so', redirect: '/doitac/ho-so-doanh-nghiep' },
     {
         path: '/doitac/tai-khoan',
         component: () => import('../components/doitac/TaiKhoanBaoMat/index.vue'),
         meta: { layout: 'doitac' }
     },
 
-    // Backward Compatibility cho URL cũ /partner/...
-    { path: '/partner', redirect: '/doitac/thong-ke' },
-    { path: '/partner/dashboard', redirect: '/doitac/thong-ke' },
-    { path: '/partner/thong-ke', redirect: '/doitac/thong-ke' },
-    { path: '/partner/tour-du-lich', redirect: '/doitac/tour-du-lich' },
-    { path: '/partner/tour-dich-vu', redirect: '/doitac/tour-du-lich' },
-    { path: '/partner/tuyen-diem-tap-trung', redirect: '/doitac/tuyen-diem-tap-trung' },
-    { path: '/partner/lich-khoi-hanh', redirect: '/doitac/lich-khoi-hanh' },
-    { path: '/partner/de-xuat-dia-diem', redirect: '/doitac/de-xuat-dia-diem' },
-    { path: '/partner/dia-diem', redirect: '/doitac/de-xuat-dia-diem' },
-    { path: '/partner/xu-ly-dat-tour', redirect: '/doitac/xu-ly-dat-tour' },
-    { path: '/partner/don-hang', redirect: '/doitac/xu-ly-dat-tour' },
-    { path: '/partner/khach-hang', redirect: '/doitac/khach-hang' },
-    { path: '/partner/voucher', redirect: '/doitac/voucher' },
-    { path: '/partner/danh-gia', redirect: '/doitac/danh-gia' },
-    { path: '/partner/thanh-toan', redirect: '/doitac/thanh-toan' },
-    { path: '/partner/ho-so-doanh-nghiep', redirect: '/doitac/ho-so-doanh-nghiep' },
-    { path: '/partner/thong-tin-cong-ty', redirect: '/doitac/ho-so-doanh-nghiep' },
-    { path: '/partner/tai-khoan', redirect: '/doitac/tai-khoan' },
-
     // =========================================================
     // 3. TÁC NHÂN: ADMIN (QUẢN TRỊ VIÊN) — Layout 'admin'
     // =========================================================
-    { path: '/dashboard', redirect: '/admin/thong-ke' },
     { path: '/admin', redirect: '/admin/thong-ke' },
-    { path: '/admin/dashboard', redirect: '/admin/thong-ke' },
+    { path: '/dashboard', redirect: '/admin/thong-ke' },
 
     // Nhóm 1: TỔNG QUAN
     {
@@ -320,13 +240,11 @@ const routes = [
         component: () => import('../components/Admin/Tour/index.vue'),
         meta: { layout: 'admin' }
     },
-    { path: '/admin/kiem-duyet-tour', redirect: '/admin/tour' },
     {
         path: '/admin/de-xuat-dia-diem',
         component: () => import('../components/Admin/DeXuatDiaDiem/index.vue'),
         meta: { layout: 'admin' }
     },
-    { path: '/admin/kiem-duyet-dia-diem', redirect: '/admin/de-xuat-dia-diem' },
     {
         path: '/admin/danh-gia',
         component: () => import('../components/Admin/DanhGia/index.vue'),
@@ -337,7 +255,6 @@ const routes = [
         component: () => import('../components/Admin/BaoCaoViPham/index.vue'),
         meta: { layout: 'admin' }
     },
-    { path: '/admin/bao-cao-loi', redirect: '/admin/bao-cao-vi-pham' },
 
     // Nhóm 4: KHO DỮ LIỆU ĐÀ NẴNG
     {
@@ -367,7 +284,12 @@ const routes = [
         component: () => import('../components/Admin/ThuatToanAi/index.vue'),
         meta: { layout: 'admin' }
     },
-    { path: '/admin/tai-chinh', redirect: '/admin/thong-ke' },
+
+    // Fallback Catch-all: Điều hướng các URL không tồn tại về trang chủ
+    {
+        path: '/:pathMatch(.*)*',
+        redirect: '/'
+    }
 ];
 
 const router = createRouter({

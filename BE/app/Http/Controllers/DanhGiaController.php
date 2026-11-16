@@ -24,12 +24,22 @@ class DanhGiaController extends Controller
                 'danh_gias.noi_dung',
                 'danh_gias.noi_dung as binh_luan',
                 'danh_gias.trang_thai',
+                'danh_gias.ly_do_an',
+                'danh_gias.ngay_kiem_duyet',
                 'danh_gias.created_at',
                 'tour_du_lichs.ten_tour',
+                'tour_du_lichs.diem_tap_trung',
+                'tour_du_lichs.vi_tri_cu_the as vi_tri_tour',
                 'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
                 'dia_diems.ten_dia_diem',
+                'dia_diems.dia_chi as dia_chi_dia_diem',
+                'dia_diems.osm_id',
+                'dia_diems.vi_do',
+                'dia_diems.kinh_do',
                 'nguoi_dungs.ho_va_ten as ten_khach_hang',
-                'nguoi_dungs.email as email_khach_hang'
+                'nguoi_dungs.email as email_khach_hang',
+                'nguoi_dungs.so_dien_thoai as sdt_khach_hang',
+                'nguoi_dungs.anh_dai_dien as avatar_khach_hang'
             )
             ->orderBy('danh_gias.ma_danh_gia', 'desc')
             ->get();
@@ -38,10 +48,10 @@ class DanhGiaController extends Controller
         $avgScore = $totalReviews > 0 ? round($reviews->avg('so_sao'), 2) : 5.0;
         $fiveStarCount = $reviews->where('so_sao', 5)->count();
         $needReviewCount = $reviews->filter(function ($item) {
-            return $item->trang_thai === 'bi_an' || $item->trang_thai === 0 || $item->so_sao <= 2;
+            return $item->trang_thai === 'bi_an' || $item->trang_thai === 0 || $item->trang_thai === '0';
         })->count();
         $approvedCount = $reviews->filter(function ($item) {
-            return $item->trang_thai === 'hien_thi' || $item->trang_thai === 1;
+            return $item->trang_thai === 'hien_thi' || $item->trang_thai === 1 || $item->trang_thai === '1';
         })->count();
 
         return response()->json([
@@ -49,10 +59,13 @@ class DanhGiaController extends Controller
             'data'   => $reviews,
             'stats'  => [
                 'total'           => $totalReviews,
+                'tong_so'         => $totalReviews,
                 'avg_score'       => $avgScore,
                 'five_star_count' => $fiveStarCount,
                 'need_review'     => $needReviewCount,
                 'approved_count'  => $approvedCount,
+                'hien_thi'        => $approvedCount,
+                'bi_an'           => $needReviewCount,
             ]
         ]);
     }
@@ -70,7 +83,18 @@ class DanhGiaController extends Controller
         }
 
         if ($request->has('trang_thai')) {
-            $review->trang_thai = $request->trang_thai;
+            $st = strtolower($request->trang_thai);
+            if (in_array($st, ['hien_thi', 'approved', 'da_duyet', '1'])) {
+                $review->trang_thai = 'hien_thi';
+                $review->ly_do_an = null;
+            } elseif (in_array($st, ['bi_an', 'rejected', 'tu_choi', '0'])) {
+                $review->trang_thai = 'bi_an';
+                if ($request->filled('ly_do_an')) {
+                    $review->ly_do_an = $request->ly_do_an;
+                }
+            } else {
+                $review->trang_thai = $st;
+            }
         } else {
             $isHien = ($review->trang_thai === 'hien_thi' || $review->trang_thai == 1);
             $review->trang_thai = $isHien ? 'bi_an' : 'hien_thi';
@@ -82,9 +106,12 @@ class DanhGiaController extends Controller
         $review->ngay_kiem_duyet = now();
         $review->save();
 
+        $actionText = ($review->trang_thai === 'hien_thi' || $review->trang_thai == 1) ? 'Phê duyệt hiển thị' : 'Tạm ẩn';
+
         return response()->json([
             'status'     => true,
-            'message'    => ($review->trang_thai === 'hien_thi' || $review->trang_thai == 1) ? 'Đã cho phép hiển thị đánh giá!' : 'Đã ẩn đánh giá!',
+            'message'    => "{$actionText} đánh giá #{$review->ma_danh_gia} thành công!",
+            'data'       => $review,
             'trang_thai' => $review->trang_thai
         ]);
     }

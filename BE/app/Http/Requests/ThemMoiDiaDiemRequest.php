@@ -28,24 +28,29 @@ class ThemMoiDiaDiemRequest extends FormRequest
         if (!$this->has('gia_tham_khao') && $this->has('price') && is_numeric($this->price)) {
             $this->merge(['gia_tham_khao' => $this->price]);
         }
+        if (!$this->filled('ma_huyen_cu') && $this->filled('ma_huyen')) {
+            $this->merge(['ma_huyen_cu' => $this->ma_huyen]);
+        }
     }
 
     public function rules(): array
     {
         return [
             'ten_dia_diem'         => 'required|string|max:255',
-            'ma_danh_muc'          => 'nullable|integer|exists:danh_muc_dia_diems,ma_danh_muc',
-            'ma_xa'                => 'nullable|string|max:10',
+            'ma_danh_muc'          => 'required|integer|exists:danh_muc_dia_diems,ma_danh_muc',
+            'ma_xa'                => 'required|string|max:10|exists:xa_phuongs,ma_xa',
+            'ma_huyen_cu'          => 'nullable|string|max:10|exists:quan_huyens,ma_huyen',
+            'dia_chi'              => 'required|string|max:255',
+            'kinh_do'              => 'required|numeric|between:-180,180',
+            'vi_do'                => 'required|numeric|between:-90,90',
             'hinh_anh'             => 'nullable|string',
             'mo_ta'                => 'nullable|string',
-            'dia_chi'              => 'nullable|string|max:255',
-            'kinh_do'              => 'nullable|numeric|between:-180,180',
-            'vi_do'                => 'nullable|numeric|between:-90,90',
-            'gio_mo_cua'           => 'nullable|string|max:20',
-            'gio_dong_cua'         => 'nullable|string|max:20',
+            'osm_id'               => 'nullable|string|max:100',
+            'gio_mo_cua'           => ['nullable', 'regex:/^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/'],
+            'gio_dong_cua'         => ['nullable', 'regex:/^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/'],
             'gia_tham_khao'        => 'nullable|numeric|min:0',
             'thoi_luong_tham_quan' => 'nullable|integer|min:1',
-            'trang_thai_duyet'     => 'nullable|string|max:20',
+            'trang_thai_duyet'     => 'nullable|string|in:cho_duyet,da_duyet,tu_choi,can_bo_sung',
         ];
     }
 
@@ -60,6 +65,8 @@ class ThemMoiDiaDiemRequest extends FormRequest
             'min'      => ':attribute phải có giá trị tối thiểu là :min.',
             'between'  => ':attribute phải nằm trong khoảng :min đến :max.',
             'exists'   => ':attribute không tồn tại trong hệ thống.',
+            'in'       => ':attribute không hợp lệ.',
+            'regex'    => ':attribute không đúng định dạng giờ (HH:MM hoặc HH:MM:SS).',
         ];
     }
 
@@ -69,11 +76,13 @@ class ThemMoiDiaDiemRequest extends FormRequest
             'ten_dia_diem'         => 'Tên địa điểm',
             'ma_danh_muc'          => 'Danh mục địa điểm',
             'ma_xa'                => 'Mã xã/phường',
+            'ma_huyen_cu'          => 'Mã quận/huyện cũ',
             'hinh_anh'             => 'Hình ảnh',
             'mo_ta'                => 'Mô tả',
             'dia_chi'              => 'Địa chỉ',
             'kinh_do'              => 'Kinh độ',
             'vi_do'                => 'Vĩ độ',
+            'osm_id'               => 'Mã OpenStreetMap',
             'gio_mo_cua'           => 'Giờ mở cửa',
             'gio_dong_cua'         => 'Giờ đóng cửa',
             'gia_tham_khao'        => 'Giá tham khảo',
@@ -82,4 +91,3 @@ class ThemMoiDiaDiemRequest extends FormRequest
         ];
     }
 }
-

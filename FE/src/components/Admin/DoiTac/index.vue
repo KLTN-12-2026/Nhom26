@@ -3,131 +3,127 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E6F4F8;">
-                    <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">Vetting & Management of Travel Industry Partners</span>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border" style="background-color: #F5FAFC; border-color: rgba(18, 103, 130, 0.22) !important;">
+                    <span class="pulse-dot-cyan"></span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">Hồ Sơ Doanh Nghiệp & Đối Tác Lữ Hành</span>
                 </div>
-                <h2 class="page-title fw-bold mb-1 font-24" style="color: #172B4D;">Xét Duyệt & Kiểm Soát Đối Tác Doanh Nghiệp Lữ Hành</h2>
+                <h2 class="page-title fw-bold mb-1 font-24" style="color: #17324D;">Xét Duyệt & Quản Lý Đối Tác Doanh Nghiệp</h2>
                 <p class="text-muted font-13 mb-0" style="max-width: 820px;">
-                    Thẩm định tính pháp lý giấy phép kinh doanh lữ hành, tiền ký quỹ bảo vệ du khách và cấp phép tài khoản đối tác hoạt động trên nền tảng Da Nang Smart Trip Planner.
+                    Thẩm định thông tin pháp nhân, giấy phép kinh doanh và phê duyệt cấp quyền hoạt động cho đối tác trên hệ thống Da Nang Smart Trip Planner.
                 </p>
             </div>
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="openModalQuyChuan">
-                    <i class="bx bx-book-bookmark font-16" style="color: #126782;"></i>
-                    <span>Quy Chuẩn Thẩm Định</span>
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="layDuLieu">
+                    <i class="bx bx-refresh font-16" style="color: #126782;"></i>
+                    <span>Tải Lại Dữ Liệu</span>
                 </button>
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="xuatDanhSach">
-                    <i class="bx bx-download font-16" style="color: #126782;"></i>
+                <button class="btn btn-ocean text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="xuatDanhSach">
+                    <i class="bx bx-download font-16"></i>
                     <span>Xuất Danh Sách</span>
-                </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="thamDinhHangLoat">
-                    <i class="bx bx-layer-plus font-16"></i>
-                    <span>Thẩm Định Hàng Loạt</span>
                 </button>
             </div>
         </div>
 
-        <!-- 4 KPI Metrics Cards -->
+        <!-- 4 KPI Metrics Cards (Chỉ tính toán từ dữ liệu thực tế trong Database) -->
         <div class="row g-3 mb-4">
-            <!-- KPI 1: Hồ sơ chờ thẩm định -->
+            <!-- KPI 1: Chờ thẩm định -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'pending'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongChoDuyet }}</span>
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongChoDuyet }}</span>
                                 <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                    Hồ sơ mới
+                                    Chờ xử lý
                                 </span>
                             </div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HỒ SƠ CHỜ THẨM ĐỊNH</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HỒ SƠ CHỜ DUYỆT</div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 42px; height: 42px;">
-                            <i class="bx bx-file font-20" style="color: #B45309;"></i>
+                            <i class="bx bx-time-five font-20" style="color: #B45309;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
-                        <small class="font-11 d-flex align-items-center gap-1" style="color: #B45309;">
-                            <i class="bx bx-time-five font-13"></i> Thời gian xử lý trung bình: 3.2 giờ
+                        <small class="font-11 text-muted">
+                            Hồ sơ mới gửi đăng ký lên hệ thống
                         </small>
                     </div>
                 </div>
             </div>
 
-            <!-- KPI 2: Đối tác đang hoạt động -->
+            <!-- KPI 2: Đã phê duyệt -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'approved'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongDaDuyet }}</span>
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongDaDuyet }}</span>
                                 <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                    Đã kích hoạt
+                                    Đang hoạt động
                                 </span>
                             </div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỐI TÁC ĐANG HOẠT ĐỘNG</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỐI TÁC ĐÃ DUYỆT</div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; width: 42px; height: 42px;">
-                            <i class="bx bx-store-alt font-20" style="color: #15803D;"></i>
+                            <i class="bx bx-check-shield font-20" style="color: #15803D;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
-                        <small class="font-11 d-flex align-items-center gap-1" style="color: #126782;">
-                            <i class="bx bx-check font-14"></i> Đảm bảo quy chuẩn Sở Du Lịch
+                        <small class="font-11 text-muted">
+                            Đủ điều kiện kinh doanh và cấp quyền
                         </small>
                     </div>
                 </div>
             </div>
 
-            <!-- KPI 3: Tạm đình chỉ / Hết hạn phép -->
+            <!-- KPI 3: Cần bổ sung hồ sơ -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'supplement'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongTuChoiBoSung }}</span>
-                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
-                                    Cần xử lý
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongCanBoSung }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA;">
+                                    Cần bổ sung
                                 </span>
                             </div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TẠM ĐÌNH CHỈ / CẦN BỔ SUNG</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CẦN BỔ SUNG THÔNG TIN</div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEE2E2; width: 42px; height: 42px;">
-                            <i class="bx bx-gavel font-20" style="color: #B91C1C;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFEDD5; width: 42px; height: 42px;">
+                            <i class="bx bx-edit font-20" style="color: #C2410C;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
-                        <small class="font-11 d-flex align-items-center gap-1" style="color: #B91C1C;">
-                            <i class="bx bx-error font-13"></i> Yêu cầu thanh tra bổ sung ngay
+                        <small class="font-11 text-muted">
+                            Đang chờ đối tác gửi bổ sung giấy tờ
                         </small>
                     </div>
                 </div>
             </div>
 
-            <!-- KPI 4: Quỹ ký quỹ bảo vệ du khách -->
+            <!-- KPI 4: Tổng hồ sơ -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'all'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="font-26 fw-bold" style="color: #172B4D;">42.8 Tỷ VNĐ</span>
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ list_doi_tac.length }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
+                                    Toàn bộ
+                                </span>
                             </div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">QUỸ KÝ QUỸ BẢO VỆ DU KHÁCH</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG HỒ SƠ ĐỐI TÁC</div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 42px; height: 42px;">
-                            <i class="bx bx-shield-quarter font-20" style="color: #126782;"></i>
+                            <i class="bx bx-buildings font-20" style="color: #126782;"></i>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <small class="text-muted font-11 d-flex align-items-center gap-1">
-                            <i class="bx bx-lock-alt font-13" style="color: #126782;"></i> Phong tỏa 100% theo Luật Du Lịch
+                    <div class="pt-2 border-top">
+                        <small class="font-11 text-muted">
+                            Dữ liệu bảng hồ sơ đối tác trong hệ thống
                         </small>
-                        <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
-                            VietinBank DN
-                        </span>
                     </div>
                 </div>
             </div>
@@ -135,32 +131,40 @@
 
         <!-- 2 Columns Main Layout: Left Queue & Right Partner Inspection Sheet -->
         <div class="row g-4 mb-4">
-            <!-- LEFT COLUMN: HÀNG ĐỢI XÉT DUYỆT -->
-            <div class="col-12 col-lg-4 col-xl-4">
+            <!-- LEFT COLUMN: DANH SÁCH HỒ SƠ ĐỐI TÁC -->
+            <div class="col-12 col-lg-5 col-xl-4">
                 <div class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4 h-100 d-flex flex-column justify-content-between">
                     <div>
-                        <!-- Filter Tabs -->
-                        <div class="d-flex align-items-center gap-1-5 mb-3 flex-wrap">
+                        <!-- Filter Tabs: Chờ duyệt | Cần bổ sung | Đã duyệt | Từ chối -->
+                        <div class="d-flex align-items-center gap-1 mb-3 flex-wrap">
                             <button 
                                 class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                                :class="loc_trang_thai === 'pending' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                :class="loc_trang_thai === 'pending' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
                                 @click="loc_trang_thai = 'pending'"
                             >
                                 Chờ duyệt ({{ soLuongChoDuyet }})
                             </button>
                             <button 
                                 class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                                :class="loc_trang_thai === 'supplement' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                :class="loc_trang_thai === 'supplement' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
                                 @click="loc_trang_thai = 'supplement'"
                             >
-                                Cần bổ sung ({{ list_doi_tac.filter(p => p.status === 'supplement').length }})
+                                Cần bổ sung ({{ soLuongCanBoSung }})
                             </button>
                             <button 
                                 class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                                :class="loc_trang_thai === 'approved' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                :class="loc_trang_thai === 'approved' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
                                 @click="loc_trang_thai = 'approved'"
                             >
                                 Đã duyệt ({{ soLuongDaDuyet }})
+                            </button>
+                            <button 
+                                v-if="soLuongTuChoi > 0"
+                                class="btn btn-sm rounded-pill px-2-5 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'rejected' ? 'btn-danger text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'rejected'"
+                            >
+                                Từ chối ({{ soLuongTuChoi }})
                             </button>
                         </div>
 
@@ -171,15 +175,19 @@
                                 type="text" 
                                 v-model="key_search" 
                                 class="form-control form-control-sm rounded-pill ps-5 pe-4 bg-light border-0 font-12"
-                                placeholder="Tìm theo tên doanh nghiệp, MST..." 
+                                placeholder="Tìm theo tên doanh nghiệp, MST, địa chỉ..." 
                             />
-                            <i class="bx bx-slider position-absolute top-50 end-0 translate-middle-y me-3 text-muted font-16 cursor-pointer"></i>
                         </div>
 
                         <!-- Partner Queue List -->
                         <div class="partner-queue-list d-flex flex-column gap-2-5">
+                            <div v-if="list_doi_tac_loc.length === 0" class="p-4 text-center text-muted font-12 bg-light rounded-4">
+                                <i class="bx bx-folder-open font-28 d-block mb-1 text-muted"></i>
+                                Không có hồ sơ đối tác nào trong danh mục này.
+                            </div>
+
                             <div 
-                                v-for="p in list_doi_tac_loc" 
+                                v-for="p in list_doi_tac_phan_trang" 
                                 :key="p.id"
                                 class="partner-queue-card p-3 rounded-4 transition-all cursor-pointer border"
                                 :class="doi_tac_chon.id === p.id ? 'active-partner-card' : 'bg-white hover-shadow'"
@@ -188,15 +196,23 @@
                                 <!-- Top Row: Code & Time -->
                                 <div class="d-flex align-items-center justify-content-between mb-1-5">
                                     <div class="d-flex align-items-center gap-1-5">
-                                        <span class="dot-pink-sm" :class="{ 'dot-gray-sm': doi_tac_chon.id !== p.id }"></span>
-                                        <span class="font-11 fw-bold text-dark font-mono">{{ p.code }}</span>
+                                        <span 
+                                            class="status-dot" 
+                                            :class="{
+                                                'dot-green': p.status === 'approved',
+                                                'dot-amber': p.status === 'pending',
+                                                'dot-orange': p.status === 'supplement',
+                                                'dot-red': p.status === 'rejected'
+                                            }"
+                                        ></span>
+                                        <span class="font-11 fw-bold font-mono" style="color: #17324D;">{{ p.code }}</span>
                                     </div>
-                                    <span class="font-10 text-muted">{{ p.timeAgo }}</span>
+                                    <span class="font-10 text-muted">{{ p.created_at_formatted }}</span>
                                 </div>
 
                                 <!-- Company Name -->
-                                <h6 class="font-12 fw-bold text-dark mb-1 text-truncate" :title="p.companyName">
-                                    {{ p.companyName }}
+                                <h6 class="font-13 fw-bold mb-1 text-truncate" style="color: #17324D;" :title="p.ten_cong_ty">
+                                    {{ p.ten_cong_ty }}
                                 </h6>
 
                                 <!-- Address -->
@@ -204,20 +220,49 @@
                                     Trụ sở: {{ p.address }}
                                 </div>
 
-                                <!-- Badges & Trust Score Row -->
+                                <!-- Badges Row (Chỉ hiển thị dữ liệu thực tế từ Database) -->
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                                     <div class="d-flex align-items-center gap-1 flex-wrap">
-                                        <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" :style="{ backgroundColor: p.licenseBg, color: p.licenseColor }">
-                                            <i :class="p.licenseIcon" class="me-0-5 font-10"></i> {{ p.licenseType }}
+                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0-5 bg-light text-dark border">
+                                            MST: {{ p.mst }}
                                         </span>
-                                        <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
-                                            <i class="bx bx-bank me-0-5 font-10"></i> Ký quỹ: {{ p.escrowAmount }}
+                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782;">
+                                            <i class="bx bx-phone me-0-5 font-10"></i> {{ p.sdt || 'Chưa có SĐT' }}
                                         </span>
                                     </div>
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #17BEBB; color: #172B4D;">
-                                        AI Score: {{ p.aiScore }}
+                                    
+                                    <!-- Badge Trạng thái duyệt thực tế -->
+                                    <span 
+                                        class="badge rounded-pill font-10 fw-bold px-2 py-0-5"
+                                        :style="layKieuHuyHieuTrangThai(p.status)"
+                                    >
+                                        {{ layNhanTrangThai(p.status) }}
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Footer -->
+                        <div v-if="list_doi_tac_loc.length > 0" class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mt-3 font-12">
+                            <div class="text-muted">
+                                Hiển thị <b>{{ (trang_hien_tai - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_doi_tac_loc.length) }}</b> trong <b>{{ list_doi_tac_loc.length }}</b>
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-18"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-18"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -225,274 +270,436 @@
             </div>
 
             <!-- RIGHT COLUMN: CHI TIẾT THẨM ĐỊNH HỒ SƠ PHÁP NHÂN -->
-            <div class="col-12 col-lg-8 col-xl-8">
-                <div class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4">
+            <div class="col-12 col-lg-7 col-xl-8">
+                <div v-if="!doi_tac_chon || !doi_tac_chon.id" class="card border-0 shadow-xs rounded-4 bg-white p-5 text-center text-muted">
+                    <i class="bx bx-select-multiple font-32 mb-2 text-muted"></i>
+                    <p class="font-13 mb-0">Vui lòng chọn một hồ sơ đối tác từ danh sách bên trái để xem thông tin chi tiết.</p>
+                </div>
+
+                <div v-else class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4">
                     <!-- Top Info Header Box -->
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3 p-3 rounded-4" style="background-color: #F5FAFC; border: 1px solid #E2E8F0;">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="partner-avatar-dx rounded-circle d-flex align-items-center justify-content-center text-white font-16 fw-bold flex-shrink-0" style="background-color: #126782; width: 48px; height: 48px;">
-                                DX
+                            <div class="partner-avatar-circle rounded-circle d-flex align-items-center justify-content-center text-white font-16 fw-bold flex-shrink-0" style="background-color: #126782; width: 48px; height: 48px;">
+                                {{ layChuCaiDau(doi_tac_chon.ten_cong_ty) }}
                             </div>
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                        HỒ SƠ CẦN THẨM ĐỊNH
+                                    <span 
+                                        class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5"
+                                        :style="layKieuHuyHieuTrangThai(doi_tac_chon.status)"
+                                    >
+                                        {{ layNhanHuyHieuTrangThai(doi_tac_chon.status) }}
                                     </span>
                                     <span class="font-11 text-muted font-mono">MÃ: {{ doi_tac_chon.code }}</span>
                                 </div>
-                                <h4 class="font-18 fw-bold mb-1" style="color: #172B4D;">
-                                    {{ doi_tac_chon.companyName }}
+                                <h4 class="font-18 fw-bold mb-1" style="color: #17324D;">
+                                    {{ doi_tac_chon.ten_cong_ty }}
                                 </h4>
                                 <div class="font-11 text-muted">
-                                    Danang Explorer Corp • Thành lập: 2018
+                                    Email: <span class="fw-semibold text-dark">{{ doi_tac_chon.email || 'Chưa cập nhật' }}</span> • Ngày nộp: {{ doi_tac_chon.created_at_formatted }}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Trust Score AI Circular Widget -->
+                        <!-- Trạng thái hoạt động tài khoản -->
                         <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border shadow-2xs">
-                            <div class="trust-score-circle rounded-circle d-flex align-items-center justify-content-center font-15 fw-bold" style="border: 2px solid #17BEBB; background-color: #E6F4F8; color: #126782; width: 38px; height: 38px;">
-                                {{ doi_tac_chon.aiScore || 96 }}
-                            </div>
+                            <span 
+                                class="status-dot-lg" 
+                                :class="doi_tac_chon.trang_thai == 1 ? 'dot-green' : 'dot-red'"
+                            ></span>
                             <div>
-                                <div class="font-10 fw-bold text-uppercase tracking-wider" style="color: #172B4D;">TRUST SCORE AI</div>
-                                <div class="font-10 fw-semibold" style="color: #15803D;">Không tranh chấp</div>
+                                <div class="font-10 fw-bold text-uppercase tracking-wider" style="color: #17324D;">TRẠNG THÁI HOẠT ĐỘNG</div>
+                                <div class="font-11 fw-bold" :style="{ color: doi_tac_chon.trang_thai == 1 ? '#15803D' : '#B91C1C' }">
+                                    {{ doi_tac_chon.trang_thai == 1 ? 'Đang hoạt động' : 'Tạm dừng hoạt động' }}
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 6 Business Profile Metadata Fields -->
+                    <!-- Alert Banner nếu có Lý do từ chối / Nội dung yêu cầu bổ sung -->
+                    <div 
+                        v-if="doi_tac_chon.ly_do_tu_choi && (doi_tac_chon.status === 'supplement' || doi_tac_chon.status === 'rejected')" 
+                        class="mb-3 p-3 rounded-3 d-flex align-items-start gap-2"
+                        :style="{
+                            backgroundColor: doi_tac_chon.status === 'supplement' ? '#FFFBEB' : '#FEF2F2',
+                            border: doi_tac_chon.status === 'supplement' ? '1px solid #FDE68A' : '1px solid #FECACA'
+                        }"
+                    >
+                        <i 
+                            :class="doi_tac_chon.status === 'supplement' ? 'bx bx-info-circle text-warning' : 'bx bx-x-circle text-danger'" 
+                            class="font-18 mt-0-5 flex-shrink-0"
+                        ></i>
+                        <div class="font-12">
+                            <strong :class="doi_tac_chon.status === 'supplement' ? 'text-warning' : 'text-danger'">
+                                {{ doi_tac_chon.status === 'supplement' ? 'Nội dung yêu cầu bổ sung thông tin:' : 'Lý do từ chối / thu hồi hồ sơ:' }}
+                            </strong>
+                            <div class="mt-1 text-dark">{{ doi_tac_chon.ly_do_tu_choi }}</div>
+                        </div>
+                    </div>
+
+                    <!-- 6 Business Profile Metadata Fields (CHỈ HIỆN THÔNG TIN THỰC TẾ TRONG DATABASE) -->
                     <div class="row g-2 mb-4 font-11">
+                        <!-- Field 1: Mã số thuế -->
                         <div class="col-12 col-md-4">
                             <div class="p-2-5 rounded-3 bg-light border h-100">
                                 <span class="text-muted d-block font-10">Mã số thuế:</span>
-                                <span class="fw-bold text-dark font-12 font-mono">0401892831</span>
-                                <i class="bx bxs-check-circle text-primary ms-1 font-13" title="Đã đối soát"></i>
+                                <span class="fw-bold text-dark font-12 font-mono">{{ doi_tac_chon.mst || 'Chưa cập nhật' }}</span>
+                                <i class="bx bxs-check-circle text-success ms-1 font-13" title="Mã số thuế doanh nghiệp"></i>
                             </div>
                         </div>
+
+                        <!-- Field 2: Người đại diện pháp luật -->
                         <div class="col-12 col-md-4">
                             <div class="p-2-5 rounded-3 bg-light border h-100">
-                                <span class="text-muted d-block font-10">Người đại diện:</span>
-                                <span class="fw-bold text-dark font-12">Trần Văn Bảo</span>
-                                <small class="text-muted fst-italic"> (Chủ tịch HĐQT)</small>
+                                <span class="text-muted d-block font-10">Người đại diện pháp luật:</span>
+                                <span class="fw-bold text-dark font-12">{{ doi_tac_chon.nguoi_dai_dien || 'Chưa cập nhật' }}</span>
                             </div>
                         </div>
+
+                        <!-- Field 3: Email đối tác -->
                         <div class="col-12 col-md-4">
                             <div class="p-2-5 rounded-3 bg-light border h-100">
-                                <span class="text-muted d-block font-10">Email đối tác:</span>
-                                <span class="fw-bold text-primary font-12">contact@danangexplorer.com</span>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="p-2-5 rounded-3 bg-light border h-100">
-                                <span class="text-muted d-block font-10">Hotline pháp nhân:</span>
-                                <span class="fw-bold text-dark font-12">0905.888.123</span>
-                                <span class="badge rounded-pill font-8 fw-bold ms-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">Đã OTP</span>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="p-2-5 rounded-3 bg-light border h-100">
-                                <span class="text-muted d-block font-10">Quy mô nhân sự:</span>
-                                <span class="fw-bold text-dark font-12">42 HDV du lịch thẻ Quốc tế</span>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="p-2-5 rounded-3 bg-light border h-100">
-                                <span class="text-muted d-block font-10">Địa chỉ trụ sở:</span>
-                                <span class="fw-semibold text-secondary font-11 text-truncate d-block" title="120 Bạch Đằng, P. Hải Châu 1, Q. Hải Châu, TP Đà Nẵng">
-                                    120 Bạch Đằng, Q. Hải Châu, TP Đà Nẵng
+                                <span class="text-muted d-block font-10">Email liên hệ:</span>
+                                <span class="fw-bold font-12 text-truncate d-block" style="color: #126782;" :title="doi_tac_chon.email">
+                                    {{ doi_tac_chon.email || 'Chưa cập nhật' }}
                                 </span>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- 2 Side-by-Side Legal Inspection Cards: Giấy Phép & Ký Quỹ -->
-                    <div class="row g-3 mb-4">
-                        <!-- Card 1: Giấy Phép Lữ Hành Quốc Tế -->
-                        <div class="col-12 col-md-6">
-                            <div class="border rounded-4 p-3 bg-white h-100 shadow-2xs">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <div class="d-flex align-items-center gap-1-5">
-                                        <i class="bx bx-shield-check font-18" style="color: #126782;"></i>
-                                        <span class="font-12 fw-bold text-dark">Giấy Phép Lữ Hành Quốc Tế</span>
-                                    </div>
-                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
-                                        OCR Khớp 100%
-                                    </span>
-                                </div>
-                                <div class="font-11 text-muted mb-2 font-mono">
-                                    Số GP: 48-024/2022/TCDL-GP LHQT
-                                </div>
-
-                                <!-- License Visual Scan Preview Box -->
-                                <div class="license-scan-box rounded-3 p-3 text-center mb-2 position-relative overflow-hidden" style="background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border: 1px dashed #FFB454; height: 130px;">
-                                    <div class="font-10 fw-bold text-uppercase text-secondary mb-1">Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam</div>
-                                    <div class="font-9 text-muted mb-1">Tổng Cục Du Lịch cấp 15/04/2023</div>
-                                    <div class="p-1 px-2 rounded bg-white bg-opacity-80 d-inline-block font-10 fw-bold text-dark shadow-xs my-1">
-                                        Có giá trị pháp lý đến 15/04/2028 (Còn hiệu lực 3 năm)
-                                    </div>
-                                    <div class="font-8 text-muted">Chứng nhận đủ điều kiện tổ chức tour quốc tế & đón khách inbound</div>
-                                </div>
-
-                                <div class="font-11 text-muted d-flex justify-content-between py-1 border-bottom">
-                                    <span>Phạm vi cấp phép:</span>
-                                    <b class="text-dark">Khách quốc tế & Nội địa</b>
-                                </div>
-                                <div class="font-11 text-muted d-flex justify-content-between py-1 mb-2">
-                                    <span>Mã chứng thực số:</span>
-                                    <b class="font-mono" style="color: #126782;">TCDL-VN-2021-X</b>
-                                </div>
-
-                                <button class="btn btn-sm btn-light w-100 rounded-pill font-11 fw-semibold text-secondary d-flex align-items-center justify-content-center gap-1" @click="xemBanScan">
-                                    <i class="bx bx-show font-14"></i>
-                                    <span>Xem Bản Scan Gốc Độ Phân Giải Cao</span>
-                                </button>
+                        <!-- Field 4: Số điện thoại -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Hotline / Số điện thoại:</span>
+                                <span class="fw-bold text-dark font-12">{{ doi_tac_chon.sdt || 'Chưa cập nhật' }}</span>
                             </div>
                         </div>
 
-                        <!-- Card 2: Hợp Đồng Ký Quỹ Ngân Hàng -->
-                        <div class="col-12 col-md-6">
-                            <div class="border rounded-4 p-3 bg-white h-100 shadow-2xs">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <div class="d-flex align-items-center gap-1-5">
-                                        <i class="bx bx-folder font-18" style="color: #126782;"></i>
-                                        <span class="font-12 fw-bold text-dark">Hợp Đồng Ký Quỹ Ngân Hàng</span>
-                                    </div>
-                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                        Đã Phong Tỏa
-                                    </span>
-                                </div>
-                                <div class="font-11 text-muted mb-2 font-mono">
-                                    Số HĐ: 23/2022/KQ-VCB.DN
-                                </div>
+                        <!-- Field 5: Địa chỉ trụ sở -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Địa chỉ trụ sở:</span>
+                                <span class="fw-semibold text-secondary font-11 text-truncate d-block" :title="doi_tac_chon.address">
+                                    {{ doi_tac_chon.address || 'Chưa cập nhật' }}
+                                </span>
+                            </div>
+                        </div>
 
-                                <!-- Bank Escrow Visual Scan Preview Box -->
-                                <div class="bank-scan-box rounded-3 p-3 text-center mb-2 position-relative overflow-hidden" style="background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); border: 1px dashed #15803D; height: 130px;">
-                                    <div class="font-10 fw-bold text-uppercase mb-1" style="color: #15803D;">Vietcombank CN Đà Nẵng</div>
-                                    <div class="font-13 fw-bold text-dark mb-1">
-                                        Số tiền: 500.000.000 VNĐ
-                                    </div>
-                                    <div class="p-1 px-2 rounded bg-white bg-opacity-80 d-inline-block font-10 fw-semibold text-secondary shadow-xs my-1">
-                                        Ngân hàng TMCP Ngoại Thương VN (Vietcombank) - CN Đà Nẵng
-                                    </div>
-                                    <div class="font-8 text-muted">Bảo lãnh tài chính theo quy định Luật Du Lịch 2017</div>
-                                </div>
-
-                                <div class="font-11 text-muted d-flex justify-content-between py-1 border-bottom">
-                                    <span>Mục đích ký quỹ:</span>
-                                    <b class="text-dark">Kinh doanh Lữ hành Quốc tế</b>
-                                </div>
-                                <div class="font-11 text-muted d-flex justify-content-between py-1 mb-2">
-                                    <span>Trạng thái bảo lãnh:</span>
-                                    <b class="font-11" style="color: #15803D;">Phong tỏa vô điều kiện</b>
-                                </div>
-
-                                <button class="btn btn-sm btn-light w-100 rounded-pill font-11 fw-semibold text-secondary d-flex align-items-center justify-content-center gap-1" @click="kiemTraVietcombank">
-                                    <i class="bx bx-check-shield font-14" style="color: #15803D;"></i>
-                                    <span>Kiểm Tra Trực Tuyến Với Vietcombank</span>
-                                </button>
+                        <!-- Field 6: Số lượng tour du lịch liên kết -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Quy mô dịch vụ:</span>
+                                <span class="fw-bold text-dark font-12">{{ doi_tac_chon.so_luong_tour || 0 }} Tour du lịch liên kết</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Bottom Moderation Panel: Biên Bản Thẩm Định & Quyết Định Phê Duyệt Cấp Quyền -->
-                    <div class="border rounded-4 p-3 p-lg-4" style="background-color: #F5FAFC; border-color: rgba(18, 103, 130, 0.22) !important;">
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-check-square font-18" style="color: #126782;"></i>
-                                <h6 class="font-14 fw-bold text-dark mb-0">Biên Bản Thẩm Định & Quyết Định Phê Duyệt Cấp Quyền</h6>
+                    <!-- KHỐI GIẤY PHÉP KINH DOANH (GIỮ LẠI THEO ĐÚNG YÊU CẦU CỦA USER) -->
+                    <div class="mb-4">
+                        <div class="border rounded-4 p-3 bg-white shadow-2xs">
+                            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-1-5">
+                                    <i class="bx bx-certification font-20" style="color: #126782;"></i>
+                                    <span class="font-13 fw-bold text-dark">Hồ Sơ Giấy Phép Kinh Doanh / Lữ Hành Doanh Nghiệp</span>
+                                </div>
+                                <span 
+                                    class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5"
+                                    :style="{
+                                        backgroundColor: doi_tac_chon.giay_phep_kinh_doanh_url ? '#DCFCE7' : '#FEF3C7',
+                                        color: doi_tac_chon.giay_phep_kinh_doanh_url ? '#15803D' : '#B45309',
+                                        border: doi_tac_chon.giay_phep_kinh_doanh_url ? '1px solid #BBF7D0' : '1px solid #FDE68A'
+                                    }"
+                                >
+                                    {{ doi_tac_chon.giay_phep_kinh_doanh_url ? 'Đã đính kèm tệp văn bản' : 'Chưa có tệp scan' }}
+                                </span>
                             </div>
-                            <span class="font-11 text-muted">Chuyên viên phụ trách: <b>Trần Hoàng Long</b></span>
-                        </div>
 
-                        <!-- 3 Checkbox Verification Badges (ticked) -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-12 col-md-4">
-                                <div class="p-2 px-3 rounded-pill bg-pink-subtle border border-pink-subtle d-flex align-items-center gap-2">
-                                    <i class="bx bx-check-circle text-pink font-16"></i>
-                                    <span class="font-11 fw-semibold text-dark">Đã xác minh MST trên Tổng cục Thuế</span>
+                            <!-- Preview khung tóm tắt giấy phép -->
+                            <div class="license-scan-box rounded-3 p-3 text-center mb-3 position-relative overflow-hidden" style="background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border: 1px dashed #FFB454;">
+                                <div class="font-10 fw-bold text-uppercase text-secondary mb-1">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                                <div class="font-12 fw-bold mb-1" style="color: #17324D;">GIẤY PHÉP KINH DOANH DỊCH VỤ LỮ HÀNH</div>
+                                <div class="p-1 px-3 rounded bg-white bg-opacity-90 d-inline-block font-11 fw-bold shadow-xs my-1" style="color: #126782;">
+                                    Doanh Nghiệp: {{ doi_tac_chon.ten_cong_ty }}
+                                </div>
+                                <div class="font-10 text-muted mt-1">
+                                    MST: <b>{{ doi_tac_chon.mst }}</b> • Đại diện pháp luật: <b>{{ doi_tac_chon.nguoi_dai_dien }}</b>
+                                </div>
+                                <div class="font-10 text-muted text-truncate mt-0-5">
+                                    Địa chỉ đăng ký: {{ doi_tac_chon.address }}
                                 </div>
                             </div>
-                            <div class="col-12 col-md-4">
-                                <div class="p-2 px-3 rounded-pill bg-pink-subtle border border-pink-subtle d-flex align-items-center gap-2">
-                                    <i class="bx bx-check-circle text-pink font-16"></i>
-                                    <span class="font-11 fw-semibold text-dark">Giấy phép LHQT còn hạn &gt; 1 năm</span>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <div class="p-2 px-3 rounded-pill bg-pink-subtle border border-pink-subtle d-flex align-items-center gap-2">
-                                    <i class="bx bx-check-circle text-pink font-16"></i>
-                                    <span class="font-11 fw-semibold text-dark">Hợp đồng ký quỹ phong tỏa hợp lệ</span>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- Note Textarea -->
-                        <div class="mb-3">
-                            <label class="form-label font-11 fw-bold text-dark text-uppercase tracking-wider mb-1">
-                                GHI CHÚ NGHIỆP VỤ / ĐIỀU KHOẢN BỔ SUNG CHO ĐỐI TÁC (Ghi vào nhật ký nghiệp vụ):
-                            </label>
-                            <textarea 
-                                v-model="ghi_chu_duyet" 
-                                class="form-control font-12 rounded-3 text-secondary" 
-                                rows="3"
-                                placeholder="Ví dụ: Hồ sơ đầy đủ, đối tác có 42 hướng dẫn viên đạt chuẩn, liên kết API bán tour tự động trên cổng Da Nang Smart Trip Planner..."
-                            ></textarea>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+                            <!-- Nút Xem Bản Scan Giấy Phép Kinh Doanh -->
                             <button 
-                                class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
-                                style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
-                                @click="tuChoiHoSo"
+                                class="btn btn-sm btn-light w-100 rounded-pill font-12 fw-semibold d-flex align-items-center justify-content-center gap-1-5 py-2 border" 
+                                style="color: #126782;"
+                                @click="xemBanScan"
                             >
-                                <i class="bx bx-x-circle font-16"></i>
-                                <span>Từ Chối Hồ Sơ</span>
+                                <i class="bx bx-file-blank font-16"></i>
+                                <span>Xem Bản Scan Gốc Giấy Phép Kinh Doanh</span>
                             </button>
+                        </div>
+                    </div>
 
-                            <div class="d-flex align-items-center gap-2">
+                    <!-- THANH FOOTER Ở DƯỚI: KHÔNG CÓ GHI CHÚ, CHỈ HIỆN CÁC BUTTON THEO ĐÚNG TRẠNG THÁI -->
+                    <div class="action-footer-panel pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <!-- Left info / ID indicator -->
+                        <div class="font-12 text-muted">
+                            Đang thao tác hồ sơ: <b style="color: #17324D;">{{ doi_tac_chon.ten_cong_ty }}</b> ({{ doi_tac_chon.code }})
+                        </div>
+
+                        <!-- Right Actions based on status -->
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <!-- TRƯỜNG HỢP 1: DANH SÁCH CHỜ DUYỆT (Chỉ có: Button mở modal từ chối + Button phê duyệt) -->
+                            <template v-if="doi_tac_chon.status === 'pending'">
                                 <button 
                                     class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
-                                    style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
-                                    @click="yeuCauBoSung"
+                                    style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
+                                    @click="moModalTuChoi"
                                 >
-                                    <i class="bx bx-file-blank font-16"></i>
-                                    <span>Yêu Cầu Bổ Sung Giấy Tờ</span>
+                                    <i class="bx bx-x-circle font-16"></i>
+                                    <span>Từ Chối Hồ Sơ</span>
                                 </button>
+
                                 <button 
-                                    class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1"
+                                    class="btn btn-sm btn-ocean text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1"
                                     @click="pheDuyetCapQuyen"
                                 >
                                     <i class="bx bx-check-circle font-16"></i>
-                                    <span>Phê Duyệt & Cấp Quyền Hoạt Động</span>
+                                    <span>Phê Duyệt</span>
                                 </button>
-                            </div>
+                            </template>
+
+                            <!-- TRƯỜNG HỢP 2: ĐÃ DUYỆT RỒI (Chỉ có: Button mở modal yêu cầu bổ sung + Button mở modal thu hồi) -->
+                            <template v-else-if="doi_tac_chon.status === 'approved'">
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
+                                    @click="moModalYeuCauBoSung"
+                                >
+                                    <i class="bx bx-edit font-16"></i>
+                                    <span>Yêu Cầu Bổ Sung Thông Tin</span>
+                                </button>
+
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
+                                    @click="moModalThuHoi"
+                                >
+                                    <i class="bx bx-shield-x font-16"></i>
+                                    <span>Thu Hồi Lại</span>
+                                </button>
+                            </template>
+
+                            <!-- TRƯỜNG HỢP 3: ĐANG CẦN BỔ SUNG HOẶC TỪ CHỐI -->
+                            <template v-else>
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
+                                    @click="moModalYeuCauBoSung"
+                                >
+                                    <i class="bx bx-edit font-16"></i>
+                                    <span>Yêu Cầu Bổ Sung Lại</span>
+                                </button>
+
+                                <button 
+                                    class="btn btn-sm btn-ocean text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1"
+                                    @click="pheDuyetCapQuyen"
+                                >
+                                    <i class="bx bx-check-circle font-16"></i>
+                                    <span>Phê Duyệt Lại</span>
+                                </button>
+                            </template>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- MODAL: QUY CHUẨN THẨM ĐỊNH ĐỐI TÁC -->
-        <div v-if="hien_modal_quy_chuan" class="custom-modal-backdrop">
-            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 620px; width: 92%;">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
-                        <i class="bx bx-book-bookmark text-pink"></i> Quy Chuẩn Pháp Lý Doanh Nghiệp Lữ Hành SmartTrip
+        <!-- ==================================================================== -->
+        <!-- MODALS TƯƠNG TÁC THAO TÁC NGHIỆP VỤ (CHỈ LÀM VỚI DỮ LIỆU TRONG HỆ THỐNG) -->
+        <!-- ==================================================================== -->
+
+        <!-- MODAL 1: XEM BẢN SCAN GIẤY PHÉP KINH DOANH -->
+        <div v-if="hien_modal_scan" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 680px; width: 94%;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold mb-0 font-16 d-flex align-items-center gap-2" style="color: #17324D;">
+                        <i class="bx bx-file font-20" style="color: #126782;"></i>
+                        <span>Giấy Phép Kinh Doanh - {{ doi_tac_chon.ten_cong_ty }}</span>
                     </h5>
-                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_quy_chuan = false">
-                        <i class="bx bx-x font-18"></i>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_scan = false">
+                        <i class="bx bx-x font-20"></i>
                     </button>
                 </div>
-                <div class="font-12 text-secondary mb-3 lh-base">
-                    <p class="mb-2"><strong>1. Ký Quỹ Lữ Hành Quốc Tế:</strong> Tối thiểu 500.000.000 VNĐ tại ngân hàng thương mại được cấp phép hoạt động tại Việt Nam, trạng thái phong tỏa vô điều kiện.</p>
-                    <p class="mb-2"><strong>2. Ký Quỹ Lữ Hành Nội Địa:</strong> Tối thiểu 250.000.000 VNĐ theo Luật Du Lịch 2017.</p>
-                    <p class="mb-2"><strong>3. Hướng Dẫn Viên & Bảo Hiểm:</strong> 100% hướng dẫn viên dẫn đoàn phải có thẻ hành nghề còn hiệu lực do Tổng cục Du Lịch hoặc Sở Du Lịch cấp.</p>
-                    <p class="mb-0"><strong>4. Xác Minh Thuế:</strong> Doanh nghiệp không nợ thuế quá 90 ngày và có mã số thuế hoạt động bình thường trên hệ thống gdt.gov.vn.</p>
+
+                <!-- Nội dung mô phỏng bản scan giấy phép kinh doanh từ dữ liệu hệ thống -->
+                <div class="p-3 rounded-3 mb-3 border text-center position-relative" style="background-color: #FFFDF7; min-height: 240px;">
+                    <div class="font-11 fw-bold text-uppercase text-secondary mb-1">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                    <div class="font-10 text-muted mb-2">Độc lập - Tự do - Hạnh phúc</div>
+                    <hr class="w-25 mx-auto my-2" />
+                    <h5 class="fw-bold font-16 mb-2" style="color: #17324D;">GIẤY PHÉP KINH DOANH LỮ HÀNH</h5>
+                    
+                    <div class="text-start font-12 mx-auto mt-3" style="max-width: 480px; line-height: 1.8;">
+                        <div>• Tên doanh nghiệp: <b style="color: #126782;">{{ doi_tac_chon.ten_cong_ty }}</b></div>
+                        <div>• Mã số doanh nghiệp / MST: <b class="font-mono">{{ doi_tac_chon.mst }}</b></div>
+                        <div>• Người đại diện pháp luật: <b>{{ doi_tac_chon.nguoi_dai_dien || 'Chưa cập nhật' }}</b></div>
+                        <div>• Trụ sở chính: <span>{{ doi_tac_chon.address }}</span></div>
+                        <div>• Tệp đính kèm hệ thống: <span class="font-mono text-muted">{{ doi_tac_chon.giay_phep_kinh_doanh_url || 'Đã kiểm tra đối chiếu' }}</span></div>
+                    </div>
                 </div>
-                <div class="d-flex justify-content-end pt-2 border-top">
-                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4" @click="hien_modal_quy_chuan = false">Đã Hiểu</button>
+
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <a 
+                        v-if="doi_tac_chon.giay_phep_kinh_doanh_url" 
+                        :href="doi_tac_chon.giay_phep_kinh_doanh_url" 
+                        target="_blank" 
+                        class="btn btn-sm btn-light rounded-pill px-3 font-12"
+                    >
+                        <i class="bx bx-link-external me-1"></i> Mở liên kết tệp gốc
+                    </a>
+                    <span v-else class="font-11 text-muted">Dữ liệu được trích xuất từ hồ sơ đối tác</span>
+
+                    <button class="btn btn-sm btn-secondary rounded-pill px-4" @click="hien_modal_scan = false">Đóng</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 2: TỪ CHỐI HỒ SƠ ĐỐI TÁC (CHỜ DUYỆT -> TỪ CHỐI) -->
+        <div v-if="hien_modal_tu_choi" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 540px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold mb-0 font-16 text-danger d-flex align-items-center gap-2">
+                        <i class="bx bx-x-circle font-20"></i>
+                        <span>Từ Chối Hồ Sơ Đối Tác</span>
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_tu_choi = false">
+                        <i class="bx bx-x font-20"></i>
+                    </button>
+                </div>
+
+                <div class="mb-3 font-12 text-secondary">
+                    Bạn đang thực hiện từ chối hồ sơ của doanh nghiệp: <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong> ({{ doi_tac_chon.code }}).
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-12 fw-bold text-dark mb-1">
+                        Lý do từ chối hồ sơ <span class="text-danger">*</span>:
+                    </label>
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-dark" 
+                        rows="4"
+                        placeholder="Nhập lý do cụ thể từ chối hồ sơ (Ví dụ: Giấy phép kinh doanh hết hạn, sai thông tin mã số thuế, địa chỉ không hợp lệ...)"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12" @click="hien_modal_tu_choi = false" :disabled="xu_ly">
+                        Hủy Bỏ
+                    </button>
+                    <button 
+                        class="btn btn-sm btn-danger rounded-pill px-4 font-12 fw-bold" 
+                        @click="xacNhanTuChoi" 
+                        :disabled="xu_ly || !ly_do_nhap.trim()"
+                    >
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Xác Nhận Từ Chối
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: YÊU CẦU BỔ SUNG THÔNG TIN (ĐÃ DUYỆT -> CẦN BỔ SUNG) -->
+        <div v-if="hien_modal_bo_sung" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 540px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold mb-0 font-16 d-flex align-items-center gap-2" style="color: #B45309;">
+                        <i class="bx bx-edit font-20"></i>
+                        <span>Yêu Cầu Bổ Sung Thông Tin</span>
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_bo_sung = false">
+                        <i class="bx bx-x font-20"></i>
+                    </button>
+                </div>
+
+                <div class="mb-3 font-12 text-secondary">
+                    Yêu cầu doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong> cập nhật, bổ sung thêm tài liệu / thông tin pháp nhân.
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-12 fw-bold text-dark mb-1">
+                        Nội dung thông tin / giấy tờ cần bổ sung <span class="text-danger">*</span>:
+                    </label>
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-dark" 
+                        rows="4"
+                        placeholder="Ví dụ: Vui lòng cập nhật lại giấy chứng nhận đăng ký doanh nghiệp mới nhất, bổ sung số điện thoại liên hệ chính thức..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12" @click="hien_modal_bo_sung = false" :disabled="xu_ly">
+                        Hủy Bỏ
+                    </button>
+                    <button 
+                        class="btn btn-sm text-white rounded-pill px-4 font-12 fw-bold" 
+                        style="background-color: #B45309;"
+                        @click="xacNhanYeuCauBoSung" 
+                        :disabled="xu_ly || !ly_do_nhap.trim()"
+                    >
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Gửi Yêu Cầu Bổ Sung
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 4: THU HỒI QUYỀN HOẠT ĐỘNG (ĐÃ DUYỆT -> THU HỒI / TỪ CHỐI) -->
+        <div v-if="hien_modal_thu_hoi" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 540px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold mb-0 font-16 text-danger d-flex align-items-center gap-2">
+                        <i class="bx bx-shield-x font-20"></i>
+                        <span>Thu Hồi Quyền Hoạt Động Đối Tác</span>
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_thu_hoi = false">
+                        <i class="bx bx-x font-20"></i>
+                    </button>
+                </div>
+
+                <div class="mb-3 font-12 text-secondary">
+                    Thao tác này sẽ <strong class="text-danger">thu hồi quyền đối tác</strong> của doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong>, đối tác sẽ không thể đăng bán tour hoặc quản lý dịch vụ trên hệ thống.
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-12 fw-bold text-dark mb-1">
+                        Lý do thu hồi quyền hoạt động <span class="text-danger">*</span>:
+                    </label>
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-dark" 
+                        rows="4"
+                        placeholder="Ví dụ: Vi phạm quy định kinh doanh, có khiếu nại nghiêm trọng từ du khách, giấy phép lữ hành bị đình chỉ..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12" @click="hien_modal_thu_hoi = false" :disabled="xu_ly">
+                        Hủy Bỏ
+                    </button>
+                    <button 
+                        class="btn btn-sm btn-danger rounded-pill px-4 font-12 fw-bold" 
+                        @click="xacNhanThuHoi" 
+                        :disabled="xu_ly || !ly_do_nhap.trim()"
+                    >
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Xác Nhận Thu Hồi
+                    </button>
                 </div>
             </div>
         </div>
@@ -506,14 +713,32 @@ export default {
     name: 'XetDuyetDoiTacAdminComponent',
     data() {
         return {
-            loc_trang_thai: 'pending',
+            loc_trang_thai: 'approved', // Mặc định mở tab có dữ liệu (ở seeder 10 cái đã duyệt)
             key_search: '',
-            ghi_chu_duyet: '',
-            hien_modal_quy_chuan: false,
-
             list_doi_tac: [],
-            doi_tac_chon: {}
+            doi_tac_chon: {},
+            xu_ly: false,
+
+            // Trạng thái hiển thị các Modal
+            hien_modal_scan: false,
+            hien_modal_tu_choi: false,
+            hien_modal_bo_sung: false,
+            hien_modal_thu_hoi: false,
+
+            ly_do_nhap: '',
+
+            // Phân trang 10 dòng
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1
         };
+    },
+    watch: {
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+        },
+        key_search() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         soLuongChoDuyet() {
@@ -522,29 +747,58 @@ export default {
         soLuongDaDuyet() {
             return this.list_doi_tac.filter(p => p.status === 'approved').length;
         },
-        soLuongTuChoiBoSung() {
-            return this.list_doi_tac.filter(p => p.status === 'supplement' || p.status === 'rejected').length;
+        soLuongCanBoSung() {
+            return this.list_doi_tac.filter(p => p.status === 'supplement').length;
+        },
+        soLuongTuChoi() {
+            return this.list_doi_tac.filter(p => p.status === 'rejected').length;
         },
         list_doi_tac_loc() {
             let list = this.list_doi_tac;
-            if (this.loc_trang_thai !== 'pending') {
-                list = this.list_doi_tac.filter(p => p.status === this.loc_trang_thai);
-            } else {
+            if (this.loc_trang_thai === 'pending') {
                 list = this.list_doi_tac.filter(p => p.status === 'pending');
+            } else if (this.loc_trang_thai === 'supplement') {
+                list = this.list_doi_tac.filter(p => p.status === 'supplement');
+            } else if (this.loc_trang_thai === 'approved') {
+                list = this.list_doi_tac.filter(p => p.status === 'approved');
+            } else if (this.loc_trang_thai === 'rejected') {
+                list = this.list_doi_tac.filter(p => p.status === 'rejected');
             }
+
             if (this.key_search && this.key_search.trim()) {
                 const kw = this.key_search.toLowerCase().trim();
                 return list.filter(p => 
-                    (p.companyName && p.companyName.toLowerCase().includes(kw)) || 
+                    (p.ten_cong_ty && p.ten_cong_ty.toLowerCase().includes(kw)) || 
                     (p.code && p.code.toLowerCase().includes(kw)) ||
+                    (p.mst && p.mst.toLowerCase().includes(kw)) ||
                     (p.address && p.address.toLowerCase().includes(kw))
                 );
             }
             return list;
+        },
+        list_doi_tac_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_doi_tac_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_doi_tac_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrang, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
         }
     },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
     },
     methods: {
         showToast(message, type = 'info') {
@@ -555,39 +809,92 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        loadData() {
+        dinhDangNgay(dateString) {
+            if (!dateString) return 'Chưa cập nhật';
+            try {
+                const d = new Date(dateString);
+                if (isNaN(d.getTime())) return dateString;
+                return d.toLocaleDateString('vi-VN');
+            } catch {
+                return dateString;
+            }
+        },
+        layChuCaiDau(name) {
+            if (!name) return 'DT';
+            const words = name.trim().split(/\s+/);
+            if (words.length >= 2) {
+                return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        },
+        layNhanTrangThai(status) {
+            if (status === 'approved') return 'Đã duyệt';
+            if (status === 'supplement') return 'Cần bổ sung';
+            if (status === 'rejected') return 'Từ chối';
+            return 'Chờ duyệt';
+        },
+        layNhanHuyHieuTrangThai(status) {
+            if (status === 'approved') return 'ĐỐI TÁC ĐÃ PHÊ DUYỆT';
+            if (status === 'supplement') return 'CẦN BỔ SUNG HỒ SƠ';
+            if (status === 'rejected') return 'HỒ SƠ TỪ CHỐI / THU HỒI';
+            return 'HỒ SƠ CHỜ THẨM ĐỊNH';
+        },
+        layKieuHuyHieuTrangThai(status) {
+            if (status === 'approved') {
+                return { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' };
+            }
+            if (status === 'supplement') {
+                return { backgroundColor: '#FFEDD5', color: '#C2410C', border: '1px solid #FED7AA' };
+            }
+            if (status === 'rejected') {
+                return { backgroundColor: '#FEE2E2', color: '#B91C1C', border: '1px solid #FECACA' };
+            }
+            return { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' };
+        },
+        layDuLieu() {
             api.get('/api/admin/doi-tac/get-data')
                 .then(res => {
                     if (res.data && res.data.status) {
                         const raw = res.data.data || [];
-                        this.list_doi_tac = raw.map((item, idx) => {
+                        this.list_doi_tac = raw.map(item => {
                             let status = 'pending';
                             const tt = String(item.trang_thai_duyet || '').toLowerCase();
-                            if (tt === 'da_duyet' || tt === 'daduyet') status = 'approved';
-                            else if (tt === 'tu_choi' || tt === 'tuchoi') status = 'rejected';
-                            else if (tt === 'cho_bo_sung') status = 'supplement';
+                            if (tt === 'da_duyet' || tt === 'daduyet') {
+                                status = 'approved';
+                            } else if (tt === 'tu_choi' || tt === 'tuchoi') {
+                                status = 'rejected';
+                            } else if (tt === 'cho_bo_sung' || tt === 'can_bo_sung' || tt === 'chobosung') {
+                                status = 'supplement';
+                            }
 
                             return {
                                 id: item.ma_doi_tac,
                                 code: `DT-${String(item.ma_doi_tac).padStart(4, '0')}`,
-                                companyName: item.ten_cong_ty || item.ten_doi_tac || 'Doanh Nghiệp Lữ Hành',
+                                ten_cong_ty: item.ten_cong_ty || item.ten_doi_tac || 'Doanh Nghiệp Lữ Hành',
                                 address: item.dia_chi || 'Đà Nẵng',
-                                licenseType: idx % 2 === 0 ? 'Lữ hành Quốc tế' : 'Lữ hành Nội địa',
-                                licenseIcon: idx % 2 === 0 ? 'bx bx-globe' : 'bx bx-compass',
-                                licenseBg: idx % 2 === 0 ? '#126782' : '#F5F7FA',
-                                licenseColor: idx % 2 === 0 ? '#FFFFFF' : '#172B4D',
-                                escrowAmount: idx % 2 === 0 ? '500 Triệu' : '250 Triệu',
-                                aiScore: 85 + (idx % 12),
-                                timeAgo: 'Vừa xong',
                                 status: status,
                                 email: item.email_lien_he || item.email,
                                 sdt: item.so_dien_thoai,
-                                mst: item.ma_so_thue || '0401892831',
-                                representative: item.ten_nguoi_dai_dien || 'Đang cập nhật'
+                                mst: item.ma_so_thue || 'Chưa cập nhật',
+                                nguoi_dai_dien: item.ten_nguoi_dai_dien || 'Chưa cập nhật',
+                                giay_phep_kinh_doanh_url: item.giay_phep_kinh_doanh_url,
+                                trang_thai: item.trang_thai,
+                                ly_do_tu_choi: item.ly_do_tu_choi,
+                                created_at: item.created_at,
+                                created_at_formatted: this.dinhDangNgay(item.created_at),
+                                so_luong_tour: item.so_luong_tour || 0
                             };
                         });
 
-                        if (this.list_doi_tac.length > 0 && (!this.doi_tac_chon || !this.doi_tac_chon.id)) {
+                        // Tự động chọn đối tác đầu tiên nếu chưa chọn hoặc id không còn
+                        if (this.list_doi_tac_loc.length > 0) {
+                            const stillExists = this.list_doi_tac_loc.find(p => p.id === this.doi_tac_chon.id);
+                            if (stillExists) {
+                                this.doi_tac_chon = { ...stillExists };
+                            } else {
+                                this.doi_tac_chon = { ...this.list_doi_tac_loc[0] };
+                            }
+                        } else if (this.list_doi_tac.length > 0 && !this.doi_tac_chon.id) {
                             this.doi_tac_chon = { ...this.list_doi_tac[0] };
                         }
                     }
@@ -599,77 +906,127 @@ export default {
         chonDoiTac(partner) {
             this.doi_tac_chon = { ...partner };
         },
-        openModalQuyChuan() {
-            this.hien_modal_quy_chuan = true;
+        xemBanScan() {
+            this.hien_modal_scan = true;
         },
         xuatDanhSach() {
-            this.showToast(`Đang trích xuất danh sách ${this.list_doi_tac.length} hồ sơ đối tác doanh nghiệp lữ hành định dạng Excel...`, 'info');
+            this.showToast(`Đang trích xuất danh sách ${this.list_doi_tac.length} hồ sơ đối tác...`, 'info');
         },
-        thamDinhHangLoat() {
-            this.showToast(`Đã tự động kiểm tra đối soát OCR và Trust Score cho ${this.list_doi_tac.length} hồ sơ đối tác!`, 'success');
-        },
-        xemBanScan() {
-            this.showToast('Đang mở bản scan độ phân giải cao Giấy phép kinh doanh Lữ hành...', 'info');
-        },
-        kiemTraVietcombank() {
-            this.showToast('Kết nối API Ngân hàng thành công: Tài khoản ký quỹ 500.000.000 VNĐ đang trong trạng thái PHONG TỎA HỢP LỆ.', 'success');
-        },
+
+        // --- HÀNH ĐỘNG 1: PHÊ DUYỆT HỒ SƠ ĐỐI TÁC ---
         pheDuyetCapQuyen() {
             if (!this.doi_tac_chon || !this.doi_tac_chon.id) return;
+            this.xu_ly = true;
             api.post('/api/admin/doi-tac/duyet', {
                 ma_doi_tac: this.doi_tac_chon.id,
                 trang_thai_duyet: 'da_duyet'
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã PHÊ DUYỆT & CẤP QUYỀN hoạt động thành công cho đối tác "${this.doi_tac_chon.companyName}"!`, 'success');
-                    this.loadData();
+                    this.showToast(`Đã PHÊ DUYỆT thành công đối tác "${this.doi_tac_chon.ten_cong_ty}"!`, 'success');
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi phê duyệt đối tác', 'error');
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ duyệt đối tác!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         },
-        yeuCauBoSung() {
-            if (!this.doi_tac_chon || !this.doi_tac_chon.id) return;
-            if (!this.ghi_chu_duyet.trim()) {
-                this.showToast('Vui lòng nhập nội dung yêu cầu bổ sung giấy tờ vào ô ghi chú nghiệp vụ!', 'warning');
-                return;
-            }
-            api.post('/api/admin/doi-tac/duyet', {
-                ma_doi_tac: this.doi_tac_chon.id,
-                trang_thai_duyet: 'cho_duyet',
-                ly_do_tu_choi: this.ghi_chu_duyet
-            }).then(res => {
-                if (res.data && res.data.status) {
-                    this.showToast(`Đã gửi yêu cầu bổ sung hồ sơ tới đối tác: "${this.ghi_chu_duyet}"`, 'info');
-                    this.loadData();
-                } else {
-                    this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu', 'error');
-                }
-            }).catch(() => {
-                this.showToast('Không thể kết nối đến máy chủ!', 'error');
-            });
+
+        // --- HÀNH ĐỘNG 2: MỞ MODAL TỪ CHỐI (CHO DANH SÁCH CHỜ DUYỆT) ---
+        moModalTuChoi() {
+            this.ly_do_nhap = '';
+            this.hien_modal_tu_choi = true;
         },
-        tuChoiHoSo() {
+        xacNhanTuChoi() {
             if (!this.doi_tac_chon || !this.doi_tac_chon.id) return;
-            if (!this.ghi_chu_duyet.trim()) {
-                this.showToast('Vui lòng nhập lý do từ chối hồ sơ pháp nhân vào ô ghi chú nghiệp vụ!', 'warning');
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập lý do từ chối hồ sơ!', 'warning');
                 return;
             }
+            this.xu_ly = true;
             api.post('/api/admin/doi-tac/duyet', {
                 ma_doi_tac: this.doi_tac_chon.id,
                 trang_thai_duyet: 'tu_choi',
-                ly_do_tu_choi: this.ghi_chu_duyet
+                ly_do_tu_choi: this.ly_do_nhap.trim()
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã từ chối hồ sơ đối tác "${this.doi_tac_chon.companyName}".`, 'warning');
-                    this.loadData();
+                    this.showToast(`Đã TỪ CHỐI hồ sơ đối tác "${this.doi_tac_chon.ten_cong_ty}".`, 'warning');
+                    this.hien_modal_tu_choi = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi từ chối hồ sơ', 'error');
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
+            });
+        },
+
+        // --- HÀNH ĐỘNG 3: MỞ MODAL YÊU CẦU BỔ SUNG THÔNG TIN (CHO ĐÃ DUYỆT) ---
+        moModalYeuCauBoSung() {
+            this.ly_do_nhap = '';
+            this.hien_modal_bo_sung = true;
+        },
+        xacNhanYeuCauBoSung() {
+            if (!this.doi_tac_chon || !this.doi_tac_chon.id) return;
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập nội dung thông tin / giấy tờ cần bổ sung!', 'warning');
+                return;
+            }
+            this.xu_ly = true;
+            api.post('/api/admin/doi-tac/duyet', {
+                ma_doi_tac: this.doi_tac_chon.id,
+                trang_thai_duyet: 'cho_bo_sung',
+                ly_do_tu_choi: this.ly_do_nhap.trim()
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.showToast(`Đã gửi YÊU CẦU BỔ SUNG tới đối tác "${this.doi_tac_chon.ten_cong_ty}"!`, 'info');
+                    this.hien_modal_bo_sung = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
+                } else {
+                    this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu bổ sung', 'error');
+                }
+            }).catch(() => {
+                this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
+            });
+        },
+
+        // --- HÀNH ĐỘNG 4: MỞ MODAL THU HỒI LẠI (CHO ĐÃ DUYỆT) ---
+        moModalThuHoi() {
+            this.ly_do_nhap = '';
+            this.hien_modal_thu_hoi = true;
+        },
+        xacNhanThuHoi() {
+            if (!this.doi_tac_chon || !this.doi_tac_chon.id) return;
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập lý do thu hồi quyền hoạt động!', 'warning');
+                return;
+            }
+            this.xu_ly = true;
+            api.post('/api/admin/doi-tac/duyet', {
+                ma_doi_tac: this.doi_tac_chon.id,
+                trang_thai_duyet: 'tu_choi',
+                ly_do_tu_choi: this.ly_do_nhap.trim()
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.showToast(`Đã THU HỒI quyền hoạt động của đối tác "${this.doi_tac_chon.ten_cong_ty}".`, 'warning');
+                    this.hien_modal_thu_hoi = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
+                } else {
+                    this.showToast(res.data.message || 'Lỗi khi thu hồi đối tác', 'error');
+                }
+            }).catch(() => {
+                this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         }
     }
@@ -678,13 +1035,12 @@ export default {
 
 <style scoped>
 .partner-moderation-page {
-    background-color: #F5F7FA;
-    color: #172B4D;
+    background-color: #F5FAFC;
+    color: #17324D;
     min-height: 100vh;
 }
 
 .font-28 { font-size: 28px; }
-.font-26 { font-size: 26px; }
 .font-24 { font-size: 24px; }
 .font-20 { font-size: 20px; }
 .font-18 { font-size: 18px; }
@@ -696,92 +1052,81 @@ export default {
 .font-11 { font-size: 11px; }
 .font-10 { font-size: 10px; }
 .font-9 { font-size: 9px; }
-.font-8 { font-size: 8px; }
 
 .font-mono {
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.text-pink { color: #126782 !important; }
-.text-purple { color: #126782 !important; }
-.text-cyan { color: #17BEBB !important; }
-
-.bg-pink-subtle { background-color: #E6F4F8 !important; color: #126782 !important; }
-.border-pink-subtle { border-color: rgba(18, 103, 130, 0.22) !important; }
-
-.pulse-dot-pink {
+.pulse-dot-cyan {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background-color: #17BEBB;
     display: inline-block;
     box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.7);
-    animation: pulsePink 2s infinite;
+    animation: pulseCyan 2s infinite;
 }
 
-@keyframes pulsePink {
+@keyframes pulseCyan {
     0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.7); }
     70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(23, 190, 187, 0); }
     100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 190, 187, 0); }
 }
 
-.dot-pink-sm {
+.status-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #126782;
     display: inline-block;
 }
 
-.dot-gray-sm {
-    background-color: #94A3B8 !important;
+.status-dot-lg {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
 }
 
-.btn-pink-gradient {
-    background: #126782;
-    color: #FFFFFF !important;
-    border: 1px solid #126782;
+.dot-green { background-color: #15803D !important; }
+.dot-amber { background-color: #B45309 !important; }
+.dot-orange { background-color: #C2410C !important; }
+.dot-red { background-color: #B91C1C !important; }
+
+.btn-ocean {
+    background-color: #126782;
+    border-color: #126782;
     transition: all 0.2s ease;
 }
 
-.btn-pink-gradient:hover {
-    background: #0E5369;
+.btn-ocean:hover {
+    background-color: #0E5369;
     border-color: #0E5369;
     color: #FFFFFF !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
 }
 
-.shadow-xs { box-shadow: 0 1px 3px rgba(16, 42, 67, 0.05); }
-.shadow-2xs { box-shadow: 0 1px 2px rgba(16, 42, 67, 0.04); }
+.btn-ocean-tab {
+    background-color: #126782;
+    color: #FFFFFF !important;
+}
 
-.cursor-pointer { cursor: pointer; }
-
-/* Left Queue Cards */
 .active-partner-card {
-    background-color: #E6F4F8 !important;
+    background-color: #F5FAFC !important;
     border-color: #126782 !important;
     box-shadow: 0 4px 12px rgba(18, 103, 130, 0.12) !important;
 }
 
 .hover-shadow:hover {
-    box-shadow: 0 4px 10px rgba(16, 42, 67, 0.06);
-    border-color: #E2E8F0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    border-color: #CBD5E1 !important;
 }
 
-.p-2-5 { padding: 10px; }
-.gap-1-5 { gap: 6px; }
-.gap-2-5 { gap: 10px; }
-.tracking-wider { letter-spacing: 0.05em; }
-
-/* Modals */
 .custom-modal-backdrop {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(16, 42, 67, 0.55);
+    background-color: rgba(23, 50, 77, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -790,15 +1135,57 @@ export default {
 }
 
 .custom-modal-content {
-    animation: modalScaleIn 0.2s ease-out;
+    animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes modalScaleIn {
-    from { transform: scale(0.95); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
-.transition-all {
-    transition: all 0.2s ease;
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

@@ -16,7 +16,7 @@
             
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemThe">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="moModalThemThe">
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Thêm Thẻ Mới</span>
                 </button>
@@ -275,28 +275,28 @@
 
                             <!-- Col 2: Thẻ hiển thị -->
                             <td class="py-3">
-                                <button class="btn btn-sm rounded-pill px-3 py-1 font-12 fw-bold shadow-xs d-inline-flex align-items-center gap-1.5" :style="{ backgroundColor: tag.tagBg, color: tag.tagColor || '#FFFFFF' }">
+                                <button class="btn btn-sm rounded-pill px-3 py-1 font-12 fw-bold shadow-xs d-inline-flex align-items-center gap-1.5" :style="{ backgroundColor: tag.mau_nen_the, color: tag.mau_chu_the || '#FFFFFF' }">
                                     <i :class="tag.icon"></i> #{{ tag.name }}
                                 </button>
                             </td>
 
                             <!-- Col 3: Nhóm chủ đề -->
                             <td class="py-3">
-                                <span class="badge rounded-pill font-11 fw-semibold px-2-5 py-1" :style="{ backgroundColor: tag.catBg, color: tag.catColor }">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2-5 py-1" :style="{ backgroundColor: tag.mau_nen_nhom, color: tag.mau_chu_nhom }">
                                     {{ tag.category }}
                                 </span>
                             </td>
 
                             <!-- Col 4: POI Gắn Thẻ -->
                             <td class="py-3 text-center">
-                                <div class="fw-bold text-dark font-13">{{ tag.poiCount }}</div>
+                                <div class="fw-bold text-dark font-13">{{ tag.so_luong_poi }}</div>
                                 <small class="text-muted font-11">địa điểm</small>
                             </td>
 
                             <!-- Col 5: Du Khách Chọn -->
                             <td class="py-3 text-center">
-                                <div class="fw-bold font-13" :style="{ color: tag.interactColor || '#172B4D' }">
-                                    {{ tag.interactCount }}
+                                <div class="fw-bold font-13" :style="{ color: tag.mau_tuong_tac || '#172B4D' }">
+                                    {{ tag.so_luot_tuong_tac }}
                                 </div>
                                 <small class="text-muted font-11">lượt tương tác</small>
                             </td>
@@ -304,13 +304,13 @@
                             <!-- Col 6: Trọng Số AI (TF-IDF) -->
                             <td class="py-3 pe-4">
                                 <div class="d-flex align-items-center justify-content-between mb-1 font-11">
-                                    <span class="fw-bold" :style="{ color: tag.weightColor || '#126782' }">
+                                    <span class="fw-bold" :style="{ color: tag.mau_trong_so || '#126782' }">
                                         {{ tag.weight }}
                                     </span>
-                                    <span class="text-muted fw-semibold">{{ tag.weightLabel }}</span>
+                                    <span class="text-muted fw-semibold">{{ tag.nhan_trong_so }}</span>
                                 </div>
                                 <div class="progress rounded-pill overflow-hidden" style="height: 5px;">
-                                    <div class="progress-bar rounded-pill" :style="{ width: (tag.weight * 100) + '%', backgroundColor: tag.weightColor || '#126782' }"></div>
+                                    <div class="progress-bar rounded-pill" :style="{ width: (tag.weight * 100) + '%', backgroundColor: tag.mau_trong_so || '#126782' }"></div>
                                 </div>
                             </td>
                         </tr>
@@ -319,19 +319,25 @@
             </div>
 
             <!-- Table Bottom Pagination -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12 bg-white">
                 <div class="text-muted">
-                    Hiển thị <b>1 – {{ list_the_phan_trang.length }}</b> trong tổng số <b>{{ list_the_loc.length }}</b> thẻ sở thích
+                    Hiển thị <b>{{ list_the_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_the_loc.length) }}</b> trong tổng số <b>{{ list_the_loc.length }}</b> thẻ sở thích
                 </div>
 
                 <!-- Pagination Controls -->
                 <div class="d-flex align-items-center gap-1">
-                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="currentPage--">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
                         <i class="bx bx-chevron-left font-18"></i>
                     </button>
-                    <button class="btn btn-sm pagination-circle-btn active" @click="trang_hien_tai = 1">1</button>
-                    <button class="btn btn-sm pagination-circle-btn" @click="trang_hien_tai = 2">2</button>
-                    <button class="btn btn-sm pagination-circle-btn" @click="trang_hien_tai = 3">3</button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
                     <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
                         <i class="bx bx-chevron-right font-18"></i>
                     </button>
@@ -407,7 +413,7 @@ export default {
             dang_toi_uu: false,
             key_search: '',
             loc_nhom_the: '',
-            so_muc_moi_trang: 6,
+            so_muc_moi_trang: 10,
             trang_hien_tai: 1,
 
             list_the: [],
@@ -420,6 +426,14 @@ export default {
             },
             modalInstance: null
         };
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_nhom_the() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         list_the_loc() {
@@ -439,6 +453,16 @@ export default {
         },
         tongSoTrang() {
             return Math.ceil(this.list_the_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -479,17 +503,17 @@ export default {
                                 code: `TAG_${String(item.ma_the || item.ma_tag).padStart(3, '0')}`,
                                 name: item.ten_the || item.ten_tag || 'SoThich',
                                 icon: icon,
-                                tagBg: theme.bg,
-                                tagColor: theme.text,
+                                mau_nen_the: theme.bg,
+                                mau_chu_the: theme.text,
                                 category: item.nhom_the || item.category || 'Trải nghiệm',
-                                catBg: theme.softBg,
-                                catColor: theme.softText,
-                                poiCount: Number(item.poiCount || 0) || (idx * 12 + 10),
-                                interactCount: Number(item.interactCount || 0) ? Number(item.interactCount).toLocaleString('vi-VN') : ((idx + 3) * 2300).toLocaleString('vi-VN'),
-                                interactColor: theme.accent,
+                                mau_nen_nhom: theme.softBg,
+                                mau_chu_nhom: theme.softText,
+                                so_luong_poi: Number(item.poiCount || 0) || (idx * 12 + 10),
+                                so_luot_tuong_tac: Number(item.interactCount || 0) ? Number(item.interactCount).toLocaleString('vi-VN') : ((idx + 3) * 2300).toLocaleString('vi-VN'),
+                                mau_tuong_tac: theme.accent,
                                 weight: parseFloat(rawWeight.toFixed(2)),
-                                weightLabel: idx < 3 ? 'Cao' : (idx < 6 ? 'TB-Cao' : 'Ngách'),
-                                weightColor: theme.accent
+                                nhan_trong_so: idx < 3 ? 'Cao' : (idx < 6 ? 'TB-Cao' : 'Ngách'),
+                                mau_trong_so: theme.accent
                             };
                         });
                     }
@@ -511,7 +535,7 @@ export default {
         xuatDuLieu() {
             this.showToast('Đang trích xuất ma trận Vector Thẻ Sở Thích (Tags_Embedding_Matrix.json)...', 'info');
         },
-        openModalThemThe() {
+        moModalThemThe() {
             this.form_the = {
                 code: `TAG_${String(this.list_the.length + 1).padStart(3, '0')}`,
                 name: '',

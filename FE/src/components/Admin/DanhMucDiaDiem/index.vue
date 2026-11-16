@@ -19,11 +19,11 @@
                     <i class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>Xuất Cây Phân Loại</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #17BEBB; border: 1px solid #17BEBB; color: #172B4D;" @click="openModalSapXep">
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" style="background-color: #17BEBB; border: 1px solid #17BEBB; color: #172B4D;" @click="moModalSapXep">
                     <i class="bx bx-sort-alt-2 font-16"></i>
                     <span>Sắp Xếp Thứ Tự Hiển Thị</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="openModalThemDanhMuc">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="moModalThemDanhMuc">
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Tạo Danh Mục Mới</span>
                 </button>
@@ -113,7 +113,7 @@
                                 <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Mở rộng / Thu gọn toàn bộ" @click="batTatMoRongTatCa">
                                     <i class="bx" :class="dang_mo_rong_tat_ca ? 'bx-collapse-vertical' : 'bx-expand-vertical'"></i>
                                 </button>
-                                <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Cài đặt cây" @click="openModalSapXep">
+                                <button class="btn btn-sm btn-light rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;" title="Cài đặt cây" @click="moModalSapXep">
                                     <i class="bx bx-slider-alt"></i>
                                 </button>
                             </div>
@@ -160,7 +160,7 @@
                                         <!-- Category Icon Box -->
                                         <div 
                                             class="category-icon-square rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
-                                            :style="{ backgroundColor: cat.color, color: cat.textColor || '#FFFFFF' }"
+                                            :style="{ backgroundColor: cat.color, color: cat.mau_chu || '#FFFFFF' }"
                                             style="width: 34px; height: 34px;"
                                         >
                                             <i :class="cat.icon" class="font-18"></i>
@@ -302,7 +302,7 @@
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-pink-light border-end-0 rounded-start-3 p-1 px-2" style="background-color: #F5FAFC;">
-                                        <div class="rounded-2 d-flex align-items-center justify-content-center" :style="{ backgroundColor: danh_muc_chon.color || '#126782', color: danh_muc_chon.textColor || '#FFFFFF' }" style="width: 26px; height: 26px;">
+                                        <div class="rounded-2 d-flex align-items-center justify-content-center" :style="{ backgroundColor: danh_muc_chon.color || '#126782', color: danh_muc_chon.mau_chu || '#FFFFFF' }" style="width: 26px; height: 26px;">
                                             <i :class="danh_muc_chon.icon || 'bx bx-landscape'" class="font-15"></i>
                                         </div>
                                     </span>
@@ -401,18 +401,18 @@
                                     <span class="font-11 text-muted">Tổng cộng có {{ danh_muc_chon.total_poi || 64 }} địa điểm trực thuộc danh mục này</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;" @click="openModalGopDanhMuc">
+                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;" @click="moModalGopDanhMuc">
                                         <i class="bx bx-git-merge font-14"></i>
                                         <span>Gộp Danh Mục</span>
                                     </button>
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.25);" @click="openModalChuyenPoi">
+                                    <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold d-flex align-items-center gap-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.25);" @click="moModalChuyenPoi">
                                         <i class="bx bx-transfer-alt font-14"></i>
                                         <span>Chuyển Nhanh POI</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- 3 Representative POI Cards -->
+                            <!-- 3 thẻ POI tiêu biểu -->
                             <div class="row g-3">
                                 <div v-for="poi in ds_dia_diem_tieu_bieu" :key="poi.id" class="col-12 col-md-4">
                                     <div class="poi-preview-card rounded-3 border bg-white overflow-hidden shadow-xs h-100 transition-all">
@@ -421,7 +421,7 @@
                                             <img :src="poi.image" :alt="poi.name" class="w-100 h-100 object-fit-cover" />
                                             <span 
                                                 class="badge position-absolute top-0 start-0 m-2 font-9 fw-bold px-2 py-0-5 rounded-pill shadow-xs"
-                                                :style="{ backgroundColor: poi.badgeColor, color: poi.badgeTextColor || '#FFFFFF' }"
+                                                :style="{ backgroundColor: poi.mau_huy_hieu, color: poi.mau_chu_huy_hieu || '#FFFFFF' }"
                                             >
                                                 {{ poi.badge }}
                                             </span>
@@ -551,7 +551,7 @@
 
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                     <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_them = false">Hủy Bỏ</button>
-                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="submitThemDanhMuc">
+                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="xacNhanThemDanhMuc">
                         Thêm Danh Mục
                     </button>
                 </div>
@@ -581,7 +581,7 @@
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                     <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_gop = false">Hủy</button>
-                    <button class="btn btn-sm text-white rounded-pill px-4 fw-bold" style="background-color: #126782;" @click="submitGopDanhMuc">
+                    <button class="btn btn-sm text-white rounded-pill px-4 fw-bold" style="background-color: #126782;" @click="xacNhanGopDanhMuc">
                         Xác Nhận Gộp
                     </button>
                 </div>
@@ -611,7 +611,7 @@
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                     <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_chuyen = false">Đóng</button>
-                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="submitChuyenPoi">
+                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="xacNhanChuyenPoi">
                         Chuyển Danh Mục
                     </button>
                 </div>
@@ -668,7 +668,7 @@ export default {
                     icon: 'bx bx-landscape',
                     icon_key: 'landscape',
                     color: '#126782',
-                    textColor: '#FFFFFF',
+                    mau_chu: '#FFFFFF',
                     thu_tu: 1,
                     ai_weight: 0.88,
                     svg_filename: 'danang_nature_pass_symbol.svg',
@@ -691,7 +691,7 @@ export default {
                     icon: 'bx bx-landmark',
                     icon_key: 'landmark',
                     color: '#102A43',
-                    textColor: '#FFFFFF',
+                    mau_chu: '#FFFFFF',
                     thu_tu: 2,
                     ai_weight: 0.82,
                     svg_filename: 'danang_heritage_culture.svg',
@@ -713,7 +713,7 @@ export default {
                     icon: 'bx bx-restaurant',
                     icon_key: 'restaurant',
                     color: '#FFB454',
-                    textColor: '#172B4D',
+                    mau_chu: '#172B4D',
                     thu_tu: 3,
                     ai_weight: 0.95,
                     svg_filename: 'danang_food_gourmet.svg',
@@ -735,7 +735,7 @@ export default {
                     icon: 'bx bx-water',
                     icon_key: 'water',
                     color: '#17BEBB',
-                    textColor: '#172B4D',
+                    mau_chu: '#172B4D',
                     thu_tu: 4,
                     ai_weight: 0.89,
                     svg_filename: 'danang_beach_watersports.svg',
@@ -757,7 +757,7 @@ export default {
                     icon: 'bx bx-camera',
                     icon_key: 'camera',
                     color: '#1D4ED8',
-                    textColor: '#FFFFFF',
+                    mau_chu: '#FFFFFF',
                     thu_tu: 5,
                     ai_weight: 0.86,
                     svg_filename: 'danang_entertainment_photo.svg',
@@ -779,7 +779,7 @@ export default {
                     icon: 'bx bx-hotel',
                     icon_key: 'hotel',
                     color: '#15803D',
-                    textColor: '#FFFFFF',
+                    mau_chu: '#FFFFFF',
                     thu_tu: 6,
                     ai_weight: 0.78,
                     svg_filename: 'danang_resort_spa.svg',
@@ -792,15 +792,15 @@ export default {
             // Active Selected Category (mặc định là danh mục 1 như trong hình)
             danh_muc_chon: {},
 
-            // 3 Representative POI Cards (khớp ảnh)
+            // 3 thẻ POI tiêu biểu (khớp ảnh)
             ds_dia_diem_tieu_bieu: [
                 {
                     id: 101,
                     name: 'Đèo Hải Vân & Hải Vân Quan',
                     code: 'POI_HV_01',
                     badge: 'Độc đáo #1',
-                    badgeColor: '#126782',
-                    badgeTextColor: '#FFFFFF',
+                    mau_huy_hieu: '#126782',
+                    mau_chu_huy_hieu: '#FFFFFF',
                     rating: '4.8',
                     reviews: '1.8k',
                     image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80'
@@ -810,8 +810,8 @@ export default {
                     name: 'Bán đảo Sơn Trà & Bãi Đá Đen',
                     code: 'POI_ST_04',
                     badge: 'Sinh thái',
-                    badgeColor: '#17BEBB',
-                    badgeTextColor: '#172B4D',
+                    mau_huy_hieu: '#17BEBB',
+                    mau_chu_huy_hieu: '#172B4D',
                     rating: '4.8',
                     reviews: '2.4k',
                     image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80'
@@ -821,8 +821,8 @@ export default {
                     name: 'Quần thể Ngũ Hành Sơn',
                     code: 'POI_NHS_02',
                     badge: 'Hang động',
-                    badgeColor: '#102A43',
-                    badgeTextColor: '#FFFFFF',
+                    mau_huy_hieu: '#102A43',
+                    mau_chu_huy_hieu: '#FFFFFF',
                     rating: '4.7',
                     reviews: '3.1k',
                     image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80'
@@ -888,7 +888,7 @@ export default {
                                 icon: cur.icon || (dbC.bieu_tuong ? (dbC.bieu_tuong.startsWith('fa-') ? `bx bx-${dbC.bieu_tuong.replace('fa-', '')}` : dbC.bieu_tuong) : 'bx bx-landscape'),
                                 icon_key: cur.icon_key || 'mountain',
                                 color: cur.color || '#126782',
-                                textColor: cur.textColor || '#FFFFFF',
+                                mau_chu: cur.mau_chu || '#FFFFFF',
                                 status: cur.status || 'active',
                                 total_poi: dbC.total_poi || 0,
                                 thu_tu: idx + 1,
@@ -921,21 +921,21 @@ export default {
             }
             if (cat.id === 2 || (cat.ma_danh_muc && cat.ma_danh_muc.includes('HERITAGE'))) {
                 this.ds_dia_diem_tieu_bieu = [
-                    { id: 201, name: 'Bảo tàng Điêu khắc Chăm', code: 'POI_CHAM_01', badge: 'Quốc gia', badgeColor: '#1D4ED8', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '1.5k', image: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=500&q=80' },
-                    { id: 202, name: 'Thành Điện Hải Đà Nẵng', code: 'POI_DIENHAI_02', badge: 'Lịch sử', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.6', reviews: '920', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=500&q=80' },
-                    { id: 203, name: 'Chùa Linh Ứng Bãi Bụt', code: 'POI_LINHUNG_03', badge: 'Tâm linh', badgeColor: '#102A43', badgeTextColor: '#FFFFFF', rating: '4.9', reviews: '4.2k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' }
+                    { id: 201, name: 'Bảo tàng Điêu khắc Chăm', code: 'POI_CHAM_01', badge: 'Quốc gia', mau_huy_hieu: '#1D4ED8', mau_chu_huy_hieu: '#FFFFFF', rating: '4.7', reviews: '1.5k', image: 'https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=500&q=80' },
+                    { id: 202, name: 'Thành Điện Hải Đà Nẵng', code: 'POI_DIENHAI_02', badge: 'Lịch sử', mau_huy_hieu: '#126782', mau_chu_huy_hieu: '#FFFFFF', rating: '4.6', reviews: '920', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=500&q=80' },
+                    { id: 203, name: 'Chùa Linh Ứng Bãi Bụt', code: 'POI_LINHUNG_03', badge: 'Tâm linh', mau_huy_hieu: '#102A43', mau_chu_huy_hieu: '#FFFFFF', rating: '4.9', reviews: '4.2k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' }
                 ];
             } else if (cat.id === 3 || (cat.ma_danh_muc && cat.ma_danh_muc.includes('FOOD'))) {
                 this.ds_dia_diem_tieu_bieu = [
-                    { id: 301, name: 'Mì Quảng Bà Mua Gia Truyền', code: 'POI_MUBAMUA_01', badge: 'Top 1 Ẩm thực', badgeColor: '#FFB454', badgeTextColor: '#172B4D', rating: '4.8', reviews: '2.9k', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80' },
-                    { id: 302, name: 'Bánh Tráng Cuốn Thịt Heo Đại Lộc', code: 'POI_BANHTRANG_02', badge: 'Đặc sản', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '1.4k', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80' },
-                    { id: 303, name: 'Hải Sản Bé Mặn Mỹ Khê', code: 'POI_BEMAN_03', badge: 'Hải sản tươi', badgeColor: '#17BEBB', badgeTextColor: '#172B4D', rating: '4.6', reviews: '3.8k', image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80' }
+                    { id: 301, name: 'Mì Quảng Bà Mua Gia Truyền', code: 'POI_MUBAMUA_01', badge: 'Top 1 Ẩm thực', mau_huy_hieu: '#FFB454', mau_chu_huy_hieu: '#172B4D', rating: '4.8', reviews: '2.9k', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80' },
+                    { id: 302, name: 'Bánh Tráng Cuốn Thịt Heo Đại Lộc', code: 'POI_BANHTRANG_02', badge: 'Đặc sản', mau_huy_hieu: '#126782', mau_chu_huy_hieu: '#FFFFFF', rating: '4.7', reviews: '1.4k', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80' },
+                    { id: 303, name: 'Hải Sản Bé Mặn Mỹ Khê', code: 'POI_BEMAN_03', badge: 'Hải sản tươi', mau_huy_hieu: '#17BEBB', mau_chu_huy_hieu: '#172B4D', rating: '4.6', reviews: '3.8k', image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80' }
                 ];
             } else {
                 this.ds_dia_diem_tieu_bieu = [
-                    { id: 101, name: 'Đèo Hải Vân & Hải Vân Quan', code: 'POI_HV_01', badge: 'Độc đáo #1', badgeColor: '#126782', badgeTextColor: '#FFFFFF', rating: '4.8', reviews: '1.8k', image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80' },
-                    { id: 102, name: 'Bán đảo Sơn Trà & Bãi Đá', code: 'POI_ST_04', badge: 'Sinh thái', badgeColor: '#17BEBB', badgeTextColor: '#172B4D', rating: '4.8', reviews: '2.4k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' },
-                    { id: 103, name: 'Quần thể Ngũ Hành Sơn', code: 'POI_NHS_02', badge: 'Hang động', badgeColor: '#102A43', badgeTextColor: '#FFFFFF', rating: '4.7', reviews: '3.1k', image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80' }
+                    { id: 101, name: 'Đèo Hải Vân & Hải Vân Quan', code: 'POI_HV_01', badge: 'Độc đáo #1', mau_huy_hieu: '#126782', mau_chu_huy_hieu: '#FFFFFF', rating: '4.8', reviews: '1.8k', image: 'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=500&q=80' },
+                    { id: 102, name: 'Bán đảo Sơn Trà & Bãi Đá', code: 'POI_ST_04', badge: 'Sinh thái', mau_huy_hieu: '#17BEBB', mau_chu_huy_hieu: '#172B4D', rating: '4.8', reviews: '2.4k', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80' },
+                    { id: 103, name: 'Quần thể Ngũ Hành Sơn', code: 'POI_NHS_02', badge: 'Hang động', mau_huy_hieu: '#102A43', mau_chu_huy_hieu: '#FFFFFF', rating: '4.7', reviews: '3.1k', image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80' }
                 ];
             }
         },
@@ -1020,7 +1020,7 @@ export default {
             this.showToast('Đã xuất cây phân loại thành công!');
         },
 
-        openModalThemDanhMuc() {
+        moModalThemDanhMuc() {
             this.create_danh_muc = {
                 parent_id: '',
                 ma_danh_muc: `CAT_NEW_${Date.now().toString().slice(-4)}`,
@@ -1033,7 +1033,7 @@ export default {
             this.hien_modal_them = true;
         },
 
-        async submitThemDanhMuc() {
+        async xacNhanThemDanhMuc() {
             if (!this.create_danh_muc.ten_danh_muc.trim()) {
                 this.showToast('Vui lòng nhập đầy đủ Tên danh mục!', 'warning');
                 return;
@@ -1057,15 +1057,15 @@ export default {
             }
         },
 
-        openModalSapXep() {
+        moModalSapXep() {
             this.showToast('Tính năng sắp xếp thứ tự hiển thị đã sẵn sàng hoạt động.', 'info');
         },
 
-        openModalGopDanhMuc() {
+        moModalGopDanhMuc() {
             this.hien_modal_gop = true;
         },
 
-        submitGopDanhMuc() {
+        xacNhanGopDanhMuc() {
             const target = this.list_danh_muc.find(c => c.id === this.id_danh_muc_gop);
             if (target) {
                 target.total_poi += this.danh_muc_chon.total_poi;
@@ -1076,11 +1076,11 @@ export default {
             }
         },
 
-        openModalChuyenPoi() {
+        moModalChuyenPoi() {
             this.hien_modal_chuyen = true;
         },
 
-        submitChuyenPoi() {
+        xacNhanChuyenPoi() {
             const target = this.list_danh_muc.find(c => c.id === this.id_danh_muc_chuyen);
             if (target) {
                 target.total_poi += this.danh_muc_chon.total_poi;

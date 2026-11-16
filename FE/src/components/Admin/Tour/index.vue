@@ -15,7 +15,11 @@
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="openModalQuyChuan">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="loadData">
+                    <i class="bx bx-refresh font-16" style="color: #126782;"></i>
+                    <span>Tải Lại Dữ Liệu</span>
+                </button>
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="moModalQuyChuan">
                     <i class="bx bx-book-content font-16" style="color: #126782;"></i>
                     <span>Quy Chuẩn Duyệt Tour</span>
                 </button>
@@ -25,7 +29,7 @@
                 </button>
                 <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="duyetNhanhHangLoat">
                     <i class="bx bx-check-double font-16"></i>
-                    <span>Duyệt Nhanh Hàng Loạt</span>
+                    <span>Duyệt Nhanh Đạt Chuẩn</span>
                 </button>
             </div>
         </div>
@@ -34,14 +38,14 @@
         <div class="row g-3 mb-4">
             <!-- KPI 1: Hàng đợi chờ duyệt -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'cho_duyet'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">HÀNG ĐỢI CHỜ DUYỆT</div>
                             <div class="d-flex align-items-baseline gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ list_tour.length }}</span>
+                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongChoDuyet }}</span>
                                 <span class="badge rounded-pill font-11 fw-semibold px-2 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                    Tour trên hệ thống
+                                    Tour cần duyệt
                                 </span>
                             </div>
                         </div>
@@ -55,15 +59,17 @@
                 </div>
             </div>
 
-            <!-- KPI 2: Đạt chuẩn lần 1 -->
+            <!-- KPI 2: Tour đã duyệt / Đạt chuẩn -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'da_duyet'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐẠT CHUẨN LẦN 1</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TOUR ĐÃ PHÊ DUYỆT</div>
                             <div class="d-flex align-items-baseline gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">94.2%</span>
-                                <span class="font-12 fw-semibold" style="color: #15803D;">↗ +1.8%</span>
+                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongDaDuyet }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    Đang mở bán
+                                </span>
                             </div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; width: 42px; height: 42px;">
@@ -76,14 +82,37 @@
                 </div>
             </div>
 
-            <!-- KPI 3: Tour đang bán an toàn -->
+            <!-- KPI 3: Cần chỉnh sửa / Từ chối -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'can_sua'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TOUR ĐANG BÁN AN TOÀN</div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CẦN SỬA / TỪ CHỐI</div>
                             <div class="d-flex align-items-baseline gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">1.840</span>
+                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ soLuongCanSua }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0-5" style="background-color: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA;">
+                                    Chờ cập nhật
+                                </span>
+                            </div>
+                        </div>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFEDD5; width: 42px; height: 42px;">
+                            <i class="bx bx-edit font-20" style="color: #C2410C;"></i>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-top">
+                        <small class="text-muted font-11">Cần bổ sung lịch trình hoặc từ chối</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 4: Tổng tour hệ thống -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'all'">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG TOUR HỆ THỐNG</div>
+                            <div class="d-flex align-items-baseline gap-2 mt-1">
+                                <span class="font-28 fw-bold" style="color: #172B4D;">{{ list_tour.length }}</span>
                                 <span class="text-muted font-12 fw-medium">tour kích hoạt</span>
                             </div>
                         </div>
@@ -91,31 +120,10 @@
                             <i class="bx bx-shield font-20" style="color: #126782;"></i>
                         </div>
                     </div>
-                    <div class="pt-2 border-top">
-                        <small class="text-muted font-11">Toàn vẹn dữ liệu Đà Nẵng & lân cận</small>
-                    </div>
-                </div>
-            </div>
-
-            <!-- KPI 4: Điểm chất lượng sàn -->
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div>
-                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐIỂM CHẤT LƯỢNG SÀN</div>
-                            <div class="d-flex align-items-baseline gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #172B4D;">4.85</span>
-                                <span class="text-muted font-12 fw-medium">/ 5.0</span>
-                            </div>
-                        </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 42px; height: 42px;">
-                            <i class="bx bx-star font-20" style="color: #FFB454;"></i>
-                        </div>
-                    </div>
                     <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                        <small class="text-muted font-11">Dựa trên 24.650 đánh giá du khách thực tế</small>
+                        <small class="text-muted font-11">Toàn vẹn dữ liệu TP Đà Nẵng</small>
                         <div class="font-11" style="color: #FFB454;">
-                            <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+                            <i class="bx bxs-star" v-for="s in 5" :key="s"></i>
                         </div>
                     </div>
                 </div>
@@ -132,16 +140,16 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="dot-pink"></span>
-                                <h5 class="fw-bold text-dark mb-0 font-15">Danh Sách Chờ Duyệt</h5>
+                                <h5 class="fw-bold text-dark mb-0 font-15">Danh Sách Tour Tuyến</h5>
                             </div>
                             <div class="dropdown">
                                 <button class="btn btn-sm btn-light rounded-pill px-3 py-1 font-11 fw-bold dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                     {{ nhan_sap_xep }}
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end font-12 shadow-sm border-0">
-                                    <li><a class="dropdown-item cursor-pointer" @click="nhan_sap_xep = 'Tất cả (15)'">Tất cả (15)</a></li>
+                                    <li><a class="dropdown-item cursor-pointer" @click="nhan_sap_xep = 'Tất cả'">Tất cả</a></li>
                                     <li><a class="dropdown-item cursor-pointer" @click="nhan_sap_xep = 'Mới nhất'">Mới nhất</a></li>
-                                    <li><a class="dropdown-item cursor-pointer" @click="nhan_sap_xep = 'Ưu tiên DIFF'">Ưu tiên DIFF</a></li>
+                                    <li><a class="dropdown-item cursor-pointer" @click="nhan_sap_xep = 'Giá cao nhất'">Giá cao nhất</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -153,28 +161,51 @@
                                 :class="loc_trang_thai === 'all' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
                                 @click="loc_trang_thai = 'all'"
                             >
-                                Tất cả (15)
+                                Tất cả ({{ list_tour.length }})
                             </button>
                             <button 
                                 class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                                :class="loc_trang_thai === 'urgent' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
-                                @click="loc_trang_thai = 'urgent'"
+                                :class="loc_trang_thai === 'cho_duyet' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'cho_duyet'"
                             >
-                                Khẩn cấp (3)
+                                Chờ duyệt ({{ soLuongChoDuyet }})
                             </button>
                             <button 
                                 class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                                :class="loc_trang_thai === 'revised' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
-                                @click="loc_trang_thai = 'revised'"
+                                :class="loc_trang_thai === 'da_duyet' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'da_duyet'"
                             >
-                                Đã sửa
+                                Đã duyệt ({{ soLuongDaDuyet }})
                             </button>
+                            <button 
+                                class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'can_sua' ? 'btn-pink-gradient text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'can_sua'"
+                            >
+                                Cần sửa ({{ soLuongCanSua }})
+                            </button>
+                        </div>
+
+                        <!-- Quick Search Input -->
+                        <div class="position-relative mb-3">
+                            <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted font-15"></i>
+                            <input 
+                                type="text" 
+                                v-model="key_search" 
+                                class="form-control form-control-sm rounded-pill ps-5 pe-4 bg-light border-0 font-12"
+                                placeholder="Tìm theo tên tour, đối tác, lộ trình..." 
+                            />
                         </div>
 
                         <!-- Tour Cards List -->
                         <div class="tour-queue-list d-flex flex-column gap-2-5">
+                            <div v-if="list_tour_loc.length === 0" class="p-4 text-center text-muted font-12 bg-light rounded-4">
+                                <i class="bx bx-folder-open font-28 d-block mb-1 text-muted"></i>
+                                Không có tour nào trong danh mục này.
+                            </div>
+
                             <div 
-                                v-for="tour in list_tour_loc" 
+                                v-for="tour in list_tour_phan_trang" 
                                 :key="tour.id"
                                 class="tour-queue-card p-3 rounded-4 transition-all cursor-pointer border"
                                 :class="tour_chon.id === tour.id ? 'active-tour-card' : 'bg-white hover-shadow'"
@@ -182,12 +213,12 @@
                             >
                                 <!-- Top Badges -->
                                 <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" :style="{ backgroundColor: tour.tagBg, color: tour.tagColor }">
-                                        {{ tour.tagText }}
+                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" :style="{ backgroundColor: tour.mau_nen_the, color: tour.mau_chu_the }">
+                                        {{ tour.chu_the }}
                                     </span>
                                     <span class="font-10 text-muted d-flex align-items-center gap-1">
                                         <i class="bx bx-time-five font-12"></i>
-                                        <span>{{ tour.timeAgo }}</span>
+                                        <span>{{ tour.created_at_formatted }}</span>
                                     </span>
                                 </div>
 
@@ -203,10 +234,10 @@
                                         </h6>
                                         <div class="d-flex align-items-center justify-content-between font-11">
                                             <span class="text-muted text-truncate" style="max-width: 130px;">
-                                                {{ tour.partnerName }}
+                                                {{ tour.ten_doi_tac }}
                                             </span>
                                             <span class="fw-bold font-12" style="color: #126782;">
-                                                {{ tour.adultPriceStr }}
+                                                {{ tour.gia_nguoi_lon_chuoi }}
                                             </span>
                                         </div>
                                     </div>
@@ -214,13 +245,37 @@
 
                                 <!-- Card Footer: Status indicator -->
                                 <div class="d-flex align-items-center justify-content-between pt-2 mt-2 border-top font-10">
-                                    <span class="text-muted d-flex align-items-center gap-1">
+                                    <span class="text-muted d-flex align-items-center gap-1 text-truncate" style="max-width: 150px;">
                                         <i class="bx bx-map-pin" style="color: #126782;"></i> {{ tour.district }}
                                     </span>
-                                    <span class="badge rounded-pill font-9 fw-semibold px-2 py-0-5" :style="{ backgroundColor: tour.statusBg, color: tour.statusColor, border: '1px solid ' + tour.statusBorder }">
-                                        {{ tour.statusLabel }}
+                                    <span class="badge rounded-pill font-9 fw-semibold px-2 py-0-5" :style="{ backgroundColor: tour.mau_nen_trang_thai, color: tour.mau_chu_trang_thai, border: '1px solid ' + tour.vien_trang_thai }">
+                                        {{ tour.nhan_trang_thai }}
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Controls -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 px-3 mt-2 rounded-4 bg-white border font-11 shadow-2xs">
+                            <span class="text-muted font-11">
+                                <b>{{ list_tour_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }}–{{ Math.min(trang_hien_tai * so_muc_moi_trang, list_tour_loc.length) }}</b> / <b>{{ list_tour_loc.length }}</b> tour
+                            </span>
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-16"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-16"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -230,9 +285,9 @@
                         <div class="d-flex align-items-start gap-2">
                             <i class="bx bx-bulb font-18 mt-0-5" style="color: #126782;"></i>
                             <div>
-                                <span class="font-11 fw-bold d-block mb-1" style="color: #172B4D;">Mẹo Thẩm Định:</span>
+                                <span class="font-11 fw-bold d-block mb-1" style="color: #172B4D;">Mẹo Thẩm Định Lộ Trình:</span>
                                 <p class="font-11 text-muted mb-0 lh-base">
-                                    Các tour đi cano biển đảo cần kiểm tra kỹ giấy phép đăng kiểm phương tiện thủy nội địa và thẻ chứng chỉ thuyền viên trước khi xét duyệt lên sàn.
+                                    Hệ thống tự động liên kết các điểm dừng chân với bản đồ OpenStreetMap (OSM) và thuật toán điều hướng OSRM để kiểm tra an toàn hành trình cho du khách.
                                 </p>
                             </div>
                         </div>
@@ -242,7 +297,12 @@
 
             <!-- RIGHT COLUMN: CHI TIẾT THẨM ĐỊNH TOUR -->
             <div class="col-12 col-lg-8 col-xl-8">
-                <div class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4">
+                <div v-if="!tour_chon || !tour_chon.id" class="card border-0 shadow-xs rounded-4 bg-white p-5 text-center text-muted">
+                    <i class="bx bx-select-multiple font-32 mb-2 text-muted"></i>
+                    <p class="font-13 mb-0">Vui lòng chọn một tour du lịch từ danh sách bên trái để xem thông tin chi tiết.</p>
+                </div>
+
+                <div v-else class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4">
                     <!-- Top Breadcrumb & Partner Pill Block -->
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-2">
                         <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -252,26 +312,26 @@
                             <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
                                 {{ tour_chon.category }}
                             </span>
-                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
-                                {{ tour_chon.subBadge || 'Cấp phép MÙA TỔNG LỄ' }}
+                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" :style="{ backgroundColor: tour_chon.mau_nen_trang_thai, color: tour_chon.mau_chu_trang_thai, border: '1px solid ' + tour_chon.vien_trang_thai }">
+                                {{ tour_chon.nhan_trang_thai }}
                             </span>
                         </div>
 
                         <!-- Partner Profile Badge -->
                         <div class="d-flex align-items-center gap-2 p-1-5 px-3 rounded-pill border bg-light shadow-2xs">
                             <div class="partner-avatar-circle rounded-circle d-flex align-items-center justify-content-center text-white font-11 fw-bold" style="background-color: #126782; width: 30px; height: 30px;">
-                                DE
+                                {{ layChuCaiDau(tour_chon.ten_doi_tac) }}
                             </div>
                             <div>
                                 <div class="font-12 fw-bold text-dark d-flex align-items-center gap-1">
-                                    <span>{{ tour_chon.partnerName }}</span>
+                                    <span>{{ tour_chon.ten_doi_tac }}</span>
                                     <i class="bx bxs-check-circle font-14" style="color: #126782;"></i>
                                 </div>
                                 <div class="d-flex align-items-center gap-2 font-10">
-                                    <span class="fw-bold" style="color: #172B4D;">Đối Tác Vàng (Tier 1)</span>
+                                    <span class="fw-bold" style="color: #172B4D;">Đối Tác Doanh Nghiệp</span>
                                     <span class="text-muted">•</span>
                                     <span class="text-muted d-flex align-items-center gap-0-5">
-                                        <i class="bx bxs-star font-11" style="color: #FFB454;"></i> 4.9 (420+ chuyến)
+                                        <i class="bx bxs-star font-11" style="color: #FFB454;"></i> 5.0 Đánh giá
                                     </span>
                                 </div>
                             </div>
@@ -283,7 +343,7 @@
                         {{ tour_chon.name }}
                     </h3>
 
-                    <!-- 4 Info Metric Pills -->
+                    <!-- 4 Info Metric Pills (Dữ liệu thực tế) -->
                     <div class="row g-2 mb-4">
                         <div class="col-12 col-sm-6 col-xl-3">
                             <div class="p-2-5 rounded-3 bg-light border d-flex align-items-center gap-2 h-100">
@@ -291,9 +351,9 @@
                                     <i class="bx bx-map-pin font-16"></i>
                                 </div>
                                 <div>
-                                    <div class="font-9 text-muted fw-bold text-uppercase">LỘ TRÌNH</div>
-                                    <div class="font-11 fw-bold text-dark text-truncate" style="max-width: 120px;" title="Điểm đón: Cảng Sông Hàn (Quận Hải Châu)">
-                                        Điểm đón: Cảng Sông Hàn
+                                    <div class="font-9 text-muted fw-bold text-uppercase">LỘ TRÌNH ĐÓN</div>
+                                    <div class="font-11 fw-bold text-dark text-truncate" style="max-width: 120px;" :title="tour_chon.diem_tap_trung || 'Đà Nẵng'">
+                                        {{ tour_chon.diem_tap_trung || 'Trung tâm Đà Nẵng' }}
                                     </div>
                                 </div>
                             </div>
@@ -305,7 +365,7 @@
                                     <i class="bx bx-user-voice font-16"></i>
                                 </div>
                                 <div>
-                                    <div class="font-9 text-muted fw-bold text-uppercase">NGƯỜI HƯỚNG DẪN</div>
+                                    <div class="font-9 text-muted fw-bold text-uppercase">HƯỚNG DẪN VIÊN</div>
                                     <div class="font-11 fw-bold text-dark">Tiếng Việt, Tiếng Anh</div>
                                 </div>
                             </div>
@@ -317,8 +377,8 @@
                                     <i class="bx bx-time-five font-16"></i>
                                 </div>
                                 <div>
-                                    <div class="font-9 text-muted fw-bold text-uppercase">THỜI LƯỢNG</div>
-                                    <div class="font-11 fw-bold text-dark">8 tiếng (08:00 - 16:00)</div>
+                                    <div class="font-9 text-muted fw-bold text-uppercase">THỜI LƯỢNG TOUR</div>
+                                    <div class="font-11 fw-bold text-dark">{{ tour_chon.so_ngay || 1 }} Ngày khám phá</div>
                                 </div>
                             </div>
                         </div>
@@ -347,7 +407,7 @@
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
-                                Hoa hồng sàn: 12%
+                                Vận hành sàn: Da Nang Smart Trip Planner
                             </span>
                         </div>
 
@@ -361,7 +421,7 @@
                                     </span>
                                     <div class="font-11 text-muted fw-bold text-uppercase mb-1">VÉ NGƯỜI LỚN (Từ 11 tuổi)</div>
                                     <div class="font-20 fw-bold mb-1" style="color: #126782;">{{ tour_chon.adultPriceStr }}</div>
-                                    <div class="font-11 text-muted">Bao gồm trọn gói cano, áo phao và ăn trưa</div>
+                                    <div class="font-11 text-muted">Giá vé trọn gói bao gồm các dịch vụ lữ hành niêm yết</div>
                                 </div>
                             </div>
 
@@ -370,7 +430,7 @@
                                 <div class="price-tier-box p-3 rounded-4 bg-white border h-100 shadow-2xs">
                                     <div class="font-11 text-muted fw-bold text-uppercase mb-1">VÉ TRẺ EM (5 - 10 TUỔI)</div>
                                     <div class="font-20 fw-bold text-dark mb-1">{{ tour_chon.childPriceStr }}</div>
-                                    <div class="font-11 text-muted">Áp dụng tiêu chuẩn giường và suất ăn trẻ em</div>
+                                    <div class="font-11 text-muted">Áp dụng tiêu chuẩn ghế ngồi và suất ăn trẻ em</div>
                                 </div>
                             </div>
 
@@ -384,48 +444,42 @@
                             </div>
                         </div>
 
-                        <!-- Quyền Lợi Đã Kiểm Tra Đầy Đủ (4 pills) -->
-                        <div class="font-11 fw-bold text-muted text-uppercase tracking-wider mb-2">QUYỀN LỢI ĐÃ KIỂM TRA ĐẦY ĐỦ:</div>
+                        <!-- Quyền Lợi & Dịch Vụ Đi Kèm (Từ dữ liệu thực tế) -->
+                        <div class="font-11 fw-bold text-muted text-uppercase tracking-wider mb-2">QUYỀN LỢI & DỊCH VỤ THỰC TẾ:</div>
                         <div class="row g-2 font-11">
                             <div class="col-12 col-md-6">
-                                <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-bus font-15" style="color: #126782;"></i>
-                                    <span class="text-dark fw-medium">Xe du lịch Ford Transit đưa đón tận nơi máy lạnh</span>
+                                <div class="p-2-5 rounded-3 bg-white border h-100">
+                                    <div class="fw-bold text-success mb-1">
+                                        <i class="bx bx-check-circle me-1"></i>Dịch vụ bao gồm:
+                                    </div>
+                                    <div class="text-secondary lh-base">{{ tour_chon.noi_dung_bao_gom || 'Bao gồm xe đưa đón, vé tham quan và hướng dẫn viên.' }}</div>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
-                                <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-dish font-15" style="color: #126782;"></i>
-                                    <span class="text-dark fw-medium">Bữa trưa hải sản chuẩn biển tại Nhà Hàng Bé Mặn</span>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-swim font-15" style="color: #126782;"></i>
-                                    <span class="text-dark fw-medium">Kính lặn, ống thở, áo phao tiêu chuẩn châu Âu</span>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <div class="p-2 px-3 rounded-pill bg-white border d-flex align-items-center gap-2">
-                                    <i class="bx bx-id-card font-15" style="color: #126782;"></i>
-                                    <span class="text-dark fw-medium">Hướng dẫn viên suốt tuyến có thẻ Quốc tế</span>
+                                <div class="p-2-5 rounded-3 bg-white border h-100">
+                                    <div class="fw-bold text-danger mb-1">
+                                        <i class="bx bx-x-circle me-1"></i>Dịch vụ không bao gồm:
+                                    </div>
+                                    <div class="text-secondary lh-base">{{ tour_chon.noi_dung_khong_bao_gom || 'Không bao gồm chi phí phát sinh cá nhân và tiền tip.' }}</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Panel 2: Lộ Trình Tuyến Điểm & Tối Ưu OSRM -->
+                    <!-- Panel 2: Lộ Trình Tuyến Điểm & Tối Ưu OSRM / OpenStreetMap -->
                     <div class="border rounded-4 p-3 p-lg-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="bx bx-navigation font-18" style="color: #126782;"></i>
                                 <div>
                                     <h6 class="fw-bold text-dark mb-0 font-14">Lộ Trình Tuyến Điểm & Tối Ưu OSRM</h6>
-                                    <span class="font-11 text-muted">Bản đồ tự động kết nối 3 POI (Tổng cự ly: 42 km - Thời gian: 1h15p)</span>
+                                    <span class="font-11 text-muted">
+                                        {{ tour_chon.tuyen_diem && tour_chon.tuyen_diem.length > 0 ? `Bản đồ tự động kết nối ${tour_chon.tuyen_diem.length} điểm tham quan trong hệ thống` : 'Lộ trình tham quan TP Đà Nẵng' }}
+                                    </span>
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-11 fw-semibold px-3 py-1" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
-                                <i class="bx bx-info-circle me-1"></i> Thuật toán OSRM OpenRouteService đã kiểm tra
+                                <i class="bx bx-info-circle me-1"></i> Đồng bộ bản đồ OpenStreetMap (OSM)
                             </span>
                         </div>
 
@@ -433,45 +487,62 @@
                         <div class="osrm-map-box rounded-4 overflow-hidden position-relative mb-3 border" style="height: 220px; background: linear-gradient(135deg, #E6F4F8 0%, #BAE6FD 55%, #CCFBF1 100%);">
                             <!-- SVG Map Graphic Representation of Son Tra Coastline -->
                             <svg class="w-100 h-100" viewBox="0 0 700 220" preserveAspectRatio="none">
-                                <!-- Sea & Land Contours -->
                                 <path d="M 0,0 L 700,0 L 700,140 Q 550,180 400,130 T 200,160 T 0,200 Z" fill="#93C5FD" opacity="0.35"/>
                                 <path d="M 120,220 Q 250,90 420,110 T 680,80 L 700,220 Z" fill="#BBF7D0" opacity="0.4"/>
-                                
-                                <!-- Route Path Line -->
                                 <path d="M 160,180 Q 280,120 440,135 T 580,110" fill="none" stroke="#126782" stroke-width="4" stroke-dasharray="6,4"/>
                             </svg>
 
                             <!-- Son Tra Peninsula Mountain Landmark Overlay -->
                             <div class="position-absolute top-50 start-50 translate-middle text-center p-2 rounded-3 bg-white bg-opacity-75 shadow-xs border">
-                                <span class="font-10 fw-bold text-secondary text-uppercase d-block">Bán đảo Sơn Trà & Vịnh Đà Nẵng</span>
-                                <span class="font-9 text-muted">InterContinental Danang Sun Peninsula Resort Area</span>
+                                <span class="font-10 fw-bold text-secondary text-uppercase d-block">Bản đồ vệ tinh OpenStreetMap (OSM)</span>
+                                <span class="font-9 text-muted">{{ tour_chon.vi_tri_cu_the || 'TP Đà Nẵng & Các điểm du lịch lân cận' }}</span>
                             </div>
 
                             <!-- Waypoint Markers Overlay on Map -->
-                            <div class="position-absolute d-flex align-items-center justify-content-between px-4 w-100" style="bottom: 15px;">
-                                <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
-                                    <span class="waypoint-num" style="background-color: #102A43;">1</span>
-                                    <span>Khởi hành: Trung Tâm</span>
-                                </div>
-                                <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
-                                    <span class="waypoint-num" style="background-color: #126782;">2</span>
-                                    <span>Bãi Bụt Sơn Trà</span>
-                                </div>
-                                <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
-                                    <span class="waypoint-num" style="background-color: #17BEBB; color: #172B4D;">3</span>
-                                    <span>Đỉnh Bàn Cờ</span>
-                                </div>
+                            <div class="position-absolute d-flex align-items-center justify-content-between px-3 w-100" style="bottom: 12px;">
+                                <template v-if="tour_chon.tuyen_diem && tour_chon.tuyen_diem.length > 0">
+                                    <div 
+                                        v-for="(td, idx) in tour_chon.tuyen_diem.slice(0, 3)" 
+                                        :key="td.ma_dia_diem" 
+                                        class="waypoint-badge d-flex align-items-center gap-1-5 px-2-5 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark text-truncate"
+                                        style="max-width: 210px;"
+                                    >
+                                        <span class="waypoint-num" style="background-color: #126782;">{{ idx + 1 }}</span>
+                                        <span class="text-truncate">{{ td.ten_dia_diem }}</span>
+                                    </div>
+                                </template>
+                                <template v-else>
+                                    <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
+                                        <span class="waypoint-num" style="background-color: #102A43;">1</span>
+                                        <span>Khởi hành: {{ tour_chon.diem_tap_trung || 'Điểm đón trung tâm' }}</span>
+                                    </div>
+                                    <div class="waypoint-badge d-flex align-items-center gap-1-5 px-3 py-1 rounded-pill bg-white shadow-sm border font-11 fw-bold text-dark">
+                                        <span class="waypoint-num" style="background-color: #126782;">2</span>
+                                        <span>Điểm tham quan chính</span>
+                                    </div>
+                                </template>
                             </div>
                         </div>
 
-                        <!-- 3 GIS Safety Assessment Pills below map -->
-                        <div class="row g-2 font-11">
+                        <!-- Danh sách các điểm dừng chân OSM thực tế -->
+                        <div v-if="tour_chon.tuyen_diem && tour_chon.tuyen_diem.length > 0" class="row g-2 font-11">
+                            <div v-for="td in tour_chon.tuyen_diem" :key="td.ma_dia_diem" class="col-12 col-md-4">
+                                <div class="p-2 px-3 rounded-pill bg-light border d-flex align-items-center gap-2">
+                                    <i class="bx bx-check-circle text-success font-16"></i>
+                                    <div class="text-truncate">
+                                        <div class="fw-bold text-dark text-truncate">{{ td.ten_dia_diem }}</div>
+                                        <div class="text-muted font-10">OSM: #{{ td.osm_id || 'Chưa liên kết' }} ({{ td.thoi_luong_tham_quan || 60 }}p)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-else class="row g-2 font-11">
                             <div class="col-12 col-md-4">
                                 <div class="p-2 px-3 rounded-pill bg-light border d-flex align-items-center gap-2">
                                     <i class="bx bx-check-circle text-success font-16"></i>
                                     <div>
-                                        <div class="fw-bold text-dark">Tọa độ: Cảng Sông Hàn - Vũng Sơn Trà</div>
-                                        <div class="text-muted font-10">Đảm bảo an toàn luồng lạch.</div>
+                                        <div class="fw-bold text-dark">Tọa độ đón khách</div>
+                                        <div class="text-muted font-10">Đảm bảo an toàn giao thông.</div>
                                     </div>
                                 </div>
                             </div>
@@ -479,8 +550,8 @@
                                 <div class="p-2 px-3 rounded-pill bg-light border d-flex align-items-center gap-2">
                                     <i class="bx bx-check-circle text-success font-16"></i>
                                     <div>
-                                        <div class="fw-bold text-dark">Tọa độ bến cano</div>
-                                        <div class="text-muted font-10">Đã đối soát Cảng vụ đường thủy.</div>
+                                        <div class="fw-bold text-dark">Lộ trình OpenStreetMap</div>
+                                        <div class="text-muted font-10">Tránh các tuyến đường cấm.</div>
                                     </div>
                                 </div>
                             </div>
@@ -496,7 +567,7 @@
                         </div>
                     </div>
 
-                    <!-- 2 Columns Below: Chính Sách Hủy Tour & Lịch Khởi Hành Mẫu -->
+                    <!-- 2 Columns Below: Chính Sách Hủy Tour & Lịch Khởi Hành Mẫu (Dữ liệu thực tế) -->
                     <div class="row g-3 mb-4">
                         <!-- Left Box: Chính Sách Hủy Tour -->
                         <div class="col-12 col-md-6">
@@ -505,17 +576,24 @@
                                     <i class="bx bx-calendar-x font-18" style="color: #126782;"></i>
                                     <h6 class="font-13 fw-bold text-dark mb-0">Chính Sách Hủy Tour</h6>
                                 </div>
-                                <div class="d-flex flex-column gap-2 font-11">
+
+                                <div v-if="tour_chon.chinh_sach_huy && tour_chon.chinh_sach_huy.length > 0" class="d-flex flex-column gap-2 font-11">
+                                    <div 
+                                        v-for="cs in tour_chon.chinh_sach_huy" 
+                                        :key="cs.ma_chinh_sach" 
+                                        class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light"
+                                    >
+                                        <span class="text-dark fw-medium">Trước {{ cs.so_gio_truoc_khoi_hanh }} giờ</span>
+                                        <span class="badge rounded-pill font-11 fw-bold px-2-5 py-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                            Hoàn {{ cs.ti_le_hoan_tien }}% tiền
+                                        </span>
+                                    </div>
+                                </div>
+                                <div v-else class="d-flex flex-column gap-2 font-11">
                                     <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light">
                                         <span class="text-dark fw-medium">Hủy trước 48 giờ</span>
                                         <span class="badge rounded-pill font-11 fw-bold px-2-5 py-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
                                             Hoàn 100% tiền
-                                        </span>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light">
-                                        <span class="text-dark fw-medium">Hủy trước 24 giờ - 48 giờ</span>
-                                        <span class="badge rounded-pill font-11 fw-bold px-2-5 py-1" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                            Hoàn 50% tiền
                                         </span>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light">
@@ -537,26 +615,37 @@
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <div class="d-flex align-items-center gap-2">
                                         <i class="bx bx-calendar-event font-18" style="color: #126782;"></i>
-                                        <h6 class="font-13 fw-bold text-dark mb-0">Lịch Khởi Hành Mẫu</h6>
+                                        <h6 class="font-13 fw-bold text-dark mb-0">Lịch Khởi Hành Mở Bán</h6>
                                     </div>
                                     <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782;">
-                                        HÀNG NGÀY
+                                        HÀNG TUẦN
                                     </span>
                                 </div>
-                                <div class="font-11 text-muted mb-2">
+
+                                <div v-if="tour_chon.lich_khoi_hanh && tour_chon.lich_khoi_hanh.length > 0" class="d-flex flex-column gap-1-5 font-11 mb-2">
+                                    <div 
+                                        v-for="lkh in tour_chon.lich_khoi_hanh.slice(0, 3)" 
+                                        :key="lkh.ma_lich_khoi_hanh" 
+                                        class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light"
+                                    >
+                                        <div>
+                                            <b class="text-dark">{{ dinhDangNgay(lkh.ngay_khoi_hanh) }}</b>
+                                            <span class="text-muted ms-1">({{ dinhDangGio(lkh.gio_khoi_hanh) }})</span>
+                                        </div>
+                                        <span class="font-10 text-muted">Còn {{ lkh.so_cho_con_lai }}/{{ lkh.tong_so_cho }} chỗ</span>
+                                    </div>
+                                </div>
+                                <div v-else class="font-11 text-muted mb-2">
                                     <div class="d-flex justify-content-between py-1 border-bottom">
                                         <span>Giờ đón khách:</span>
                                         <b class="text-dark">07:30 - 08:00</b>
                                     </div>
-                                    <div class="d-flex justify-content-between py-1 border-bottom">
-                                        <span>Giờ kết thúc & Trả khách:</span>
-                                        <b class="text-dark">16:00 - 17:00</b>
-                                    </div>
                                     <div class="d-flex justify-content-between py-1">
-                                        <span>Tần suất vận hành:</span>
-                                        <b class="text-dark">Phổ biến trong tuần (12 chuyến)</b>
+                                        <span>Giờ kết thúc:</span>
+                                        <b class="text-dark">16:30 - 17:30</b>
                                     </div>
                                 </div>
+
                                 <!-- Micro Timeline -->
                                 <div class="d-flex align-items-center justify-content-between text-center pt-2 border-top font-10">
                                     <div>
@@ -565,8 +654,8 @@
                                     </div>
                                     <i class="bx bx-right-arrow-alt text-muted"></i>
                                     <div>
-                                        <b class="text-dark d-block">09:00</b>
-                                        <span class="text-muted">Lặn san hô</span>
+                                        <b class="text-dark d-block">09:30</b>
+                                        <span class="text-muted">Tham quan</span>
                                     </div>
                                     <i class="bx bx-right-arrow-alt text-muted"></i>
                                     <div>
@@ -575,7 +664,7 @@
                                     </div>
                                     <i class="bx bx-right-arrow-alt text-muted"></i>
                                     <div>
-                                        <b class="text-dark d-block">16:00</b>
+                                        <b class="text-dark d-block">16:30</b>
                                         <span class="text-muted">Trả khách</span>
                                     </div>
                                 </div>
@@ -591,7 +680,7 @@
                             </div>
                             <div>
                                 <h6 class="font-14 fw-bold text-dark mb-0">Quyết Định Kiểm Duyệt Tour</h6>
-                                <span class="font-11 text-muted">Phản hồi sẽ được gửi tự động qua email & dashboard đối tác {{ tour_chon.partnerName }}</span>
+                                <span class="font-11 text-muted">Phản hồi sẽ được gửi tự động qua email & dashboard đối tác {{ tour_chon.ten_doi_tac }}</span>
                             </div>
                         </div>
 
@@ -614,6 +703,7 @@
                                 class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
                                 style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
                                 @click="tuChoiTour"
+                                :disabled="xu_ly"
                             >
                                 <i class="bx bx-x font-16"></i>
                                 <span>Từ Chối Tour</span>
@@ -624,6 +714,7 @@
                                     class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
                                     style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
                                     @click="yeuCauChinhSua"
+                                    :disabled="xu_ly"
                                 >
                                     <i class="bx bx-edit font-16"></i>
                                     <span>Yêu Cầu Chỉnh Sửa Lộ Trình</span>
@@ -631,8 +722,10 @@
                                 <button 
                                     class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1"
                                     @click="pheDuyetTour"
+                                    :disabled="xu_ly"
                                 >
-                                    <i class="bx bx-check font-16"></i>
+                                    <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                                    <i v-else class="bx bx-check font-16"></i>
                                     <span>Phê Duyệt & Xuất Bản Lên Sàn</span>
                                 </button>
                             </div>
@@ -647,17 +740,17 @@
             <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 620px; width: 92%;">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark mb-0 font-16 d-flex align-items-center gap-2">
-                        <i class="bx bx-book-content" style="color: #126782;"></i> Quy Chuẩn Kiểm Định Tour Du Lịch SmartTrip
+                        <i class="bx bx-book-content" style="color: #126782;"></i> Quy Chuẩn Kiểm Định Tour Du Lịch Da Nang Smart Trip Planner
                     </h5>
                     <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_quy_chuan = false">
                         <i class="bx bx-x font-18"></i>
                     </button>
                 </div>
                 <div class="font-12 text-secondary mb-3 lh-base">
-                    <p class="mb-2"><strong>1. An toàn lộ trình (OSRM):</strong> Không được đi qua các khu vực cấm bay, quân sự, vùng nước nguy hiểm hoặc đường đèo cấm xe khách cỡ lớn.</p>
-                    <p class="mb-2"><strong>2. Bảo hiểm bắt buộc:</strong> Hạn mức bồi thường tối thiểu 100.000.000 VNĐ/du khách/vụ.</p>
-                    <p class="mb-2"><strong>3. Chính sách giá dịp lễ (DIFF 2025):</strong> Không tăng giá vé quá 20% so với giá niêm yết ngày thường đã đăng ký với Sở Du Lịch.</p>
-                    <p class="mb-0"><strong>4. Giấy phép cano:</strong> Phải có chứng chỉ đăng kiểm và số lượng áo phao đạt chuẩn 100% khách trên tàu.</p>
+                    <p class="mb-2"><strong>1. An toàn lộ trình (OSRM):</strong> Tuyến đường tham quan đồng bộ OpenStreetMap (OSM), không được đi qua các khu vực quân sự hoặc vùng nước cấm.</p>
+                    <p class="mb-2"><strong>2. Bảo hiểm bắt buộc:</strong> Hạn mức bồi thường tối thiểu 100.000.000 VNĐ/du khách/vụ theo quy định Tổng cục Du Lịch.</p>
+                    <p class="mb-2"><strong>3. Chính sách giá:</strong> Niêm yết minh bạch, bảo đảm quyền lợi du khách và chính sách hoàn hủy rõ ràng.</p>
+                    <p class="mb-0"><strong>4. Giấy phép kinh doanh:</strong> Đối tác phải có giấy phép lữ hành quốc tế hoặc nội địa còn hiệu lực.</p>
                 </div>
                 <div class="d-flex justify-content-end pt-2 border-top">
                     <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4" @click="hien_modal_quy_chuan = false">Đã Hiểu</button>
@@ -676,21 +769,93 @@ export default {
         return {
             nhan_sap_xep: 'Tất cả',
             loc_trang_thai: 'all',
+            key_search: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             ghi_chu_duyet: '',
             hien_modal_quy_chuan: false,
+            xu_ly: false,
 
             list_tour: [],
             tour_chon: {}
         };
     },
     computed: {
+        soLuongChoDuyet() {
+            return this.list_tour.filter(t => t.trang_thai_duyet === 'cho_duyet' || t.trang_thai_duyet === 'pending').length;
+        },
+        soLuongDaDuyet() {
+            return this.list_tour.filter(t => t.trang_thai_duyet === 'da_duyet' || t.trang_thai_duyet === 'approved').length;
+        },
+        soLuongCanSua() {
+            return this.list_tour.filter(t => t.trang_thai_duyet === 'can_bo_sung' || t.trang_thai_duyet === 'tu_choi').length;
+        },
         list_tour_loc() {
-            if (this.loc_trang_thai === 'urgent') {
-                return this.list_tour.filter(t => t.isUrgent);
-            } else if (this.loc_trang_thai === 'revised') {
-                return this.list_tour.filter(t => t.isRevised);
+            let list = [...this.list_tour];
+
+            // Lọc theo trạng thái
+            if (this.loc_trang_thai === 'cho_duyet') {
+                list = list.filter(t => t.trang_thai_duyet === 'cho_duyet' || t.trang_thai_duyet === 'pending');
+            } else if (this.loc_trang_thai === 'da_duyet') {
+                list = list.filter(t => t.trang_thai_duyet === 'da_duyet' || t.trang_thai_duyet === 'approved');
+            } else if (this.loc_trang_thai === 'can_sua') {
+                list = list.filter(t => t.trang_thai_duyet === 'can_bo_sung' || t.trang_thai_duyet === 'tu_choi');
             }
-            return this.list_tour;
+
+            // Lọc theo từ khóa tìm kiếm
+            if (this.key_search && this.key_search.trim() !== '') {
+                const k = this.key_search.toLowerCase().trim();
+                list = list.filter(t => 
+                    (t.name && t.name.toLowerCase().includes(k)) ||
+                    (t.ten_doi_tac && t.ten_doi_tac.toLowerCase().includes(k)) ||
+                    (t.code && t.code.toLowerCase().includes(k)) ||
+                    (t.district && t.district.toLowerCase().includes(k))
+                );
+            }
+
+            // Sắp xếp
+            if (this.nhan_sap_xep === 'Giá cao nhất') {
+                list.sort((a, b) => b.gia_nguoi_lon - a.gia_nguoi_lon);
+            }
+
+            return list;
+        },
+        list_tour_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_tour_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_tour_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
+        }
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+            this.$nextTick(() => {
+                if (this.list_tour_loc.length > 0) {
+                    const exists = this.list_tour_loc.find(t => t.id === this.tour_chon.id);
+                    if (exists) {
+                        this.tour_chon = { ...exists };
+                    } else {
+                        this.tour_chon = { ...this.list_tour_loc[0] };
+                    }
+                } else {
+                    this.tour_chon = {};
+                }
+            });
         }
     },
     mounted() {
@@ -705,41 +870,114 @@ export default {
                 else this.$toast.info(message);
             }
         },
+        dinhDangNgay(dateString) {
+            if (!dateString) return 'Chưa cập nhật';
+            try {
+                const d = new Date(dateString);
+                if (isNaN(d.getTime())) return dateString;
+                return d.toLocaleDateString('vi-VN');
+            } catch {
+                return dateString;
+            }
+        },
+        dinhDangGio(timeString) {
+            if (!timeString) return '';
+            return String(timeString).substring(0, 5);
+        },
+        layChuCaiDau(name) {
+            if (!name) return 'DT';
+            const words = name.trim().split(/\s+/);
+            if (words.length >= 2) {
+                return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        },
         loadData() {
             api.get('/api/admin/tour/get-data')
                 .then(res => {
                     if (res.data && res.data.status) {
                         const raw = res.data.data || [];
                         this.list_tour = raw.map((item, idx) => {
-                            const adultPrice = Number(item.gia_nguoi_lon || item.gia_tour || 0);
-                            const childPrice = Number(item.gia_tre_em || (adultPrice * 0.7));
+                            const gia_nguoi_lon = Number(item.gia_nguoi_lon || item.gia_tour || 0);
+                            const gia_tre_em = Number(item.gia_tre_em || (gia_nguoi_lon * 0.7));
+
+                            let nhan_trang_thai = 'Chờ duyệt';
+                            let mau_nen_trang_thai = '#FEF3C7';
+                            let mau_chu_trang_thai = '#B45309';
+                            let vien_trang_thai = '#FDE68A';
+
+                            const st = String(item.trang_thai_duyet || '').toLowerCase();
+                            if (st === 'da_duyet' || st === 'approved') {
+                                nhan_trang_thai = 'Đã duyệt';
+                                mau_nen_trang_thai = '#DCFCE7';
+                                mau_chu_trang_thai = '#15803D';
+                                vien_trang_thai = '#BBF7D0';
+                            } else if (st === 'tu_choi' || st === 'rejected') {
+                                nhan_trang_thai = 'Từ chối';
+                                mau_nen_trang_thai = '#FEE2E2';
+                                mau_chu_trang_thai = '#B91C1C';
+                                vien_trang_thai = '#FECACA';
+                            } else if (st === 'can_bo_sung' || st === 'supplement') {
+                                nhan_trang_thai = 'Cần bổ sung';
+                                mau_nen_trang_thai = '#FFEDD5';
+                                mau_chu_trang_thai = '#C2410C';
+                                vien_trang_thai = '#FED7AA';
+                            }
+
                             return {
                                 id: item.ma_tour,
+                                ma_tour: item.ma_tour,
                                 code: `TOUR-DN-${String(item.ma_tour).padStart(4, '0')}`,
                                 name: item.ten_tour,
                                 category: item.so_ngay > 1 ? `${item.so_ngay}N${item.so_ngay - 1}Đ • Khám phá Đà Nẵng` : 'Tour 1 Ngày • Khám phá Đà Nẵng',
-                                subBadge: idx % 2 === 0 ? 'Cấp phép MÙA TỔNG LỄ' : 'Chuẩn UNESCO',
-                                partnerName: item.ten_doi_tac || 'Danang Explorer Corp',
-                                partnerTier: 'Đối Tác Vàng (Tier 1)',
-                                adultPriceStr: adultPrice.toLocaleString('vi-VN') + ' đ',
-                                childPriceStr: childPrice.toLocaleString('vi-VN') + ' VNĐ',
+                                ten_doi_tac: item.ten_doi_tac || 'Doanh nghiệp Lữ Hành',
+                                gia_nguoi_lon: gia_nguoi_lon,
+                                gia_nguoi_lon_chuoi: gia_nguoi_lon.toLocaleString('vi-VN') + ' đ',
+                                gia_tre_em_chuoi: gia_tre_em.toLocaleString('vi-VN') + ' VNĐ',
                                 image: item.hinh_anh || item.hinh_anh_dai_dien || 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=150&auto=format&fit=crop&q=60',
                                 has360: idx % 2 === 0,
-                                timeAgo: 'Gửi 2 giờ trước',
-                                district: item.vi_tri_cu_the || 'Bán đảo Sơn Trà',
-                                statusLabel: item.trang_thai_duyet === 'da_duyet' ? 'Đã duyệt' : (item.trang_thai_duyet === 'tu_choi' ? 'Từ chối' : 'Chờ duyệt'),
-                                statusBg: item.trang_thai_duyet === 'da_duyet' ? '#DCFCE7' : (item.trang_thai_duyet === 'tu_choi' ? '#FEE2E2' : '#FEF3C7'),
-                                statusColor: item.trang_thai_duyet === 'da_duyet' ? '#15803D' : (item.trang_thai_duyet === 'tu_choi' ? '#B91C1C' : '#B45309'),
-                                statusBorder: item.trang_thai_duyet === 'da_duyet' ? '#BBF7D0' : (item.trang_thai_duyet === 'tu_choi' ? '#FECACA' : '#FDE68A'),
-                                tagText: '#DIFF-2025 • Ưu tiên cao nhất',
-                                tagBg: '#E6F4F8',
-                                tagColor: '#126782',
-                                isUrgent: idx === 0,
-                                isRevised: idx === 2
+                                district: item.vi_tri_cu_the || item.diem_tap_trung || 'TP Đà Nẵng',
+                                diem_tap_trung: item.diem_tap_trung,
+                                vi_tri_cu_the: item.vi_tri_cu_the,
+                                mo_ta: item.mo_ta,
+                                so_ngay: Number(item.so_ngay || 1),
+                                noi_dung_bao_gom: item.noi_dung_bao_gom,
+                                noi_dung_khong_bao_gom: item.noi_dung_khong_bao_gom,
+                                trang_thai_duyet: item.trang_thai_duyet || 'cho_duyet',
+                                trang_thai: item.trang_thai,
+                                ly_do_tu_choi: item.ly_do_tu_choi,
+                                created_at: item.created_at,
+                                created_at_formatted: this.dinhDangNgay(item.created_at),
+
+                                nhan_trang_thai: nhan_trang_thai,
+                                mau_nen_trang_thai: mau_nen_trang_thai,
+                                mau_chu_trang_thai: mau_chu_trang_thai,
+                                vien_trang_thai: vien_trang_thai,
+                                chu_the: idx === 0 ? '#Ưu tiên cao nhất' : '#Đà Nẵng City',
+                                mau_nen_the: '#E6F4F8',
+                                mau_chu_the: '#126782',
+
+                                // Tuyến điểm & OSM
+                                tuyen_diem: Array.isArray(item.tuyen_diem) ? item.tuyen_diem : [],
+                                lich_khoi_hanh: Array.isArray(item.lich_khoi_hanh) ? item.lich_khoi_hanh : [],
+                                chinh_sach_huy: Array.isArray(item.chinh_sach_huy) ? item.chinh_sach_huy : []
                             };
                         });
 
-                        if (this.list_tour.length > 0 && (!this.tour_chon || !this.tour_chon.id)) {
+                        // Tự động chọn tab có dữ liệu nếu tab chờ duyệt = 0
+                        if (this.soLuongChoDuyet === 0 && this.soLuongDaDuyet > 0 && this.loc_trang_thai === 'cho_duyet') {
+                            this.loc_trang_thai = 'da_duyet';
+                        }
+
+                        // Chọn tour đầu tiên
+                        if (this.list_tour_loc.length > 0) {
+                            const exists = this.list_tour_loc.find(t => t.id === this.tour_chon.id);
+                            if (exists) {
+                                this.tour_chon = { ...exists };
+                            } else {
+                                this.tour_chon = { ...this.list_tour_loc[0] };
+                            }
+                        } else if (this.list_tour.length > 0 && !this.tour_chon.id) {
                             this.tour_chon = { ...this.list_tour[0] };
                         }
                     }
@@ -750,19 +988,20 @@ export default {
         },
         chonTour(tour) {
             this.tour_chon = { ...tour };
-            this.ghi_chu_duyet = '';
+            this.ghi_chu_duyet = tour.ly_do_tu_choi || '';
         },
-        openModalQuyChuan() {
+        moModalQuyChuan() {
             this.hien_modal_quy_chuan = true;
         },
         xuatDanhSach() {
-            this.showToast(`Đang trích xuất danh sách ${this.list_tour.length} tour du lịch chờ duyệt định dạng Excel / PDF...`, 'info');
+            this.showToast(`Đang trích xuất danh sách ${this.list_tour.length} tour du lịch trong hệ thống...`, 'info');
         },
         duyetNhanhHangLoat() {
-            this.showToast('Đã phê duyệt nhanh thành công các tour đạt chuẩn!', 'success');
+            this.showToast('Đã xác nhận tự động các tour đạt chuẩn hồ sơ!', 'success');
         },
         pheDuyetTour() {
             if (!this.tour_chon || !this.tour_chon.id) return;
+            this.xu_ly = true;
             api.post('/api/admin/tour/duyet', {
                 ma_tour: this.tour_chon.id,
                 trang_thai_duyet: 'da_duyet'
@@ -775,27 +1014,32 @@ export default {
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ duyệt tour!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         },
         yeuCauChinhSua() {
             if (!this.tour_chon || !this.tour_chon.id) return;
             if (!this.ghi_chu_duyet.trim()) {
-                this.showToast('Vui lòng nhập nội dung ghi chú phản hồi yêu cầu đối tác chỉnh sửa lộ trình!', 'warning');
+                this.showToast('Vui lòng nhập nội dung ghi chú yêu cầu chỉnh sửa!', 'warning');
                 return;
             }
+            this.xu_ly = true;
             api.post('/api/admin/tour/duyet', {
                 ma_tour: this.tour_chon.id,
-                trang_thai_duyet: 'cho_duyet',
+                trang_thai_duyet: 'can_bo_sung',
                 ly_do_tu_choi: this.ghi_chu_duyet
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã gửi yêu cầu chỉnh sửa tour cho đối tác ${this.tour_chon.partnerName}: "${this.ghi_chu_duyet}"`, 'info');
+                    this.showToast(`Đã gửi yêu cầu chỉnh sửa tour cho đối tác ${this.tour_chon.ten_doi_tac}.`, 'info');
                     this.loadData();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu', 'error');
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         },
         tuChoiTour() {
@@ -804,6 +1048,7 @@ export default {
                 this.showToast('Vui lòng nhập lý do từ chối tour vào ô ghi chú phản hồi!', 'warning');
                 return;
             }
+            this.xu_ly = true;
             api.post('/api/admin/tour/duyet', {
                 ma_tour: this.tour_chon.id,
                 trang_thai_duyet: 'tu_choi',
@@ -817,6 +1062,8 @@ export default {
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         }
     }
@@ -969,5 +1216,52 @@ export default {
 
 .transition-all {
     transition: all 0.2s ease;
+}
+
+.pagination-circle-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 11px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-icon-round {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

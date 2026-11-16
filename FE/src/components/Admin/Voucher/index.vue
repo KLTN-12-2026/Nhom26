@@ -15,12 +15,12 @@
 
             <!-- Top Action Buttons -->
             <div class="d-flex flex-column align-items-end gap-2">
-                <button class="btn btn-pink-gradient text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="openModalThem">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="moModalThem">
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Tạo Chiến Dịch Voucher Mới</span>
                 </button>
                 <div class="d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-1-5 font-11 fw-semibold shadow-2xs d-flex align-items-center gap-1" @click="openModalGiaiNgan">
+                    <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-1-5 font-11 fw-semibold shadow-2xs d-flex align-items-center gap-1" @click="moModalGiaiNgan">
                         <i class="bx bx-history font-14 text-purple"></i>
                         <span>Lịch Sử Giải Ngân</span>
                     </button>
@@ -495,7 +495,7 @@
                     <small class="text-muted font-11">Dữ liệu lưu vết từ bảng `vouchers`, `nhat_ky_nghiep_vu` và đối soát tài chính</small>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="font-11 text-muted">Hiển thị 4 / 24 chiến dịch</span>
+                    <span class="font-11 text-muted">Hiển thị {{ list_voucher_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_voucher_loc.length) }} / {{ list_voucher_loc.length }} chiến dịch</span>
                     <button class="btn btn-sm btn-light rounded-pill px-3 py-1 font-11 fw-semibold text-secondary" @click="xemToanBoLog">
                         Xem toàn bộ
                     </button>
@@ -506,7 +506,8 @@
                 <table class="table table-hover align-middle mb-0 font-12">
                     <thead style="background-color: #F5FAFC; border-bottom: 1px solid #E2E8F0;">
                         <tr class="font-11 text-muted text-uppercase tracking-wider">
-                            <th class="ps-4 py-3" style="width: 24%;">MÃ &amp; CHIẾN DỊCH</th>
+                            <th class="ps-4 py-3" style="width: 5%;">#</th>
+                            <th class="py-3" style="width: 22%;">MÃ &amp; CHIẾN DỊCH</th>
                             <th class="py-3" style="width: 16%;">LOẠI GIẢM</th>
                             <th class="py-3" style="width: 14%;">NGÂN SÁCH CẤP</th>
                             <th class="py-3" style="width: 16%;">ĐÃ SỬ DỤNG</th>
@@ -516,127 +517,80 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Row 1 -->
-                        <tr>
-                            <td class="ps-4 py-3">
+                        <tr v-if="list_voucher_loc.length === 0">
+                            <td colspan="8" class="text-center py-4 text-muted font-12">
+                                <i class="bx bx-folder-open font-22 d-block mb-1 text-muted"></i>
+                                Không tìm thấy chiến dịch voucher nào.
+                            </td>
+                        </tr>
+                        <tr v-for="(v, idx) in list_voucher_phan_trang" :key="v.ma_voucher || idx">
+                            <td class="ps-4 py-3 text-muted font-11">
+                                {{ (trang_hien_tai - 1) * so_muc_moi_trang + idx + 1 }}
+                            </td>
+                            <td class="py-3">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #E6F4F8; color: #126782;">
-                                        DANANG_DIFF25
+                                        {{ v.ma_giam_gia }}
                                     </span>
-                                    <span class="fw-bold text-dark">DIFF 2025 Quốc Tế</span>
+                                    <span class="fw-bold text-dark">{{ v.ten_voucher || v.ma_giam_gia }}</span>
                                 </div>
                             </td>
                             <td class="py-3">
-                                <span class="fw-semibold" style="color: #126782;">20% (Tối đa 300K)</span>
+                                <span class="fw-semibold" style="color: #126782;">
+                                    {{ v.loai_giam_gia === 'phan_tram' ? (Number(v.gia_tri_giam) + '% (Tối đa ' + Number(v.giam_toi_da || 0).toLocaleString('vi-VN') + ' đ)') : ('Giảm ' + Number(v.gia_tri_giam).toLocaleString('vi-VN') + ' đ') }}
+                                </span>
                             </td>
-                            <td class="py-3 fw-bold text-dark">800.000.000 đ</td>
-                            <td class="py-3">
-                                <span class="fw-bold" style="color: #126782;">3.920 / 5.000 (78.4%)</span>
+                            <td class="py-3 fw-bold text-dark">
+                                {{ Number(v.gia_tri_don_toi_thieu || 0).toLocaleString('vi-VN') }} đ
                             </td>
-                            <td class="py-3 text-muted">01/05 - 30/06/2025</td>
                             <td class="py-3">
-                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                    Đang diễn ra
+                                <span class="fw-bold text-dark">
+                                    {{ v.so_lan_da_dung || 0 }} / {{ v.gioi_han_su_dung || '∞' }}
+                                </span>
+                            </td>
+                            <td class="py-3 text-muted font-11">
+                                {{ dinhDangNgay(v.ngay_bat_dau) }} – {{ dinhDangNgay(v.ngay_ket_thuc) }}
+                            </td>
+                            <td class="py-3">
+                                <span v-if="v.trang_thai_kich_hoat" class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    Hoạt động
+                                </span>
+                                <span v-else class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
+                                    Tạm dừng
                                 </span>
                             </td>
                             <td class="py-3 pe-4 text-center">
-                                <button class="btn btn-sm btn-light rounded-circle p-1" @click="thaoTacDong('DANANG_DIFF25')">
-                                    <i class="bx bx-dots-vertical-rounded font-14"></i>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <!-- Row 2 -->
-                        <tr>
-                            <td class="ps-4 py-3">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #DBEAFE; color: #1D4ED8;">
-                                        WELCOME_DANANG
-                                    </span>
-                                    <span class="fw-bold text-dark">Khách Lần Đầu Tải App</span>
-                                </div>
-                            </td>
-                            <td class="py-3">
-                                <span class="fw-semibold text-purple">Cố định 50.000 đ</span>
-                            </td>
-                            <td class="py-3 fw-bold text-dark">1.500.000.000 đ</td>
-                            <td class="py-3">
-                                <span class="fw-bold text-purple">18.200 / 30.000 (60.6%)</span>
-                            </td>
-                            <td class="py-3 text-muted">Không giới hạn</td>
-                            <td class="py-3">
-                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                    Đang diễn ra
-                                </span>
-                            </td>
-                            <td class="py-3 pe-4 text-center">
-                                <button class="btn btn-sm btn-light rounded-circle p-1" @click="thaoTacDong('WELCOME_DANANG')">
-                                    <i class="bx bx-dots-vertical-rounded font-14"></i>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <!-- Row 3 -->
-                        <tr>
-                            <td class="ps-4 py-3">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #17BEBB; color: #172B4D;">
-                                        COMBO_HE_RUC_RO
-                                    </span>
-                                    <span class="fw-bold text-dark">Combo Gia Đình Nhóm</span>
-                                </div>
-                            </td>
-                            <td class="py-3">
-                                <span class="fw-semibold text-cyan" style="color: #126782;">Cố định 500.000 đ</span>
-                            </td>
-                            <td class="py-3 fw-bold text-dark">500.000.000 đ</td>
-                            <td class="py-3">
-                                <span class="fw-bold text-cyan" style="color: #126782;">890 / 1.000 (89.0%)</span>
-                            </td>
-                            <td class="py-3 text-muted">15/06 - 15/08/2025</td>
-                            <td class="py-3">
-                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                    Sắp hết ngân sách
-                                </span>
-                            </td>
-                            <td class="py-3 pe-4 text-center">
-                                <button class="btn btn-sm btn-light rounded-circle p-1" @click="thaoTacDong('COMBO_HE_RUC_RO')">
-                                    <i class="bx bx-dots-vertical-rounded font-14"></i>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <!-- Row 4 -->
-                        <tr>
-                            <td class="ps-4 py-3">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5 font-mono" style="background-color: #FFB454; color: #172B4D;">
-                                        SONTRA_SUNSET
-                                    </span>
-                                    <span class="fw-bold text-dark">Khám Phá Sơn Trà SUP</span>
-                                </div>
-                            </td>
-                            <td class="py-3">
-                                <span class="fw-semibold" style="color: #B45309;">15% (Tối đa 150K)</span>
-                            </td>
-                            <td class="py-3 fw-bold text-dark">120.000.000 đ</td>
-                            <td class="py-3">
-                                <span class="fw-bold" style="color: #172B4D;">640 / 800 (80.0%)</span>
-                            </td>
-                            <td class="py-3 text-muted">01/06 - 31/07/2025</td>
-                            <td class="py-3">
-                                <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                    Đang diễn ra
-                                </span>
-                            </td>
-                            <td class="py-3 pe-4 text-center">
-                                <button class="btn btn-sm btn-light rounded-circle p-1" @click="thaoTacDong('SONTRA_SUNSET')">
+                                <button class="btn btn-sm btn-light rounded-circle p-1" @click="thaoTacDong(v.ma_giam_gia)">
                                     <i class="bx bx-dots-vertical-rounded font-14"></i>
                                 </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div v-if="list_voucher_loc.length > 0" class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 px-4 border-top font-12 bg-white">
+                <div class="text-muted">
+                    Hiển thị <b>{{ (trang_hien_tai - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_voucher_loc.length) }}</b> trong tổng số <b>{{ list_voucher_loc.length }}</b> chiến dịch
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                        <i class="bx bx-chevron-left font-18"></i>
+                    </button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                        <i class="bx bx-chevron-right font-18"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -654,47 +608,47 @@
                 <div class="row g-2 mb-3 font-12">
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Mã Voucher (Code) *</label>
-                        <input type="text" v-model="create_voucher.code" class="form-control font-12 rounded-3 font-mono text-uppercase" placeholder="VD: SUMMER_DANANG_25" />
+                        <input type="text" v-model="create_voucher.ma_voucher" class="form-control font-12 rounded-3 font-mono text-uppercase" placeholder="VD: SUMMER_DANANG_25" />
                     </div>
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Tên Chiến Dịch *</label>
-                        <input type="text" v-model="create_voucher.name" class="form-control font-12 rounded-3" placeholder="Nhập tên chiến dịch..." />
+                        <input type="text" v-model="create_voucher.ten_voucher" class="form-control font-12 rounded-3" placeholder="Nhập tên chiến dịch..." />
                     </div>
                 </div>
                 <div class="row g-2 mb-3 font-12">
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Loại Giảm Giá</label>
-                        <select v-model="create_voucher.type" class="form-select font-12 rounded-3">
+                        <select v-model="create_voucher.loai_voucher" class="form-select font-12 rounded-3">
                             <option value="percent">Phần trăm (%)</option>
                             <option value="fixed">Số tiền cố định (VNĐ)</option>
                         </select>
                     </div>
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Mức Giảm</label>
-                        <input type="number" v-model.number="create_voucher.discountValue" class="form-control font-12 rounded-3" placeholder="20 hoặc 50000" />
+                        <input type="number" v-model.number="create_voucher.gia_tri_giam" class="form-control font-12 rounded-3" placeholder="20 hoặc 50000" />
                     </div>
                     <div class="col-4">
                         <label class="form-label font-11 fw-bold text-uppercase">Giảm Tối Đa (VNĐ)</label>
-                        <input type="number" v-model.number="create_voucher.maxDiscount" class="form-control font-12 rounded-3" placeholder="300000" />
+                        <input type="number" v-model.number="create_voucher.giam_toi_da" class="form-control font-12 rounded-3" placeholder="300000" />
                     </div>
                 </div>
                 <div class="row g-2 mb-3 font-12">
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Tổng Ngân Sách (VNĐ)</label>
-                        <input type="number" v-model.number="create_voucher.budget" class="form-control font-12 rounded-3" placeholder="500000000" />
+                        <input type="number" v-model.number="create_voucher.ngan_sach" class="form-control font-12 rounded-3" placeholder="500000000" />
                     </div>
                     <div class="col-6">
                         <label class="form-label font-11 fw-bold text-uppercase">Số Lượng Quota Phát Hành</label>
-                        <input type="number" v-model.number="create_voucher.quota" class="form-control font-12 rounded-3" placeholder="2000" />
+                        <input type="number" v-model.number="create_voucher.so_luong" class="form-control font-12 rounded-3" placeholder="2000" />
                     </div>
                 </div>
                 <div class="mb-3 font-12">
                     <label class="form-label font-11 fw-bold text-uppercase">Mô Tả Điều Kiện Áp Dụng</label>
-                    <textarea v-model="create_voucher.description" class="form-control font-12 rounded-3" rows="2" placeholder="Áp dụng cho mọi tour du lịch đối tác..."></textarea>
+                    <textarea v-model="create_voucher.mo_ta" class="form-control font-12 rounded-3" rows="2" placeholder="Áp dụng cho mọi tour du lịch đối tác..."></textarea>
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                     <button class="btn btn-sm btn-light rounded-pill px-3" @click="hien_modal_them = false">Hủy</button>
-                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="submitThemVoucher">
+                    <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-4 fw-bold" @click="xacNhanThemVoucher">
                         Phát Hành Voucher
                     </button>
                 </div>
@@ -716,23 +670,76 @@ export default {
             dang_lam_moi: false,
             hien_modal_them: false,
             list_voucher: [],
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
 
             create_voucher: {
-                code: '',
-                name: '',
-                type: 'percent',
-                discountValue: 20,
-                maxDiscount: 300000,
-                budget: 500000000,
-                quota: 2000,
-                description: ''
+                ma_voucher: '',
+                ten_voucher: '',
+                loai_voucher: 'percent',
+                gia_tri_giam: 20,
+                giam_toi_da: 300000,
+                ngan_sach: 500000000,
+                so_luong: 2000,
+                mo_ta: ''
             }
         };
     },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        tab_hien_tai() {
+            this.trang_hien_tai = 1;
+        }
+    },
+    computed: {
+        list_voucher_loc() {
+            let list = this.list_voucher;
+            if (this.key_search && this.key_search.trim()) {
+                const kw = this.key_search.toLowerCase().trim();
+                list = list.filter(v => 
+                    (v.ma_giam_gia && v.ma_giam_gia.toLowerCase().includes(kw)) ||
+                    (v.ten_voucher && v.ten_voucher.toLowerCase().includes(kw))
+                );
+            }
+            return list;
+        },
+        list_voucher_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_voucher_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_voucher_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrang, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
+        }
+    },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
     },
     methods: {
+        dinhDangNgay(dateStr) {
+            if (!dateStr) return 'N/A';
+            try {
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('vi-VN');
+            } catch {
+                return dateStr;
+            }
+        },
         showToast(message, type = 'info') {
             if (this.$toast) {
                 if (type === 'success') this.$toast.success(message);
@@ -741,7 +748,7 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        loadData() {
+        layDuLieu() {
             api.get('/api/admin/voucher/get-data')
                 .then(res => {
                     if (res.data && res.data.status) {
@@ -759,39 +766,39 @@ export default {
                 this.showToast(`Mã voucher: ${code}`, 'info');
             });
         },
-        openModalThem() {
+        moModalThem() {
             this.create_voucher = {
-                code: `DN_PROMO_${Date.now().toString().slice(-4)}`,
-                name: '',
-                type: 'percent',
-                discountValue: 20,
-                maxDiscount: 300000,
-                budget: 500000000,
-                quota: 2000,
-                description: ''
+                ma_voucher: `DN_PROMO_${Date.now().toString().slice(-4)}`,
+                ten_voucher: '',
+                loai_voucher: 'percent',
+                gia_tri_giam: 20,
+                giam_toi_da: 300000,
+                ngan_sach: 500000000,
+                so_luong: 2000,
+                mo_ta: ''
             };
             this.hien_modal_them = true;
         },
-        submitThemVoucher() {
-            if (!this.create_voucher.code.trim() || !this.create_voucher.name.trim()) {
+        xacNhanThemVoucher() {
+            if (!this.create_voucher.ma_voucher.trim() || !this.create_voucher.ten_voucher.trim()) {
                 this.showToast('Vui lòng nhập đầy đủ Mã và Tên chiến dịch!', 'warning');
                 return;
             }
 
             api.post('/api/admin/voucher/store', {
-                ma_giam_gia: this.create_voucher.code,
-                ten_voucher: this.create_voucher.name,
-                loai_giam_gia: this.create_voucher.type === 'percent' ? 'phan_tram' : 'so_tien',
-                gia_tri_giam: this.create_voucher.discountValue,
-                giam_toi_da: this.create_voucher.maxDiscount,
+                ma_giam_gia: this.create_voucher.ma_voucher,
+                ten_voucher: this.create_voucher.ten_voucher,
+                loai_giam_gia: this.create_voucher.loai_voucher === 'percent' ? 'phan_tram' : 'so_tien',
+                gia_tri_giam: this.create_voucher.gia_tri_giam,
+                giam_toi_da: this.create_voucher.giam_toi_da,
                 gia_tri_don_toi_thieu: 500000,
-                gioi_han_su_dung: this.create_voucher.quota,
+                gioi_han_su_dung: this.create_voucher.so_luong,
                 ngay_bat_dau: new Date().toISOString().slice(0, 19).replace('T', ' '),
                 ngay_ket_thuc: new Date(Date.now() + 60*24*3600*1000).toISOString().slice(0, 19).replace('T', ' ')
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Tạo chiến dịch voucher "${this.create_voucher.name}" thành công!`, 'success');
-                    this.loadData();
+                    this.showToast(`Tạo chiến dịch voucher "${this.create_voucher.ten_voucher}" thành công!`, 'success');
+                    this.layDuLieu();
                     this.hien_modal_them = false;
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi tạo voucher', 'error');
@@ -800,7 +807,7 @@ export default {
                 this.showToast('Không thể kết nối đến máy chủ!', 'error');
             });
         },
-        openModalGiaiNgan() {
+        moModalGiaiNgan() {
             this.showToast('Đang mở báo cáo đối soát & lịch sử giải ngân ngân sách kích cầu du lịch DIFF 2025.', 'info');
         },
         xuatBaoCaoRoi() {
@@ -814,7 +821,7 @@ export default {
         },
         lamMoiDuLieu() {
             this.dang_lam_moi = true;
-            this.loadData();
+            this.layDuLieu();
             setTimeout(() => {
                 this.dang_lam_moi = false;
                 this.showToast('Dữ liệu các chiến dịch voucher toàn sàn đã được đồng bộ mới nhất!', 'success');
@@ -983,5 +990,51 @@ export default {
 
 .transition-all {
     transition: all 0.2s ease;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

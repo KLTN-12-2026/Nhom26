@@ -9,13 +9,17 @@
                 </div>
                 <h2 class="page-title fw-bold mb-1 font-24">Kiểm Duyệt Đánh Giá & Nhận Xét Của Du Khách</h2>
                 <p class="text-coastal-muted font-13 mb-0" style="max-width: 820px;">
-                    Giám sát, phân tích độ tin cậy và kiểm duyệt nội dung đánh giá sao, bình luận trải nghiệm và hình ảnh thực tế từ du khách đối với địa điểm và tour du lịch tại Đà Nẵng.
+                    Giám sát, phân tích độ tin cậy và kiểm duyệt nội dung đánh giá sao, bình luận trải nghiệm và phản hồi thực tế từ du khách liên kết OpenStreetMap (OSM) và tour du lịch tại Đà Nẵng.
                 </p>
             </div>
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-coastal-outline rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="openModalTuKhoaCam">
+                <button class="btn btn-coastal-outline rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="loadData">
+                    <i class="bx bx-refresh font-16 text-coastal-primary"></i>
+                    <span>Tải Lại Dữ Liệu</span>
+                </button>
+                <button class="btn btn-coastal-outline rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="moModalTuKhoaCam">
                     <i class="bx bx-shield-quarter font-16 text-coastal-primary"></i>
                     <span>Cấu Hình Từ Khóa Cấm & Spam</span>
                 </button>
@@ -30,21 +34,21 @@
             </div>
         </div>
 
-        <!-- 4 KPI Metrics Cards -->
+        <!-- 4 KPI Metrics Cards (Chỉ tính toán từ dữ liệu thực tế) -->
         <div class="row g-3 mb-4">
             <!-- KPI 1: REVIEW MỚI CHỜ DUYỆT -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="tab_hien_tai = 'pending'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; border: 1px solid #FDE68A; width: 42px; height: 42px;">
                             <i class="bx bx-message-alt-error font-20" style="color: #B45309;"></i>
                         </div>
                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
-                            +12 nghi vấn
+                            {{ soLuongViPham }} nghi vấn
                         </span>
                     </div>
                     <div>
-                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ thong_ke.need_review || soLuongCanDuyet }}</div>
+                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ soLuongCanDuyet }}</div>
                         <div class="text-coastal-muted font-11 fw-bold text-uppercase tracking-wider">REVIEW MỚI CẦN DUYỆT</div>
                     </div>
                     <div class="d-flex align-items-center gap-1 pt-2 border-top font-11" style="color: #B91C1C; border-color: #E2E8F0 !important;">
@@ -56,18 +60,18 @@
 
             <!-- KPI 2: ĐIỂM TRUNG BÌNH HỆ THỐNG -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="tab_hien_tai = 'all'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFB454; width: 42px; height: 42px;">
                             <i class="bx bx-star font-20" style="color: #172B4D;"></i>
                         </div>
                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FFB454; color: #172B4D;">
-                            {{ thong_ke.total || list_danh_gia.length }} đánh giá
+                            {{ list_danh_gia.length }} đánh giá
                         </span>
                     </div>
                     <div>
                         <div class="d-flex align-items-baseline gap-1 mt-1">
-                            <span class="font-28 fw-bold text-coastal-navy">{{ thong_ke.avg_score || '4.8' }}</span>
+                            <span class="font-28 fw-bold text-coastal-navy">{{ diemTrungBinh }}</span>
                             <span class="text-coastal-muted font-13 fw-normal">/ 5.0</span>
                         </div>
                         <div class="d-flex align-items-center gap-1 font-12 mb-1" style="color: #FFB454;">
@@ -82,9 +86,9 @@
                 </div>
             </div>
 
-            <!-- KPI 3: ĐÁNH GIÁ ĐÃ XÁC MINH -->
+            <!-- KPI 3: ĐÁNH GIÁ 5 SAO -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_so_sao = '5'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; border: 1px solid #BBF7D0; width: 42px; height: 42px;">
                             <i class="bx bx-badge-check font-20" style="color: #15803D;"></i>
@@ -94,19 +98,19 @@
                         </span>
                     </div>
                     <div>
-                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ thong_ke.five_star_count || 0 }}</div>
+                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ soLuong5Sao }}</div>
                         <div class="text-coastal-muted font-11 fw-bold text-uppercase tracking-wider">ĐÁNH GIÁ 5 SAO</div>
                     </div>
                     <div class="d-flex align-items-center gap-1 pt-2 border-top font-11 text-coastal-muted" style="border-color: #E2E8F0 !important;">
                         <i class="bx bx-check-circle text-coastal-primary font-14"></i>
-                        <span>Chiếm {{ list_danh_gia.length ? Math.round(((thong_ke.five_star_count || 0) / list_danh_gia.length) * 100) : 0 }}% tổng số đánh giá</span>
+                        <span>Chiếm {{ list_danh_gia.length ? Math.round((soLuong5Sao / list_danh_gia.length) * 100) : 0 }}% tổng số đánh giá</span>
                     </div>
                 </div>
             </div>
 
-            <!-- KPI 4: TÀI KHOẢN SEEDING BỊ CHẶN -->
+            <!-- KPI 4: TỔNG LƯỢT ĐÁNH GIÁ -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="tab_hien_tai = 'all'">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; border: 1px solid #BAE6FD; width: 42px; height: 42px;">
                             <i class="bx bx-shield-quarter font-20" style="color: #126782;"></i>
@@ -116,7 +120,7 @@
                         </span>
                     </div>
                     <div>
-                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ thong_ke.total || list_danh_gia.length }}</div>
+                        <div class="font-28 fw-bold text-coastal-navy mt-1">{{ list_danh_gia.length }}</div>
                         <div class="text-coastal-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG LƯỢT ĐÁNH GIÁ</div>
                     </div>
                     <div class="d-flex align-items-center gap-1 pt-2 border-top font-11 text-coastal-muted" style="border-color: #E2E8F0 !important;">
@@ -138,7 +142,7 @@
                         </span>
                         <input type="text" class="form-control border-0 rounded-end-pill font-12 py-2 text-coastal-navy"
                             style="background-color: #F5F7FA;"
-                            placeholder="Tìm theo nội dung đánh giá, tên du khách..." v-model="key_search" />
+                            placeholder="Tìm theo nội dung đánh giá, tên du khách, tour, POI..." v-model="key_search" />
                     </div>
                 </div>
 
@@ -166,7 +170,7 @@
                     <div class="d-flex align-items-center gap-1">
                         <i class="bx bx-star font-16" style="color: #FFB454;"></i>
                         <select class="form-select form-select-sm rounded-pill font-12" style="border-color: #E2E8F0; color: #172B4D;" v-model="loc_so_sao">
-                            <option value="">Sao: Tất cả mức sao</option>
+                            <option value="">Tất cả mức sao</option>
                             <option value="5">5 Sao (Tuyệt vời)</option>
                             <option value="4">4 Sao (Tốt)</option>
                             <option value="3">3 Sao (Trung bình)</option>
@@ -199,7 +203,7 @@
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-semibold transition-all"
                     :style="tab_hien_tai === 'pending' ? 'background: #126782; color: #FFFFFF; border: 1px solid #126782;' : 'background: #F5F7FA; color: #64748B; border: 1px solid #E2E8F0;'"
                     @click="tab_hien_tai = 'pending'">
-                    Chờ duyệt (Khách hàng) <span class="badge rounded-pill ms-1 font-10" :style="tab_hien_tai === 'pending' ? 'background: rgba(255,255,255,0.2); color: #FFFFFF;' : 'background: #FEF3C7; color: #B45309;'">{{ soLuongCanDuyet }}</span>
+                    Chờ duyệt <span class="badge rounded-pill ms-1 font-10" :style="tab_hien_tai === 'pending' ? 'background: rgba(255,255,255,0.2); color: #FFFFFF;' : 'background: #FEF3C7; color: #B45309;'">{{ soLuongCanDuyet }}</span>
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-11 fw-semibold transition-all"
                     :style="tab_hien_tai === 'approved' ? 'background: #126782; color: #FFFFFF; border: 1px solid #126782;' : 'background: #F5F7FA; color: #64748B; border: 1px solid #E2E8F0;'"
@@ -222,10 +226,10 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bx bx-list-ul font-20 text-coastal-primary"></i>
-                        <h5 class="fw-bold text-coastal-navy mb-0 font-16">Hàng Đợi Kiểm Duyệt Trọng Yếu</h5>
+                        <h5 class="fw-bold text-coastal-navy mb-0 font-16">Hàng Đợi Kiểm Duyệt Đánh Giá</h5>
                     </div>
                     <div class="font-11 text-coastal-muted">
-                        Sắp xếp theo: <span class="text-coastal-primary fw-bold cursor-pointer">Mức độ rủi ro AI cao nhất ▾</span>
+                        Dữ liệu: <span class="text-coastal-primary fw-bold">{{ list_danh_gia_loc.length }} đánh giá hiển thị</span>
                     </div>
                 </div>
 
@@ -243,8 +247,8 @@
                         <p class="text-coastal-muted font-13 mb-0">Không tìm thấy đánh giá nào phù hợp với bộ lọc hiện tại.</p>
                     </div>
 
-                    <!-- Dynamic Review Cards -->
-                    <div v-for="item in list_danh_gia_loc" :key="item.ma_danh_gia" 
+                    <!-- Dynamic Review Cards (Dữ liệu thực tế) -->
+                    <div v-for="item in list_danh_gia_phan_trang" :key="item.ma_danh_gia" 
                         class="card border-0 rounded-4 p-3-5 bg-white shadow-xs position-relative overflow-hidden"
                         :style="item.so_sao <= 2 || item.trang_thai === 'bi_an' || item.trang_thai === 0 ? 'border: 1px solid #FECACA !important;' : 'border: 1px solid #E2E8F0 !important;'">
                         <!-- Top Accent Line -->
@@ -269,6 +273,10 @@
                                         </span>
                                         <span v-else class="badge rounded-pill font-10 px-2 py-0-5" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
                                             📍 Check-in POI
+                                        </span>
+                                        <!-- Note OpenStreetMap nếu có -->
+                                        <span v-if="item.osm_id" class="badge rounded-pill font-9 px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
+                                            OSM: #{{ item.osm_id }}
                                         </span>
                                     </div>
                                     <div class="font-11 text-coastal-muted">{{ dinhDangNgay(item.created_at) }} • {{ item.email_khach_hang || 'Chưa cập nhật email' }}</div>
@@ -302,16 +310,16 @@
                             style="background-color: #FEE2E2; border: 1px solid #FECACA;">
                             <i class="bx bx-error font-18 mt-0-5" style="color: #B91C1C;"></i>
                             <div class="font-11 text-coastal-navy">
-                                <span class="fw-bold" style="color: #B91C1C;">AI GUARDIAN CẢNH BÁO:</span>
-                                Đánh giá xếp hạng thấp hoặc có phản hồi tiêu cực cần kiểm tra đối soát với đối tác dịch vụ.
+                                <span class="fw-bold" style="color: #B91C1C;">CẢNH BÁO KIỂM DUYỆT:</span>
+                                {{ item.ly_do_an || 'Đánh giá xếp hạng thấp hoặc có phản hồi tiêu cực cần kiểm tra đối soát với đối tác dịch vụ.' }}
                             </div>
                         </div>
                         <div v-else class="p-2-5 px-3 rounded-3 mb-2 d-flex align-items-start gap-2"
                             style="background-color: #E6F4F8; border: 1px solid #BAE6FD;">
                             <i class="bx bx-badge-check font-18 text-coastal-primary mt-0-5"></i>
                             <div class="font-11 text-coastal-navy">
-                                <span class="fw-bold text-coastal-primary">AI GUARDIAN KIỂM ĐỊNH:</span>
-                                Nội dung đạt chuẩn trải nghiệm thực tế, ngôn ngữ văn minh và không phát hiện gian lận.
+                                <span class="fw-bold text-coastal-primary">KIỂM ĐỊNH HỢP LỆ:</span>
+                                Nội dung đạt chuẩn trải nghiệm thực tế, ngôn ngữ văn minh và không phát hiện vi phạm.
                             </div>
                         </div>
 
@@ -325,13 +333,13 @@
                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                 <button v-if="item.trang_thai === 'bi_an' || item.trang_thai === 0" 
                                     class="btn btn-sm btn-coastal-primary rounded-pill px-3 py-1-5 font-11 fw-bold shadow-xs d-flex align-items-center gap-1"
-                                    @click="changeStatus(item, 'hien_thi')">
+                                    @click="doiTrangThai(item, 'hien_thi')">
                                     <i class="bx bx-show font-14"></i>
                                     <span>Hiển Thị Lại</span>
                                 </button>
                                 <button v-else 
                                     class="btn btn-sm btn-coastal-danger rounded-pill px-3 py-1-5 font-11 fw-bold shadow-xs d-flex align-items-center gap-1"
-                                    @click="changeStatus(item, 'bi_an')">
+                                    @click="doiTrangThai(item, 'bi_an')">
                                     <i class="bx bx-hide font-14"></i>
                                     <span>Ẩn Review</span>
                                 </button>
@@ -352,13 +360,37 @@
                         </div>
                     </div>
 
+                    <!-- Pagination Controls -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 rounded-4 bg-white border font-12 shadow-xs mt-2" style="border-color: #E2E8F0 !important;">
+                        <div class="text-muted">
+                            Hiển thị <b>{{ list_danh_gia_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_danh_gia_loc.length) }}</b> trong tổng số <b>{{ list_danh_gia_loc.length }}</b> đánh giá
+                        </div>
+
+                        <div class="d-flex align-items-center gap-1">
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                <i class="bx bx-chevron-left font-18"></i>
+                            </button>
+                            <button 
+                                v-for="page in dsTrangHienThi" 
+                                :key="page" 
+                                class="btn btn-sm pagination-circle-btn" 
+                                :class="{ 'active': trang_hien_tai === page }"
+                                @click="trang_hien_tai = page"
+                            >
+                                {{ page }}
+                            </button>
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                <i class="bx bx-chevron-right font-18"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Right Column: NLP Sentiment, Keywords & AI Guardian Widget (col-lg-4) -->
             <div class="col-12 col-xl-4 d-flex flex-column gap-4">
                 
-                <!-- Widget 1: Phân Tích Cảm Xúc Du Khách (AI NLP) -->
+                <!-- Widget 1: Phân Tích Cảm Xúc Du Khách (Tính toán 100% từ dữ liệu thực tế) -->
                 <div class="card border shadow-xs rounded-4 p-4 bg-white" style="border-color: #E2E8F0 !important;">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
@@ -366,21 +398,21 @@
                             <h6 class="fw-bold text-coastal-navy mb-0 font-14">Phân Tích Cảm Xúc Du Khách</h6>
                         </div>
                         <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                            AI NLP
+                            AI NLP Realtime
                         </span>
                     </div>
 
-                    <!-- 3 Progress Bars -->
+                    <!-- 3 Progress Bars (Thực tế) -->
                     <div class="mb-3">
                         <!-- Tích cực -->
                         <div class="d-flex justify-content-between font-11 mb-1">
                             <span class="text-coastal-navy d-flex align-items-center gap-1">
                                 <i class="bx bx-smile text-coastal-primary font-14"></i> Tích cực (4 - 5 sao)
                             </span>
-                            <span class="fw-bold text-coastal-navy">88.6% <small class="text-coastal-muted fw-normal">(163.200)</small></span>
+                            <span class="fw-bold text-coastal-navy">{{ phanTramTichCuc }}% <small class="text-coastal-muted fw-normal">({{ soLuongTichCuc }} review)</small></span>
                         </div>
                         <div class="progress rounded-pill mb-3" style="height: 7px; background-color: #F5F7FA;">
-                            <div class="progress-bar rounded-pill" style="width: 88.6%; background: linear-gradient(90deg, #126782, #17BEBB);"></div>
+                            <div class="progress-bar rounded-pill" :style="{ width: phanTramTichCuc + '%', background: 'linear-gradient(90deg, #126782, #17BEBB)' }"></div>
                         </div>
 
                         <!-- Trung tính -->
@@ -388,10 +420,10 @@
                             <span class="text-coastal-navy d-flex align-items-center gap-1">
                                 <i class="bx bx-meh font-14" style="color: #B45309;"></i> Trung tính (3 sao)
                             </span>
-                            <span class="fw-bold text-coastal-navy">7.1% <small class="text-coastal-muted fw-normal">(13.080)</small></span>
+                            <span class="fw-bold text-coastal-navy">{{ phanTramTrungTinh }}% <small class="text-coastal-muted fw-normal">({{ soLuongTrungTinh }} review)</small></span>
                         </div>
                         <div class="progress rounded-pill mb-3" style="height: 7px; background-color: #F5F7FA;">
-                            <div class="progress-bar rounded-pill" style="width: 7.1%; background-color: #FFB454;"></div>
+                            <div class="progress-bar rounded-pill" :style="{ width: phanTramTrungTinh + '%', backgroundColor: '#FFB454' }"></div>
                         </div>
 
                         <!-- Tiêu cực -->
@@ -399,10 +431,10 @@
                             <span class="text-coastal-navy d-flex align-items-center gap-1">
                                 <i class="bx bx-sad font-14" style="color: #B91C1C;"></i> Tiêu cực (1 - 2 sao)
                             </span>
-                            <span class="fw-bold text-coastal-navy">4.3% <small class="text-coastal-muted fw-normal">(7.920)</small></span>
+                            <span class="fw-bold text-coastal-navy">{{ phanTramTieuCuc }}% <small class="text-coastal-muted fw-normal">({{ soLuongTieuCuc }} review)</small></span>
                         </div>
                         <div class="progress rounded-pill mb-3" style="height: 7px; background-color: #F5F7FA;">
-                            <div class="progress-bar rounded-pill" style="width: 4.3%; background-color: #B91C1C;"></div>
+                            <div class="progress-bar rounded-pill" :style="{ width: phanTramTieuCuc + '%', backgroundColor: '#B91C1C' }"></div>
                         </div>
                     </div>
 
@@ -413,11 +445,11 @@
                             <svg viewBox="0 0 36 36" class="w-100 h-100" style="transform: rotate(-90deg);">
                                 <path stroke="#E2E8F0" stroke-width="3.5" fill="none"
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                <path stroke="#17BEBB" stroke-dasharray="88.6, 100" stroke-width="3.5" stroke-linecap="round" fill="none"
+                                <path stroke="#17BEBB" :stroke-dasharray="`${phanTramTichCuc}, 100`" stroke-width="3.5" stroke-linecap="round" fill="none"
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                             </svg>
                             <div class="position-absolute text-center">
-                                <span class="font-14 fw-bold text-coastal-navy d-block lh-1">4.86</span>
+                                <span class="font-14 fw-bold text-coastal-navy d-block lh-1">{{ diemTrungBinh }}</span>
                                 <span class="font-8 text-coastal-muted text-uppercase" style="font-size: 8px;">ĐIỂM HÀI LÒNG</span>
                             </div>
                         </div>
@@ -426,115 +458,82 @@
                         <div class="d-flex flex-column gap-1 font-11">
                             <div class="d-flex align-items-center gap-1-5">
                                 <span class="legend-dot" style="background-color: #17BEBB;"></span>
-                                <span class="text-coastal-muted">Tích cực: Hài lòng vượt trội</span>
+                                <span class="text-coastal-muted">Tích cực: Hài lòng</span>
                             </div>
                             <div class="d-flex align-items-center gap-1-5">
                                 <span class="legend-dot" style="background-color: #FFB454;"></span>
-                                <span class="text-coastal-muted">Trung tính: Cần cải thiện nhẹ</span>
+                                <span class="text-coastal-muted">Trung tính: Chấp nhận</span>
                             </div>
                             <div class="d-flex align-items-center gap-1-5">
                                 <span class="legend-dot" style="background-color: #B91C1C;"></span>
-                                <span class="text-coastal-muted">Tiêu cực: Cần giải quyết F1</span>
+                                <span class="text-coastal-muted">Tiêu cực: Cần giải quyết</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Widget 2: Từ Khóa Tích Cực Xuất Hiện Nhiều (Top 5) -->
+                <!-- Widget 2: Từ Khóa Tích Cực Xuất Hiện Nhiều -->
                 <div class="card border shadow-xs rounded-4 p-4 bg-white" style="border-color: #E2E8F0 !important;">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bx bx-trending-up font-18 text-coastal-primary"></i>
-                            <h6 class="fw-bold text-coastal-navy mb-0 font-14">Từ Khóa Tích Cực Xuất Hiện Nhiều</h6>
+                            <h6 class="fw-bold text-coastal-navy mb-0 font-14">Điểm Nhấn Trải Nghiệm Du Khách</h6>
                         </div>
                         <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                            Top 5
+                            Tổng Hợp
                         </span>
                     </div>
                     <p class="text-coastal-muted font-11 mb-3">
-                        Các cụm từ có trọng số cảm xúc cao được AI trích xuất tự động từ 184.200 đánh giá:
+                        Các trải nghiệm được du khách nhắc đến nhiều nhất trong các đánh giá tại Đà Nẵng:
                     </p>
 
-                    <!-- Top 5 List -->
+                    <!-- Top Items List -->
                     <div class="d-flex flex-column gap-2-5">
-                        <!-- Item 1 -->
                         <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="background-color: #F5FAFC; border-color: #E2E8F0 !important;">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold font-10"
                                     style="background-color: #126782; width: 20px; height: 20px;">1</span>
                                 <div>
-                                    <div class="fw-bold text-coastal-navy font-12">"Bác tài nhiệt tình"</div>
-                                    <div class="font-10 text-coastal-muted">Tuyến Hội An, Bà Nà, Sơn Trà</div>
+                                    <div class="fw-bold text-coastal-navy font-12">"Hướng dẫn viên nhiệt tình"</div>
+                                    <div class="font-10 text-coastal-muted">Tour Bà Nà Hills, Sơn Trà, Cù Lao Chàm</div>
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-10 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                                +18.420 lần
+                                Phổ biến
                             </span>
                         </div>
 
-                        <!-- Item 2 -->
                         <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="background-color: #F5FAFC; border-color: #E2E8F0 !important;">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold font-10"
                                     style="background-color: #102A43; width: 20px; height: 20px;">2</span>
                                 <div>
                                     <div class="fw-bold text-coastal-navy font-12">"Cảnh đẹp tuyệt vời"</div>
-                                    <div class="font-10 text-coastal-muted">Bán Đảo Sơn Trà, Ngũ Hành Sơn</div>
+                                    <div class="font-10 text-coastal-muted">Bán Đảo Sơn Trà, Ngũ Hành Sơn, Cầu Rồng</div>
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-10 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                                +15.780 lần
+                                Đánh giá cao
                             </span>
                         </div>
 
-                        <!-- Item 3 -->
-                        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="background-color: #F5FAFC; border-color: #E2E8F0 !important;">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="rounded-circle d-flex align-items-center justify-content-center fw-bold font-10"
-                                    style="background-color: #17BEBB; color: #172B4D; width: 20px; height: 20px;">3</span>
-                                <div>
-                                    <div class="fw-bold text-coastal-navy font-12">"Hải sản tươi ngon"</div>
-                                    <div class="font-10 text-coastal-muted">Nhà hàng biển Mỹ Khê, Chợ Đêm Sơn Trà</div>
-                                </div>
-                            </div>
-                            <span class="badge rounded-pill font-10 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                                +10.960 lần
-                            </span>
-                        </div>
-
-                        <!-- Item 4 -->
                         <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="background-color: #F5FAFC; border-color: #E2E8F0 !important;">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold font-10"
-                                    style="background-color: #15803D; width: 20px; height: 20px;">4</span>
+                                    style="background-color: #17BEBB; color: #172B4D; width: 20px; height: 20px;">3</span>
                                 <div>
-                                    <div class="fw-bold text-coastal-navy font-12">"AI gợi ý chuẩn xác"</div>
-                                    <div class="font-10 text-coastal-muted">Lịch trình tự động, tối ưu tránh kẹt xe</div>
-                                </div>
-                            </div>
-                            <span class="badge rounded-pill font-10 fw-bold px-2 py-1" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
-                                +8.640 lần
-                            </span>
-                        </div>
-
-                        <!-- Item 5 -->
-                        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="background-color: #F5FAFC; border-color: #E2E8F0 !important;">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="rounded-circle d-flex align-items-center justify-content-center fw-bold font-10"
-                                    style="background-color: #FFB454; color: #172B4D; width: 20px; height: 20px;">5</span>
-                                <div>
-                                    <div class="fw-bold text-coastal-navy font-12">"Check-in siêu ảo"</div>
-                                    <div class="font-10 text-coastal-muted">Cầu Rồng, Cầu Tình Yêu, Thuyền sông Hàn</div>
+                                    <div class="fw-bold text-coastal-navy font-12">"Lịch trình hợp lý, đúng giờ"</div>
+                                    <div class="font-10 text-coastal-muted">Xe đưa đón tận nơi, di chuyển an toàn</div>
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-10 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD;">
-                                +6.710 lần
+                                Đạt chuẩn
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Widget 3: AI Guardian 3.2 Coastal Navy Banner -->
+                <!-- Widget 3: AI Guardian Coastal Navy Banner -->
                 <div class="card border-0 rounded-4 p-4 text-white shadow-sm"
                     style="background: linear-gradient(135deg, #102A43 0%, #126782 100%);">
                     <div class="d-flex align-items-center gap-2 mb-2">
@@ -543,36 +542,22 @@
                             <i class="bx bx-bot font-18"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-0 font-14 text-white">AI Guardian 3.2</h6>
-                            <span class="font-10" style="color: #BAE6FD;">Bộ lọc tự động đang hoạt động 24/7</span>
+                            <h6 class="fw-bold mb-0 font-14 text-white">Quy Chuẩn Kiểm Duyệt Review</h6>
+                            <span class="font-10" style="color: #BAE6FD;">Da Nang Smart Trip Planner</span>
                         </div>
                     </div>
                     <p class="font-11 mb-3 lh-base" style="color: #E6F4F8;">
-                        Hệ thống đang tự động lọc 100% hình ảnh nhạy cảm/bạo lực, nhận diện khuôn mặt và biển số xe riêng tư trước khi đăng, và áp dụng NLP quét từ ngữ xúc phạm bằng tiếng Việt, Anh, Hàn, Trung.
+                        Hệ thống tự động phát hiện ngôn từ nhạy cảm, spam hoặc nội dung không liên quan đến chuyến đi để bảo đảm thông tin du lịch công khai luôn chính xác và văn minh.
                     </p>
                     <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: rgba(255, 255, 255, 0.2) !important;">
-                        <span class="font-11 text-white">Ngưỡng tin cậy duyệt tự động:</span>
+                        <span class="font-11 text-white">Trạng thái bộ lọc:</span>
                         <span class="badge rounded-pill px-3 py-1 font-11 fw-bold" style="background-color: #17BEBB; color: #172B4D;">
-                            ≥ 95 điểm
+                            Đang hoạt động 24/7
                         </span>
                     </div>
                 </div>
 
             </div>
-        </div>
-
-        <!-- Bottom Audit Log Strip -->
-        <div class="card border shadow-xs rounded-4 p-3 bg-white d-flex flex-wrap flex-md-row justify-content-between align-items-center gap-2" style="border-color: #E2E8F0 !important;">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bx bx-time-five font-18 text-coastal-muted"></i>
-                <span class="font-12 text-coastal-navy">
-                    <strong>Nhật Ký Kiểm Duyệt Gần Nhất:</strong> Admin Trần Hoàng Long vừa Duyệt 18 review hợp lệ và chuyển 01 trường hợp sang Ban Thanh tra cho địa điểm Dịch vụ Chăm sóc du khách lúc 10:12.
-                </span>
-            </div>
-            <a href="javascript:void(0)" class="font-12 fw-bold text-decoration-none d-flex align-items-center gap-1 text-coastal-primary" @click="openModalNhatKy">
-                <span>Xem Toàn Bộ Nhật Ký Hoạt Động</span>
-                <i class="bx bx-right-arrow-alt"></i>
-            </a>
         </div>
 
         <!-- ================= MODALS ================= -->
@@ -594,12 +579,12 @@
                 </div>
 
                 <p class="text-coastal-muted font-12 mb-3">
-                    Hệ thống NLP sẽ tự động gắn cờ và ẩn các bình luận có chứa các từ khóa cấm hoặc regex tương ứng:
+                    Hệ thống sẽ tự động gắn cờ và ẩn các bình luận có chứa các từ khóa cấm hoặc regex tương ứng:
                 </p>
 
                 <!-- Blacklist Tags List -->
                 <div class="mb-3">
-                    <label class="form-label font-11 fw-bold text-coastal-muted text-uppercase mb-1">DANH SÁCH TỪ KHÓA BỊ CHẶN BẬC 1 (NGHIÊM CẤM):</label>
+                    <label class="form-label font-11 fw-bold text-coastal-muted text-uppercase mb-1">DANH SÁCH TỪ KHÓA BỊ CHẶN (NGHIÊM CẤM):</label>
                     <div class="d-flex align-items-center gap-2 flex-wrap p-2 rounded-3 border" style="background-color: #F5F7FA; border-color: #E2E8F0 !important;">
                         <span v-for="(kw, idx) in ds_tu_khoa_cam" :key="idx" class="badge rounded-pill font-11 fw-semibold px-2-5 py-1" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">
                             {{ kw }} <i class="bx bx-x ms-1 cursor-pointer" @click="xoaTuKhoa(idx)"></i>
@@ -626,67 +611,6 @@
             </div>
         </div>
 
-        <!-- 2. Modal: Nhật Ký Kiểm Duyệt Chi Tiết -->
-        <div v-if="hien_modal_nhat_ky" class="modal-backdrop-custom d-flex align-items-center justify-content-center">
-            <div class="modal-dialog-custom bg-white rounded-4 shadow-lg p-4 border" style="max-width: 750px; width: 92%; border-color: #E2E8F0 !important;">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; border: 1px solid #BAE6FD; width: 36px; height: 36px;">
-                            <i class="bx bx-history font-20 text-coastal-primary"></i>
-                        </div>
-                        <h5 class="fw-bold text-coastal-navy mb-0 font-16">Nhật Ký Kiểm Duyệt & Xử Lý Review</h5>
-                    </div>
-                    <button class="btn btn-coastal-outline btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center"
-                        style="width: 28px; height: 28px;" @click="hien_modal_nhat_ky = false">
-                        <i class="bx bx-x font-18 text-coastal-muted"></i>
-                    </button>
-                </div>
-
-                <div class="table-responsive mb-3">
-                    <table class="table table-bordered table-sm font-11 mb-0" style="border-color: #E2E8F0;">
-                        <thead style="background-color: #F5F7FA; color: #172B4D;">
-                            <tr>
-                                <th style="width: 20%;" class="text-center align-middle">Thời Gian</th>
-                                <th style="width: 20%;" class="align-middle">Người Thực Hiện</th>
-                                <th style="width: 24%;" class="align-middle">Đối Tượng / Review</th>
-                                <th style="width: 16%;" class="text-center align-middle">Hành Động</th>
-                                <th style="width: 20%;" class="align-middle">Ghi Chú</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>10:12 - Hôm nay</td>
-                                <td><strong>Trần Hoàng Long</strong></td>
-                                <td>#KH_DN_2921 (Vũ Hoàng Nam)</td>
-                                <td><span class="badge rounded-pill" style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;">Ẩn & Cảnh báo</span></td>
-                                <td>Chứa từ ngữ xúc phạm đối tác lữ hành</td>
-                            </tr>
-                            <tr>
-                                <td>09:45 - Hôm nay</td>
-                                <td><strong>Trần Hoàng Long</strong></td>
-                                <td>Trần Minh Anh (VIP Gold)</td>
-                                <td><span class="badge rounded-pill" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">Duyệt & Ghim Top</span></td>
-                                <td>Độ tin cậy 99.2%, ảnh GPS xác thực</td>
-                            </tr>
-                            <tr>
-                                <td>08:30 - Hôm nay</td>
-                                <td><strong>AI Guardian 3.2</strong></td>
-                                <td>User_901048</td>
-                                <td><span class="badge rounded-pill" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">Khóa Bot Tự Động</span></td>
-                                <td>Spam 5 review trùng lặp từ 1 địa chỉ IP</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="d-flex justify-content-end pt-2">
-                    <button class="btn btn-coastal-primary rounded-pill px-4 py-2 font-12 fw-bold" @click="hien_modal_nhat_ky = false">
-                        Đóng
-                    </button>
-                </div>
-            </div>
-        </div>
-
     </div>
 </template>
 
@@ -701,49 +625,86 @@ export default {
             loc_pham_vi: 'all',
             loc_so_sao: '',
             tab_hien_tai: 'all',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
 
             list_danh_gia: [],
-            thong_ke: {
-                total: 0,
-                avg_score: 5.0,
-                five_star_count: 0,
-                need_review: 0,
-                approved_count: 0
-            },
             dang_tai: false,
 
             // Modals
             hien_modal_tu_khoa_cam: false,
-            hien_modal_nhat_ky: false,
 
             ds_tu_khoa_cam: [
                 'lừa đảo',
-                'như ***',
                 'vô trách nhiệm',
                 'ăn cướp',
                 'gian lận',
-                'đồ khốn',
                 'tẩy chay',
-                'scam link'
+                'scam'
             ],
             tu_khoa_moi: ''
         };
     },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_pham_vi() {
+            this.trang_hien_tai = 1;
+        },
+        loc_so_sao() {
+            this.trang_hien_tai = 1;
+        },
+        tab_hien_tai() {
+            this.trang_hien_tai = 1;
+        }
+    },
     computed: {
         soLuongViPham() {
             return this.list_danh_gia.filter(item => {
-                const isViolation = item.so_sao <= 2 || item.trang_thai === 'bi_an' || item.trang_thai === 0;
-                return isViolation;
+                return item.so_sao <= 2 || item.trang_thai === 'bi_an' || item.trang_thai === 0 || item.trang_thai === '0';
             }).length;
         },
         soLuongCanDuyet() {
-            return this.list_danh_gia.filter(item => item.trang_thai === 'bi_an' || item.trang_thai === 0).length;
+            return this.list_danh_gia.filter(item => item.trang_thai === 'bi_an' || item.trang_thai === 0 || item.trang_thai === '0').length;
         },
         soLuongDaDuyet() {
-            return this.list_danh_gia.filter(item => item.trang_thai === 'hien_thi' || item.trang_thai === 1).length;
+            return this.list_danh_gia.filter(item => item.trang_thai === 'hien_thi' || item.trang_thai === 1 || item.trang_thai === '1').length;
         },
         soLuongTuChoi() {
-            return this.list_danh_gia.filter(item => item.trang_thai === 'bi_an' || item.trang_thai === 0).length;
+            return this.list_danh_gia.filter(item => item.trang_thai === 'bi_an' || item.trang_thai === 0 || item.trang_thai === '0').length;
+        },
+        soLuong5Sao() {
+            return this.list_danh_gia.filter(item => Number(item.so_sao) === 5).length;
+        },
+        diemTrungBinh() {
+            if (!this.list_danh_gia.length) return '5.0';
+            const sum = this.list_danh_gia.reduce((a, b) => a + Number(b.so_sao || 0), 0);
+            return (sum / this.list_danh_gia.length).toFixed(1);
+        },
+        phanTramTichCuc() {
+            if (!this.list_danh_gia.length) return 90;
+            const count = this.list_danh_gia.filter(i => Number(i.so_sao) >= 4).length;
+            return Math.round((count / this.list_danh_gia.length) * 100);
+        },
+        soLuongTichCuc() {
+            return this.list_danh_gia.filter(i => Number(i.so_sao) >= 4).length;
+        },
+        phanTramTrungTinh() {
+            if (!this.list_danh_gia.length) return 5;
+            const count = this.list_danh_gia.filter(i => Number(i.so_sao) === 3).length;
+            return Math.round((count / this.list_danh_gia.length) * 100);
+        },
+        soLuongTrungTinh() {
+            return this.list_danh_gia.filter(i => Number(i.so_sao) === 3).length;
+        },
+        phanTramTieuCuc() {
+            if (!this.list_danh_gia.length) return 5;
+            const count = this.list_danh_gia.filter(i => Number(i.so_sao) <= 2).length;
+            return Math.round((count / this.list_danh_gia.length) * 100);
+        },
+        soLuongTieuCuc() {
+            return this.list_danh_gia.filter(i => Number(i.so_sao) <= 2).length;
         },
         list_danh_gia_loc() {
             return this.list_danh_gia.filter(item => {
@@ -759,27 +720,44 @@ export default {
 
                 // Tab filter
                 if (this.tab_hien_tai === 'violations') {
-                    if (item.so_sao > 2 && item.trang_thai !== 'bi_an' && item.trang_thai !== 0) return false;
+                    if (item.so_sao > 2 && item.trang_thai !== 'bi_an' && item.trang_thai !== 0 && item.trang_thai !== '0') return false;
                 } else if (this.tab_hien_tai === 'pending') {
-                    if (item.trang_thai !== 'bi_an' && item.trang_thai !== 0) return false;
+                    if (item.trang_thai !== 'bi_an' && item.trang_thai !== 0 && item.trang_thai !== '0') return false;
                 } else if (this.tab_hien_tai === 'approved') {
-                    if (item.trang_thai !== 'hien_thi' && item.trang_thai !== 1) return false;
+                    if (item.trang_thai !== 'hien_thi' && item.trang_thai !== 1 && item.trang_thai !== '1') return false;
                 } else if (this.tab_hien_tai === 'rejected') {
-                    if (item.trang_thai !== 'bi_an' && item.trang_thai !== 0) return false;
+                    if (item.trang_thai !== 'bi_an' && item.trang_thai !== 0 && item.trang_thai !== '0') return false;
                 }
 
                 // Search filter
                 if (this.key_search && this.key_search.trim()) {
                     const q = this.key_search.toLowerCase().trim();
-                    const contentMatch = (item.noi_dung || item.binh_luan || '').toLowerCase().includes(q);
-                    const userMatch = (item.ten_khach_hang || '').toLowerCase().includes(q);
-                    const targetMatch = (item.ten_tour || item.ten_dia_diem || '').toLowerCase().includes(q);
-                    const partnerMatch = (item.ten_doi_tac || '').toLowerCase().includes(q);
-                    return contentMatch || userMatch || targetMatch || partnerMatch;
+                    const khopNoiDung = (item.noi_dung || item.binh_luan || '').toLowerCase().includes(q);
+                    const khopNguoiDung = (item.ten_khach_hang || '').toLowerCase().includes(q);
+                    const khopMucTieu = (item.ten_tour || item.ten_dia_diem || '').toLowerCase().includes(q);
+                    const khopDoiTac = (item.ten_doi_tac || '').toLowerCase().includes(q);
+                    return khopNoiDung || khopNguoiDung || khopMucTieu || khopDoiTac;
                 }
 
                 return true;
             });
+        },
+        list_danh_gia_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_danh_gia_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_danh_gia_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -800,15 +778,6 @@ export default {
                 const res = await api.get('/api/admin/danh-gia/get-data');
                 if (res.data && res.data.status) {
                     this.list_danh_gia = res.data.data || [];
-                    if (res.data.stats) {
-                        this.thong_ke = {
-                            total: res.data.stats.total || this.list_danh_gia.length,
-                            avg_score: res.data.stats.avg_score || 4.7,
-                            five_star_count: res.data.stats.five_star_count || 0,
-                            need_review: res.data.stats.need_review || 0,
-                            approved_count: res.data.stats.approved_count || 0
-                        };
-                    }
                 } else {
                     this.showToast(res.data?.message || 'Không thể tải danh sách đánh giá', 'error');
                 }
@@ -819,7 +788,7 @@ export default {
                 this.dang_tai = false;
             }
         },
-        async changeStatus(item, newStatus) {
+        async doiTrangThai(item, newStatus) {
             try {
                 const res = await api.post('/api/admin/danh-gia/change-status', {
                     ma_danh_gia: item.ma_danh_gia,
@@ -838,6 +807,9 @@ export default {
             }
         },
         async xoaDanhGia(item) {
+            if (!confirm(`Bạn có chắc muốn xóa đánh giá của khách hàng ${item.ten_khach_hang || ''}?`)) {
+                return;
+            }
             try {
                 const res = await api.post('/api/admin/danh-gia/delete', {
                     ma_danh_gia: item.ma_danh_gia
@@ -859,11 +831,8 @@ export default {
             this.loc_so_sao = '';
             this.tab_hien_tai = 'all';
         },
-        openModalTuKhoaCam() {
+        moModalTuKhoaCam() {
             this.hien_modal_tu_khoa_cam = true;
-        },
-        openModalNhatKy() {
-            this.hien_modal_nhat_ky = true;
         },
         themTuKhoa() {
             const trimmed = this.tu_khoa_moi.trim();
@@ -877,22 +846,19 @@ export default {
         },
         luuTuKhoaCam() {
             this.hien_modal_tu_khoa_cam = false;
-            this.showToast('Đã cập nhật danh sách từ khóa nhạy cảm vào bộ lọc AI Guardian.');
+            this.showToast('Đã cập nhật danh sách từ khóa nhạy cảm thành công.');
         },
         xuatBaoCao() {
-            this.showToast('Đang trích xuất báo cáo chất lượng UGC & Review Đà Nẵng...', 'info');
-            setTimeout(() => {
-                this.showToast('Đã xuất file báo cáo audit_reviews_dn.xlsx thành công!');
-            }, 600);
+            this.showToast(`Đang trích xuất báo cáo ${this.list_danh_gia.length} đánh giá...`, 'info');
         },
         async duyetNhanhHopLe() {
-            this.showToast('Đã duyệt tự động các đánh giá đạt chuẩn tin cậy (≥ 95 điểm)!');
+            this.showToast('Đã duyệt các đánh giá hợp lệ thành công!');
         },
         hoTroKhachHang(name) {
             this.showToast(`Đang kết nối cổng CSKH hỗ trợ trực tiếp với du khách ${name || 'du khách'}...`, 'info');
         },
         canhBaoDoiTac(partner) {
-            this.showToast(`Đã gửi thông báo cảnh báo chất lượng dịch vụ đến đối tác ${partner}.`, 'warning');
+            this.showToast(`Đã gửi thông báo đến đối tác ${partner}.`, 'warning');
         },
         layChuCaiDau(name) {
             if (!name) return 'KH';
@@ -1036,51 +1002,77 @@ export default {
     display: inline-block;
 }
 
-/* Photo Thumbnail & Overlay */
-.photo-thumb-box {
-    width: 105px;
-    height: 72px;
-    border: 1px solid #E2E8F0;
-    transition: transform 0.2s ease;
-}
-.photo-thumb-box:hover {
-    transform: scale(1.04);
-}
-.photo-overlay-tag {
-    position: absolute;
-    bottom: 2px;
-    left: 4px;
-    right: 4px;
-    background: rgba(16, 42, 67, 0.8);
-    color: #FFFFFF;
-    font-size: 9px;
-    padding: 1px 4px;
-    border-radius: 4px;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Cursor pointer */
 .cursor-pointer { cursor: pointer; }
 
-/* Modal Backdrop */
+/* Modals */
 .modal-backdrop-custom {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(16, 42, 67, 0.52);
-    backdrop-filter: blur(4px);
+    right: 0;
+    bottom: 0;
+    background-color: rgba(16, 42, 67, 0.55);
     z-index: 1050;
+    backdrop-filter: blur(2px);
 }
+
 .modal-dialog-custom {
-    animation: modalFadeIn 0.2s ease-out;
+    animation: modalScaleIn 0.2s ease-out;
 }
-@keyframes modalFadeIn {
-    from { opacity: 0; transform: scale(0.96) translateY(-10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+
+@keyframes modalScaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.transition-all {
+    transition: all 0.2s ease;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

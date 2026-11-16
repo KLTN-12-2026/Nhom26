@@ -17,7 +17,7 @@
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="openModalKiemThu">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="moModalKiemThu">
                     <i class="bx bx-test-tube font-16" style="color: #64748B;"></i>
                     <span>Benchmark Thử Nghiệm</span>
                 </button>
@@ -152,23 +152,23 @@
                                         
                                         <!-- Segment 1: Preference (Pure Black) -->
                                         <circle cx="50" cy="50" r="38" fill="none" stroke="#126782" stroke-width="12"
-                                            :stroke-dasharray="`${(trong_so.preference / 100) * 238.76} 238.76`"
+                                            :stroke-dasharray="`${(trong_so.so_thich / 100) * 238.76} 238.76`"
                                             stroke-dashoffset="0" stroke-linecap="round" />
                                         
                                         <!-- Segment 2: Distance (Sky Blue) -->
                                         <circle cx="50" cy="50" r="38" fill="none" stroke="#17BEBB" stroke-width="12"
-                                            :stroke-dasharray="`${(trong_so.distance / 100) * 238.76} 238.76`"
-                                            :stroke-dashoffset="`-${(trong_so.preference / 100) * 238.76}`" stroke-linecap="round" />
+                                            :stroke-dasharray="`${(trong_so.khoang_cach / 100) * 238.76} 238.76`"
+                                            :stroke-dashoffset="`-${(trong_so.so_thich / 100) * 238.76}`" stroke-linecap="round" />
                                         
                                         <!-- Segment 3: Cost (Purple) -->
                                         <circle cx="50" cy="50" r="38" fill="none" stroke="#102A43" stroke-width="12"
-                                            :stroke-dasharray="`${(trong_so.cost / 100) * 238.76} 238.76`"
-                                            :stroke-dashoffset="`-${((trong_so.preference + trong_so.distance) / 100) * 238.76}`" stroke-linecap="round" />
+                                            :stroke-dasharray="`${(trong_so.chi_phi / 100) * 238.76} 238.76`"
+                                            :stroke-dashoffset="`-${((trong_so.so_thich + trong_so.khoang_cach) / 100) * 238.76}`" stroke-linecap="round" />
                                         
                                         <!-- Segment 4: Rating (Rose) -->
                                         <circle cx="50" cy="50" r="38" fill="none" stroke="#FFB454" stroke-width="12"
-                                            :stroke-dasharray="`${(trong_so.rating / 100) * 238.76} 238.76`"
-                                            :stroke-dashoffset="`-${((trong_so.preference + trong_so.distance + trong_so.cost) / 100) * 238.76}`" stroke-linecap="round" />
+                                            :stroke-dasharray="`${(trong_so.danh_gia / 100) * 238.76} 238.76`"
+                                            :stroke-dashoffset="`-${((trong_so.so_thich + trong_so.khoang_cach + trong_so.chi_phi) / 100) * 238.76}`" stroke-linecap="round" />
                                     </svg>
                                     
                                     <!-- Donut Inner Center Text -->
@@ -184,19 +184,19 @@
                                     <div class="row g-1 font-11">
                                         <div class="col-6 d-flex align-items-center gap-1">
                                             <span class="legend-dot" style="background-color: #126782;"></span>
-                                            <span class="text-muted">Sở thích ({{ trong_so.preference }}%)</span>
+                                            <span class="text-muted">Sở thích ({{ trong_so.so_thich }}%)</span>
                                         </div>
                                         <div class="col-6 d-flex align-items-center gap-1">
                                             <span class="legend-dot" style="background-color: #17BEBB;"></span>
-                                            <span class="text-muted">Khoảng cách ({{ trong_so.distance }}%)</span>
+                                            <span class="text-muted">Khoảng cách ({{ trong_so.khoang_cach }}%)</span>
                                         </div>
                                         <div class="col-6 d-flex align-items-center gap-1">
                                             <span class="legend-dot" style="background-color: #102A43;"></span>
-                                            <span class="text-muted">Ngân sách ({{ trong_so.cost }}%)</span>
+                                            <span class="text-muted">Ngân sách ({{ trong_so.chi_phi }}%)</span>
                                         </div>
                                         <div class="col-6 d-flex align-items-center gap-1">
                                             <span class="legend-dot" style="background-color: #FFB454;"></span>
-                                            <span class="text-muted">Đánh giá ({{ trong_so.rating }}%)</span>
+                                            <span class="text-muted">Đánh giá ({{ trong_so.danh_gia }}%)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -212,10 +212,10 @@
                                             <span>W_preference (Sở thích)</span>
                                         </div>
                                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782;">
-                                            {{ trong_so.preference }}%
+                                            {{ trong_so.so_thich }}%
                                         </span>
                                     </div>
-                                    <input type="range" class="form-range range-pink" min="0" max="100" v-model.number="trong_so.preference" />
+                                    <input type="range" class="form-range range-pink" min="0" max="100" v-model.number="trong_so.so_thich" />
                                     <p class="text-muted font-11 mb-0 fst-italic">
                                         Ưu tiên khớp danh sách thẻ hashtag, POI lọt top 100 năng lượng du khách.
                                     </p>
@@ -229,10 +229,10 @@
                                             <span>W_distance (Khoảng cách & OSRM)</span>
                                         </div>
                                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #17BEBB; color: #172B4D;">
-                                            {{ trong_so.distance }}%
+                                            {{ trong_so.khoang_cach }}%
                                         </span>
                                     </div>
-                                    <input type="range" class="form-range range-blue" min="0" max="100" v-model.number="trong_so.distance" />
+                                    <input type="range" class="form-range range-blue" min="0" max="100" v-model.number="trong_so.khoang_cach" />
                                     <p class="text-muted font-11 mb-0 fst-italic">
                                         Truy vấn ma trận khoảng cách thời gian thực OSRM Đà Nẵng nhằm tối ưu vòng cung di chuyển.
                                     </p>
@@ -246,10 +246,10 @@
                                             <span>W_cost (Chi phí & Vé tham quan)</span>
                                         </div>
                                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #DBEAFE; color: #1D4ED8;">
-                                            {{ trong_so.cost }}%
+                                            {{ trong_so.chi_phi }}%
                                         </span>
                                     </div>
-                                    <input type="range" class="form-range range-purple" min="0" max="100" v-model.number="trong_so.cost" />
+                                    <input type="range" class="form-range range-purple" min="0" max="100" v-model.number="trong_so.chi_phi" />
                                     <p class="text-muted font-11 mb-0 fst-italic">
                                         Giữ hạn mức ngân sách dự kiến, tối ưu combo vé Bà Nà, Ngũ Hành Sơn, Bảo tàng Chăm.
                                     </p>
@@ -263,10 +263,10 @@
                                             <span>W_rating (Độ phổ biến POI)</span>
                                         </div>
                                         <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
-                                            {{ trong_so.rating }}%
+                                            {{ trong_so.danh_gia }}%
                                         </span>
                                     </div>
-                                    <input type="range" class="form-range range-rose" min="0" max="100" v-model.number="trong_so.rating" />
+                                    <input type="range" class="form-range range-rose" min="0" max="100" v-model.number="trong_so.danh_gia" />
                                     <p class="text-muted font-11 mb-0 fst-italic">
                                         Bộ lọc trọng số phân bổ theo lượt đánh giá 4 sao và trải nghiệm thực của du khách.
                                     </p>
@@ -281,7 +281,7 @@
                             <i class="bx bx-info-circle font-16" style="color: #126782;"></i>
                             <span class="font-11 text-dark">Hệ thống tự động chuẩn hóa vector trọng số w_i về tổng 100% khi chạy sinh hành trình.</span>
                         </div>
-                        <a href="javascript:void(0)" class="font-11 fw-bold text-decoration-underline ms-auto" style="color: #126782;" @click="openModalToanGiai">
+                        <a href="javascript:void(0)" class="font-11 fw-bold text-decoration-underline ms-auto" style="color: #126782;" @click="moModalToanGiai">
                             Chi tiết toán giải
                         </a>
                     </div>
@@ -310,7 +310,7 @@
                                     <div class="font-11 text-muted">Số cá thể tạo mới mỗi thế hệ</div>
                                 </div>
                                 <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
-                                    <input type="number" v-model.number="tham_so_ga.population" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 55px; outline: none;" />
+                                    <input type="number" v-model.number="tham_so_ga.quan_the" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 55px; outline: none;" />
                                     <span class="font-11 text-muted ms-1">cá thể</span>
                                 </div>
                             </div>
@@ -322,7 +322,7 @@
                                     <div class="font-11 text-muted">Mức lặp tiến hóa tối đa</div>
                                 </div>
                                 <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
-                                    <input type="number" v-model.number="tham_so_ga.generations" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 55px; outline: none;" />
+                                    <input type="number" v-model.number="tham_so_ga.the_he" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 55px; outline: none;" />
                                     <span class="font-11 text-muted ms-1">vòng</span>
                                 </div>
                             </div>
@@ -335,10 +335,10 @@
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
-                                        <input type="number" step="0.01" min="0" max="1" v-model.number="tham_so_ga.crossoverRate" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
+                                        <input type="number" step="0.01" min="0" max="1" v-model.number="tham_so_ga.tiLeLaiGhep" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
                                     </div>
                                     <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782;">
-                                        {{ Math.round(tham_so_ga.crossoverRate * 100) }}%
+                                        {{ Math.round(tham_so_ga.tiLeLaiGhep * 100) }}%
                                     </span>
                                 </div>
                             </div>
@@ -351,10 +351,10 @@
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1 border border-secondary-subtle">
-                                        <input type="number" step="0.01" min="0" max="1" v-model.number="tham_so_ga.mutationRate" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
+                                        <input type="number" step="0.01" min="0" max="1" v-model.number="tham_so_ga.tiLeDotBien" class="border-0 bg-transparent text-end fw-bold font-13 text-dark" style="width: 50px; outline: none;" />
                                     </div>
                                     <span class="badge rounded-pill font-11 fw-bold px-2 py-1" style="background-color: #E6F4F8; color: #126782;">
-                                        {{ Math.round(tham_so_ga.mutationRate * 100) }}%
+                                        {{ Math.round(tham_so_ga.tiLeDotBien * 100) }}%
                                     </span>
                                 </div>
                             </div>
@@ -365,7 +365,7 @@
                                     <div class="font-12 fw-bold text-dark">Chiến Lược Chọn Lọc</div>
                                     <div class="font-11 text-muted">Selection Strategy</div>
                                 </div>
-                                <select v-model="tham_so_ga.selectionStrategy" class="form-select form-select-sm rounded-pill font-12 fw-semibold border-secondary-subtle text-dark" style="width: 190px;">
+                                <select v-model="tham_so_ga.chienLuocChonLoc" class="form-select form-select-sm rounded-pill font-12 fw-semibold border-secondary-subtle text-dark" style="width: 190px;">
                                     <option value="Tournament Selection">Tournament Selection</option>
                                     <option value="Roulette Wheel Selection">Roulette Wheel Selection</option>
                                     <option value="Rank-based Selection">Rank-based Selection</option>
@@ -378,9 +378,9 @@
                     <div class="d-flex justify-content-between align-items-center pt-2">
                         <div class="font-12 fw-bold text-dark">Bảo toàn cá thể tốt nhất (Elitism)</div>
                         <button class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
-                            :style="{ backgroundColor: tham_so_ga.elitism ? '#126782' : '#F5F7FA', color: tham_so_ga.elitism ? '#FFFFFF' : '#64748B', border: tham_so_ga.elitism ? '1px solid #126782' : '1px solid #E2E8F0' }"
-                            @click="tham_so_ga.elitism = !tham_so_ga.elitism">
-                            {{ tham_so_ga.elitism ? 'Bật (Top 2 Chromosomes)' : 'Tắt (Không lưu)' }}
+                            :style="{ backgroundColor: tham_so_ga.bao_toan_tot_nhat ? '#126782' : '#F5F7FA', color: tham_so_ga.bao_toan_tot_nhat ? '#FFFFFF' : '#64748B', border: tham_so_ga.bao_toan_tot_nhat ? '1px solid #126782' : '1px solid #E2E8F0' }"
+                            @click="tham_so_ga.bao_toan_tot_nhat = !tham_so_ga.bao_toan_tot_nhat">
+                            {{ tham_so_ga.bao_toan_tot_nhat ? 'Bật (Top 2 Chromosomes)' : 'Tắt (Không lưu)' }}
                         </button>
                     </div>
                 </div>
@@ -430,7 +430,7 @@
                             <span class="input-group-text bg-white border-end-0 rounded-start-pill text-muted">
                                 <i class="bx bx-user font-14"></i>
                             </span>
-                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.guestGroup" />
+                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.nhom_khach" />
                         </div>
                     </div>
 
@@ -441,7 +441,7 @@
                             <span class="input-group-text bg-white border-end-0 rounded-start-pill text-muted">
                                 <i class="bx bx-dollar font-14"></i>
                             </span>
-                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.budget" />
+                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.ngan_sach" />
                         </div>
                     </div>
 
@@ -452,7 +452,7 @@
                             <span class="input-group-text bg-white border-end-0 rounded-start-pill text-muted">
                                 <i class="bx bx-calendar font-14"></i>
                             </span>
-                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.duration" />
+                            <input type="text" class="form-control border-start-0 rounded-end-pill font-12 fw-semibold text-dark bg-white" v-model="ho_so_mau.thoi_gian" />
                         </div>
                     </div>
 
@@ -469,7 +469,7 @@
                 <!-- Active Tags Row -->
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <span class="font-11 text-muted">Thẻ sở thích kích hoạt:</span>
-                    <span v-for="(tag, idx) in ho_so_mau.activeTags" :key="idx"
+                    <span v-for="(tag, idx) in ho_so_mau.the_hoat_dong" :key="idx"
                         class="badge rounded-pill font-11 fw-semibold px-2 py-1"
                         :style="mauHuyHieuThe(idx)">
                         #{{ tag }}
@@ -492,10 +492,10 @@
                     <div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="fw-bold font-14" style="color: #FFFFFF;">Hội Tụ Tối Ưu Toàn Cục Thành Công!</span>
-                            <span class="badge rounded-pill font-10 px-2 py-0-5" style="background-color: #17BEBB; color: #172B4D;">{{ ket_qua_mo_phong.runTimeMs }}ms</span>
+                            <span class="badge rounded-pill font-10 px-2 py-0-5" style="background-color: #17BEBB; color: #172B4D;">{{ ket_qua_mo_phong.thoi_gian_chay_ms }}ms</span>
                         </div>
                         <p class="font-11 mb-0 mt-0-5" style="color: #CBD5E1;">
-                            Hành trình {{ ket_qua_mo_phong.stopsCount }} điểm dừng liên tục không bị ngược chiều đường, giảm {{ ket_qua_mo_phong.reducedKm }} km di chuyển.
+                            Hành trình {{ ket_qua_mo_phong.so_diem_dung }} điểm dừng liên tục không bị ngược chiều đường, giảm {{ ket_qua_mo_phong.quang_duong_giam_km }} km di chuyển.
                         </p>
                     </div>
                 </div>
@@ -503,11 +503,11 @@
                 <div class="d-flex align-items-center gap-4 ms-auto">
                     <div>
                         <div class="font-10 fw-bold text-uppercase" style="color: #94A3B8;">ĐIỂM THÍCH NGHI:</div>
-                        <div class="font-20 fw-bold" style="color: #FFB454;">{{ ket_qua_mo_phong.fitnessScore }} / 100</div>
+                        <div class="font-20 fw-bold" style="color: #FFB454;">{{ ket_qua_mo_phong.diem_thich_nghi }} / 100</div>
                     </div>
                     <div class="border-start ps-3" style="border-color: rgba(255, 255, 255, 0.2) !important;">
                         <div class="font-10 fw-bold text-uppercase" style="color: #94A3B8;">TỔNG CHI PHÍ VÉ:</div>
-                        <div class="font-20 fw-bold" style="color: #FFFFFF;">{{ ket_qua_mo_phong.totalCostFormatted }} đ</div>
+                        <div class="font-20 fw-bold" style="color: #FFFFFF;">{{ ket_qua_mo_phong.tong_chi_phi_dinh_dang }} đ</div>
                     </div>
                 </div>
             </div>
@@ -527,26 +527,26 @@
 
                     <!-- List of 6 Stops -->
                     <div class="d-flex flex-column gap-2">
-                        <div v-for="stop in ds_diem_dung_mo_phong" :key="stop.step"
+                        <div v-for="stop in ds_diem_dung_mo_phong" :key="stop.buoc"
                             class="p-2-5 px-3 rounded-4 bg-light border border-secondary-subtle d-flex align-items-center justify-content-between gap-3 stop-item-card transition-all"
-                            :class="{ 'active-stop': id_diem_dung_chon === stop.step }"
-                            @click="id_diem_dung_chon = stop.step">
+                            :class="{ 'active-stop': id_diem_dung_chon === stop.buoc }"
+                            @click="id_diem_dung_chon = stop.buoc">
                             <div class="d-flex align-items-center gap-3">
                                 <!-- Step Circle Badge -->
                                 <div class="step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold font-12"
-                                    :style="{ backgroundColor: stop.badgeColor, color: stop.badgeTextColor || '#FFFFFF' }">
-                                    {{ stop.step }}
+                                    :style="{ backgroundColor: stop.mau_huy_hieu, color: stop.mau_chu_huy_hieu || '#FFFFFF' }">
+                                    {{ stop.buoc }}
                                 </div>
                                 <div>
-                                    <div class="fw-bold text-dark font-13">{{ stop.name }}</div>
+                                    <div class="fw-bold text-dark font-13">{{ stop.ten_diem }}</div>
                                     <div class="font-11 text-muted">
-                                        <span v-if="stop.tagMatch" class="fw-semibold" style="color: #126782;">{{ stop.tagMatch }} • </span>
-                                        <span>{{ stop.description }}</span>
+                                        <span v-if="stop.khop_the" class="fw-semibold" style="color: #126782;">{{ stop.khop_the }} • </span>
+                                        <span>{{ stop.mo_ta }}</span>
                                     </div>
                                 </div>
                             </div>
                             <span class="badge rounded-pill font-11 fw-semibold px-2-5 py-1 text-secondary" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;">
-                                {{ stop.timeSlot }}
+                                {{ stop.khung_gio }}
                             </span>
                         </div>
                     </div>
@@ -696,7 +696,7 @@
                                     </div>
                                 </div>
                                 <button class="btn btn-sm btn-pink-gradient text-white rounded-pill px-3 py-1 font-11 fw-bold text-nowrap"
-                                    @click="openModalOsm">
+                                    @click="moModalOsm">
                                     Phóng to OSRM
                                 </button>
                             </div>
@@ -924,96 +924,96 @@ export default {
 
             // Weights (Must total 100%)
             trong_so: {
-                preference: 40,
-                distance: 30,
-                cost: 15,
-                rating: 15
+                so_thich: 40,
+                khoang_cach: 30,
+                chi_phi: 15,
+                danh_gia: 15
             },
 
             // Genetic Algorithm Hyperparameters
             tham_so_ga: {
-                population: 100,
-                generations: 250,
-                crossoverRate: 0.85,
-                mutationRate: 0.08,
-                selectionStrategy: 'Tournament Selection',
-                elitism: true
+                quan_the: 100,
+                the_he: 250,
+                tiLeLaiGhep: 0.85,
+                tiLeDotBien: 0.08,
+                chienLuocChonLoc: 'Tournament Selection',
+                bao_toan_tot_nhat: true
             },
 
             // Live Sandbox Sample Profile
             ho_so_mau: {
-                guestGroup: 'Gia đình có trẻ nhỏ',
-                budget: '5.000.000 VNĐ',
-                duration: '2 Ngày 2 Đêm (2N2Đ)',
-                activeTags: ['bien_my_khe', 'am_thuc_da_thanh', 'cong_vien_chau_a']
+                nhom_khach: 'Gia đình có trẻ nhỏ',
+                ngan_sach: '5.000.000 VNĐ',
+                thoi_gian: '2 Ngày 2 Đêm (2N2Đ)',
+                the_hoat_dong: ['bien_my_khe', 'am_thuc_da_thanh', 'cong_vien_chau_a']
             },
 
             // Simulation state
             dang_mo_phong: false,
             ket_qua_mo_phong: {
-                runTimeMs: 52,
-                stopsCount: 6,
-                reducedKm: 8.2,
-                fitnessScore: 96.8,
-                totalCostFormatted: '3.450.000'
+                thoi_gian_chay_ms: 52,
+                so_diem_dung: 6,
+                quang_duong_giam_km: 8.2,
+                diem_thich_nghi: 96.8,
+                tong_chi_phi_dinh_dang: '3.450.000'
             },
 
             // Simulated Stops (Chromosome sequence)
             id_diem_dung_chon: 1,
             ds_diem_dung_mo_phong: [
                 {
-                    step: 1,
-                    name: 'Bãi Tắm Mỹ Khê (Công viên Biển Đông)',
-                    tagMatch: 'Khớp thẻ: #bien_my_khe',
-                    description: 'Khởi hành từ khách sạn sáng sớm',
-                    timeSlot: '08:00 - 10:30',
-                    badgeColor: '#126782',
-                    badgeTextColor: '#FFFFFF'
+                    buoc: 1,
+                    ten_diem: 'Bãi Tắm Mỹ Khê (Công viên Biển Đông)',
+                    khop_the: 'Khớp thẻ: #bien_my_khe',
+                    mo_ta: 'Khởi hành từ khách sạn sáng sớm',
+                    khung_gio: '08:00 - 10:30',
+                    mau_huy_hieu: '#126782',
+                    mau_chu_huy_hieu: '#FFFFFF'
                 },
                 {
-                    step: 2,
-                    name: 'Quán Bánh Tráng Cuốn Thịt Heo Bà Mua',
-                    tagMatch: 'Khớp thẻ: #am_thuc_da_thanh',
-                    description: 'Cách điểm 1: 3.2km (7 phút di chuyển)',
-                    timeSlot: '11:00 - 12:30',
-                    badgeColor: '#102A43',
-                    badgeTextColor: '#FFFFFF'
+                    buoc: 2,
+                    ten_diem: 'Quán Bánh Tráng Cuốn Thịt Heo Bà Mua',
+                    khop_the: 'Khớp thẻ: #am_thuc_da_thanh',
+                    mo_ta: 'Cách điểm 1: 3.2km (7 phút di chuyển)',
+                    khung_gio: '11:00 - 12:30',
+                    mau_huy_hieu: '#102A43',
+                    mau_chu_huy_hieu: '#FFFFFF'
                 },
                 {
-                    step: 3,
-                    name: 'Bảo Tàng Điêu Khắc Chăm Đà Nẵng',
-                    tagMatch: '',
-                    description: 'Điểm văn hóa trung tâm • Cách điểm 2: 1.8km (nghỉ trưa/chụp ảnh)',
-                    timeSlot: '13:30 - 15:30',
-                    badgeColor: '#17BEBB',
-                    badgeTextColor: '#172B4D'
+                    buoc: 3,
+                    ten_diem: 'Bảo Tàng Điêu Khắc Chăm Đà Nẵng',
+                    khop_the: '',
+                    mo_ta: 'Điểm văn hóa trung tâm • Cách điểm 2: 1.8km (nghỉ trưa/chụp ảnh)',
+                    khung_gio: '13:30 - 15:30',
+                    mau_huy_hieu: '#17BEBB',
+                    mau_chu_huy_hieu: '#172B4D'
                 },
                 {
-                    step: 4,
-                    name: 'Công Viên Châu Á - Asia Park & Vòng Quay...',
-                    tagMatch: 'Khớp thẻ: #cong_vien_chau_a',
-                    description: 'Thích hợp gia đình có trẻ em',
-                    timeSlot: '16:00 - 18:30',
-                    badgeColor: '#FFB454',
-                    badgeTextColor: '#172B4D'
+                    buoc: 4,
+                    ten_diem: 'Công Viên Châu Á - Asia Park & Vòng Quay...',
+                    khop_the: 'Khớp thẻ: #cong_vien_chau_a',
+                    mo_ta: 'Thích hợp gia đình có trẻ em',
+                    khung_gio: '16:00 - 18:30',
+                    mau_huy_hieu: '#FFB454',
+                    mau_chu_huy_hieu: '#172B4D'
                 },
                 {
-                    step: 5,
-                    name: 'Chợ Đêm Helio & Khu Ẩm Thực Đêm Phố Biển',
-                    tagMatch: '',
-                    description: 'Cách Sun World 200m đi bộ an toàn cho trẻ nhỏ',
-                    timeSlot: '18:45 - 21:00',
-                    badgeColor: '#1D4ED8',
-                    badgeTextColor: '#FFFFFF'
+                    buoc: 5,
+                    ten_diem: 'Chợ Đêm Helio & Khu Ẩm Thực Đêm Phố Biển',
+                    khop_the: '',
+                    mo_ta: 'Cách Sun World 200m đi bộ an toàn cho trẻ nhỏ',
+                    khung_gio: '18:45 - 21:00',
+                    mau_huy_hieu: '#1D4ED8',
+                    mau_chu_huy_hieu: '#FFFFFF'
                 },
                 {
-                    step: 6,
-                    name: 'Cầu Rồng Đà Nẵng (Xem Phun Lửa & Phun N...',
-                    tagMatch: '',
-                    description: 'Điểm kết thúc hành trình ngày 1 rực rỡ',
-                    timeSlot: '21:15 - 22:00',
-                    badgeColor: '#15803D',
-                    badgeTextColor: '#FFFFFF'
+                    buoc: 6,
+                    ten_diem: 'Cầu Rồng Đà Nẵng (Xem Phun Lửa & Phun N...',
+                    khop_the: '',
+                    mo_ta: 'Điểm kết thúc hành trình ngày 1 rực rỡ',
+                    khung_gio: '21:15 - 22:00',
+                    mau_huy_hieu: '#15803D',
+                    mau_chu_huy_hieu: '#FFFFFF'
                 }
             ],
 
@@ -1026,7 +1026,7 @@ export default {
     },
     computed: {
         tongTrongSo() {
-            return this.trong_so.preference + this.trong_so.distance + this.trong_so.cost + this.trong_so.rating;
+            return this.trong_so.so_thich + this.trong_so.khoang_cach + this.trong_so.chi_phi + this.trong_so.danh_gia;
         }
     },
     mounted() {
@@ -1047,7 +1047,7 @@ export default {
                     if (res.data && res.data.status) {
                         this.list_cau_hinh = res.data.data || [];
                         if (res.data.params && res.data.params.preference_weight !== undefined) {
-                            this.trong_so.preference = Math.round(res.data.params.preference_weight);
+                            this.trong_so.so_thich = Math.round(res.data.params.preference_weight);
                         }
                     }
                 })
@@ -1065,9 +1065,9 @@ export default {
         },
         themTheNhanh() {
             const tagsPool = ['check_in_cau_rong', 'lang_nghe_non_nuoc', 'cafe_song_han', 'ban_dao_son_tra'];
-            const available = tagsPool.filter(t => !this.ho_so_mau.activeTags.includes(t));
+            const available = tagsPool.filter(t => !this.ho_so_mau.the_hoat_dong.includes(t));
             if (available.length > 0) {
-                this.ho_so_mau.activeTags.push(available[0]);
+                this.ho_so_mau.the_hoat_dong.push(available[0]);
                 this.showToast(`Đã thêm thẻ #${available[0]} vào hồ sơ mẫu.`, 'info');
             } else {
                 this.showToast('Đã đạt giới hạn thẻ thử nghiệm mẫu.', 'warning');
@@ -1078,16 +1078,16 @@ export default {
             setTimeout(() => {
                 this.dang_mo_phong = false;
                 this.ket_qua_mo_phong = {
-                    runTimeMs: Math.floor(Math.random() * 15) + 48,
-                    stopsCount: 6,
-                    reducedKm: 8.2,
-                    fitnessScore: (95.5 + Math.random() * 2).toFixed(1),
-                    totalCostFormatted: '3.450.000'
+                    thoi_gian_chay_ms: Math.floor(Math.random() * 15) + 48,
+                    so_diem_dung: 6,
+                    quang_duong_giam_km: 8.2,
+                    diem_thich_nghi: (95.5 + Math.random() * 2).toFixed(1),
+                    tong_chi_phi_dinh_dang: '3.450.000'
                 };
                 this.showToast('Mô phỏng giải thuật GA & Dijkstra hoàn tất!', 'success');
             }, 600);
         },
-        openModalKiemThu() {
+        moModalKiemThu() {
             this.hien_modal_kiem_thu = true;
         },
         chayKiemThuToanDien() {
@@ -1096,26 +1096,26 @@ export default {
                 this.showToast('Benchmark hoàn tất: Độ ổn định 99.98%, thời gian phản hồi trung bình 185ms.', 'success');
             }, 500);
         },
-        openModalToanGiai() {
+        moModalToanGiai() {
             this.hien_modal_toan_giai = true;
         },
-        openModalOsm() {
+        moModalOsm() {
             this.hien_modal_osm = true;
         },
         khoiPhucMacDinh() {
             this.trong_so = {
-                preference: 40,
-                distance: 30,
-                cost: 15,
-                rating: 15
+                so_thich: 40,
+                khoang_cach: 30,
+                chi_phi: 15,
+                danh_gia: 15
             };
             this.tham_so_ga = {
-                population: 100,
-                generations: 250,
-                crossoverRate: 0.85,
-                mutationRate: 0.08,
-                selectionStrategy: 'Tournament Selection',
-                elitism: true
+                quan_the: 100,
+                the_he: 250,
+                tiLeLaiGhep: 0.85,
+                tiLeDotBien: 0.08,
+                chienLuocChonLoc: 'Tournament Selection',
+                bao_toan_tot_nhat: true
             };
             this.showToast('Đã khôi phục các tham số mặc định của hệ thống.', 'info');
         },
@@ -1125,9 +1125,9 @@ export default {
             }
 
             const payload = {
-                preference_weight: this.trong_so.preference,
+                preference_weight: this.trong_so.so_thich,
                 configs: [
-                    { khoa_cau_hinh: 'TRONG_SO_SO_THICH', gia_tri: (this.trong_so.preference / 100).toString() }
+                    { khoa_cau_hinh: 'TRONG_SO_SO_THICH', gia_tri: (this.trong_so.so_thich / 100).toString() }
                 ]
             };
 

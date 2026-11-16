@@ -21,7 +21,7 @@
                     <span>{{ dang_xuat_file ? 'Đang xuất...' : 'Xuất Dữ Liệu' }}</span>
                 </button>
                 <button class="btn btn-coastal-primary rounded-pill px-4 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1 text-white"
-                    @click="openModalThem">
+                    @click="moModalThem">
                     <i class="bx bx-user-plus font-16"></i>
                     <span>Thêm Người Dùng Mới</span>
                 </button>
@@ -106,7 +106,7 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG CHI TIÊU</div>
                             <div class="d-flex align-items-center gap-1 mt-1">
-                                <span class="font-22 fw-bold" style="color: #126782;">{{ formatVND(tongChiTieu) }}</span>
+                                <span class="font-22 fw-bold" style="color: #126782;">{{ dinhDangVND(tongChiTieu) }}</span>
                             </div>
                         </div>
                         <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 44px; height: 44px;">
@@ -195,10 +195,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(user, index) in list_nguoi_dung_loc" :key="user.id || user.ma_nguoi_dung" class="table-row-hover">
+                            <tr v-for="(user, index) in list_nguoi_dung_phan_trang" :key="user.id || user.ma_nguoi_dung" class="table-row-hover">
                                 <!-- 1. STT -->
                                 <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
-                                    {{ index + 1 }}
+                                    {{ (trang_hien_tai - 1) * so_muc_moi_trang + index + 1 }}
                                 </td>
 
                                 <!-- 2. Họ và tên -->
@@ -262,7 +262,7 @@
                                         <!-- Dòng hiển thị chi tiêu & số đơn đặt -->
                                         <div class="mt-1 font-11">
                                             <span class="fw-bold" style="color: #172B4D;">
-                                                {{ formatVND(user.tong_chi_tieu) }}
+                                                {{ dinhDangVND(user.tong_chi_tieu) }}
                                             </span>
                                             <span class="text-muted font-10 ms-1">
                                                 ({{ user.so_don_dat || 0 }} đơn tour)
@@ -273,13 +273,13 @@
 
                                 <!-- 6. Trạng thái (Toggle Hoạt động / Tạm khóa) -->
                                 <td class="py-3 text-center align-middle">
-                                    <button @click="changeStatus(user)" v-if="user.trang_thai == 1 || user.trang_thai === 'hoat_dong'"
+                                    <button @click="doiTrangThai(user)" v-if="user.trang_thai == 1 || user.trang_thai === 'hoat_dong'"
                                         class="btn btn-sm rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;"
                                         title="Nhấp để tạm khóa tài khoản này">
                                         Hoạt động
                                     </button>
-                                    <button @click="changeStatus(user)" v-else
+                                    <button @click="doiTrangThai(user)" v-else
                                         class="btn btn-sm rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
                                         title="Nhấp để kích hoạt lại tài khoản này">
@@ -290,7 +290,7 @@
                                 <!-- 7. ACTION (Chỉ 1 nút mở Modal Chi tiết người dùng) -->
                                 <td class="py-3 pe-4 text-center align-middle text-nowrap">
                                     <button class="btn btn-sm btn-coastal-outline rounded-pill px-3 font-11 fw-semibold shadow-2xs d-inline-flex align-items-center gap-1"
-                                        @click="openModalChiTiet(user)" title="Xem chi tiết người dùng">
+                                        @click="moModalChiTiet(user)" title="Xem chi tiết người dùng">
                                         <i class="bx bx-show font-14"></i>
                                         <span>Chi tiết</span>
                                     </button>
@@ -311,22 +311,43 @@
 
             <!-- Table Footer -->
             <div class="p-3 px-4 border-top bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <span class="font-12 text-muted">
-                    Tổng cộng: <b>{{ list_nguoi_dung_loc.length }}</b> / {{ list_nguoi_dung.length }} người dùng
-                </span>
-                <div class="font-11 text-muted d-flex align-items-center gap-3">
-                    <span class="d-inline-flex align-items-center gap-1">
-                        <span class="tier-dot" style="background-color: #17BEBB;"></span> Kim Cương (≥ 30tr)
+                <div class="d-flex align-items-center gap-3 text-muted font-12">
+                    <span>
+                        Hiển thị <b>{{ list_nguoi_dung_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_nguoi_dung_loc.length) }}</b> trong tổng số <b>{{ list_nguoi_dung_loc.length }}</b> người dùng
                     </span>
-                    <span class="d-inline-flex align-items-center gap-1">
-                        <span class="tier-dot" style="background-color: #FFB454;"></span> Vàng (10tr - 30tr)
-                    </span>
-                    <span class="d-inline-flex align-items-center gap-1">
-                        <span class="tier-dot" style="background-color: #64748B;"></span> Bạc (2tr - 10tr)
-                    </span>
-                    <span class="d-inline-flex align-items-center gap-1">
-                        <span class="tier-dot" style="background-color: #C2410C;"></span> Đồng (&lt; 2tr)
-                    </span>
+                    <div class="font-11 text-muted d-none d-lg-flex align-items-center gap-2">
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="tier-dot" style="background-color: #17BEBB;"></span> Kim Cương
+                        </span>
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="tier-dot" style="background-color: #FFB454;"></span> Vàng
+                        </span>
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="tier-dot" style="background-color: #64748B;"></span> Bạc
+                        </span>
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="tier-dot" style="background-color: #C2410C;"></span> Đồng
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                        <i class="bx bx-chevron-left font-18"></i>
+                    </button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                        <i class="bx bx-chevron-right font-18"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -515,7 +536,7 @@
                                 <div class="p-3 rounded-3 border bg-white h-100">
                                     <div class="font-11 text-muted fw-semibold text-uppercase mb-1">Tổng chi tiêu &amp; Đơn tour</div>
                                     <div class="font-13 fw-bold text-dark">
-                                        {{ formatVND(chi_tiet_nguoi_dung.tong_chi_tieu) }}
+                                        {{ dinhDangVND(chi_tiet_nguoi_dung.tong_chi_tieu) }}
                                         <span class="text-muted fw-normal font-11 ms-1">({{ chi_tiet_nguoi_dung.so_don_dat || 0 }} đơn tour)</span>
                                     </div>
                                 </div>
@@ -757,11 +778,25 @@ export default {
                 email: ''
             },
 
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
+
             modalThemInstance: null,
             modalChiTietInstance: null,
             modalSuaInstance: null,
             modalXoaInstance: null
         };
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_hang() {
+            this.trang_hien_tai = 1;
+        },
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         anhHienThiCapNhat() {
@@ -803,6 +838,23 @@ export default {
             }
 
             return result;
+        },
+        list_nguoi_dung_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_nguoi_dung_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_nguoi_dung_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -854,7 +906,7 @@ export default {
             this.loc_hang = '';
             this.loc_trang_thai = '';
         },
-        formatVND(value) {
+        dinhDangVND(value) {
             const num = Number(value || 0);
             return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num);
         },
@@ -921,7 +973,7 @@ export default {
         },
 
         // --- Thêm Mới ---
-        openModalThem() {
+        moModalThem() {
             this.create_nguoi_dung = {
                 ho_va_ten: '',
                 email: '',
@@ -975,7 +1027,7 @@ export default {
         },
 
         // --- Chi Tiết Người Dùng ---
-        openModalChiTiet(user) {
+        moModalChiTiet(user) {
             this.chi_tiet_nguoi_dung = { ...user };
             if (this.modalChiTietInstance) {
                 this.modalChiTietInstance.show();
@@ -986,11 +1038,11 @@ export default {
             const modalEl = this.$refs.modalChiTietNguoiDung;
             if (modalEl && this.modalChiTietInstance) {
                 modalEl.addEventListener('hidden.bs.modal', () => {
-                    this.openModalSua(nguoiDung);
+                    this.moModalSua(nguoiDung);
                 }, { once: true });
                 this.modalChiTietInstance.hide();
             } else {
-                this.openModalSua(nguoiDung);
+                this.moModalSua(nguoiDung);
             }
         },
         moModalXoaTuChiTiet() {
@@ -998,16 +1050,16 @@ export default {
             const modalEl = this.$refs.modalChiTietNguoiDung;
             if (modalEl && this.modalChiTietInstance) {
                 modalEl.addEventListener('hidden.bs.modal', () => {
-                    this.openModalXoa(nguoiDung);
+                    this.moModalXoa(nguoiDung);
                 }, { once: true });
                 this.modalChiTietInstance.hide();
             } else {
-                this.openModalXoa(nguoiDung);
+                this.moModalXoa(nguoiDung);
             }
         },
 
         // --- Cập Nhật ---
-        openModalSua(user) {
+        moModalSua(user) {
             this.giaiPhongAnhXemTruoc();
             this.file_anh_cap_nhat = null;
             this.xoa_anh_cap_nhat = false;
@@ -1135,7 +1187,7 @@ export default {
         },
 
         // --- Xóa ---
-        openModalXoa(user) {
+        moModalXoa(user) {
             this.delete_nguoi_dung = {
                 id: user.id || user.ma_nguoi_dung,
                 ma_nguoi_dung: user.id || user.ma_nguoi_dung,
@@ -1175,7 +1227,7 @@ export default {
         },
 
         // --- Đổi trạng thái ---
-        changeStatus(user) {
+        doiTrangThai(user) {
             api.post('/api/admin/nguoi-dung/change-status', { id: user.id || user.ma_nguoi_dung })
                 .then(res => {
                     if (res.data.status) {
@@ -1383,6 +1435,31 @@ export default {
 .btn-icon-round:hover {
     background-color: #E6F4F8;
     color: #126782;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
 }
 
 .icon-round {

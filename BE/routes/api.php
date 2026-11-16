@@ -16,10 +16,12 @@ use App\Http\Controllers\DiaDiemController;
 use App\Http\Controllers\DanhMucDiaDiemController;
 use App\Http\Controllers\CauHinhHeThongController;
 use App\Http\Controllers\PhanQuyenController;
+use App\Http\Controllers\TrangChuController;
+use App\Http\Controllers\DiaDiemBanDoController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — SmartTrip Đà Nẵng
+| API Routes — Da Nang Smart Trip Planner
 |--------------------------------------------------------------------------
 |
 | Tuân thủ tuyệt đối quy chuẩn BE/CODING_STYLE.md & BE/GIT_WORKFLOW.md:
@@ -36,10 +38,23 @@ use App\Http\Controllers\PhanQuyenController;
 |
 */
 
+// ─── TRANG CHỦ PUBLIC API (Không cần middleware) ──────────
+Route::prefix('trang-chu')->group(function () {
+    Route::get('/get-data',             [TrangChuController::class, 'getData']);
+    Route::match(['get', 'post'], '/tim-kiem', [TrangChuController::class, 'timKiem']);
+});
+// ─── BẢN ĐỒ DU LỊCH PUBLIC API ──────────
+Route::prefix('ban-do')->group(function () {
+    Route::get('/get-data', [ DiaDiemBanDoController::class, 'getData'
+    ]);
+});
+
 // ─── AUTHENTICATION (Không cần middleware - Mục 3.1) ──────────
 Route::post('/dang-ky',             [NguoiDungController::class, 'dangKy']);
 Route::post('/xac-thuc',            [NguoiDungController::class, 'xacThuc']);
 Route::post('/gui-lai-ma',          [NguoiDungController::class, 'guiLaiMa']);
+Route::post('/quen-mat-khau',       [NguoiDungController::class, 'quenMatKhau']);
+Route::post('/dat-mat-khau-moi',    [NguoiDungController::class, 'datMatKhauMoi']);
 Route::post('/dang-nhap',           [NguoiDungController::class, 'dangNhap']);
 Route::get('/kiem-tra-dang-nhap',   [NguoiDungController::class, 'kiemTraDangNhap']);
 Route::post('/dang-xuat',           [NguoiDungController::class, 'dangXuat']);

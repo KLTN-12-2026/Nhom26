@@ -21,7 +21,7 @@
                     <i v-else class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>{{ dang_xuat_file ? 'Đang Xuất File...' : 'Xuất Danh Sách Nhân Sự' }}</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemAdmin">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="moModalThemAdmin">
                     <i class="bx bx-user-plus font-16"></i>
                     <span>Thêm Mới Quản Trị Viên</span>
                 </button>
@@ -194,10 +194,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(admin, index) in list_admin_loc" :key="admin.id">
+                            <tr v-for="(admin, index) in list_admin_phan_trang" :key="admin.id">
                                 <!-- Col 1: STT -->
                                 <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
-                                    {{ index + 1 }}
+                                    {{ (trang_hien_tai - 1) * so_muc_moi_trang + index + 1 }}
                                 </td>
 
                                 <!-- Col 2: Họ và tên -->
@@ -228,11 +228,11 @@
 
                                 <!-- Col 6: Trạng thái (Nút bấm đổi trạng thái) -->
                                 <td class="py-3 text-center align-middle">
-                                    <button @click="changeStatus(admin)" v-if="admin.tinh_trang == 1"
+                                    <button @click="doiTrangThai(admin)" v-if="admin.tinh_trang == 1"
                                         class="btn btn-sm btn-status-active rounded-pill px-3 font-11 fw-semibold shadow-2xs">
                                         Hoạt động
                                     </button>
-                                    <button @click="changeStatus(admin)" v-else
+                                    <button @click="doiTrangThai(admin)" v-else
                                         class="btn btn-sm btn-status-inactive rounded-pill px-3 font-11 fw-semibold shadow-2xs">
                                         Tạm ngưng
                                     </button>
@@ -242,11 +242,11 @@
                                 <td class="py-3 pe-4 text-center align-middle">
                                     <div class="d-inline-flex align-items-center justify-content-center gap-2">
                                         <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalSuaAdmin(admin)" title="Chỉnh sửa thông tin quản trị viên">
+                                            @click="moModalSuaAdmin(admin)" title="Chỉnh sửa thông tin quản trị viên">
                                             <i class="bx bx-edit font-14"></i>
                                         </button>
                                         <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalXoaAdmin(admin)" title="Xóa tài khoản"
+                                            @click="moModalXoaAdmin(admin)" title="Xóa tài khoản"
                                             :disabled="admin.ma_admin == 1">
                                             <i class="bx bx-trash font-14"></i>
                                         </button>
@@ -265,9 +265,28 @@
             </div>
 
             <!-- Table Bottom Pagination -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12 bg-white">
                 <div class="text-muted">
-                    Hiển thị <b>{{ list_admin_loc.length }}</b> trên tổng số <b>{{ list_admin.length }}</b> nhân sự quản trị
+                    Hiển thị <b>{{ list_admin_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_admin_loc.length) }}</b> trên tổng số <b>{{ list_admin_loc.length }}</b> nhân sự quản trị
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                        <i class="bx bx-chevron-left font-18"></i>
+                    </button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                        <i class="bx bx-chevron-right font-18"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -447,6 +466,8 @@ export default {
             dang_xuat_file: false,
             key_search: '',
             loc_id_chuc_vu: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             list_admin: [],
             create_admin: {
                 ho_ten: '',
@@ -477,6 +498,14 @@ export default {
             modalSuaInstance: null,
             modalXoaInstance: null
         };
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_id_chuc_vu() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         // Trích xuất tự động danh sách chức vụ duy nhất trực tiếp từ list_admin (không cần gọi API riêng)
@@ -519,6 +548,23 @@ export default {
             }
 
             return result;
+        },
+        list_admin_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_admin_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_admin_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -584,7 +630,7 @@ export default {
             }
             return coastalStyles[Math.abs(hash) % coastalStyles.length];
         },
-        changeStatus(admin) {
+        doiTrangThai(admin) {
             api.post('/api/admin/tai-khoan-admin/change-status', { id: admin.ma_admin || admin.id })
                 .then(res => {
                     if (res.data.status) {
@@ -606,7 +652,7 @@ export default {
                     }
                 });
         },
-        openModalThemAdmin() {
+        moModalThemAdmin() {
             this.create_admin = {
                 ho_ten: '',
                 email: '',
@@ -648,7 +694,7 @@ export default {
                     }
                 });
         },
-        openModalSuaAdmin(admin) {
+        moModalSuaAdmin(admin) {
             this.update_admin = {
                 id: admin.ma_admin || admin.id,
                 ma_admin: admin.ma_admin || admin.id,
@@ -686,7 +732,7 @@ export default {
                     }
                 });
         },
-        openModalXoaAdmin(admin) {
+        moModalXoaAdmin(admin) {
             if (admin.ma_admin == 1) {
                 if (this.$toast) {
                     this.$toast.warning('Không thể xóa tài khoản Quản trị viên tối cao (Super Admin)!');
@@ -825,7 +871,7 @@ export default {
                 }
             }
         },
-        openModalNhatKy() {
+        moModalNhatKy() {
             if (this.$toast) {
                 this.$toast.info('Đang mở màn hình tra cứu nhật ký kiểm toán hệ thống...');
             }
@@ -1114,5 +1160,44 @@ export default {
 .btn-action-pill:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+}
+
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.btn-icon-round:hover {
+    background-color: #E6F4F8;
+    color: #126782 !important;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
 }
 </style>

@@ -17,6 +17,7 @@ class TourController extends Controller
     public function getData(Request $request)
     {
         $query = TourDuLich::leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
+            ->leftJoin('nguoi_dungs', 'ho_so_doi_tacs.ma_nguoi_dai_dien', '=', 'nguoi_dungs.ma_nguoi_dung')
             ->select(
                 'tour_du_lichs.ma_tour',
                 'tour_du_lichs.ma_tour as id',
@@ -42,8 +43,12 @@ class TourController extends Controller
                 'tour_du_lichs.ly_do_tu_choi',
                 'tour_du_lichs.created_at',
                 'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
+                'ho_so_doi_tacs.ma_so_thue as mst_doi_tac',
                 'ho_so_doi_tacs.email_lien_he as email_doi_tac',
-                'ho_so_doi_tacs.so_dien_thoai as so_dien_thoai_doi_tac'
+                'ho_so_doi_tacs.so_dien_thoai as so_dien_thoai_doi_tac',
+                'ho_so_doi_tacs.dia_chi as dia_chi_doi_tac',
+                'nguoi_dungs.ho_va_ten as nguoi_dai_dien_doi_tac',
+                'ho_so_doi_tacs.giay_phep_kinh_doanh_url as giay_phep_doi_tac'
             )
             ->orderBy('tour_du_lichs.created_at', 'desc');
 
@@ -53,15 +58,62 @@ class TourController extends Controller
 
         $data = $query->get();
 
+        $tourIds = $data->pluck('ma_tour')->all();
+
+        // Lấy dữ liệu tuyến điểm kết hợp OpenStreetMap (OSM) từ dia_diems
+        $tuyenDiems = DB::table('tuyen_diem_tours')
+            ->join('dia_diems', 'tuyen_diem_tours.ma_dia_diem', '=', 'dia_diems.ma_dia_diem')
+            ->whereIn('tuyen_diem_tours.ma_tour', $tourIds)
+            ->select(
+                'tuyen_diem_tours.ma_tour',
+                'tuyen_diem_tours.thu_tu',
+                'dia_diems.ma_dia_diem',
+                'dia_diems.ten_dia_diem',
+                'dia_diems.dia_chi',
+                'dia_diems.osm_id',
+                'dia_diems.vi_do',
+                'dia_diems.kinh_do',
+                'dia_diems.thoi_luong_tham_quan',
+                'dia_diems.gio_mo_cua',
+                'dia_diems.gio_dong_cua',
+                'dia_diems.gia_tham_khao'
+            )
+            ->orderBy('tuyen_diem_tours.thu_tu', 'asc')
+            ->get()
+            ->groupBy('ma_tour');
+
+        // Lấy lịch khởi hành thực tế
+        $lichKhoiHanhs = DB::table('lich_khoi_hanhs')
+            ->whereIn('ma_tour', $tourIds)
+            ->select('ma_tour', 'ma_lich_khoi_hanh', 'ngay_khoi_hanh', 'ngay_ket_thuc_du_kien', 'gio_khoi_hanh', 'tong_so_cho', 'so_cho_con_lai', 'trang_thai')
+            ->orderBy('ngay_khoi_hanh', 'asc')
+            ->get()
+            ->groupBy('ma_tour');
+
+        // Lấy chính sách hủy tour thực tế
+        $chinhSachHuys = DB::table('chinh_sach_huy_tours')
+            ->whereIn('ma_tour', $tourIds)
+            ->select('ma_tour', 'ma_chinh_sach', 'so_gio_truoc_khoi_hanh', 'ti_le_hoan_tien')
+            ->orderBy('so_gio_truoc_khoi_hanh', 'desc')
+            ->get()
+            ->groupBy('ma_tour');
+
+        foreach ($data as $tour) {
+            $tour->tuyen_diem = $tuyenDiems->get($tour->ma_tour, []);
+            $tour->lich_khoi_hanh = $lichKhoiHanhs->get($tour->ma_tour, []);
+            $tour->chinh_sach_huy = $chinhSachHuys->get($tour->ma_tour, []);
+        }
+
         $doiTacList = HoSoDoiTac::select('ma_doi_tac', 'ten_cong_ty as ten_doi_tac')
             ->orderBy('ten_cong_ty', 'asc')
             ->get();
 
         $stats = [
-            'tong_so'   => TourDuLich::count(),
-            'da_duyet'  => TourDuLich::where('trang_thai_duyet', 'da_duyet')->orWhere('trang_thai_duyet', 'DaDuyet')->count(),
-            'cho_duyet' => TourDuLich::where('trang_thai_duyet', 'cho_duyet')->orWhere('trang_thai_duyet', 'ChoDuyet')->count(),
-            'tu_choi'   => TourDuLich::where('trang_thai_duyet', 'tu_choi')->orWhere('trang_thai_duyet', 'TuChoi')->count(),
+            'tong_so'     => TourDuLich::count(),
+            'da_duyet'    => TourDuLich::whereIn('trang_thai_duyet', ['da_duyet', 'DaDuyet', 'approved'])->count(),
+            'cho_duyet'   => TourDuLich::whereIn('trang_thai_duyet', ['cho_duyet', 'ChoDuyet', 'pending'])->count(),
+            'can_bo_sung' => TourDuLich::whereIn('trang_thai_duyet', ['can_bo_sung', 'CanBoSung', 'supplement'])->count(),
+            'tu_choi'     => TourDuLich::whereIn('trang_thai_duyet', ['tu_choi', 'TuChoi', 'rejected'])->count(),
         ];
 
         return response()->json([
@@ -230,7 +282,7 @@ class TourController extends Controller
     }
 
     /**
-     * Xét duyệt tour du lịch (da_duyet, cho_duyet, tu_choi)
+     * Xét duyệt tour du lịch (da_duyet, cho_duyet, can_bo_sung, tu_choi)
      */
     public function duyetTour(Request $request)
     {
@@ -239,15 +291,32 @@ class TourController extends Controller
 
         if ($tour) {
             $trang_thai = strtolower($request->trang_thai_duyet ?? 'da_duyet');
+            if (in_array($trang_thai, ['approved', 'da_duyet', 'daduyet'])) {
+                $trang_thai = 'da_duyet';
+            } elseif (in_array($trang_thai, ['supplement', 'can_bo_sung', 'canbosung'])) {
+                $trang_thai = 'can_bo_sung';
+            } elseif (in_array($trang_thai, ['rejected', 'tu_choi', 'tuchoi'])) {
+                $trang_thai = 'tu_choi';
+            } elseif (in_array($trang_thai, ['pending', 'cho_duyet', 'choduyet'])) {
+                $trang_thai = 'cho_duyet';
+            }
+
             $tour->trang_thai_duyet = $trang_thai;
             if ($trang_thai === 'tu_choi') {
                 $tour->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Lịch trình hoặc thông tin giá tour chưa đạt yêu cầu.';
+            } else if ($trang_thai === 'can_bo_sung') {
+                $tour->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Cần bổ sung thêm thông tin chi tiết lộ trình hoặc chính sách tour.';
             } else if ($trang_thai === 'da_duyet') {
                 $tour->ly_do_tu_choi = null;
             }
             $tour->save();
 
-            $actionText = $trang_thai === 'da_duyet' ? 'Phê duyệt' : ($trang_thai === 'tu_choi' ? 'Từ chối' : 'Cập nhật');
+            $actionText = match ($trang_thai) {
+                'da_duyet' => 'Phê duyệt',
+                'tu_choi' => 'Từ chối / Thu hồi',
+                'can_bo_sung' => 'Yêu cầu bổ sung',
+                default => 'Cập nhật',
+            };
 
             return response()->json([
                 'status'  => 1,

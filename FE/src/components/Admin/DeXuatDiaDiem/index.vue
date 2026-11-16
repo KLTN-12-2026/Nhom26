@@ -1,484 +1,708 @@
 <template>
-    <div class="admin-page-container">
-        <!-- 1. Top Badges & Breadcrumb Area -->
-        <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge-portal-coastal">
-                    <i class="bx bx-check-shield me-1"></i> CỔNG THẨM ĐỊNH ĐIỂM ĐẾN
-                </span>
-                <span class="badge-live-queue">
-                    <span class="live-dot"></span> Live Queue
-                </span>
-            </div>
-            <div class="text-coastal-muted font-12">
-                Da Nang Smart Trip Planner • POI Verification Engine v3.2
-            </div>
-        </div>
-
-        <!-- 2. Header & Action Buttons -->
-        <div class="d-flex flex-wrap align-items-start justify-content-between mb-4 gap-3">
-            <div class="header-left">
-                <h3 class="page-title mb-1">Kiểm Duyệt Địa Điểm Đề Xuất (POI Moderation Queue)</h3>
-                <p class="small mb-0 header-desc">
-                    Thẩm định tính chính xác pháp lý, tọa độ GPS thực địa, thông tin giấy phép vệ sinh ATTP/an toàn du lịch và ảnh thực tế của các địa điểm mới do đối tác gửi lên trước khi đồng bộ vào kho dữ liệu TP Đà Nẵng.
+    <div class="poi-moderation-page p-3 p-lg-4">
+        <!-- Top Pill Tag & Title Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border" style="background-color: #F5FAFC; border-color: rgba(18, 103, 130, 0.22) !important;">
+                    <span class="pulse-dot-cyan"></span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">KIỂM ĐỊNH TỌA ĐỘ GIS & ĐỀ XUẤT ĐIỂM ĐẾN (POI)</span>
+                </div>
+                <h2 class="page-title fw-bold mb-1 font-24" style="color: #17324D;">Xét Duyệt & Quản Lý Đề Xuất Địa Điểm</h2>
+                <p class="text-muted font-13 mb-0" style="max-width: 820px;">
+                    Thẩm định thông tin địa điểm du lịch, tọa độ bản đồ OpenStreetMap (OSM), danh mục và phê duyệt cấp phép đồng bộ vào kho dữ liệu TP Đà Nẵng.
                 </p>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2 header-actions">
-                <button class="btn btn-coastal-outline btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm" @click="openModalQuyChuan">
-                    <i class="bx bx-book-bookmark me-1 text-coastal-primary"></i> Quy Chuẩn Thẩm Định POI
+
+            <!-- Top Action Buttons -->
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="layDuLieu">
+                    <i class="bx bx-refresh font-16" style="color: #126782;"></i>
+                    <span>Tải Lại Dữ Liệu</span>
                 </button>
-                <button class="btn btn-coastal-outline btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm" @click="xuatBaoCao">
-                    <i class="bx bx-download me-1 text-coastal-primary"></i> Xuất Báo Cáo Thẩm Định
-                </button>
-                <button class="btn btn-coastal-primary btn-sm rounded-pill px-3 py-2 fw-bold" @click="duyetHangLoat">
-                    <i class="bx bx-check-double me-1"></i> Duyệt Hàng Loạt Theo Batch ({{ list_de_xuat.length }})
+                <button class="btn btn-ocean text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="xuatDanhSach">
+                    <i class="bx bx-download font-16"></i>
+                    <span>Xuất Danh Sách</span>
                 </button>
             </div>
         </div>
 
-        <!-- 3. 4 KPI Metrics Cards -->
+        <!-- 4 KPI Metrics Cards (Chỉ tính toán từ dữ liệu thực tế trong Database) -->
         <div class="row g-3 mb-4">
-            <!-- Card 1: Hàng đợi chờ duyệt -->
-            <div class="col-xl-3 col-sm-6">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="d-flex justify-content-between align-items-start">
+            <!-- KPI 1: Chờ thẩm định -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'pending'">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="kpi-label">HÀNG ĐỢI CHỜ DUYỆT</span>
-                            <h2 class="kpi-value mb-1">{{ list_de_xuat.length }}</h2>
-                            <small class="text-coastal-pending font-12 fw-semibold">+4 hồ sơ mới trong 24h qua</small>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongChoDuyet }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
+                                    Chờ xử lý
+                                </span>
+                            </div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỊA ĐIỂM CHỜ DUYỆT</div>
                         </div>
-                        <div class="kpi-icon-box kpi-icon-coastal-pending">
-                            <i class="bx bx-clipboard"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 42px; height: 42px;">
+                            <i class="bx bx-time-five font-20" style="color: #B45309;"></i>
                         </div>
+                    </div>
+                    <div class="pt-2 border-top">
+                        <small class="font-11 text-muted">
+                            Địa điểm mới đề xuất đang chờ thẩm định
+                        </small>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 2: Đã duyệt tháng này -->
-            <div class="col-xl-3 col-sm-6">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="d-flex justify-content-between align-items-start">
+            <!-- KPI 2: Đã phê duyệt -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'approved'">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="kpi-label">ĐÃ DUYỆT THÁNG NÀY</span>
-                            <h2 class="kpi-value mb-1">45</h2>
-                            <small class="text-coastal-approved font-12 fw-semibold">93.8% Tỉ lệ đạt tiêu chuẩn sàn</small>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongDaDuyet }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    Đang hoạt động
+                                </span>
+                            </div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỊA ĐIỂM ĐÃ DUYỆT</div>
                         </div>
-                        <div class="kpi-icon-box kpi-icon-coastal-approved">
-                            <i class="bx bx-check-circle"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DCFCE7; width: 42px; height: 42px;">
+                            <i class="bx bx-check-shield font-20" style="color: #15803D;"></i>
                         </div>
+                    </div>
+                    <div class="pt-2 border-top">
+                        <small class="font-11 text-muted">
+                            Đã phê duyệt hiển thị trên bản đồ du lịch
+                        </small>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 3: Yêu cầu bổ sung -->
-            <div class="col-xl-3 col-sm-6">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="d-flex justify-content-between align-items-start">
+            <!-- KPI 3: Cần bổ sung thông tin -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'supplement'">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="kpi-label">YÊU CẦU BỔ SUNG</span>
-                            <h2 class="kpi-value text-coastal-processing mb-1">06</h2>
-                            <small class="text-coastal-muted font-12"><strong class="text-coastal-processing">Chờ</strong> đối tác gửi giấy phép con</small>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ soLuongCanBoSung }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA;">
+                                    Cần bổ sung
+                                </span>
+                            </div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">CẦN BỔ SUNG TỌA ĐỘ / HỒ SƠ</div>
                         </div>
-                        <div class="kpi-icon-box kpi-icon-coastal-processing">
-                            <i class="bx bx-undo"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FFEDD5; width: 42px; height: 42px;">
+                            <i class="bx bx-edit font-20" style="color: #C2410C;"></i>
                         </div>
+                    </div>
+                    <div class="pt-2 border-top">
+                        <small class="font-11 text-muted">
+                            Chờ đối tác cập nhật tọa độ OSM / ảnh thực tế
+                        </small>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 4: Sai lệch GPS tự động -->
-            <div class="col-xl-3 col-sm-6">
-                <div class="kpi-card p-3 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="d-flex justify-content-between align-items-start">
+            <!-- KPI 4: Tổng số địa điểm đề xuất -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card p-3 rounded-4 bg-white border shadow-xs h-100 d-flex flex-column justify-content-between cursor-pointer" @click="loc_trang_thai = 'all'">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="kpi-label">SAI LỆCH GPS TỰ ĐỘNG</span>
-                            <h2 class="kpi-value mb-1">0.8%</h2>
-                            <small class="text-coastal-approved font-12 fw-semibold">◆ Thuật toán OSM khớp chuẩn</small>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="font-28 fw-bold" style="color: #17324D;">{{ list_de_xuat.length }}</span>
+                                <span class="badge rounded-pill font-11 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
+                                    Toàn bộ
+                                </span>
+                            </div>
+                            <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">TỔNG ĐỊA ĐIỂM HỆ THỐNG</div>
                         </div>
-                        <div class="kpi-icon-box kpi-icon-coastal-accent">
-                            <i class="bx bx-satellite"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 42px; height: 42px;">
+                            <i class="bx bx-map-pin font-20" style="color: #126782;"></i>
                         </div>
+                    </div>
+                    <div class="pt-2 border-top">
+                        <small class="font-11 text-muted">
+                            Dữ liệu thực tế từ bảng dia_diems
+                        </small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 4. Master-Detail Layout (Two Columns) -->
-        <div class="row g-3">
-            <!-- LEFT COLUMN: Danh Sách Hồ Sơ Chờ Duyệt (approx 4.2 cols) -->
-            <div class="col-lg-4 col-xl-4">
-                <div class="queue-master-container">
-                    <!-- Queue Header & Filters -->
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bx bx-time text-coastal-primary font-18"></i>
-                            <h6 class="fw-bold text-coastal-navy mb-0 font-13">DANH SÁCH HỒ SƠ CHỜ DUYỆT ({{ list_de_xuat.length }})</h6>
+        <!-- 2 Columns Main Layout: Left Queue & Right POI Inspection Sheet -->
+        <div class="row g-4 mb-4">
+            <!-- LEFT COLUMN: DANH SÁCH ĐỊA ĐIỂM ĐỀ XUẤT -->
+            <div class="col-12 col-lg-5 col-xl-4">
+                <div class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <!-- Filter Tabs: Chờ duyệt | Cần bổ sung | Đã duyệt | Từ chối -->
+                        <div class="d-flex align-items-center gap-1 mb-3 flex-wrap">
+                            <button 
+                                class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'pending' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'pending'"
+                            >
+                                Chờ duyệt ({{ soLuongChoDuyet }})
+                            </button>
+                            <button 
+                                class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'supplement' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'supplement'"
+                            >
+                                Cần bổ sung ({{ soLuongCanBoSung }})
+                            </button>
+                            <button 
+                                class="btn btn-sm rounded-pill px-3 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'approved' ? 'btn-ocean-tab text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'approved'"
+                            >
+                                Đã duyệt ({{ soLuongDaDuyet }})
+                            </button>
+                            <button 
+                                v-if="soLuongTuChoi > 0"
+                                class="btn btn-sm rounded-pill px-2-5 py-1 font-11 fw-bold transition-all"
+                                :class="loc_trang_thai === 'rejected' ? 'btn-danger text-white shadow-xs' : 'btn-light text-muted'"
+                                @click="loc_trang_thai = 'rejected'"
+                            >
+                                Từ chối ({{ soLuongTuChoi }})
+                            </button>
                         </div>
-                        <div class="d-flex gap-1">
-                            <button class="filter-pill-btn" :class="{ active: loc_danh_muc === 'all' }" @click="loc_danh_muc = 'all'">
-                                Tất cả
-                            </button>
-                            <button class="filter-pill-btn" :class="{ active: loc_danh_muc === 'sinh_thai' }" @click="loc_danh_muc = 'sinh_thai'">
-                                Sinh Thái
-                            </button>
-                            <button class="filter-pill-btn" :class="{ active: loc_danh_muc === 'am_thuc' }" @click="loc_danh_muc = 'am_thuc'">
-                                Ẩm Thực
-                            </button>
-                        </div>
-                    </div>
 
-                    <!-- Queue List Cards -->
-                    <div class="queue-list d-flex flex-column gap-3">
-                        <div 
-                            v-for="item in list_de_xuat_loc" 
-                            :key="item.id" 
-                            class="queue-item-card p-3 rounded-4 bg-white border shadow-sm cursor-pointer"
-                            :class="{ 'item-selected': de_xuat_chon && de_xuat_chon.id === item.id }"
-                            @click="chonDeXuat(item)"
-                        >
-                            <!-- Top row: Code & Time -->
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="badge-poi-code">{{ item.code }}</span>
-                                <span class="text-coastal-muted font-11">
-                                    <i class="bx bx-time-five me-1"></i>{{ item.time_ago }}
-                                </span>
+                        <!-- Quick Search Input -->
+                        <div class="position-relative mb-3">
+                            <i class="bx bx-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted font-15"></i>
+                            <input 
+                                type="text" 
+                                v-model="key_search" 
+                                class="form-control form-control-sm rounded-pill ps-5 pe-4 bg-light border-0 font-12"
+                                placeholder="Tìm theo tên địa điểm, địa chỉ, danh mục..." 
+                            />
+                        </div>
+
+                        <!-- POI Queue List -->
+                        <div class="poi-queue-list d-flex flex-column gap-2-5">
+                            <div v-if="list_de_xuat_loc.length === 0" class="p-4 text-center text-muted font-12 bg-light rounded-4">
+                                <i class="bx bx-folder-open font-28 d-block mb-1 text-muted"></i>
+                                Không có địa điểm nào trong danh mục này.
                             </div>
 
-                            <!-- Name -->
-                            <h6 class="queue-item-title mb-1 text-coastal-navy fw-bold font-14">{{ item.name }}</h6>
+                            <div 
+                                v-for="p in list_de_xuat_phan_trang" 
+                                :key="p.id"
+                                class="poi-queue-card p-3 rounded-4 transition-all cursor-pointer border"
+                                :class="de_xuat_chon.id === p.id ? 'active-poi-card' : 'bg-white hover-shadow'"
+                                @click="chonDeXuat(p)"
+                            >
+                                <!-- Top Row: Code & Time -->
+                                <div class="d-flex align-items-center justify-content-between mb-1-5">
+                                    <div class="d-flex align-items-center gap-1-5">
+                                        <span 
+                                            class="status-dot" 
+                                            :class="{
+                                                'dot-green': p.status === 'approved',
+                                                'dot-amber': p.status === 'pending',
+                                                'dot-orange': p.status === 'supplement',
+                                                'dot-red': p.status === 'rejected'
+                                            }"
+                                        ></span>
+                                        <span class="font-11 fw-bold font-mono" style="color: #17324D;">{{ p.code }}</span>
+                                    </div>
+                                    <span class="font-10 text-muted">{{ p.created_at_formatted }}</span>
+                                </div>
 
-                            <!-- Partner & District -->
-                            <div class="d-flex align-items-center gap-2 mb-2 font-12 text-coastal-muted">
-                                <span class="partner-name"><i class="bx bx-building me-1"></i>{{ item.partner_name }}</span>
-                                <span class="badge border font-10" style="background-color: #F5F7FA; color: #64748B; border-color: #E2E8F0 !important;">{{ item.district }}</span>
-                            </div>
-
-                            <!-- Status / Tag Indicator -->
-                            <div class="d-flex justify-content-between align-items-center font-12 pt-1 border-top" style="border-color: #E2E8F0 !important;">
-                                <span v-if="de_xuat_chon && de_xuat_chon.id === item.id" class="text-coastal-primary fw-semibold font-11">
-                                    <span class="active-dot"></span> Đang thẩm định chi tiết
-                                </span>
-                                <span v-else-if="item.alert_tag" class="badge-subtle-blue font-11">
-                                    {{ item.alert_tag }}
-                                </span>
-                                <span v-else class="text-coastal-muted font-11">
-                                    {{ item.category_tag }}
-                                </span>
-
-                                <span v-if="de_xuat_chon && de_xuat_chon.id === item.id" class="text-coastal-primary fw-bold">
-                                    <i class="bx bx-right-arrow-alt font-18"></i>
-                                </span>
-                                <span v-else class="badge-pending-coastal font-10">
-                                    Chờ duyệt
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT COLUMN: Hồ Sơ Đang Xét Chi Tiết (approx 7.8 cols) -->
-            <div class="col-lg-8 col-xl-8" v-if="de_xuat_chon">
-                <div class="detail-panel p-4 rounded-4 bg-white border shadow-sm">
-                    <!-- Detail Header Area -->
-                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <span class="badge-detail-code">Hồ sơ đang xét {{ de_xuat_chon.code }}</span>
-                            <span class="badge-draft">Bảng: dia_diem (Draft)</span>
-                        </div>
-                        <div class="partner-author-box text-end">
-                            <span class="author-label d-block text-coastal-muted font-10 text-uppercase fw-bold">ĐƠN VỊ ĐỀ XUẤT</span>
-                            <strong class="text-coastal-navy font-13">{{ de_xuat_chon.partner_name }}</strong>
-                            <span class="d-block text-coastal-muted font-11">Mã ĐT: {{ de_xuat_chon.partner_code }}</span>
-                        </div>
-                    </div>
-
-                    <!-- POI Big Title -->
-                    <h4 class="fw-bold mb-3 poi-main-title">{{ de_xuat_chon.name }}</h4>
-
-                    <!-- 2 Info Blocks: Time/Price & Tags -->
-                    <div class="row g-3 mb-4">
-                        <!-- Left Block: Time & Price -->
-                        <div class="col-md-6">
-                            <div class="info-highlight-box p-3 rounded-3 h-100">
+                                <!-- POI Name with thumbnail -->
                                 <div class="d-flex align-items-center gap-2 mb-2">
-                                    <i class="bx bx-time text-coastal-primary font-16"></i>
-                                    <span class="font-11 fw-bold text-uppercase text-coastal-navy">THỜI GIAN HOẠT ĐỘNG & GIÁ DỊCH VỤ</span>
+                                    <img 
+                                        :src="p.hinh_anh" 
+                                        :alt="p.ten_dia_diem"
+                                        class="rounded-3 object-fit-cover border flex-shrink-0"
+                                        style="width: 48px; height: 48px;"
+                                        @error="xuLyLoiAnh"
+                                    />
+                                    <div class="overflow-hidden">
+                                        <h6 class="font-13 fw-bold mb-0 text-truncate" style="color: #17324D;" :title="p.ten_dia_diem">
+                                            {{ p.ten_dia_diem }}
+                                        </h6>
+                                        <div class="font-11 text-muted text-truncate" :title="p.dia_chi">
+                                            {{ p.dia_chi }}
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="font-13 text-coastal-muted mb-1">
-                                    Khung giờ: <strong class="text-coastal-navy">{{ de_xuat_chon.opening_hours }}</strong>
-                                </div>
-                                <div class="font-13 text-coastal-muted">
-                                    Giá vé niêm yết: <strong class="text-coastal-primary font-14">{{ de_xuat_chon.ticket_price }}</strong>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- Right Block: Tags -->
-                        <div class="col-md-6">
-                            <div class="info-highlight-box p-3 rounded-3 h-100">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <i class="bx bx-purchase-tag text-coastal-primary font-16"></i>
-                                    <span class="font-11 fw-bold text-uppercase text-coastal-navy">THẺ SỞ THÍCH ĐỐI TÁC ĐỀ XUẤT</span>
-                                </div>
-                                <div class="d-flex flex-wrap gap-1">
-                                    <span v-for="tag in de_xuat_chon.tags" :key="tag" class="tag-pill-coastal">
-                                        #{{ tag }}
+                                <!-- Badges Row (Chỉ hiển thị dữ liệu thực tế từ Database) -->
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
+                                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                                        <span class="badge rounded-pill font-10 fw-bold px-2 py-0-5" style="background-color: #E6F4F8; color: #126782;">
+                                            {{ p.ten_danh_muc || 'Địa điểm du lịch' }}
+                                        </span>
+                                        <span class="badge rounded-pill font-10 fw-semibold px-2 py-0-5 bg-light text-dark border">
+                                            {{ p.gia_tham_khao_str }}
+                                        </span>
+                                        <span v-if="p.osm_id" class="badge rounded-pill font-10 fw-semibold px-2 py-0-5 font-mono" style="background-color: #E0F2FE; color: #0369A1;">
+                                            OSM
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Badge Trạng thái duyệt thực tế -->
+                                    <span 
+                                        class="badge rounded-pill font-10 fw-bold px-2 py-0-5"
+                                        :style="layKieuHuyHieuTrangThai(p.status)"
+                                    >
+                                        {{ layNhanTrangThai(p.status) }}
                                     </span>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- SECTION 1: Kiểm Tra Tọa Độ GPS Thực Địa (WGS84) -->
-                    <div class="detail-section mb-4">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-circle icon-circle-coastal">
-                                    <i class="bx bx-map-pin"></i>
-                                </div>
-                                <div>
-                                    <h6 class="fw-bold text-coastal-navy mb-0 font-14">Kiểm tra Tọa Độ GPS Thực Địa (WGS84)</h6>
-                                    <small class="text-coastal-muted font-12">
-                                        Tọa độ do đối tác gửi: <strong class="text-coastal-navy">{{ de_xuat_chon.coordinates }}</strong> • {{ de_xuat_chon.address }}
-                                    </small>
-                                </div>
+                        <!-- Pagination Footer -->
+                        <div v-if="list_de_xuat_loc.length > 0" class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mt-3 font-12">
+                            <div class="text-muted">
+                                Hiển thị <b>{{ (trang_hien_tai - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_de_xuat_loc.length) }}</b> trong <b>{{ list_de_xuat_loc.length }}</b>
                             </div>
-                            <span class="badge-osm-pass">
-                                <i class="bx bx-check-circle me-1"></i> Độ lệch OSM: &lt; 1.2m (Đạt)
-                            </span>
-                        </div>
-
-                        <!-- Simulated Interactive Map Box -->
-                        <div class="map-preview-container rounded-4 position-relative overflow-hidden border">
-                            <!-- Map View Mode Switchers -->
-                            <div class="map-controls-top-left">
-                                <div class="btn-group btn-group-sm bg-white rounded-pill shadow-sm p-1">
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 fw-bold" :class="che_do_ban_do === 'osm' ? 'btn-coastal-primary' : 'btn-light text-coastal-muted'" @click="che_do_ban_do = 'osm'">
-                                        OSM Chuẩn
-                                    </button>
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 fw-bold" :class="che_do_ban_do === 'satellite' ? 'btn-coastal-primary' : 'btn-light text-coastal-muted'" @click="che_do_ban_do = 'satellite'">
-                                        Vệ Tinh
-                                    </button>
-                                    <button class="btn btn-sm rounded-pill px-3 py-1 fw-bold" :class="che_do_ban_do === 'terrain' ? 'btn-coastal-primary' : 'btn-light text-coastal-muted'" @click="che_do_ban_do = 'terrain'">
-                                        Địa Hình
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Stylized Vector Map Graphics -->
-                            <div class="stylized-map-surface">
-                                <svg viewBox="0 0 800 320" class="w-100 h-100 map-svg-render" preserveAspectRatio="none">
-                                    <defs>
-                                        <linearGradient id="oceanGrad" x1="0" y1="0" x2="1" y2="1">
-                                            <stop offset="0%" stop-color="#BAE6FD" />
-                                            <stop offset="100%" stop-color="#7DD3FC" />
-                                        </linearGradient>
-                                        <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#F5F7FA" />
-                                            <stop offset="100%" stop-color="#E2E8F0" />
-                                        </linearGradient>
-                                    </defs>
-
-                                    <!-- Sea & Bay -->
-                                    <rect width="800" height="320" fill="url(#oceanGrad)" />
-
-                                    <!-- Land mass Da Nang -->
-                                    <path d="M0,0 L350,0 Q390,70 380,140 Q450,170 540,160 Q620,180 660,250 L680,320 L0,320 Z" fill="url(#landGrad)" opacity="0.9" />
-                                    
-                                    <!-- Roads / Highways -->
-                                    <path d="M0,80 Q250,90 380,140 T540,160 T800,280" fill="none" stroke="#FFFFFF" stroke-width="6" />
-                                    <path d="M0,80 Q250,90 380,140 T540,160 T800,280" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="8 4" />
-                                    <path d="M220,0 Q260,90 300,160 T350,320" fill="none" stroke="#F5FAFC" stroke-width="4" />
-
-                                    <!-- Labels on Map -->
-                                    <text x="210" y="110" font-size="11" fill="#64748B" font-weight="600">Suối Lương Eco Park</text>
-                                    <text x="50" y="70" font-size="11" fill="#64748B">Đèo Hải Vân</text>
-                                    <text x="440" y="140" font-size="12" fill="#126782" font-weight="700">VỊNH ĐÀ NẴNG</text>
-                                    <text x="630" y="220" font-size="11" fill="#64748B">Bán Đảo Sơn Trà</text>
-                                    <text x="560" y="270" font-size="11" fill="#172B4D" font-weight="600">Sông Hàn (Hải Châu)</text>
-
-                                    <!-- Point of Interest Target Pulse & Marker -->
-                                    <circle cx="280" cy="125" r="28" fill="#17BEBB" opacity="0.18">
-                                        <animate attributeName="r" values="16;34;16" dur="2s" repeatCount="indefinite" />
-                                        <animate attributeName="opacity" values="0.28;0;0.28" dur="2s" repeatCount="indefinite" />
-                                    </circle>
-                                    <circle cx="280" cy="125" r="16" fill="#17BEBB" opacity="0.3" />
-                                    <circle cx="280" cy="125" r="8" fill="#126782" stroke="#FFFFFF" stroke-width="2" />
-                                </svg>
-
-                                <!-- Floating Map Pin Tag -->
-                                <div class="floating-pin-badge">
-                                    <div class="pin-icon-wrap">
-                                        <i class="bx bx-map-pin"></i>
-                                    </div>
-                                    <span class="pin-text">Vị trí POI thực tế</span>
-                                </div>
-                            </div>
-
-                            <!-- Bottom bar inside map: Coordinates & Fullscreen -->
-                            <div class="map-bottom-bar d-flex justify-content-between align-items-center px-3 py-2">
-                                <span class="font-monospace text-white font-12">
-                                    Lat: {{ de_xuat_chon.lat }}° N | Lon: {{ de_xuat_chon.lon }}° E
-                                </span>
-                                <button class="btn btn-sm bg-white rounded-pill px-3 py-1 font-11 fw-bold shadow-sm" style="color: #172B4D;" @click="xemBanDoToanManHinh">
-                                    <i class="bx bx-expand me-1 text-coastal-primary"></i> Xem toàn màn hình vệ tinh
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-18"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-18"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <!-- SECTION 2: Kiểm Tra 3 Ảnh Thực Tế & Dữ Liệu EXIF GPS -->
-                    <div class="detail-section mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-circle icon-circle-coastal">
-                                    <i class="bx bx-camera"></i>
+            <!-- RIGHT COLUMN: CHI TIẾT THẨM ĐỊNH ĐỊA ĐIỂM (POI) -->
+            <div class="col-12 col-lg-7 col-xl-8">
+                <div v-if="!de_xuat_chon || !de_xuat_chon.id" class="card border-0 shadow-xs rounded-4 bg-white p-5 text-center text-muted">
+                    <i class="bx bx-select-multiple font-32 mb-2 text-muted"></i>
+                    <p class="font-13 mb-0">Vui lòng chọn một địa điểm từ danh sách bên trái để xem thông tin chi tiết.</p>
+                </div>
+
+                <div v-else class="card border-0 shadow-xs rounded-4 bg-white p-3 p-lg-4">
+                    <!-- Top Info Header Box -->
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3 p-3 rounded-4" style="background-color: #F5FAFC; border: 1px solid #E2E8F0;">
+                        <div class="d-flex align-items-center gap-3">
+                            <img 
+                                :src="de_xuat_chon.hinh_anh" 
+                                :alt="de_xuat_chon.ten_dia_diem"
+                                class="rounded-4 object-fit-cover border flex-shrink-0 shadow-2xs"
+                                style="width: 58px; height: 58px;"
+                                @error="xuLyLoiAnh"
+                            />
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                    <span 
+                                        class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5"
+                                        :style="layKieuHuyHieuTrangThai(de_xuat_chon.status)"
+                                    >
+                                        {{ layNhanHuyHieuTrangThai(de_xuat_chon.status) }}
+                                    </span>
+                                    <span class="font-11 text-muted font-mono">MÃ ĐIỂM: {{ de_xuat_chon.code }}</span>
+                                    <span class="badge rounded-pill font-10 fw-semibold px-2 py-0-5 bg-light text-dark border">
+                                        {{ de_xuat_chon.ten_danh_muc || 'Địa điểm du lịch' }}
+                                    </span>
                                 </div>
+                                <h4 class="font-18 fw-bold mb-1" style="color: #17324D;">
+                                    {{ de_xuat_chon.ten_dia_diem }}
+                                </h4>
+                                <div class="font-11 text-muted">
+                                    Đơn vị đề xuất: <span class="fw-bold text-dark">{{ de_xuat_chon.ten_doi_tac || de_xuat_chon.ten_nguoi_tao || 'Ban Quản Trị Hệ Thống' }}</span> • Địa bàn: {{ de_xuat_chon.ten_phuong_xa || 'Đà Nẵng' }} • Ngày nộp: {{ de_xuat_chon.created_at_formatted }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trạng thái hoạt động POI -->
+                        <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 bg-white border shadow-2xs">
+                            <span 
+                                class="status-dot-lg" 
+                                :class="de_xuat_chon.trang_thai == 1 ? 'dot-green' : 'dot-red'"
+                            ></span>
+                            <div>
+                                <div class="font-10 fw-bold text-uppercase tracking-wider" style="color: #17324D;">TRẠNG THÁI HOẠT ĐỘNG</div>
+                                <div class="font-11 fw-bold" :style="{ color: de_xuat_chon.trang_thai == 1 ? '#15803D' : '#B91C1C' }">
+                                    {{ de_xuat_chon.trang_thai == 1 ? 'Đang hoạt động' : 'Tạm tắt hiển thị' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Banner nếu có Lý do từ chối / Nội dung yêu cầu bổ sung -->
+                    <div 
+                        v-if="de_xuat_chon.ly_do_tu_choi && (de_xuat_chon.status === 'supplement' || de_xuat_chon.status === 'rejected')" 
+                        class="mb-3 p-3 rounded-3 d-flex align-items-start gap-2"
+                        :style="{
+                            backgroundColor: de_xuat_chon.status === 'supplement' ? '#FFFBEB' : '#FEF2F2',
+                            border: de_xuat_chon.status === 'supplement' ? '1px solid #FDE68A' : '1px solid #FECACA'
+                        }"
+                    >
+                        <i 
+                            :class="de_xuat_chon.status === 'supplement' ? 'bx bx-info-circle text-warning' : 'bx bx-x-circle text-danger'" 
+                            class="font-18 mt-0-5 flex-shrink-0"
+                        ></i>
+                        <div class="font-12">
+                            <strong :class="de_xuat_chon.status === 'supplement' ? 'text-warning' : 'text-danger'">
+                                {{ de_xuat_chon.status === 'supplement' ? 'Nội dung yêu cầu bổ sung tọa độ / hồ sơ:' : 'Lý do từ chối / thu hồi địa điểm:' }}
+                            </strong>
+                            <div class="mt-1 text-dark">{{ de_xuat_chon.ly_do_tu_choi }}</div>
+                        </div>
+                    </div>
+
+                    <!-- 6 POI Specifications Fields (CHỈ HIỆN THÔNG TIN THỰC TẾ TRONG DATABASE) -->
+                    <div class="row g-2 mb-4 font-11">
+                        <!-- Field 1: Danh mục địa điểm -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Danh mục phân loại:</span>
+                                <span class="fw-bold font-12" style="color: #126782;">{{ de_xuat_chon.ten_danh_muc || 'Chưa phân loại' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Field 2: Giá vé tham khảo -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Giá vé tham khảo:</span>
+                                <span class="fw-bold text-dark font-12">{{ de_xuat_chon.gia_tham_khao_str }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Field 3: Thời lượng tham quan -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Thời lượng tham quan dự kiến:</span>
+                                <span class="fw-bold text-dark font-12">{{ de_xuat_chon.thoi_luong_tham_quan || 60 }} phút</span>
+                            </div>
+                        </div>
+
+                        <!-- Field 4: Giờ mở - đóng cửa -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Khung giờ hoạt động:</span>
+                                <span class="fw-bold text-dark font-12">{{ de_xuat_chon.gio_hoat_dong }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Field 5: Địa bàn hành chính -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Địa bàn phường / xã:</span>
+                                <span class="fw-bold text-dark font-12 text-truncate d-block" :title="de_xuat_chon.ten_phuong_xa">
+                                    {{ de_xuat_chon.ten_phuong_xa || 'TP Đà Nẵng' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Field 6: Người tạo / Đơn vị đề xuất -->
+                        <div class="col-12 col-md-4">
+                            <div class="p-2-5 rounded-3 bg-light border h-100">
+                                <span class="text-muted d-block font-10">Đơn vị đề xuất:</span>
+                                <span class="fw-semibold text-secondary font-11 text-truncate d-block" :title="de_xuat_chon.ten_doi_tac || de_xuat_chon.ten_nguoi_tao">
+                                    {{ de_xuat_chon.ten_doi_tac || de_xuat_chon.ten_nguoi_tao || 'Ban Quản Trị Hệ Thống' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================================================= -->
+                    <!-- [KHỐI THÔNG TIN BẢN ĐỒ OPENSTREETMAP (OSM)]                                             -->
+                    <!-- Note rõ toàn bộ vị trí & thông tin bản đồ OpenStreetMap lấy từ database BE để kiểm duyệt -->
+                    <!-- ========================================================================================= -->
+                    <div class="mb-4">
+                        <div class="border rounded-4 p-3 bg-white shadow-2xs" style="border-color: rgba(18, 103, 130, 0.28) !important;">
+                            <!-- Header khối OSM -->
+                            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bx bx-map-alt font-20" style="color: #126782;"></i>
+                                    <div>
+                                        <span class="font-13 fw-bold text-dark">[THÔNG TIN BẢN ĐỒ OPENSTREETMAP (OSM)]</span>
+                                        <span class="d-block font-10 text-muted">Định danh OpenStreetMap OSM ID và tọa độ GPS WGS84 thực địa</span>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
+                                    <i class="bx bx-check-double me-0-5"></i> Dữ liệu OSM Database
+                                </span>
+                            </div>
+
+                            <!-- NOTE KỸ THUẬT RÕ RÀNG CHO USER/DEVELOPER VỀ VỊ TRÍ DỮ LIỆU OSM -->
+                            <div class="osm-note-box rounded-3 p-2-5 px-3 mb-3" style="background-color: #F8FAFC; border: 1px dashed #126782;">
+                                <div class="d-flex align-items-start gap-2">
+                                    <i class="bx bx-info-circle font-16 mt-0-5" style="color: #126782;"></i>
+                                    <div class="font-11 text-secondary">
+                                        <strong style="color: #17324D;">NOTE DỮ LIỆU BẢN ĐỒ OSM:</strong>
+                                        <div class="mt-0-5 lh-base">
+                                            Dữ liệu OpenStreetMap của địa điểm được lưu trực tiếp tại bảng <code>dia_diems</code> với các trường:
+                                            <code>osm_id</code> (Định danh Node/Way OpenStreetMap),
+                                            <code>vi_do</code> (Vĩ độ Latitude),
+                                            <code>kinh_do</code> (Kinh độ Longitude),
+                                            <code>dia_chi</code> và <code>ma_xa</code> (Mã phường xã hành chính). Dữ liệu này dùng để tối ưu thuật toán lộ trình OSRM và hiển thị bản đồ GIS.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hiển thị chi tiết tọa độ OSM của địa điểm -->
+                            <div class="p-3 rounded-3 border bg-white d-flex justify-content-between align-items-center flex-wrap gap-3">
                                 <div>
-                                    <h6 class="fw-bold text-coastal-navy mb-0 font-14">Kiểm Tra 3 Ảnh Thực Tế & Dữ Liệu EXIF GPS</h6>
-                                    <small class="text-coastal-muted font-12">
-                                        Ảnh chụp hiện trường gốc do nhân viên lữ hành kiểm chứng tại địa bàn
-                                    </small>
-                                </div>
-                            </div>
-                            <span class="text-coastal-approved font-12 fw-bold">
-                                <i class="bx bx-check-double me-1"></i> 3/3 Ảnh hợp lệ
-                            </span>
-                        </div>
+                                    <div class="font-11 text-muted mb-1">
+                                        <i class="bx bx-map font-14 text-secondary me-1"></i>Địa chỉ thực tế: <b class="text-dark">{{ de_xuat_chon.dia_chi }}</b>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap font-11">
+                                        <!-- OSM ID Tag -->
+                                        <span class="badge rounded-pill px-2-5 py-1 font-mono" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.25);">
+                                            <i class="bx bx-barcode font-12 me-1"></i> OSM ID: <b>{{ de_xuat_chon.osm_id || 'Chưa liên kết OSM ID' }}</b>
+                                        </span>
 
-                        <!-- 3 Photos Cards Grid -->
-                        <div class="row g-3">
-                            <div class="col-md-4" v-for="(photo, pIdx) in de_xuat_chon.photos" :key="pIdx">
-                                <div class="exif-photo-card rounded-4 border overflow-hidden shadow-sm">
-                                    <!-- Photo & Pill on Image -->
-                                    <div class="photo-img-wrap position-relative">
-                                        <img :src="photo.url" class="w-100 photo-real" :alt="photo.title" @click="xemTruocAnh(photo)">
-                                        <span class="photo-overlay-tag">{{ photo.tag_label }}</span>
-                                    </div>
-                                    <!-- Photo Title & EXIF -->
-                                    <div class="p-2 bg-white">
-                                        <strong class="text-coastal-navy font-12 d-block text-truncate">{{ photo.title }}</strong>
-                                        <small class="text-coastal-muted font-11 d-flex align-items-center gap-1 mt-1">
-                                            <i class="bx bx-info-circle text-coastal-primary"></i> {{ photo.exif }}
-                                        </small>
+                                        <!-- Lat/Lng GPS Tag -->
+                                        <span class="badge rounded-pill px-2-5 py-1 font-mono bg-light text-dark border">
+                                            <i class="bx bx-crosshair font-12 me-1 text-danger"></i> Tọa độ OSM: {{ dinhDangToaDo(de_xuat_chon.vi_do) }}, {{ dinhDangToaDo(de_xuat_chon.kinh_do) }}
+                                        </span>
+
+                                        <!-- Mã Xã/Phường -->
+                                        <span v-if="de_xuat_chon.ma_xa" class="badge rounded-pill px-2 py-0-5 bg-light text-muted border font-mono">
+                                            Mã Xã: {{ de_xuat_chon.ma_xa }}
+                                        </span>
                                     </div>
                                 </div>
+
+                                <!-- Nút liên kết xem trực tiếp trên bản đồ OpenStreetMap -->
+                                <a 
+                                    v-if="de_xuat_chon.vi_do && de_xuat_chon.kinh_do"
+                                    :href="`https://www.openstreetmap.org/?mlat=${de_xuat_chon.vi_do}&mlon=${de_xuat_chon.kinh_do}#map=16/${de_xuat_chon.vi_do}/${de_xuat_chon.kinh_do}`"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-sm btn-light rounded-pill px-3 py-1-5 font-11 fw-bold border d-flex align-items-center gap-1 shadow-2xs"
+                                    style="color: #126782;"
+                                    title="Mở tọa độ địa điểm trực tiếp trên trang chủ OpenStreetMap"
+                                >
+                                    <i class="bx bx-link-external font-14"></i>
+                                    <span>Xem trên OpenStreetMap (OSM)</span>
+                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SECTION 3: Quyết Định Kiểm Duyệt POI -->
-                    <div class="decision-section p-3 rounded-4 border">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-gavel text-coastal-primary font-20"></i>
-                                <h6 class="fw-bold text-coastal-navy mb-0 font-14">Quyết Định Kiểm Duyệt POI</h6>
-                            </div>
-                            <span class="text-coastal-muted font-12">
-                                Người thẩm định: <strong class="text-coastal-navy">Trần Hoàng Long (Admin)</strong>
-                            </span>
+                    <!-- KHỐI MÔ TẢ & THẺ PHÂN LOẠI SỞ THÍCH DU KHÁCH (TỪ DATABASE) -->
+                    <div class="border rounded-4 p-3 bg-white shadow-2xs mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bx bx-purchase-tag font-18" style="color: #126782;"></i>
+                            <span class="font-12 fw-bold text-dark">Thẻ Phân Loại Sở Thích & Mô Tả Chi Tiết</span>
                         </div>
 
-                        <!-- Feedback Comment Textarea -->
+                        <!-- Thẻ sở thích du khách (bảng dia_diem_thes & the_so_thichs) -->
                         <div class="mb-3">
-                            <label class="form-label font-12 fw-semibold text-coastal-muted">
-                                Ghi chú phản hồi / Điều kiện kiểm duyệt (Sẽ gửi thông báo cho {{ de_xuat_chon.partner_name }}):
-                            </label>
-                            <textarea 
-                                class="form-control rounded-3 font-13" 
-                                style="border-color: #E2E8F0; color: #172B4D;"
-                                rows="2" 
-                                v-model="ghi_chu_duyet"
-                                placeholder="Nhập nhận xét kiểm duyệt, khuyến nghị biển báo an toàn cứu sinh hoặc lý do từ chối nếu có..."
-                            ></textarea>
-                        </div>
-
-                        <!-- 3 Checkbox Validation Conditions -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4">
-                                <div class="validation-check-pill p-2 rounded-3 border bg-white d-flex align-items-center gap-2">
-                                    <input type="checkbox" class="form-check-input check-coastal m-0" id="checkGps" v-model="kiem_tra_osm_gps">
-                                    <label class="form-check-label font-12 fw-semibold text-coastal-navy cursor-pointer mb-0" for="checkGps">
-                                        Đã khớp GPS OSM
-                                    </label>
-                                </div>
+                            <span class="text-muted d-block font-10 fw-bold text-uppercase mb-1-5">Thẻ gắn liền với thuật toán đề xuất:</span>
+                            <div v-if="de_xuat_chon.the_so_thich && de_xuat_chon.the_so_thich.length > 0" class="d-flex align-items-center gap-1-5 flex-wrap">
+                                <span 
+                                    v-for="tag in de_xuat_chon.the_so_thich" 
+                                    :key="tag.ma_the"
+                                    class="badge rounded-pill font-11 px-2-5 py-1"
+                                    style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);"
+                                >
+                                    #{{ tag.ten_the }}
+                                </span>
                             </div>
-                            <div class="col-md-4">
-                                <div class="validation-check-pill p-2 rounded-3 border bg-white d-flex align-items-center gap-2">
-                                    <input type="checkbox" class="form-check-input check-coastal m-0" id="checkRescue" v-model="kiem_tra_thiet_bi_cuu_ho">
-                                    <label class="form-check-label font-12 fw-semibold text-coastal-navy cursor-pointer mb-0" for="checkRescue">
-                                        Đã trang bị cứu hộ
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="validation-check-pill p-2 rounded-3 border bg-white d-flex align-items-center gap-2">
-                                    <input type="checkbox" class="form-check-input check-coastal m-0" id="checkPhoto" v-model="kiem_tra_anh_thuc_te">
-                                    <label class="form-check-label font-12 fw-semibold text-coastal-navy cursor-pointer mb-0" for="checkPhoto">
-                                        Ảnh chụp thực địa chuẩn
-                                    </label>
-                                </div>
+                            <div v-else class="text-muted font-11">
+                                Chưa gán thẻ sở thích riêng cho địa điểm này.
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
-                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 pt-2 border-top" style="border-color: #E2E8F0 !important;">
-                            <button class="btn btn-coastal-danger-outline btn-sm rounded-pill px-3 py-2 fw-semibold font-12" @click="tuChoiDeXuat">
-                                <i class="bx bx-x-circle me-1"></i> Từ Chối Đề Xuất
-                            </button>
-                            <button class="btn btn-coastal-secondary btn-sm rounded-pill px-3 py-2 fw-bold font-12" @click="yeuCauBoSung">
-                                <i class="bx bx-info-circle me-1"></i> Yêu Cầu Bổ Sung Minh Chứng
-                            </button>
-                            <button class="btn btn-coastal-primary btn-sm rounded-pill px-4 py-2 fw-bold font-13" @click="duyetNapVaoKho">
-                                <i class="bx bx-check-shield me-1"></i> Duyệt & Nạp Vào Kho POI Hệ Thống
-                            </button>
+                        <!-- Mô tả tổng quan -->
+                        <div>
+                            <span class="text-muted d-block font-10 fw-bold text-uppercase mb-1">Mô tả tổng quan địa điểm:</span>
+                            <div class="p-2-5 rounded-3 bg-light border text-secondary font-11 lh-base">
+                                {{ de_xuat_chon.mo_ta || 'Chưa có thông tin mô tả chi tiết cho địa điểm này.' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THANH FOOTER Ở DƯỚI: KHÔNG CÓ GHI CHÚ, CHỈ HIỆN CÁC BUTTON THEO ĐÚNG TRẠNG THÁI (Y hệt DoiTac & Tour) -->
+                    <div class="action-footer-panel pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <!-- Left info / ID indicator -->
+                        <div class="font-12 text-muted">
+                            Đang thao tác địa điểm: <b style="color: #17324D;">{{ de_xuat_chon.ten_dia_diem }}</b> ({{ de_xuat_chon.code }})
+                        </div>
+
+                        <!-- Right Actions based on status -->
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <!-- TRƯỜNG HỢP 1: DANH SÁCH CHỜ DUYỆT (Chỉ có: Button mở modal từ chối + Button phê duyệt) -->
+                            <template v-if="de_xuat_chon.status === 'pending'">
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
+                                    @click="moModalTuChoi"
+                                >
+                                    <i class="bx bx-x-circle font-16"></i>
+                                    <span>Từ Chối Đề Xuất</span>
+                                </button>
+
+                                <button 
+                                    class="btn btn-sm btn-ocean text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1"
+                                    @click="pheDuyetDiaDiem"
+                                >
+                                    <i class="bx bx-check-circle font-16"></i>
+                                    <span>Phê Duyệt</span>
+                                </button>
+                            </template>
+
+                            <!-- TRƯỜNG HỢP 2: ĐÃ DUYỆT RỒI (Chỉ có: Button mở modal yêu cầu bổ sung + Button mở modal thu hồi) -->
+                            <template v-else-if="de_xuat_chon.status === 'approved'">
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
+                                    @click="moModalYeuCauBoSung"
+                                >
+                                    <i class="bx bx-edit font-16"></i>
+                                    <span>Yêu Cầu Bổ Sung Thông Tin</span>
+                                </button>
+
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;"
+                                    @click="moModalThuHoi"
+                                >
+                                    <i class="bx bx-shield-x font-16"></i>
+                                    <span>Thu Hồi Lại</span>
+                                </button>
+                            </template>
+
+                            <!-- TRƯỜNG HỢP 3: ĐANG CẦN BỔ SUNG HOẶC TỪ CHỐI -->
+                            <template v-else>
+                                <button 
+                                    class="btn btn-sm rounded-pill px-3 py-2 font-12 fw-bold d-flex align-items-center gap-1"
+                                    style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;"
+                                    @click="moModalYeuCauBoSung"
+                                >
+                                    <i class="bx bx-edit font-16"></i>
+                                    <span>Yêu Cầu Bổ Sung Lại</span>
+                                </button>
+
+                                <button 
+                                    class="btn btn-sm btn-ocean text-white rounded-pill px-4 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1"
+                                    @click="pheDuyetDiaDiem"
+                                >
+                                    <i class="bx bx-check-circle font-16"></i>
+                                    <span>Xem Xét Phê Duyệt Lại</span>
+                                </button>
+                            </template>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 5. Modal Xem Ảnh Phóng To -->
-        <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content border-0 rounded-4 overflow-hidden shadow" v-if="anh_xem_truoc">
-                    <div class="modal-header p-3 border-0" style="background-color: #102A43; color: #FFFFFF;">
-                        <h6 class="modal-title font-14 fw-bold">{{ anh_xem_truoc.title }}</h6>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body p-0 text-center" style="background-color: #102A43;">
-                        <img :src="anh_xem_truoc.url" class="img-fluid" style="max-height: 520px; object-fit: contain;">
-                    </div>
-                    <div class="modal-footer border-0 p-3 d-flex justify-content-between font-12" style="background-color: #102A43; color: #FFFFFF;">
-                        <span>Tag: <strong>{{ anh_xem_truoc.tag_label }}</strong></span>
-                        <span style="color: #FFB454; font-weight: 600;">{{ anh_xem_truoc.exif }}</span>
-                    </div>
+        <!-- ============================================================== -->
+        <!-- MODAL 1: TỪ CHỐI ĐỀ XUẤT ĐỊA ĐIỂM (Dành cho hồ sơ chờ duyệt) -->
+        <!-- ============================================================== -->
+        <div v-if="hien_modal_tu_choi" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 520px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-danger mb-0 font-16 d-flex align-items-center gap-2">
+                        <i class="bx bx-x-circle font-20"></i> Từ Chối Đề Xuất Địa Điểm
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_tu_choi = false">
+                        <i class="bx bx-x font-18"></i>
+                    </button>
+                </div>
+                <div class="font-12 text-secondary mb-3">
+                    Bạn đang từ chối phê duyệt địa điểm <b class="text-dark">{{ de_xuat_chon.ten_dia_diem }}</b>. Vui lòng nhập lý do từ chối:
+                </div>
+                <div class="mb-3">
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-secondary" 
+                        rows="4" 
+                        placeholder="Nhập lý do từ chối (ví dụ: Địa điểm không chính xác, sai lệch tọa độ GPS thực địa, trùng lặp với điểm đến đã có...)"
+                    ></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12 fw-semibold" @click="hien_modal_tu_choi = false">
+                        Hủy Bỏ
+                    </button>
+                    <button class="btn btn-sm btn-danger rounded-pill px-4 font-12 fw-bold" :disabled="xu_ly" @click="xacNhanTuChoi">
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Xác Nhận Từ Chối
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- 6. Modal Quy Chuẩn Thẩm Định POI -->
-        <div class="modal fade" id="quyChuanModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content border-0 rounded-4 shadow">
-                    <div class="modal-header rounded-top-4 border-0" style="background-color: #102A43; color: #FFFFFF;">
-                        <h5 class="modal-title fw-bold font-16">Quy Chuẩn Thẩm Định Điểm Đến Mới (SmartTrip POI Standards)</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body p-4 font-13 bg-white">
-                        <h6 class="fw-bold text-coastal-primary font-14 mb-2">1. Yêu cầu tọa độ địa lý WGS84:</h6>
-                        <p class="text-coastal-muted mb-3">Tọa độ phải được đối chiếu qua node bản đồ OpenStreetMap (OSM) với độ sai lệch không vượt quá 5 mét so với vị trí thực tế trên vệ tinh.</p>
+        <!-- ============================================================== -->
+        <!-- MODAL 2: YÊU CẦU BỔ SUNG THÔNG TIN (Dành cho địa điểm)         -->
+        <!-- ============================================================== -->
+        <div v-if="hien_modal_bo_sung" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 520px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 font-16 d-flex align-items-center gap-2" style="color: #C2410C;">
+                        <i class="bx bx-edit font-20"></i> Yêu Cầu Bổ Sung Thông Tin Địa Điểm
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_bo_sung = false">
+                        <i class="bx bx-x font-18"></i>
+                    </button>
+                </div>
+                <div class="font-12 text-secondary mb-3">
+                    Nhập nội dung tọa độ OSM, ảnh thực tế hoặc giấy phép kinh doanh cần người đề xuất bổ sung cho địa điểm <b class="text-dark">{{ de_xuat_chon.ten_dia_diem }}</b>:
+                </div>
+                <div class="mb-3">
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-secondary" 
+                        rows="4" 
+                        placeholder="Ví dụ: Bổ sung mã OpenStreetMap OSM ID chính xác, cập nhật lại vĩ độ/kinh độ cổng chính, gửi thêm ảnh mặt tiền thực tế..."
+                    ></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12 fw-semibold" @click="hien_modal_bo_sung = false">
+                        Hủy Bỏ
+                    </button>
+                    <button class="btn btn-sm rounded-pill px-4 font-12 fw-bold text-white" style="background-color: #EA580C;" :disabled="xu_ly" @click="xacNhanYeuCauBoSung">
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Gửi Yêu Cầu Bổ Sung
+                    </button>
+                </div>
+            </div>
+        </div>
 
-                        <h6 class="fw-bold text-coastal-primary font-14 mb-2">2. Yêu cầu ảnh chụp hiện trường (EXIF Data):</h6>
-                        <p class="text-coastal-muted mb-3">Tối thiểu 3 ảnh chụp thực tế có gắn cờ EXIF GPS Tagged và Timestamp trong vòng 30 ngày gần nhất (Cổng vào, bãi đỗ xe hoặc trạm tiếp đón, tiện ích dịch vụ chính).</p>
-
-                        <h6 class="fw-bold text-coastal-primary font-14 mb-2">3. Điều kiện an toàn & Pháp lý:</h6>
-                        <p class="text-coastal-muted mb-0">Các điểm vui chơi mạo hiểm, tắm suối hoặc lặn biển bắt buộc xuất trình chứng chỉ an toàn cứu sinh, áo phao tiêu chuẩn và có nhân sự cứu hộ trực trong giờ hoạt động.</p>
-                    </div>
-                    <div class="modal-footer border-0 p-3 rounded-bottom-4" style="background-color: #F5F7FA;">
-                        <button type="button" class="btn btn-coastal-outline rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">Đóng</button>
-                    </div>
+        <!-- ============================================================== -->
+        <!-- MODAL 3: THU HỒI LẠI ĐỊA ĐIỂM (Dành cho địa điểm đã duyệt)    -->
+        <!-- ============================================================== -->
+        <div v-if="hien_modal_thu_hoi" class="custom-modal-backdrop">
+            <div class="custom-modal-content rounded-4 p-4 bg-white shadow-lg" style="max-width: 520px; width: 92%;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-danger mb-0 font-16 d-flex align-items-center gap-2">
+                        <i class="bx bx-shield-x font-20"></i> Thu Hồi Quyền Hiển Thị Địa Điểm
+                    </h5>
+                    <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_thu_hoi = false">
+                        <i class="bx bx-x font-18"></i>
+                    </button>
+                </div>
+                <div class="font-12 text-secondary mb-3">
+                    Thu hồi địa điểm <b class="text-dark">{{ de_xuat_chon.ten_dia_diem }}</b> khỏi kho địa điểm du khách. Điểm đến này sẽ bị tạm ẩn khỏi bản đồ và chuyển về trạng thái Từ chối.
+                </div>
+                <div class="mb-3">
+                    <textarea 
+                        v-model="ly_do_nhap" 
+                        class="form-control font-12 rounded-3 text-secondary" 
+                        rows="4" 
+                        placeholder="Nhập lý do thu hồi (ví dụ: Địa điểm ngừng hoạt động, thông tin sai lệch so với thực tế, phản ánh từ du khách...)"
+                    ></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 font-12 fw-semibold" @click="hien_modal_thu_hoi = false">
+                        Hủy Bỏ
+                    </button>
+                    <button class="btn btn-sm btn-danger rounded-pill px-4 font-12 fw-bold" :disabled="xu_ly" @click="xacNhanThuHoi">
+                        <span v-if="xu_ly" class="spinner-border spinner-border-sm me-1"></span>
+                        Xác Nhận Thu Hồi
+                    </button>
                 </div>
             </div>
         </div>
@@ -489,30 +713,100 @@
 import api from '@/axios';
 
 export default {
-    name: 'DeXuatDiaDiemAdmin',
+    name: 'DeXuatDiaDiemAdminComponent',
     data() {
         return {
-            loc_danh_muc: 'all',
-            che_do_ban_do: 'osm',
-            de_xuat_chon: null,
-            anh_xem_truoc: null,
-            ghi_chu_duyet: '',
-            kiem_tra_osm_gps: true,
-            kiem_tra_thiet_bi_cuu_ho: true,
-            kiem_tra_anh_thuc_te: true,
-            list_de_xuat: []
+            loc_trang_thai: 'pending',
+            key_search: '',
+            xu_ly: false,
+
+            hien_modal_tu_choi: false,
+            hien_modal_bo_sung: false,
+            hien_modal_thu_hoi: false,
+            ly_do_nhap: '',
+
+            list_de_xuat: [],
+            de_xuat_chon: {},
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1
         };
     },
     computed: {
+        soLuongChoDuyet() {
+            return this.list_de_xuat.filter(p => p.status === 'pending').length;
+        },
+        soLuongDaDuyet() {
+            return this.list_de_xuat.filter(p => p.status === 'approved').length;
+        },
+        soLuongCanBoSung() {
+            return this.list_de_xuat.filter(p => p.status === 'supplement').length;
+        },
+        soLuongTuChoi() {
+            return this.list_de_xuat.filter(p => p.status === 'rejected').length;
+        },
         list_de_xuat_loc() {
-            if (this.loc_danh_muc === 'all') {
-                return this.list_de_xuat;
+            let list = this.list_de_xuat;
+            if (this.loc_trang_thai === 'pending') {
+                list = list.filter(p => p.status === 'pending');
+            } else if (this.loc_trang_thai === 'approved') {
+                list = list.filter(p => p.status === 'approved');
+            } else if (this.loc_trang_thai === 'supplement') {
+                list = list.filter(p => p.status === 'supplement');
+            } else if (this.loc_trang_thai === 'rejected') {
+                list = list.filter(p => p.status === 'rejected');
             }
-            return this.list_de_xuat.filter(item => item.category_code === this.loc_danh_muc);
+
+            if (this.key_search && this.key_search.trim()) {
+                const kw = this.key_search.trim().toLowerCase();
+                list = list.filter(p => 
+                    (p.ten_dia_diem && p.ten_dia_diem.toLowerCase().includes(kw)) ||
+                    (p.code && p.code.toLowerCase().includes(kw)) ||
+                    (p.dia_chi && p.dia_chi.toLowerCase().includes(kw)) ||
+                    (p.ten_danh_muc && p.ten_danh_muc.toLowerCase().includes(kw)) ||
+                    (p.ten_phuong_xa && p.ten_phuong_xa.toLowerCase().includes(kw)) ||
+                    (p.ten_doi_tac && p.ten_doi_tac.toLowerCase().includes(kw)) ||
+                    (p.ten_nguoi_tao && p.ten_nguoi_tao.toLowerCase().includes(kw))
+                );
+            }
+            return list;
+        },
+        list_de_xuat_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_de_xuat_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_de_xuat_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrang, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
+        }
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+            if (this.list_de_xuat_loc.length > 0) {
+                const exists = this.list_de_xuat_loc.find(p => p.id === this.de_xuat_chon.id);
+                if (!exists) {
+                    this.de_xuat_chon = { ...this.list_de_xuat_loc[0] };
+                }
+            }
         }
     },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
     },
     methods: {
         showToast(message, type = 'info') {
@@ -523,582 +817,421 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        loadData() {
-            api.get('/api/admin/kiem-duyet-dia-diem/get-data')
+        dinhDangNgay(dt) {
+            if (!dt) return 'Chưa cập nhật';
+            try {
+                const d = new Date(dt);
+                if (isNaN(d.getTime())) return dt;
+                return d.toLocaleDateString('vi-VN', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+            } catch {
+                return dt;
+            }
+        },
+        dinhDangToaDo(val) {
+            if (val === null || val === undefined || val === '') return 'N/A';
+            const num = Number(val);
+            return isNaN(num) ? val : num.toFixed(6);
+        },
+        xuLyLoiAnh(e) {
+            e.target.src = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=60';
+        },
+        layNhanTrangThai(st) {
+            if (st === 'approved') return 'Đã Duyệt';
+            if (st === 'pending') return 'Chờ Duyệt';
+            if (st === 'supplement') return 'Cần Bổ Sung';
+            if (st === 'rejected') return 'Từ Chối';
+            return 'Chờ Duyệt';
+        },
+        layNhanHuyHieuTrangThai(st) {
+            if (st === 'approved') return 'ĐỊA ĐIỂM ĐÃ PHÊ DUYỆT';
+            if (st === 'pending') return 'CHỜ THẨM ĐỊNH';
+            if (st === 'supplement') return 'CẦN BỔ SUNG TỌA ĐỘ / HỒ SƠ';
+            if (st === 'rejected') return 'ĐÃ TỪ CHỐI / THU HỒI';
+            return 'CHỜ DUYỆT';
+        },
+        layKieuHuyHieuTrangThai(st) {
+            if (st === 'approved') {
+                return { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' };
+            } else if (st === 'supplement') {
+                return { backgroundColor: '#FFEDD5', color: '#C2410C', border: '1px solid #FED7AA' };
+            } else if (st === 'rejected') {
+                return { backgroundColor: '#FEE2E2', color: '#B91C1C', border: '1px solid #FECACA' };
+            }
+            return { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' };
+        },
+
+        layDuLieu() {
+            api.get('/api/admin/dia-diem/get-data')
                 .then(res => {
-                    if (res.data && res.data.status) {
+                    if (res.data && (res.data.status || res.data.data)) {
                         const raw = res.data.data || [];
-                        this.list_de_xuat = raw.map((item, idx) => {
-                            const isFree = Number(item.gia_tham_khao || 0) === 0;
-                            const priceText = isFree ? 'Miễn phí vé' : Number(item.gia_tham_khao).toLocaleString('vi-VN') + ' VNĐ';
-                            const hoursText = (item.gio_mo_cua ? item.gio_mo_cua.substring(0, 5) : '07:30') + ' - ' + (item.gio_dong_cua ? item.gio_dong_cua.substring(0, 5) : '18:00');
-                            
-                            let district = 'Sơn Trà';
-                            const dc = item.dia_chi || '';
-                            if (dc.includes('Hòa Vang')) district = 'Hòa Vang';
-                            else if (dc.includes('Hải Châu')) district = 'Hải Châu';
-                            else if (dc.includes('Ngũ Hành Sơn')) district = 'Ngũ Hành Sơn';
-                            else if (dc.includes('Liên Chiểu')) district = 'Liên Chiểu';
-                            else if (dc.includes('Thanh Khê')) district = 'Thanh Khê';
-                            else if (dc.includes('Cẩm Lệ')) district = 'Cẩm Lệ';
+                        this.list_de_xuat = raw.map(item => {
+                            let status = 'pending';
+                            const tt = String(item.trang_thai_duyet || '').toLowerCase();
+                            if (tt === 'da_duyet' || tt === 'daduyet' || tt === 'approved') {
+                                status = 'approved';
+                            } else if (tt === 'tu_choi' || tt === 'tuchoi' || tt === 'rejected') {
+                                status = 'rejected';
+                            } else if (tt === 'can_bo_sung' || tt === 'canbosung' || tt === 'supplement' || tt === 'cho_bo_sung') {
+                                status = 'supplement';
+                            }
+
+                            const gia = Number(item.gia_tham_khao || 0);
+                            const giaStr = gia === 0 ? 'Miễn phí vé' : gia.toLocaleString('vi-VN') + ' đ';
+
+                            const openHour = item.gio_mo_cua ? String(item.gio_mo_cua).substring(0, 5) : '07:00';
+                            const closeHour = item.gio_dong_cua ? String(item.gio_dong_cua).substring(0, 5) : '18:00';
 
                             return {
                                 id: item.ma_dia_diem,
-                                code: `#POI-DN-${String(item.ma_dia_diem).padStart(3, '0')}`,
-                                time_ago: 'Mới gửi',
-                                name: item.ten_dia_diem,
-                                category_code: idx % 2 === 0 ? 'sinh_thai' : 'am_thuc',
-                                partner_name: item.ten_doi_tac || 'Đối tác lữ hành Đà Nẵng',
-                                partner_code: `DT-DN-${String(item.ma_dia_diem).padStart(3, '0')}`,
-                                district: district,
-                                address: item.dia_chi || 'Đà Nẵng',
-                                coordinates: `${Number(item.vi_do || 16.0544).toFixed(6)}, ${Number(item.kinh_do || 108.2022).toFixed(6)}`,
-                                lat: String(item.vi_do || '16.0544'),
-                                lon: String(item.kinh_do || '108.2022'),
-                                opening_hours: hoursText,
-                                ticket_price: priceText,
-                                tags: ['DaNang', 'Checkin', 'SmartTrip', 'DuLich'],
-                                alert_tag: item.trang_thai_duyet === 'cho_duyet' ? 'Chờ thẩm định' : null,
-                                category_tag: item.ten_danh_muc || 'Sinh thái & Dã ngoại',
-                                photos: [
-                                    {
-                                        title: '1. Cổng vào & Mặt tiền điểm đến',
-                                        tag_label: 'Mặt tiền',
-                                        url: item.hinh_anh || 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=500&auto=format&fit=crop',
-                                        exif: 'EXIF: WGS84 Validated'
-                                    },
-                                    {
-                                        title: '2. Khu dịch vụ & Trải nghiệm',
-                                        tag_label: 'Tiện ích',
-                                        url: 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=500&auto=format&fit=crop',
-                                        exif: 'EXIF: GPS Tagged'
-                                    },
-                                    {
-                                        title: '3. Giấy phép kinh doanh & PCCC',
-                                        tag_label: 'Hồ sơ pháp lý',
-                                        url: 'https://images.unsplash.com/photo-1511497584788-87676104235f?w=500&auto=format&fit=crop',
-                                        exif: 'EXIF: Đạt chuẩn'
-                                    }
-                                ]
+                                code: `POI-${String(item.ma_dia_diem).padStart(4, '0')}`,
+                                ten_dia_diem: item.ten_dia_diem,
+                                hinh_anh: item.hinh_anh || item.hinh_anh_dai_dien || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=60',
+                                mo_ta: item.mo_ta || 'Chưa cập nhật mô tả tổng quan cho địa điểm này.',
+                                dia_chi: item.dia_chi || 'Đà Nẵng',
+                                ma_xa: item.ma_xa,
+                                ten_phuong_xa: item.ten_phuong_xa || 'TP Đà Nẵng',
+                                ten_danh_muc: item.ten_danh_muc || 'Địa điểm du lịch',
+                                ma_danh_muc: item.ma_danh_muc,
+                                gia_tham_khao: gia,
+                                gia_tham_khao_str: giaStr,
+                                thoi_luong_tham_quan: Number(item.thoi_luong_tham_quan || 60),
+                                gio_hoat_dong: `${openHour} - ${closeHour}`,
+
+                                // Thông tin OpenStreetMap (OSM)
+                                osm_id: item.osm_id,
+                                vi_do: item.vi_do,
+                                kinh_do: item.kinh_do,
+
+                                // Thẻ sở thích
+                                the_so_thich: Array.isArray(item.the_so_thich) ? item.the_so_thich : [],
+
+                                // Đơn vị đề xuất / người tạo
+                                nguoi_tao_id: item.nguoi_tao_id,
+                                ten_nguoi_tao: item.ten_nguoi_tao,
+                                ten_doi_tac: item.ten_doi_tac,
+                                sdt_doi_tac: item.sdt_doi_tac,
+                                email_doi_tac: item.email_doi_tac,
+
+                                // Trạng thái kiểm duyệt
+                                status: status,
+                                trang_thai: Number(item.trang_thai ?? 1),
+                                ly_do_tu_choi: item.ly_do_tu_choi,
+                                created_at: item.created_at,
+                                created_at_formatted: this.dinhDangNgay(item.created_at)
                             };
                         });
 
-                        if (this.list_de_xuat.length > 0 && !this.de_xuat_chon) {
-                            this.de_xuat_chon = this.list_de_xuat[0];
+                        // Nếu không có địa điểm nào chờ duyệt nhưng có địa điểm đã duyệt, tự động chuyển tab sang approved
+                        if (this.soLuongChoDuyet === 0 && this.soLuongDaDuyet > 0 && this.loc_trang_thai === 'pending') {
+                            this.loc_trang_thai = 'approved';
+                        }
+
+                        // Tự động chọn địa điểm đầu tiên trong bộ lọc
+                        if (this.list_de_xuat_loc.length > 0) {
+                            const stillExists = this.list_de_xuat_loc.find(p => p.id === this.de_xuat_chon.id);
+                            if (stillExists) {
+                                this.de_xuat_chon = { ...stillExists };
+                            } else {
+                                this.de_xuat_chon = { ...this.list_de_xuat_loc[0] };
+                            }
+                        } else if (this.list_de_xuat.length > 0) {
+                            this.de_xuat_chon = { ...this.list_de_xuat[0] };
                         }
                     }
                 })
                 .catch(err => {
-                    console.error('Lỗi khi tải hàng đợi đề xuất:', err);
+                    console.error('Lỗi khi tải danh sách địa điểm đề xuất:', err);
                 });
         },
-        chonDeXuat(item) {
-            this.de_xuat_chon = item;
-            this.ghi_chu_duyet = '';
-            this.kiem_tra_osm_gps = true;
-            this.kiem_tra_thiet_bi_cuu_ho = true;
-            this.kiem_tra_anh_thuc_te = true;
+        chonDeXuat(p) {
+            this.de_xuat_chon = { ...p };
         },
-        duyetNapVaoKho() {
-            if (!this.de_xuat_chon) return;
-            if (!this.kiem_tra_osm_gps || !this.kiem_tra_anh_thuc_te) {
-                this.showToast('Vui lòng kiểm tra và tích chọn xác nhận các tiêu chí GPS và ảnh thực địa trước khi duyệt!', 'warning');
-                return;
-            }
+        xuatDanhSach() {
+            this.showToast(`Đang trích xuất danh sách ${this.list_de_xuat.length} địa điểm trong hệ thống...`, 'info');
+        },
 
-            api.post('/api/admin/kiem-duyet-dia-diem/duyet', {
+        // --- HÀNH ĐỘNG 1: PHÊ DUYỆT ĐỊA ĐIỂM ---
+        pheDuyetDiaDiem() {
+            if (!this.de_xuat_chon || !this.de_xuat_chon.id) return;
+            this.xu_ly = true;
+            api.post('/api/admin/dia-diem/duyet', {
                 ma_dia_diem: this.de_xuat_chon.id,
                 id: this.de_xuat_chon.id,
                 trang_thai_duyet: 'da_duyet'
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`ĐÃ PHÊ DUYỆT THÀNH CÔNG! Địa điểm "${this.de_xuat_chon.name}" đã được đồng bộ vào Kho Địa Điểm Đà Nẵng!`, 'success');
-                    this.loadData();
+                    this.showToast(`Đã PHÊ DUYỆT thành công địa điểm "${this.de_xuat_chon.ten_dia_diem}"!`, 'success');
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi phê duyệt địa điểm', 'error');
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ kiểm duyệt!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         },
-        yeuCauBoSung() {
-            if (!this.de_xuat_chon) return;
-            if (!this.ghi_chu_duyet.trim()) {
-                this.showToast('Vui lòng nhập lý do hoặc danh sách giấy tờ/minh chứng cần bổ sung vào ô ghi chú phản hồi!', 'warning');
-                return;
-            }
 
-            api.post('/api/admin/kiem-duyet-dia-diem/duyet', {
-                ma_dia_diem: this.de_xuat_chon.id,
-                id: this.de_xuat_chon.id,
-                trang_thai_duyet: 'cho_duyet',
-                ly_do_tu_choi: this.ghi_chu_duyet
-            }).then(res => {
-                if (res.data && res.data.status) {
-                    this.showToast(`Đã gửi yêu cầu bổ sung cho hồ sơ ${this.de_xuat_chon.code}!`, 'info');
-                    this.loadData();
-                } else {
-                    this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu', 'error');
-                }
-            }).catch(() => {
-                this.showToast('Không thể kết nối đến máy chủ!', 'error');
-            });
+        // --- HÀNH ĐỘNG 2: MỞ MODAL TỪ CHỐI (CHO ĐỊA ĐIỂM CHỜ DUYỆT) ---
+        moModalTuChoi() {
+            this.ly_do_nhap = '';
+            this.hien_modal_tu_choi = true;
         },
-        tuChoiDeXuat() {
-            if (!this.de_xuat_chon) return;
-            if (!this.ghi_chu_duyet.trim()) {
-                this.showToast('Vui lòng ghi rõ lý do từ chối để đối tác nắm được!', 'warning');
+        xacNhanTuChoi() {
+            if (!this.de_xuat_chon || !this.de_xuat_chon.id) return;
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập lý do từ chối địa điểm!', 'warning');
                 return;
             }
-
-            api.post('/api/admin/kiem-duyet-dia-diem/duyet', {
+            this.xu_ly = true;
+            api.post('/api/admin/dia-diem/duyet', {
                 ma_dia_diem: this.de_xuat_chon.id,
                 id: this.de_xuat_chon.id,
                 trang_thai_duyet: 'tu_choi',
-                ly_do_tu_choi: this.ghi_chu_duyet
+                ly_do_tu_choi: this.ly_do_nhap.trim()
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã từ chối đề xuất ${this.de_xuat_chon.code}. Hồ sơ đã chuyển vào mục Từ chối.`, 'warning');
-                    this.loadData();
+                    this.showToast(`Đã TỪ CHỐI địa điểm "${this.de_xuat_chon.ten_dia_diem}".`, 'warning');
+                    this.hien_modal_tu_choi = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
                 } else {
-                    this.showToast(res.data.message || 'Lỗi khi từ chối đề xuất', 'error');
+                    this.showToast(res.data.message || 'Lỗi khi từ chối địa điểm', 'error');
                 }
             }).catch(() => {
                 this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
             });
         },
-        duyetHangLoat() {
-            this.showToast(`Đã duyệt thành công hàng loạt hồ sơ trong batch có độ khớp OSM > 95%!`, 'success');
+
+        // --- HÀNH ĐỘNG 3: MỞ MODAL YÊU CẦU BỔ SUNG THÔNG TIN (CHO ĐÃ DUYỆT HOẶC CHỜ) ---
+        moModalYeuCauBoSung() {
+            this.ly_do_nhap = '';
+            this.hien_modal_bo_sung = true;
         },
-        xuatBaoCao() {
-            this.showToast('Đang kết xuất báo cáo thẩm định POI định dạng PDF/Excel...', 'info');
-        },
-        openModalQuyChuan() {
-            const modalEl = document.getElementById('quyChuanModal');
-            if (modalEl && window.bootstrap) {
-                const modal = new window.bootstrap.Modal(modalEl);
-                modal.show();
+        xacNhanYeuCauBoSung() {
+            if (!this.de_xuat_chon || !this.de_xuat_chon.id) return;
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập nội dung tọa độ / thông tin cần bổ sung!', 'warning');
+                return;
             }
+            this.xu_ly = true;
+            api.post('/api/admin/dia-diem/duyet', {
+                ma_dia_diem: this.de_xuat_chon.id,
+                id: this.de_xuat_chon.id,
+                trang_thai_duyet: 'can_bo_sung',
+                ly_do_tu_choi: this.ly_do_nhap.trim()
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.showToast(`Đã gửi YÊU CẦU BỔ SUNG cho địa điểm "${this.de_xuat_chon.ten_dia_diem}"!`, 'info');
+                    this.hien_modal_bo_sung = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
+                } else {
+                    this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu bổ sung', 'error');
+                }
+            }).catch(() => {
+                this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
+            });
         },
-        xemTruocAnh(photo) {
-            this.anh_xem_truoc = photo;
-            const modalEl = document.getElementById('photoModal');
-            if (modalEl && window.bootstrap) {
-                const modal = new window.bootstrap.Modal(modalEl);
-                modal.show();
+
+        // --- HÀNH ĐỘNG 4: MỞ MODAL THU HỒI LẠI (CHO ĐỊA ĐIỂM ĐÃ DUYỆT) ---
+        moModalThuHoi() {
+            this.ly_do_nhap = '';
+            this.hien_modal_thu_hoi = true;
+        },
+        xacNhanThuHoi() {
+            if (!this.de_xuat_chon || !this.de_xuat_chon.id) return;
+            if (!this.ly_do_nhap.trim()) {
+                this.showToast('Vui lòng nhập lý do thu hồi địa điểm!', 'warning');
+                return;
             }
-        },
-        xemBanDoToanManHinh() {
-            this.showToast(`Tọa độ WGS84: ${this.de_xuat_chon.coordinates}`, 'info');
+            this.xu_ly = true;
+            api.post('/api/admin/dia-diem/duyet', {
+                ma_dia_diem: this.de_xuat_chon.id,
+                id: this.de_xuat_chon.id,
+                trang_thai_duyet: 'tu_choi',
+                ly_do_tu_choi: this.ly_do_nhap.trim()
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.showToast(`Đã THU HỒI địa điểm "${this.de_xuat_chon.ten_dia_diem}".`, 'warning');
+                    this.hien_modal_thu_hoi = false;
+                    this.ly_do_nhap = '';
+                    this.layDuLieu();
+                } else {
+                    this.showToast(res.data.message || 'Lỗi khi thu hồi địa điểm', 'error');
+                }
+            }).catch(() => {
+                this.showToast('Không thể kết nối đến máy chủ!', 'error');
+            }).finally(() => {
+                this.xu_ly = false;
+            });
         }
     }
 };
 </script>
 
 <style scoped>
-.admin-page-container {
-    padding: 6px 2px 24px;
-    font-family: inherit;
-    background-color: #F5F7FA;
-    color: #172B4D;
-}
-
-/* 1. Header Badges */
-.badge-portal-coastal {
-    background: #E6F4F8;
-    color: #126782;
-    border: 1px solid #BAE6FD;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-}
-
-.badge-live-queue {
-    background: #F5FAFC;
-    color: #172B4D;
-    border: 1px solid #E2E8F0;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #17BEBB;
-    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.25);
-}
-
-.page-title {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #172B4D;
-    letter-spacing: -0.3px;
-}
-
-.header-desc {
-    max-width: 900px;
-    line-height: 1.5;
-    color: #64748B !important;
-}
-
-/* Buttons */
-.btn-coastal-outline {
-    background-color: #FFFFFF;
-    color: #172B4D;
-    border: 1px solid #E2E8F0;
-    transition: all 0.2s;
-}
-.btn-coastal-outline:hover {
-    background-color: #E6F4F8;
-    color: #126782;
-    border-color: #BAE6FD;
-}
-
-.btn-coastal-secondary {
-    background-color: #17BEBB;
-    color: #172B4D !important;
-    border: 1px solid #14A8A5;
-    transition: all 0.2s;
-}
-.btn-coastal-secondary:hover {
-    background-color: #14A8A5;
-    color: #172B4D !important;
-    border-color: #109491;
-}
-
-.btn-coastal-primary {
-    background-color: #126782;
-    color: #FFFFFF !important;
-    border: 1px solid #126782;
-    box-shadow: 0 3px 10px rgba(18, 103, 130, 0.22);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-.btn-coastal-primary:hover {
-    transform: translateY(-1px);
-    background-color: #0E5369;
-    border-color: #0E5369;
-    color: #FFFFFF !important;
-    box-shadow: 0 5px 14px rgba(18, 103, 130, 0.3);
-}
-
-.btn-coastal-danger-outline {
-    background-color: #FEE2E2;
-    color: #B91C1C;
-    border: 1px solid #FECACA;
-    transition: all 0.2s;
-}
-.btn-coastal-danger-outline:hover {
-    background-color: #DC2626;
-    color: #FFFFFF;
-    border-color: #DC2626;
-}
-
-.text-coastal-primary { color: #126782 !important; }
-.text-coastal-navy { color: #172B4D !important; }
-.text-coastal-muted { color: #64748B !important; }
-.text-coastal-approved { color: #15803D !important; }
-.text-coastal-pending { color: #B45309 !important; }
-.text-coastal-processing { color: #1D4ED8 !important; }
-.bg-coastal-primary { background-color: #126782 !important; color: #FFFFFF !important; }
-
-/* 2. KPI Cards */
-.kpi-card {
-    border-color: #E2E8F0 !important;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.kpi-card:hover {
-    transform: translateY(-2px);
-}
-.kpi-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #64748B;
-    letter-spacing: 0.5px;
-    display: block;
-}
-.kpi-value {
-    font-size: 1.85rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-    color: #172B4D;
-}
-.kpi-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-    flex-shrink: 0;
-}
-.kpi-icon-coastal-pending { background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
-.kpi-icon-coastal-approved { background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
-.kpi-icon-coastal-processing { background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; }
-.kpi-icon-coastal-accent { background-color: #E6F4F8; color: #126782; border: 1px solid #BAE6FD; }
-
-/* 3. Left Master List */
-.filter-pill-btn {
-    border: 1px solid #E2E8F0;
-    background-color: #FFFFFF;
-    color: #64748B;
-    font-size: 0.76rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    transition: all 0.15s ease;
-}
-.filter-pill-btn:hover {
+.poi-moderation-page {
     background-color: #F5FAFC;
-    color: #126782;
-    border-color: #BAE6FD;
-}
-.filter-pill-btn.active {
-    background-color: #126782;
-    color: #FFFFFF;
-    border-color: #126782;
+    color: #17324D;
+    min-height: 100vh;
 }
 
-.queue-item-card {
-    border-color: #E2E8F0 !important;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.queue-item-card:hover {
-    border-color: #126782 !important;
-    transform: translateX(2px);
-}
-.queue-item-card.item-selected {
-    border-color: #126782 !important;
-    background-color: #E6F4F8 !important;
-    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.12) !important;
+.font-28 { font-size: 28px; }
+.font-24 { font-size: 24px; }
+.font-20 { font-size: 20px; }
+.font-18 { font-size: 18px; }
+.font-16 { font-size: 16px; }
+.font-15 { font-size: 15px; }
+.font-14 { font-size: 14px; }
+.font-13 { font-size: 13px; }
+.font-12 { font-size: 12px; }
+.font-11 { font-size: 11px; }
+.font-10 { font-size: 10px; }
+.font-9 { font-size: 9px; }
+
+.font-mono {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
 }
 
-.badge-poi-code {
-    background: #E6F4F8;
-    color: #126782;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid #BAE6FD;
-    font-family: var(--bs-font-monospace);
-}
-
-.badge-subtle-blue {
-    background: #DBEAFE;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-weight: 600;
-}
-
-.badge-pending-coastal {
-    background: #FEF3C7;
-    color: #B45309;
-    border: 1px solid #FDE68A;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-}
-
-.active-dot {
-    width: 6px;
-    height: 6px;
+.pulse-dot-cyan {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background-color: #17BEBB;
     display: inline-block;
-    margin-right: 4px;
+    box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.7);
+    animation: pulseCyan 2s infinite;
 }
 
-/* 4. Right Detail Panel */
-.detail-panel {
-    border-color: #E2E8F0 !important;
+@keyframes pulseCyan {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(23, 190, 187, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 190, 187, 0); }
 }
 
-.badge-detail-code {
-    background: #E6F4F8;
-    color: #126782;
-    border: 1px solid #BAE6FD;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 8px;
-}
-
-.badge-draft {
-    background: #DBEAFE;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 8px;
-}
-
-.poi-main-title {
-    font-size: 1.35rem;
-    letter-spacing: -0.3px;
-    color: #172B4D !important;
-}
-
-.info-highlight-box {
-    background-color: #F5FAFC;
-    border: 1px solid #E2E8F0;
-}
-
-.tag-pill-coastal {
-    background-color: #FFFFFF;
-    color: #126782;
-    border: 1px solid #BAE6FD;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-}
-
-.section-icon-circle {
-    width: 32px;
-    height: 32px;
+.status-dot {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot-lg {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-green { background-color: #15803D !important; }
+.dot-amber { background-color: #B45309 !important; }
+.dot-orange { background-color: #C2410C !important; }
+.dot-red { background-color: #B91C1C !important; }
+
+.btn-ocean {
+    background-color: #126782;
+    border-color: #126782;
+    transition: all 0.2s ease;
+}
+
+.btn-ocean:hover {
+    background-color: #0E5369;
+    border-color: #0E5369;
+    color: #FFFFFF !important;
+}
+
+.btn-ocean-tab {
+    background-color: #126782;
+    color: #FFFFFF !important;
+}
+
+.active-poi-card {
+    background-color: #F5FAFC !important;
+    border-color: #126782 !important;
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.12) !important;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    border-color: #CBD5E1 !important;
+}
+
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(23, 50, 77, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-.icon-circle-coastal {
-    background-color: #E6F4F8;
-    color: #126782;
-    border: 1px solid #BAE6FD;
-}
-
-.badge-osm-pass {
-    background-color: #DCFCE7;
-    color: #15803D;
-    border: 1px solid #BBF7D0;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-}
-
-/* Map Preview */
-.map-preview-container {
-    height: 250px;
-    background-color: #E6F4F8;
-    border-color: #E2E8F0 !important;
-}
-.map-controls-top-left {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 10;
-}
-.stylized-map-surface {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-.map-svg-render {
-    display: block;
-}
-.floating-pin-badge {
-    position: absolute;
-    top: 42%;
-    left: 36%;
-    transform: translate(-50%, -100%);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background-color: rgba(16, 42, 67, 0.95);
-    color: #FFFFFF;
-    padding: 4px 10px;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(16, 42, 67, 0.35);
-    font-size: 0.74rem;
-    font-weight: 700;
-    pointer-events: none;
-}
-.pin-icon-wrap {
-    font-size: 0.9rem;
-    color: #17BEBB;
-}
-.map-bottom-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(180deg, rgba(16, 42, 67, 0) 0%, rgba(16, 42, 67, 0.88) 100%);
-    z-index: 10;
-}
-
-/* Photos Grid */
-.exif-photo-card {
-    transition: transform 0.2s;
-    background-color: #F5F7FA !important;
-    border-color: #E2E8F0 !important;
-}
-.exif-photo-card:hover {
-    transform: translateY(-2px);
-}
-.photo-img-wrap {
-    height: 130px;
-    overflow: hidden;
-}
-.photo-real {
-    height: 100%;
-    object-fit: cover;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-.photo-real:hover {
-    transform: scale(1.05);
-}
-.photo-overlay-tag {
-    position: absolute;
-    bottom: 6px;
-    left: 6px;
-    background-color: rgba(16, 42, 67, 0.78);
-    color: #FFFFFF;
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
+    z-index: 1050;
     backdrop-filter: blur(2px);
 }
 
-/* Validation Checkboxes */
-.decision-section {
-    background-color: #F5FAFC !important;
-    border-color: #E2E8F0 !important;
-}
-.validation-check-pill {
-    transition: background-color 0.15s;
-    border-color: #E2E8F0 !important;
-}
-.check-coastal:checked {
-    background-color: #126782;
-    border-color: #126782;
+.custom-modal-content {
+    animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cursor-pointer { cursor: pointer; }
-.font-10 { font-size: 0.68rem; }
-.font-11 { font-size: 0.72rem; }
-.font-12 { font-size: 0.78rem; }
-.font-13 { font-size: 0.82rem; }
-.font-14 { font-size: 0.88rem; }
-.font-16 { font-size: 1rem; }
-.font-18 { font-size: 1.15rem; }
-.font-20 { font-size: 1.25rem; }
+@keyframes modalScaleIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
+}
 </style>
