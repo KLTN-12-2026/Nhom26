@@ -342,7 +342,7 @@
                                             fill="#126782"
                                             class="bar-rect"
                                         >
-                                            <title>{{ p.label }}: {{ formatVND(p.revenue) }} ({{ p.orders }} đơn - {{ p.tourists }} khách)</title>
+                                            <title>{{ p.label }}: {{ dinhDangVND(p.revenue) }} ({{ p.orders }} đơn - {{ p.tourists }} khách)</title>
                                         </rect>
                                         <!-- Top Accent line on bar -->
                                         <rect 
@@ -1840,26 +1840,26 @@ export default {
                 console.log(`[${type.toUpperCase()}] ${message}`);
             }
         },
-        formatVND(num) {
+        dinhDangVND(num) {
             return Number(num || 0).toLocaleString('vi-VN') + ' đ';
         },
         chonMocThoiGian(moc) {
             this.moc_thoi_gian_chon = moc;
             const now = new Date();
-            const formatDate = (d) => d.toISOString().split('T')[0];
+            const dinhDangNgay = (d) => d.toISOString().split('T')[0];
 
             if (moc === 'today') {
-                this.tu_ngay = formatDate(now);
-                this.den_ngay = formatDate(now);
+                this.tu_ngay = dinhDangNgay(now);
+                this.den_ngay = dinhDangNgay(now);
             } else if (moc === '7days') {
                 const past7 = new Date();
                 past7.setDate(now.getDate() - 7);
-                this.tu_ngay = formatDate(past7);
-                this.den_ngay = formatDate(now);
+                this.tu_ngay = dinhDangNgay(past7);
+                this.den_ngay = dinhDangNgay(now);
             } else if (moc === 'month') {
                 const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
-                this.tu_ngay = formatDate(firstDay);
-                this.den_ngay = formatDate(now);
+                this.tu_ngay = dinhDangNgay(firstDay);
+                this.den_ngay = dinhDangNgay(now);
             } else if (moc === 'all') {
                 this.tu_ngay = '';
                 this.den_ngay = '';

@@ -6,6 +6,7 @@ use App\Http\Requests\ThemMoiDiaDiemRequest;
 use App\Http\Requests\UpdateDiaDiemRequest;
 use App\Models\DiaDiem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DiaDiemController extends Controller
@@ -112,7 +113,11 @@ class DiaDiemController extends Controller
             $trang_thai = 'cho_duyet';
         }
 
+        $user = Auth::guard('sanctum')->user();
+        $adminId = $user ? ($user->ma_admin ?? ($user->ma_nguoi_dung ?? $user->id)) : ($request->nguoi_duyet_id ?? 1);
+
         $diaDiem->trang_thai_duyet = $trang_thai;
+        $diaDiem->nguoi_duyet_id = $adminId;
         if ($trang_thai === 'tu_choi') {
             $diaDiem->ly_do_tu_choi = $request->ly_do_tu_choi ?? 'Thông tin hồ sơ địa điểm chưa đầy đủ hoặc không đạt chuẩn.';
         } else if ($trang_thai === 'can_bo_sung') {
@@ -141,21 +146,35 @@ class DiaDiemController extends Controller
      */
     public function store(ThemMoiDiaDiemRequest $request)
     {
+        $user = Auth::guard('sanctum')->user();
+        $nguoiTaoId = $user ? ($user->ma_admin ?? ($user->ma_nguoi_dung ?? $user->id)) : ($request->nguoi_tao_id ?? 1);
+
+        // Xác định trạng thái duyệt ban đầu
+        $trangThaiDuyet = 'cho_duyet';
+        if ($user instanceof \App\Models\Admin || ($user && isset($user->ma_admin))) {
+            $trangThaiDuyet = $request->trang_thai_duyet ?? 'da_duyet';
+        } elseif ($request->filled('trang_thai_duyet')) {
+            $trangThaiDuyet = $request->trang_thai_duyet;
+        }
+
         $diaDiem = DiaDiem::create([
-            'ten_dia_diem'         => $request->ten_dia_diem ?? $request->name ?? 'Điểm du lịch mới',
-            'ma_danh_muc'          => $request->ma_danh_muc ?? 1,
-            'ma_xa'                => $request->ma_xa ?? '20535',
-            'nguoi_tao_id'         => 1,
-            'hinh_anh'             => $request->hinh_anh ?? $request->image ?? 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
-            'mo_ta'                => $request->mo_ta ?? $request->subTag ?? 'Địa điểm du lịch Đà Nẵng',
-            'dia_chi'              => $request->dia_chi ?? $request->address ?? 'Đà Nẵng',
-            'kinh_do'              => $request->kinh_do ?? 108.2230,
-            'vi_do'                => $request->vi_do ?? 16.0681,
+            'ten_dia_diem'         => $request->ten_dia_diem ?? $request->name,
+            'ma_danh_muc'          => $request->ma_danh_muc,
+            'ma_xa'                => $request->ma_xa,
+            'ma_huyen_cu'          => $request->ma_huyen_cu ?? $request->ma_huyen ?? null,
+            'nguoi_tao_id'         => $nguoiTaoId,
+            'hinh_anh'             => $request->hinh_anh ?? $request->image,
+            'mo_ta'                => $request->mo_ta ?? $request->subTag,
+            'dia_chi'              => $request->dia_chi ?? $request->address,
+            'kinh_do'              => $request->kinh_do,
+            'vi_do'                => $request->vi_do,
+            'osm_id'               => $request->osm_id ?? null,
             'gio_mo_cua'           => $request->gio_mo_cua ?? '07:00:00',
             'gio_dong_cua'         => $request->gio_dong_cua ?? '18:00:00',
             'gia_tham_khao'        => $request->gia_tham_khao ?? $request->price ?? 0,
             'thoi_luong_tham_quan' => $request->thoi_luong_tham_quan ?? 60,
-            'trang_thai_duyet'     => 'da_duyet',
+            'trang_thai_duyet'     => $trangThaiDuyet,
+            'nguoi_duyet_id'       => ($trangThaiDuyet === 'da_duyet') ? $nguoiTaoId : null,
         ]);
 
         return response()->json([
@@ -179,19 +198,60 @@ class DiaDiemController extends Controller
             ]);
         }
 
-        $diaDiem->update([
-            'ten_dia_diem'  => $request->ten_dia_diem ?? $request->name ?? $diaDiem->ten_dia_diem,
-            'dia_chi'       => $request->dia_chi ?? $request->address ?? $diaDiem->dia_chi,
-            'mo_ta'         => $request->mo_ta ?? $diaDiem->mo_ta,
-            'gia_tham_khao' => $request->gia_tham_khao ?? $diaDiem->gia_tham_khao,
-            'gio_mo_cua'    => $request->gio_mo_cua ?? $diaDiem->gio_mo_cua,
-            'gio_dong_cua'  => $request->gio_dong_cua ?? $diaDiem->gio_dong_cua,
-        ]);
+        $updateData = [];
+
+        if ($request->has('ten_dia_diem') || $request->has('name')) {
+            $updateData['ten_dia_diem'] = $request->ten_dia_diem ?? $request->name;
+        }
+        if ($request->has('ma_danh_muc')) {
+            $updateData['ma_danh_muc'] = $request->ma_danh_muc;
+        }
+        if ($request->has('ma_xa')) {
+            $updateData['ma_xa'] = $request->ma_xa;
+        }
+        if ($request->has('ma_huyen_cu') || $request->has('ma_huyen')) {
+            $updateData['ma_huyen_cu'] = $request->ma_huyen_cu ?? $request->ma_huyen;
+        }
+        if ($request->has('dia_chi') || $request->has('address')) {
+            $updateData['dia_chi'] = $request->dia_chi ?? $request->address;
+        }
+        if ($request->has('mo_ta') || $request->has('subTag')) {
+            $updateData['mo_ta'] = $request->mo_ta ?? $request->subTag;
+        }
+        if ($request->has('hinh_anh') || $request->has('image')) {
+            $updateData['hinh_anh'] = $request->hinh_anh ?? $request->image;
+        }
+        if ($request->has('kinh_do')) {
+            $updateData['kinh_do'] = $request->kinh_do;
+        }
+        if ($request->has('vi_do')) {
+            $updateData['vi_do'] = $request->vi_do;
+        }
+        if ($request->has('osm_id')) {
+            $updateData['osm_id'] = $request->osm_id;
+        }
+        if ($request->has('gio_mo_cua')) {
+            $updateData['gio_mo_cua'] = $request->gio_mo_cua;
+        }
+        if ($request->has('gio_dong_cua')) {
+            $updateData['gio_dong_cua'] = $request->gio_dong_cua;
+        }
+        if ($request->has('gia_tham_khao') || $request->has('price')) {
+            $updateData['gia_tham_khao'] = $request->gia_tham_khao ?? $request->price;
+        }
+        if ($request->has('thoi_luong_tham_quan')) {
+            $updateData['thoi_luong_tham_quan'] = $request->thoi_luong_tham_quan;
+        }
+        if ($request->has('trang_thai_duyet')) {
+            $updateData['trang_thai_duyet'] = $request->trang_thai_duyet;
+        }
+
+        $diaDiem->update($updateData);
 
         return response()->json([
             'status'  => 1,
             'message' => 'Cập nhật thông tin địa điểm thành công!',
-            'data'    => $diaDiem,
+            'data'    => $diaDiem->fresh(),
         ]);
     }
 
@@ -210,9 +270,24 @@ class DiaDiemController extends Controller
             ]);
         }
 
+        if ($request->has('trang_thai_duyet')) {
+            $diaDiem->trang_thai_duyet = $request->trang_thai_duyet;
+        } elseif ($request->has('trang_thai')) {
+            $diaDiem->trang_thai_duyet = $request->trang_thai == 1 ? 'da_duyet' : 'cho_duyet';
+        } else {
+            // Đảo trạng thái: nếu đang là da_duyet thì chuyển sang cho_duyet (tạm ẩn), ngược lại duyệt
+            $diaDiem->trang_thai_duyet = ($diaDiem->trang_thai_duyet === 'da_duyet') ? 'cho_duyet' : 'da_duyet';
+        }
+
+        $user = Auth::guard('sanctum')->user();
+        if ($user) {
+            $diaDiem->nguoi_duyet_id = $user->ma_admin ?? ($user->ma_nguoi_dung ?? $user->id);
+        }
+        $diaDiem->save();
+
         return response()->json([
             'status'  => true,
-            'message' => "Cập nhật địa điểm {$diaDiem->ten_dia_diem} thành công!",
+            'message' => "Cập nhật trạng thái địa điểm {$diaDiem->ten_dia_diem} thành công!",
             'data'    => $diaDiem,
         ]);
     }

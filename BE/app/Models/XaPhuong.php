@@ -29,4 +29,8 @@ class XaPhuong extends Model
         'dang_hoat_dong',
     ];
 
+    public function diaDiems()
+    {
+        return $this->hasMany(DiaDiem::class, 'ma_xa', 'ma_xa');
+    }
 }

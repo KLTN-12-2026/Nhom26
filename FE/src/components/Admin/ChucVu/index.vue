@@ -22,7 +22,7 @@
                     <i v-else class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>{{ dang_xuat_file ? 'Đang Xuất File...' : 'Xuất Danh Sách (CSV)' }}</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemChucVu">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="moModalThemChucVu">
                     <i class="bx bx-plus font-16"></i>
                     <span>Tạo Chức Vụ Mới</span>
                 </button>
@@ -180,10 +180,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(chucVu, index) in list_chuc_vu_loc" :key="chucVu.ma_chuc_vu || chucVu.id" class="table-row-hover">
+                            <tr v-for="(chucVu, index) in list_chuc_vu_phan_trang" :key="chucVu.ma_chuc_vu || chucVu.id" class="table-row-hover">
                                 <!-- Col 1: # (STT) -->
                                 <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
-                                    {{ index + 1 }}
+                                    {{ (trang_hien_tai - 1) * so_muc_moi_trang + index + 1 }}
                                 </td>
 
                                 <!-- Col 2: TÊN CHỨC VỤ -->
@@ -205,12 +205,12 @@
 
                                 <!-- Col 4: TRẠNG THÁI -->
                                 <td class="py-3 text-center align-middle">
-                                    <button @click="changeStatus(chucVu)" v-if="chucVu.trang_thai == 1"
+                                    <button @click="doiTrangThai(chucVu)" v-if="chucVu.trang_thai == 1"
                                         class="btn btn-sm btn-status-active rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         :title="chucVu.ma_chuc_vu == 1 ? 'Không thể tạm ngưng Super Admin' : 'Nhấp để tạm ngưng'">
                                         Hoạt động
                                     </button>
-                                    <button @click="changeStatus(chucVu)" v-else
+                                    <button @click="doiTrangThai(chucVu)" v-else
                                         class="btn btn-sm btn-status-inactive rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         title="Nhấp để kích hoạt lại">
                                         Tạm ngưng
@@ -229,13 +229,13 @@
 
                                         <!-- Sửa -->
                                         <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalSuaChucVu(chucVu)" title="Chỉnh sửa chức vụ">
+                                            @click="moModalSuaChucVu(chucVu)" title="Chỉnh sửa chức vụ">
                                             <i class="bx bx-edit font-14"></i>
                                         </button>
 
                                         <!-- Xóa -->
                                         <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalXoaChucVu(chucVu)" title="Xóa chức vụ"
+                                            @click="moModalXoaChucVu(chucVu)" title="Xóa chức vụ"
                                             :disabled="chucVu.ma_chuc_vu == 1">
                                             <i class="bx bx-trash font-14"></i>
                                         </button>
@@ -254,12 +254,28 @@
             </div>
 
             <!-- Table Bottom Pagination -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12 bg-white">
                 <div class="text-muted">
-                    Hiển thị <b>{{ list_chuc_vu_loc.length }}</b> trên tổng số <b>{{ list_chuc_vu.length }}</b> chức vụ quản trị
+                    Hiển thị <b>{{ list_chuc_vu_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_chuc_vu_loc.length) }}</b> trên tổng số <b>{{ list_chuc_vu_loc.length }}</b> chức vụ
                 </div>
-                <div class="text-muted font-11">
-                    Cập nhật thời gian thực từ cơ sở dữ liệu <code>chuc_vus</code>
+
+                <!-- Pagination Controls -->
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                        <i class="bx bx-chevron-left font-18"></i>
+                    </button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                        <i class="bx bx-chevron-right font-18"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -424,6 +440,8 @@ export default {
             dang_xuat_file: false,
             key_search: '',
             loc_trang_thai: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             list_chuc_vu: [],
 
             create_chuc_vu: {
@@ -450,6 +468,14 @@ export default {
             modalXoaInstance: null
         };
     },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+        }
+    },
     computed: {
         tongNhanSu() {
             return this.list_chuc_vu.reduce((sum, c) => sum + Number(c.so_nhan_su || 0), 0);
@@ -470,6 +496,23 @@ export default {
             }
 
             return result;
+        },
+        list_chuc_vu_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_chuc_vu_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_chuc_vu_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -534,7 +577,7 @@ export default {
             this.key_search = '';
             this.loc_trang_thai = '';
         },
-        openModalThemChucVu() {
+        moModalThemChucVu() {
             this.create_chuc_vu = {
                 ten_chuc_vu: '',
                 mo_ta: '',
@@ -576,7 +619,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        openModalSuaChucVu(chucVu) {
+        moModalSuaChucVu(chucVu) {
             this.update_chuc_vu = {
                 id: chucVu.ma_chuc_vu || chucVu.id,
                 ma_chuc_vu: chucVu.ma_chuc_vu || chucVu.id,
@@ -619,7 +662,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        openModalXoaChucVu(chucVu) {
+        moModalXoaChucVu(chucVu) {
             if (chucVu.ma_chuc_vu == 1) {
                 this.showToast('Không thể xóa chức vụ Quản trị viên tối cao (quan_tri_vien)!', 'warning');
                 return;
@@ -660,7 +703,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        changeStatus(chucVu) {
+        doiTrangThai(chucVu) {
             if (chucVu.ma_chuc_vu == 1 && chucVu.trang_thai == 1) {
                 this.showToast('Không thể tạm ngưng chức vụ Quản trị viên tối cao (quan_tri_vien)!', 'warning');
                 return;
@@ -903,6 +946,31 @@ export default {
 .btn-icon-round:hover {
     background-color: #E6F4F8;
     color: #126782 !important;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
 }
 
 .icon-round {

@@ -27,4 +27,9 @@ class DanhMucDiaDiem extends Model
     {
         return $this->attributes['ma_danh_muc'] ?? null;
     }
+
+    public function diaDiems()
+    {
+        return $this->hasMany(DiaDiem::class, 'ma_danh_muc', 'ma_danh_muc');
+    }
 }

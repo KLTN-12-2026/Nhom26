@@ -32,13 +32,13 @@
                 </p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2 header-actions">
-                <button class="btn btn-coastal-outline btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm" @click="openModalSla">
+                <button class="btn btn-coastal-outline btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm" @click="moModalSla">
                     <i class="bx bx-check-shield me-1 text-coastal-primary"></i> Quy Trình Xử Lý Tranh Chấp SLA
                 </button>
                 <button class="btn btn-coastal-outline btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm" @click="xuatBaoCao">
                     <i class="bx bx-download me-1 text-coastal-primary"></i> Xuất Báo Cáo Khiếu Nại Tháng
                 </button>
-                <button class="btn btn-coastal-primary btn-sm rounded-pill px-3 py-2 fw-bold" @click="openModalBot">
+                <button class="btn btn-coastal-primary btn-sm rounded-pill px-3 py-2 fw-bold" @click="moModalBot">
                     <i class="bx bx-bot me-1"></i> Cấu Hình Bot Tự Động Phân Loại
                 </button>
             </div>
@@ -53,7 +53,7 @@
                         <div>
                             <span class="kpi-label">HỒ SƠ CHỜ XỬ LÝ</span>
                             <div class="d-flex align-items-baseline gap-2 mb-1">
-                                <h2 class="kpi-value mb-0">{{ thong_ke.pending || soLuongChoXuLy }}</h2>
+                                <h2 class="kpi-value mb-0">{{ thong_ke.cho_xu_ly || soLuongChoXuLy }}</h2>
                                 <span class="badge badge-status-rejected font-11 fw-bold rounded-pill px-2">! Ưu tiên giải quyết</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center font-11 mt-2">
@@ -191,7 +191,7 @@
                     </div>
 
                     <!-- Dynamic Card Loop -->
-                    <div v-for="item in list_bao_cao_loc" :key="item.ma_bao_cao"
+                    <div v-for="item in list_bao_cao_phan_trang" :key="item.ma_bao_cao"
                         class="incident-card p-4 rounded-4 bg-white shadow-sm position-relative"
                         :class="lopVienThe(item)">
                         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
@@ -276,12 +276,12 @@
                             <div class="d-flex align-items-center gap-2">
                                 <button v-if="item.trang_thai_xu_ly === 'cho_xu_ly' || item.trang_thai_xu_ly === 'pending'" 
                                     class="btn btn-coastal-primary btn-sm rounded-pill px-4 py-2 fw-bold font-13 shadow-sm" 
-                                    @click="openModalXuLy(item)">
+                                    @click="moModalXuLy(item)">
                                     <i class="bx bx-gavel me-1"></i> Xử Lý Tranh Chấp
                                 </button>
                                 <button v-else-if="item.trang_thai_xu_ly === 'dang_xu_ly' || item.trang_thai_xu_ly === 'processing'" 
                                     class="btn btn-coastal-amber btn-sm rounded-pill px-4 py-2 fw-bold font-13 shadow-sm" 
-                                    @click="openModalXuLy(item)">
+                                    @click="moModalXuLy(item)">
                                     <i class="bx bx-check me-1"></i> Hoàn Tất Xử Lý
                                 </button>
                                 <span v-else class="badge badge-status-approved px-3 py-2 rounded-pill font-12 fw-bold">
@@ -293,15 +293,27 @@
                 </div>
 
                 <!-- Pagination -->
-                <div class="d-flex flex-wrap justify-content-between align-items-center p-3 bg-white rounded-4 border shadow-sm" style="border-color: #E2E8F0 !important;">
-                    <span class="text-coastal-muted font-12">Hiển thị {{ list_bao_cao_loc.length }} / {{ list_bao_cao.length }} biên bản khiếu nại</span>
-                    <nav>
-                        <ul class="pagination pagination-sm mb-0 custom-pagination">
-                            <li class="page-item disabled"><a class="page-link" href="javascript:;"><i class="bx bx-chevron-left"></i></a></li>
-                            <li class="page-item active"><a class="page-link" href="javascript:;">1</a></li>
-                            <li class="page-item disabled"><a class="page-link" href="javascript:;"><i class="bx bx-chevron-right"></i></a></li>
-                        </ul>
-                    </nav>
+                <div class="d-flex flex-wrap justify-content-between align-items-center p-3 px-4 bg-white rounded-4 border shadow-sm font-12" style="border-color: #E2E8F0 !important;">
+                    <span class="text-coastal-muted font-12">
+                        Hiển thị <b>{{ list_bao_cao_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_bao_cao_loc.length) }}</b> trong tổng số <b>{{ list_bao_cao_loc.length }}</b> biên bản khiếu nại
+                    </span>
+                    <div class="d-flex align-items-center gap-1">
+                        <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                            <i class="bx bx-chevron-left font-18"></i>
+                        </button>
+                        <button 
+                            v-for="page in dsTrangHienThi" 
+                            :key="page" 
+                            class="btn btn-sm pagination-circle-btn" 
+                            :class="{ 'active': trang_hien_tai === page }"
+                            @click="trang_hien_tai = page"
+                        >
+                            {{ page }}
+                        </button>
+                        <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                            <i class="bx bx-chevron-right font-18"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -470,19 +482,19 @@
                         <h6 class="fw-bold font-13 text-coastal-navy mb-2">Biện pháp xử lý & Chế tài cưỡng chế:</h6>
                         <div class="list-group mb-3 font-13">
                             <label class="list-group-item d-flex gap-2 align-items-center" style="border-color: #E2E8F0; color: #172B4D;">
-                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.refund" checked>
+                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.hoanTien" checked>
                                 <span>Trực tiếp trích <strong>3.400.000 đ</strong> từ Quỹ Ký Quỹ hoàn tiền 100% cho du khách Trần Ngọc Anh (trong 15 phút).</span>
                             </label>
                             <label class="list-group-item d-flex gap-2 align-items-center" style="border-color: #E2E8F0; color: #172B4D;">
-                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.fine" checked>
+                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.phatHanhChinh" checked>
                                 <span>Phạt hành chính <strong>5.000.000 đ</strong> hành vi vi phạm an toàn cứu hộ theo Điều 8 Quy chế sàn.</span>
                             </label>
                             <label class="list-group-item d-flex gap-2 align-items-center" style="border-color: #E2E8F0; color: #172B4D;">
-                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.suspendGuide" checked>
+                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.dinhChiHuongDanVien" checked>
                                 <span>Đình chỉ thẻ hướng dẫn viên du lịch vi phạm trong 30 ngày trên hệ thống SmartTrip AI.</span>
                             </label>
                             <label class="list-group-item d-flex gap-2 align-items-center" style="border-color: #E2E8F0; color: #172B4D;">
-                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.warningPartner" checked>
+                                <input class="form-check-input flex-shrink-0 check-coastal" type="checkbox" v-model="hanh_dong_p1.canhBaoDoiTac" checked>
                                 <span>Gửi công văn cảnh cáo chính thức tới Ban Giám Đốc đối tác lữ hành.</span>
                             </label>
                         </div>
@@ -594,23 +606,33 @@ export default {
         return {
             tab_hien_tai: 'all',
             loc_muc_do: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             list_bao_cao: [],
             thong_ke: {
-                total: 0,
-                pending: 0,
-                investigating: 0,
-                resolved: 0
+                tong_so: 0,
+                cho_xu_ly: 0,
+                dang_xu_ly: 0,
+                da_xu_ly: 0
             },
             dang_tai: false,
             bao_cao_chon: null,
             hanh_dong_p1: {
-                refund: true,
-                fine: true,
-                suspendGuide: true,
-                warningPartner: true
+                hoanTien: true,
+                phatHanhChinh: true,
+                dinhChiHuongDanVien: true,
+                canhBaoDoiTac: true
             },
             noi_dung_quyet_dinh: 'Căn cứ Quy chế vận hành Da Nang Smart Trip Planner, Ban Quản Trị quyết định trích Quỹ ký quỹ hoàn trả du khách và xử lý chế tài vi phạm.'
         };
+    },
+    watch: {
+        tab_hien_tai() {
+            this.trang_hien_tai = 1;
+        },
+        loc_muc_do() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         soLuongChoXuLy() {
@@ -641,6 +663,23 @@ export default {
 
                 return true;
             });
+        },
+        list_bao_cao_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_bao_cao_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_bao_cao_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -663,10 +702,10 @@ export default {
                     this.list_bao_cao = res.data.data || [];
                     if (res.data.stats) {
                         this.thong_ke = {
-                            total: res.data.stats.total || this.list_bao_cao.length,
-                            pending: res.data.stats.pending || 0,
-                            investigating: res.data.stats.investigating || 0,
-                            resolved: res.data.stats.resolved || 0
+                            tong_so: res.data.stats.total || this.list_bao_cao.length,
+                            cho_xu_ly: res.data.stats.pending || 0,
+                            dang_xu_ly: res.data.stats.investigating || 0,
+                            da_xu_ly: res.data.stats.resolved || 0
                         };
                     }
                 } else {
@@ -742,7 +781,7 @@ export default {
             };
             return map[reason] || reason || 'Vi phạm tiêu chuẩn du lịch';
         },
-        openModalXuLy(item) {
+        moModalXuLy(item) {
             this.bao_cao_chon = item;
             this.noi_dung_quyet_dinh = `Xử lý biên bản vi phạm #BC-${item.ma_bao_cao}: Đã đối soát cùng đối tác ${item.ten_doi_tac || item.ten_dia_diem || 'dịch vụ'} và hoàn tất giải quyết thỏa đáng cho du khách ${item.ten_khach_hang || ''}.`;
             const modalEl = document.getElementById('modalXuLyP1');
@@ -797,14 +836,14 @@ export default {
         xacMinhCamera() {
             this.showToast('Đã trích xuất dữ liệu camera CCTV và nhật ký đối soát.', 'info');
         },
-        openModalSla() {
+        moModalSla() {
             const modalEl = document.getElementById('modalSla');
             if (modalEl && window.bootstrap) {
                 const modal = new window.bootstrap.Modal(modalEl);
                 modal.show();
             }
         },
-        openModalBot() {
+        moModalBot() {
             const modalEl = document.getElementById('modalBot');
             if (modalEl && window.bootstrap) {
                 const modal = new window.bootstrap.Modal(modalEl);
@@ -1206,4 +1245,51 @@ export default {
 .font-18 { font-size: 1.15rem; }
 .font-20 { font-size: 1.25rem; }
 .font-22 { font-size: 1.35rem; }
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
+}
 </style>

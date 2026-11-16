@@ -19,7 +19,7 @@
                     <i class="bx bx-refresh font-16 text-coastal-primary"></i>
                     <span>Tải Lại Dữ Liệu</span>
                 </button>
-                <button class="btn btn-coastal-outline rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="openModalTuKhoaCam">
+                <button class="btn btn-coastal-outline rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-1" @click="moModalTuKhoaCam">
                     <i class="bx bx-shield-quarter font-16 text-coastal-primary"></i>
                     <span>Cấu Hình Từ Khóa Cấm & Spam</span>
                 </button>
@@ -248,7 +248,7 @@
                     </div>
 
                     <!-- Dynamic Review Cards (Dữ liệu thực tế) -->
-                    <div v-for="item in list_danh_gia_loc" :key="item.ma_danh_gia" 
+                    <div v-for="item in list_danh_gia_phan_trang" :key="item.ma_danh_gia" 
                         class="card border-0 rounded-4 p-3-5 bg-white shadow-xs position-relative overflow-hidden"
                         :style="item.so_sao <= 2 || item.trang_thai === 'bi_an' || item.trang_thai === 0 ? 'border: 1px solid #FECACA !important;' : 'border: 1px solid #E2E8F0 !important;'">
                         <!-- Top Accent Line -->
@@ -333,13 +333,13 @@
                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                 <button v-if="item.trang_thai === 'bi_an' || item.trang_thai === 0" 
                                     class="btn btn-sm btn-coastal-primary rounded-pill px-3 py-1-5 font-11 fw-bold shadow-xs d-flex align-items-center gap-1"
-                                    @click="changeStatus(item, 'hien_thi')">
+                                    @click="doiTrangThai(item, 'hien_thi')">
                                     <i class="bx bx-show font-14"></i>
                                     <span>Hiển Thị Lại</span>
                                 </button>
                                 <button v-else 
                                     class="btn btn-sm btn-coastal-danger rounded-pill px-3 py-1-5 font-11 fw-bold shadow-xs d-flex align-items-center gap-1"
-                                    @click="changeStatus(item, 'bi_an')">
+                                    @click="doiTrangThai(item, 'bi_an')">
                                     <i class="bx bx-hide font-14"></i>
                                     <span>Ẩn Review</span>
                                 </button>
@@ -360,6 +360,30 @@
                         </div>
                     </div>
 
+                    <!-- Pagination Controls -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 rounded-4 bg-white border font-12 shadow-xs mt-2" style="border-color: #E2E8F0 !important;">
+                        <div class="text-muted">
+                            Hiển thị <b>{{ list_danh_gia_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_danh_gia_loc.length) }}</b> trong tổng số <b>{{ list_danh_gia_loc.length }}</b> đánh giá
+                        </div>
+
+                        <div class="d-flex align-items-center gap-1">
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                <i class="bx bx-chevron-left font-18"></i>
+                            </button>
+                            <button 
+                                v-for="page in dsTrangHienThi" 
+                                :key="page" 
+                                class="btn btn-sm pagination-circle-btn" 
+                                :class="{ 'active': trang_hien_tai === page }"
+                                @click="trang_hien_tai = page"
+                            >
+                                {{ page }}
+                            </button>
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                <i class="bx bx-chevron-right font-18"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -601,6 +625,8 @@ export default {
             loc_pham_vi: 'all',
             loc_so_sao: '',
             tab_hien_tai: 'all',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
 
             list_danh_gia: [],
             dang_tai: false,
@@ -618,6 +644,20 @@ export default {
             ],
             tu_khoa_moi: ''
         };
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_pham_vi() {
+            this.trang_hien_tai = 1;
+        },
+        loc_so_sao() {
+            this.trang_hien_tai = 1;
+        },
+        tab_hien_tai() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         soLuongViPham() {
@@ -692,15 +732,32 @@ export default {
                 // Search filter
                 if (this.key_search && this.key_search.trim()) {
                     const q = this.key_search.toLowerCase().trim();
-                    const contentMatch = (item.noi_dung || item.binh_luan || '').toLowerCase().includes(q);
-                    const userMatch = (item.ten_khach_hang || '').toLowerCase().includes(q);
-                    const targetMatch = (item.ten_tour || item.ten_dia_diem || '').toLowerCase().includes(q);
-                    const partnerMatch = (item.ten_doi_tac || '').toLowerCase().includes(q);
-                    return contentMatch || userMatch || targetMatch || partnerMatch;
+                    const khopNoiDung = (item.noi_dung || item.binh_luan || '').toLowerCase().includes(q);
+                    const khopNguoiDung = (item.ten_khach_hang || '').toLowerCase().includes(q);
+                    const khopMucTieu = (item.ten_tour || item.ten_dia_diem || '').toLowerCase().includes(q);
+                    const khopDoiTac = (item.ten_doi_tac || '').toLowerCase().includes(q);
+                    return khopNoiDung || khopNguoiDung || khopMucTieu || khopDoiTac;
                 }
 
                 return true;
             });
+        },
+        list_danh_gia_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_danh_gia_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_danh_gia_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -731,7 +788,7 @@ export default {
                 this.dang_tai = false;
             }
         },
-        async changeStatus(item, newStatus) {
+        async doiTrangThai(item, newStatus) {
             try {
                 const res = await api.post('/api/admin/danh-gia/change-status', {
                     ma_danh_gia: item.ma_danh_gia,
@@ -774,7 +831,7 @@ export default {
             this.loc_so_sao = '';
             this.tab_hien_tai = 'all';
         },
-        openModalTuKhoaCam() {
+        moModalTuKhoaCam() {
             this.hien_modal_tu_khoa_cam = true;
         },
         themTuKhoa() {
@@ -970,5 +1027,52 @@ export default {
 
 .transition-all {
     transition: all 0.2s ease;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

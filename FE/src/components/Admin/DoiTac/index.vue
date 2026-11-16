@@ -15,7 +15,7 @@
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="loadData">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="layDuLieu">
                     <i class="bx bx-refresh font-16" style="color: #126782;"></i>
                     <span>Tải Lại Dữ Liệu</span>
                 </button>
@@ -187,7 +187,7 @@
                             </div>
 
                             <div 
-                                v-for="p in list_doi_tac_loc" 
+                                v-for="p in list_doi_tac_phan_trang" 
                                 :key="p.id"
                                 class="partner-queue-card p-3 rounded-4 transition-all cursor-pointer border"
                                 :class="doi_tac_chon.id === p.id ? 'active-partner-card' : 'bg-white hover-shadow'"
@@ -211,8 +211,8 @@
                                 </div>
 
                                 <!-- Company Name -->
-                                <h6 class="font-13 fw-bold mb-1 text-truncate" style="color: #17324D;" :title="p.companyName">
-                                    {{ p.companyName }}
+                                <h6 class="font-13 fw-bold mb-1 text-truncate" style="color: #17324D;" :title="p.ten_cong_ty">
+                                    {{ p.ten_cong_ty }}
                                 </h6>
 
                                 <!-- Address -->
@@ -234,11 +234,35 @@
                                     <!-- Badge Trạng thái duyệt thực tế -->
                                     <span 
                                         class="badge rounded-pill font-10 fw-bold px-2 py-0-5"
-                                        :style="getBadgeStatusStyle(p.status)"
+                                        :style="layKieuHuyHieuTrangThai(p.status)"
                                     >
-                                        {{ getStatusText(p.status) }}
+                                        {{ layNhanTrangThai(p.status) }}
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Footer -->
+                        <div v-if="list_doi_tac_loc.length > 0" class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mt-3 font-12">
+                            <div class="text-muted">
+                                Hiển thị <b>{{ (trang_hien_tai - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_doi_tac_loc.length) }}</b> trong <b>{{ list_doi_tac_loc.length }}</b>
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-18"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-18"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -257,20 +281,20 @@
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3 p-3 rounded-4" style="background-color: #F5FAFC; border: 1px solid #E2E8F0;">
                         <div class="d-flex align-items-center gap-3">
                             <div class="partner-avatar-circle rounded-circle d-flex align-items-center justify-content-center text-white font-16 fw-bold flex-shrink-0" style="background-color: #126782; width: 48px; height: 48px;">
-                                {{ getInitials(doi_tac_chon.companyName) }}
+                                {{ layChuCaiDau(doi_tac_chon.ten_cong_ty) }}
                             </div>
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                                     <span 
                                         class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5"
-                                        :style="getBadgeStatusStyle(doi_tac_chon.status)"
+                                        :style="layKieuHuyHieuTrangThai(doi_tac_chon.status)"
                                     >
-                                        {{ getStatusBadgeLabel(doi_tac_chon.status) }}
+                                        {{ layNhanHuyHieuTrangThai(doi_tac_chon.status) }}
                                     </span>
                                     <span class="font-11 text-muted font-mono">MÃ: {{ doi_tac_chon.code }}</span>
                                 </div>
                                 <h4 class="font-18 fw-bold mb-1" style="color: #17324D;">
-                                    {{ doi_tac_chon.companyName }}
+                                    {{ doi_tac_chon.ten_cong_ty }}
                                 </h4>
                                 <div class="font-11 text-muted">
                                     Email: <span class="fw-semibold text-dark">{{ doi_tac_chon.email || 'Chưa cập nhật' }}</span> • Ngày nộp: {{ doi_tac_chon.created_at_formatted }}
@@ -329,7 +353,7 @@
                         <div class="col-12 col-md-4">
                             <div class="p-2-5 rounded-3 bg-light border h-100">
                                 <span class="text-muted d-block font-10">Người đại diện pháp luật:</span>
-                                <span class="fw-bold text-dark font-12">{{ doi_tac_chon.representative || 'Chưa cập nhật' }}</span>
+                                <span class="fw-bold text-dark font-12">{{ doi_tac_chon.nguoi_dai_dien || 'Chưa cập nhật' }}</span>
                             </div>
                         </div>
 
@@ -395,10 +419,10 @@
                                 <div class="font-10 fw-bold text-uppercase text-secondary mb-1">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
                                 <div class="font-12 fw-bold mb-1" style="color: #17324D;">GIẤY PHÉP KINH DOANH DỊCH VỤ LỮ HÀNH</div>
                                 <div class="p-1 px-3 rounded bg-white bg-opacity-90 d-inline-block font-11 fw-bold shadow-xs my-1" style="color: #126782;">
-                                    Doanh Nghiệp: {{ doi_tac_chon.companyName }}
+                                    Doanh Nghiệp: {{ doi_tac_chon.ten_cong_ty }}
                                 </div>
                                 <div class="font-10 text-muted mt-1">
-                                    MST: <b>{{ doi_tac_chon.mst }}</b> • Đại diện pháp luật: <b>{{ doi_tac_chon.representative }}</b>
+                                    MST: <b>{{ doi_tac_chon.mst }}</b> • Đại diện pháp luật: <b>{{ doi_tac_chon.nguoi_dai_dien }}</b>
                                 </div>
                                 <div class="font-10 text-muted text-truncate mt-0-5">
                                     Địa chỉ đăng ký: {{ doi_tac_chon.address }}
@@ -421,7 +445,7 @@
                     <div class="action-footer-panel pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <!-- Left info / ID indicator -->
                         <div class="font-12 text-muted">
-                            Đang thao tác hồ sơ: <b style="color: #17324D;">{{ doi_tac_chon.companyName }}</b> ({{ doi_tac_chon.code }})
+                            Đang thao tác hồ sơ: <b style="color: #17324D;">{{ doi_tac_chon.ten_cong_ty }}</b> ({{ doi_tac_chon.code }})
                         </div>
 
                         <!-- Right Actions based on status -->
@@ -502,7 +526,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                     <h5 class="fw-bold mb-0 font-16 d-flex align-items-center gap-2" style="color: #17324D;">
                         <i class="bx bx-file font-20" style="color: #126782;"></i>
-                        <span>Giấy Phép Kinh Doanh - {{ doi_tac_chon.companyName }}</span>
+                        <span>Giấy Phép Kinh Doanh - {{ doi_tac_chon.ten_cong_ty }}</span>
                     </h5>
                     <button class="btn btn-sm btn-light rounded-circle p-1" @click="hien_modal_scan = false">
                         <i class="bx bx-x font-20"></i>
@@ -517,9 +541,9 @@
                     <h5 class="fw-bold font-16 mb-2" style="color: #17324D;">GIẤY PHÉP KINH DOANH LỮ HÀNH</h5>
                     
                     <div class="text-start font-12 mx-auto mt-3" style="max-width: 480px; line-height: 1.8;">
-                        <div>• Tên doanh nghiệp: <b style="color: #126782;">{{ doi_tac_chon.companyName }}</b></div>
+                        <div>• Tên doanh nghiệp: <b style="color: #126782;">{{ doi_tac_chon.ten_cong_ty }}</b></div>
                         <div>• Mã số doanh nghiệp / MST: <b class="font-mono">{{ doi_tac_chon.mst }}</b></div>
-                        <div>• Người đại diện pháp luật: <b>{{ doi_tac_chon.representative || 'Chưa cập nhật' }}</b></div>
+                        <div>• Người đại diện pháp luật: <b>{{ doi_tac_chon.nguoi_dai_dien || 'Chưa cập nhật' }}</b></div>
                         <div>• Trụ sở chính: <span>{{ doi_tac_chon.address }}</span></div>
                         <div>• Tệp đính kèm hệ thống: <span class="font-mono text-muted">{{ doi_tac_chon.giay_phep_kinh_doanh_url || 'Đã kiểm tra đối chiếu' }}</span></div>
                     </div>
@@ -555,7 +579,7 @@
                 </div>
 
                 <div class="mb-3 font-12 text-secondary">
-                    Bạn đang thực hiện từ chối hồ sơ của doanh nghiệp: <strong class="text-dark">{{ doi_tac_chon.companyName }}</strong> ({{ doi_tac_chon.code }}).
+                    Bạn đang thực hiện từ chối hồ sơ của doanh nghiệp: <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong> ({{ doi_tac_chon.code }}).
                 </div>
 
                 <div class="mb-3">
@@ -601,7 +625,7 @@
                 </div>
 
                 <div class="mb-3 font-12 text-secondary">
-                    Yêu cầu doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.companyName }}</strong> cập nhật, bổ sung thêm tài liệu / thông tin pháp nhân.
+                    Yêu cầu doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong> cập nhật, bổ sung thêm tài liệu / thông tin pháp nhân.
                 </div>
 
                 <div class="mb-3">
@@ -648,7 +672,7 @@
                 </div>
 
                 <div class="mb-3 font-12 text-secondary">
-                    Thao tác này sẽ <strong class="text-danger">thu hồi quyền đối tác</strong> của doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.companyName }}</strong>, đối tác sẽ không thể đăng bán tour hoặc quản lý dịch vụ trên hệ thống.
+                    Thao tác này sẽ <strong class="text-danger">thu hồi quyền đối tác</strong> của doanh nghiệp <strong class="text-dark">{{ doi_tac_chon.ten_cong_ty }}</strong>, đối tác sẽ không thể đăng bán tour hoặc quản lý dịch vụ trên hệ thống.
                 </div>
 
                 <div class="mb-3">
@@ -701,8 +725,20 @@ export default {
             hien_modal_bo_sung: false,
             hien_modal_thu_hoi: false,
 
-            ly_do_nhap: ''
+            ly_do_nhap: '',
+
+            // Phân trang 10 dòng
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1
         };
+    },
+    watch: {
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+        },
+        key_search() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         soLuongChoDuyet() {
@@ -732,17 +768,37 @@ export default {
             if (this.key_search && this.key_search.trim()) {
                 const kw = this.key_search.toLowerCase().trim();
                 return list.filter(p => 
-                    (p.companyName && p.companyName.toLowerCase().includes(kw)) || 
+                    (p.ten_cong_ty && p.ten_cong_ty.toLowerCase().includes(kw)) || 
                     (p.code && p.code.toLowerCase().includes(kw)) ||
                     (p.mst && p.mst.toLowerCase().includes(kw)) ||
                     (p.address && p.address.toLowerCase().includes(kw))
                 );
             }
             return list;
+        },
+        list_doi_tac_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_doi_tac_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_doi_tac_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrang, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
         }
     },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
     },
     methods: {
         showToast(message, type = 'info') {
@@ -753,7 +809,7 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        formatDate(dateString) {
+        dinhDangNgay(dateString) {
             if (!dateString) return 'Chưa cập nhật';
             try {
                 const d = new Date(dateString);
@@ -763,7 +819,7 @@ export default {
                 return dateString;
             }
         },
-        getInitials(name) {
+        layChuCaiDau(name) {
             if (!name) return 'DT';
             const words = name.trim().split(/\s+/);
             if (words.length >= 2) {
@@ -771,19 +827,19 @@ export default {
             }
             return name.substring(0, 2).toUpperCase();
         },
-        getStatusText(status) {
+        layNhanTrangThai(status) {
             if (status === 'approved') return 'Đã duyệt';
             if (status === 'supplement') return 'Cần bổ sung';
             if (status === 'rejected') return 'Từ chối';
             return 'Chờ duyệt';
         },
-        getStatusBadgeLabel(status) {
+        layNhanHuyHieuTrangThai(status) {
             if (status === 'approved') return 'ĐỐI TÁC ĐÃ PHÊ DUYỆT';
             if (status === 'supplement') return 'CẦN BỔ SUNG HỒ SƠ';
             if (status === 'rejected') return 'HỒ SƠ TỪ CHỐI / THU HỒI';
             return 'HỒ SƠ CHỜ THẨM ĐỊNH';
         },
-        getBadgeStatusStyle(status) {
+        layKieuHuyHieuTrangThai(status) {
             if (status === 'approved') {
                 return { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' };
             }
@@ -795,7 +851,7 @@ export default {
             }
             return { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' };
         },
-        loadData() {
+        layDuLieu() {
             api.get('/api/admin/doi-tac/get-data')
                 .then(res => {
                     if (res.data && res.data.status) {
@@ -814,18 +870,18 @@ export default {
                             return {
                                 id: item.ma_doi_tac,
                                 code: `DT-${String(item.ma_doi_tac).padStart(4, '0')}`,
-                                companyName: item.ten_cong_ty || item.ten_doi_tac || 'Doanh Nghiệp Lữ Hành',
+                                ten_cong_ty: item.ten_cong_ty || item.ten_doi_tac || 'Doanh Nghiệp Lữ Hành',
                                 address: item.dia_chi || 'Đà Nẵng',
                                 status: status,
                                 email: item.email_lien_he || item.email,
                                 sdt: item.so_dien_thoai,
                                 mst: item.ma_so_thue || 'Chưa cập nhật',
-                                representative: item.ten_nguoi_dai_dien || 'Chưa cập nhật',
+                                nguoi_dai_dien: item.ten_nguoi_dai_dien || 'Chưa cập nhật',
                                 giay_phep_kinh_doanh_url: item.giay_phep_kinh_doanh_url,
                                 trang_thai: item.trang_thai,
                                 ly_do_tu_choi: item.ly_do_tu_choi,
                                 created_at: item.created_at,
-                                created_at_formatted: this.formatDate(item.created_at),
+                                created_at_formatted: this.dinhDangNgay(item.created_at),
                                 so_luong_tour: item.so_luong_tour || 0
                             };
                         });
@@ -866,8 +922,8 @@ export default {
                 trang_thai_duyet: 'da_duyet'
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã PHÊ DUYỆT thành công đối tác "${this.doi_tac_chon.companyName}"!`, 'success');
-                    this.loadData();
+                    this.showToast(`Đã PHÊ DUYỆT thành công đối tác "${this.doi_tac_chon.ten_cong_ty}"!`, 'success');
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi phê duyệt đối tác', 'error');
                 }
@@ -896,10 +952,10 @@ export default {
                 ly_do_tu_choi: this.ly_do_nhap.trim()
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã TỪ CHỐI hồ sơ đối tác "${this.doi_tac_chon.companyName}".`, 'warning');
+                    this.showToast(`Đã TỪ CHỐI hồ sơ đối tác "${this.doi_tac_chon.ten_cong_ty}".`, 'warning');
                     this.hien_modal_tu_choi = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi từ chối hồ sơ', 'error');
                 }
@@ -928,10 +984,10 @@ export default {
                 ly_do_tu_choi: this.ly_do_nhap.trim()
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã gửi YÊU CẦU BỔ SUNG tới đối tác "${this.doi_tac_chon.companyName}"!`, 'info');
+                    this.showToast(`Đã gửi YÊU CẦU BỔ SUNG tới đối tác "${this.doi_tac_chon.ten_cong_ty}"!`, 'info');
                     this.hien_modal_bo_sung = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu bổ sung', 'error');
                 }
@@ -960,10 +1016,10 @@ export default {
                 ly_do_tu_choi: this.ly_do_nhap.trim()
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã THU HỒI quyền hoạt động của đối tác "${this.doi_tac_chon.companyName}".`, 'warning');
+                    this.showToast(`Đã THU HỒI quyền hoạt động của đối tác "${this.doi_tac_chon.ten_cong_ty}".`, 'warning');
                     this.hien_modal_thu_hoi = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi thu hồi đối tác', 'error');
                 }
@@ -1085,5 +1141,51 @@ export default {
 @keyframes modalScaleIn {
     0% { transform: scale(0.95); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

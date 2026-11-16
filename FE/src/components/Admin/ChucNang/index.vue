@@ -22,7 +22,7 @@
                     <i v-else class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>{{ dang_xuat_file ? 'Đang Xuất File...' : 'Xuất Danh Sách Chức Năng' }}</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemChucNang">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="moModalThemChucNang">
                     <i class="bx bx-plus font-16"></i>
                     <span>Tạo Chức Năng Mới</span>
                 </button>
@@ -188,10 +188,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(chucNang, index) in list_chuc_nang_loc" :key="chucNang.ma_chuc_nang || chucNang.id" class="table-row-hover">
+                            <tr v-for="(chucNang, index) in list_chuc_nang_phan_trang" :key="chucNang.ma_chuc_nang || chucNang.id" class="table-row-hover">
                                 <!-- Col 1: # (STT) -->
                                 <td class="ps-4 py-3 align-middle text-center fw-bold text-muted font-12">
-                                    {{ index + 1 }}
+                                    {{ (trang_hien_tai - 1) * so_muc_moi_trang + index + 1 }}
                                 </td>
 
                                 <!-- Col 2: TÊN CHỨC NĂNG -->
@@ -226,12 +226,12 @@
 
                                 <!-- Col 5: TRẠNG THÁI -->
                                 <td class="py-3 pe-4 text-center align-middle">
-                                    <button @click="changeStatus(chucNang)" v-if="chucNang.trang_thai == 1"
+                                    <button @click="doiTrangThai(chucNang)" v-if="chucNang.trang_thai == 1"
                                         class="btn btn-sm btn-status-active rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         title="Nhấp để tạm ngưng">
                                         Hoạt động
                                     </button>
-                                    <button @click="changeStatus(chucNang)" v-else
+                                    <button @click="doiTrangThai(chucNang)" v-else
                                         class="btn btn-sm btn-status-inactive rounded-pill px-3 font-11 fw-semibold shadow-2xs"
                                         title="Nhấp để kích hoạt lại">
                                         Tạm ngưng
@@ -243,13 +243,13 @@
                                     <div class="d-inline-flex align-items-center justify-content-center gap-2">
                                         <!-- Sửa -->
                                         <button class="btn btn-sm btn-outline-primary rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalSuaChucNang(chucNang)" title="Chỉnh sửa chức năng">
+                                            @click="moModalSuaChucNang(chucNang)" title="Chỉnh sửa chức năng">
                                             <i class="bx bx-edit font-14"></i>
                                         </button>
 
                                         <!-- Xóa -->
                                         <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
-                                            @click="openModalXoaChucNang(chucNang)" title="Xóa chức năng">
+                                            @click="moModalXoaChucNang(chucNang)" title="Xóa chức năng">
                                             <i class="bx bx-trash font-14"></i>
                                         </button>
                                     </div>
@@ -267,12 +267,28 @@
             </div>
 
             <!-- Table Bottom Pagination -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12 bg-white">
                 <div class="text-muted">
-                    Hiển thị <b>{{ list_chuc_nang_loc.length }}</b> trên tổng số <b>{{ list_chuc_nang.length }}</b> chức năng hệ thống
+                    Hiển thị <b>{{ list_chuc_nang_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_chuc_nang_loc.length) }}</b> trên tổng số <b>{{ list_chuc_nang_loc.length }}</b> chức năng
                 </div>
-                <div class="text-muted font-11">
-                    Cập nhật thời gian thực từ cơ sở dữ liệu <code>chuc_nangs</code>
+
+                <!-- Pagination Controls -->
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                        <i class="bx bx-chevron-left font-18"></i>
+                    </button>
+                    <button 
+                        v-for="page in dsTrangHienThi" 
+                        :key="page" 
+                        class="btn btn-sm pagination-circle-btn" 
+                        :class="{ 'active': trang_hien_tai === page }"
+                        @click="trang_hien_tai = page"
+                    >
+                        {{ page }}
+                    </button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                        <i class="bx bx-chevron-right font-18"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -480,6 +496,8 @@ export default {
             key_search: '',
             loc_nhom: '',
             loc_trang_thai: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             list_chuc_nang: [],
 
             create_chuc_nang: {
@@ -509,6 +527,17 @@ export default {
             modalSuaInstance: null,
             modalXoaInstance: null
         };
+    },
+    watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
+        loc_nhom() {
+            this.trang_hien_tai = 1;
+        },
+        loc_trang_thai() {
+            this.trang_hien_tai = 1;
+        }
     },
     computed: {
         list_nhom_chuc_nang() {
@@ -543,6 +572,23 @@ export default {
             }
 
             return result;
+        },
+        list_chuc_nang_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_chuc_nang_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_chuc_nang_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     mounted() {
@@ -644,7 +690,7 @@ export default {
             this.loc_nhom = '';
             this.loc_trang_thai = '';
         },
-        openModalThemChucNang() {
+        moModalThemChucNang() {
             this.create_chuc_nang = {
                 ten_chuc_nang: '',
                 nhom_chuc_nang: 'tour',
@@ -688,7 +734,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        openModalSuaChucNang(chucNang) {
+        moModalSuaChucNang(chucNang) {
             this.update_chuc_nang = {
                 id: chucNang.ma_chuc_nang || chucNang.id,
                 ma_chuc_nang: chucNang.ma_chuc_nang || chucNang.id,
@@ -733,7 +779,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        openModalXoaChucNang(chucNang) {
+        moModalXoaChucNang(chucNang) {
             this.delete_chuc_nang = {
                 id: chucNang.ma_chuc_nang || chucNang.id,
                 ma_chuc_nang: chucNang.ma_chuc_nang || chucNang.id,
@@ -770,7 +816,7 @@ export default {
                     this.showToast(msg, 'error');
                 });
         },
-        changeStatus(chucNang) {
+        doiTrangThai(chucNang) {
             api.post('/api/admin/chuc-nang/change-status', { id: chucNang.ma_chuc_nang || chucNang.id })
                 .then(res => {
                     if (res.data.status) {
@@ -1003,6 +1049,31 @@ export default {
 .btn-icon-round:hover {
     background-color: #E6F4F8;
     color: #126782 !important;
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
 }
 
 .icon-round {

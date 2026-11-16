@@ -29,4 +29,8 @@ class QuanHuyen extends Model
         'ngay_ngung_hoat_dong',
     ];
 
+    public function diaDiems()
+    {
+        return $this->hasMany(DiaDiem::class, 'ma_huyen_cu', 'ma_huyen');
+    }
 }

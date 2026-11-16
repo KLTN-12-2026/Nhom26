@@ -17,6 +17,7 @@ use App\Http\Controllers\DanhMucDiaDiemController;
 use App\Http\Controllers\CauHinhHeThongController;
 use App\Http\Controllers\PhanQuyenController;
 use App\Http\Controllers\TrangChuController;
+use App\Http\Controllers\DiaDiemBanDoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,6 +42,11 @@ use App\Http\Controllers\TrangChuController;
 Route::prefix('trang-chu')->group(function () {
     Route::get('/get-data',             [TrangChuController::class, 'getData']);
     Route::match(['get', 'post'], '/tim-kiem', [TrangChuController::class, 'timKiem']);
+});
+// ─── BẢN ĐỒ DU LỊCH PUBLIC API ──────────
+Route::prefix('ban-do')->group(function () {
+    Route::get('/get-data', [ DiaDiemBanDoController::class, 'getData'
+    ]);
 });
 
 // ─── AUTHENTICATION (Không cần middleware - Mục 3.1) ──────────

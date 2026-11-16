@@ -25,7 +25,7 @@
                     <i class="bx bx-sync font-16" :class="{ 'bx-spin': dang_dong_bo_osm }"></i>
                     <span>Đồng Bộ Tọa Độ OSM</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="openModalThemDiaDiem">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-sm d-flex align-items-center gap-1" @click="moModalThemDiaDiem">
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Thêm Địa Điểm Mới</span>
                 </button>
@@ -307,9 +307,9 @@
                                         <div class="text-muted font-11 mb-1 text-truncate" style="max-width: 260px;">
                                             {{ poi.address }}
                                         </div>
-                                        <div v-if="poi.subTag" class="d-inline-flex align-items-center gap-1 px-2 py-0.5 rounded-pill font-10 fw-semibold" :style="{ backgroundColor: poi.subTagBg, color: poi.subTagColor }">
-                                            <i :class="poi.subTagIcon" class="font-11"></i>
-                                            <span>{{ poi.subTag }}</span>
+                                        <div v-if="poi.the_phu" class="d-inline-flex align-items-center gap-1 px-2 py-0.5 rounded-pill font-10 fw-semibold" :style="{ backgroundColor: poi.mau_nen_the_phu, color: poi.mau_chu_the_phu }">
+                                            <i :class="poi.bieu_tuong_the_phu" class="font-11"></i>
+                                            <span>{{ poi.the_phu }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -336,7 +336,7 @@
                                 <div class="d-flex flex-column gap-1">
                                     <div class="d-flex align-items-center gap-1 font-11 text-dark fw-medium font-monospace">
                                         <i class="bx bxs-map font-14" style="color: #126782;"></i>
-                                        <span>{{ poi.latLng }}</span>
+                                        <span>{{ poi.toa_do }}</span>
                                     </div>
                                     <div class="font-11 text-muted ps-3">
                                         {{ poi.district }}
@@ -369,7 +369,7 @@
                                         <i class="bx bx-edit font-14"></i>
                                     </button>
                                     <button class="btn btn-sm btn-outline-danger rounded-circle btn-action-pill shadow-2xs"
-                                        @click="openModalXoaDiaDiem(poi)" title="Xóa địa điểm">
+                                        @click="moModalXoaDiaDiem(poi)" title="Xóa địa điểm">
                                         <i class="bx bx-trash font-14"></i>
                                     </button>
                                 </div>
@@ -478,7 +478,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Tọa Độ WGS84 (Lat, Lng) <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3 font-13 font-monospace" v-model="form_dia_diem.latLng" placeholder="16.0544° N, 108.2022° E" />
+                                <input type="text" class="form-control rounded-3 font-13 font-monospace" v-model="form_dia_diem.toa_do" placeholder="16.0544° N, 108.2022° E" />
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Giờ Mở Cửa & Vé</label>
@@ -493,11 +493,11 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Thẻ Sở Thích Tags</label>
-                                <input type="text" class="form-control rounded-3 font-13" v-model="form_dia_diem.tagsText" placeholder="#CheckIn, #NhiếpẢnh" />
+                                <input type="text" class="form-control rounded-3 font-13" v-model="form_dia_diem.chuoi_the" placeholder="#CheckIn, #NhiếpẢnh" />
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Huy hiệu đặc biệt (Sub-tag)</label>
-                                <input type="text" class="form-control rounded-3 font-13" v-model="form_dia_diem.subTag" placeholder="VD: Di tích Quốc gia đặc biệt" />
+                                <input type="text" class="form-control rounded-3 font-13" v-model="form_dia_diem.the_phu" placeholder="VD: Di tích Quốc gia đặc biệt" />
                             </div>
                             <div class="col-12">
                                 <div class="form-check form-switch mt-2">
@@ -573,7 +573,7 @@ export default {
             loc_the: '',
             loc_gia: '',
             loc_trang_thai: '',
-            so_muc_moi_trang: 6,
+            so_muc_moi_trang: 10,
             trang_hien_tai: 1,
             ds_id_dia_diem_chon: [1, 2],
 
@@ -587,11 +587,11 @@ export default {
                 category: 'Danh lam thắng cảnh',
                 district: 'Quận Sơn Trà',
                 address: '',
-                latLng: '16.0544° N, 108.2022° E',
+                toa_do: '16.0544° N, 108.2022° E',
                 hours: '07:00 - 18:00',
                 price: 'Miễn phí vé',
-                tagsText: '#NgắmCảnh, #NhiếpẢnh',
-                subTag: '',
+                chuoi_the: '#NgắmCảnh, #NhiếpẢnh',
+                the_phu: '',
                 has360: true
             },
 
@@ -628,7 +628,7 @@ export default {
                     (p.name && p.name.toLowerCase().includes(this.key_search.toLowerCase())) ||
                     (p.code && p.code.toLowerCase().includes(this.key_search.toLowerCase())) ||
                     (p.address && p.address.toLowerCase().includes(this.key_search.toLowerCase())) ||
-                    (p.latLng && p.latLng.includes(this.key_search));
+                    (p.toa_do && p.toa_do.includes(this.key_search));
 
                 const matchCat = !this.loc_danh_muc || p.category === this.loc_danh_muc;
                 const matchDist = !this.loc_quan_huyen || (p.district && p.district.includes(this.loc_quan_huyen));
@@ -696,7 +696,7 @@ export default {
                             const isFree = Number(item.gia_tham_khao || 0) === 0;
                             const priceText = isFree ? 'Miễn phí vé' : Number(item.gia_tham_khao).toLocaleString('vi-VN') + ' VNĐ';
                             const hoursText = (item.gio_mo_cua ? item.gio_mo_cua.substring(0, 5) : '07:00') + ' - ' + (item.gio_dong_cua ? item.gio_dong_cua.substring(0, 5) : '18:00');
-                            const latLngText = `${Number(item.vi_do || 16.0544).toFixed(4)}° N, ${Number(item.kinh_do || 108.2022).toFixed(4)}° E`;
+                            const chuoi_toa_do = `${Number(item.vi_do || 16.0544).toFixed(4)}° N, ${Number(item.kinh_do || 108.2022).toFixed(4)}° E`;
                             
                             // Phỏng đoán quận huyện theo địa chỉ
                             let district = 'Quận Sơn Trà';
@@ -715,15 +715,15 @@ export default {
                                 address: item.dia_chi || 'Thành phố Đà Nẵng',
                                 image: item.hinh_anh || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150&auto=format&fit=crop&q=60',
                                 has360: item.ma_dia_diem % 2 === 1,
-                                subTag: item.mo_ta ? (item.mo_ta.length > 30 ? item.mo_ta.substring(0, 30) + '...' : item.mo_ta) : 'Điểm đến tiêu biểu',
-                                subTagIcon: 'bx bx-check-shield',
-                                subTagBg: '#DBEAFE',
-                                subTagColor: '#1D4ED8',
+                                the_phu: item.mo_ta ? (item.mo_ta.length > 30 ? item.mo_ta.substring(0, 30) + '...' : item.mo_ta) : 'Điểm đến tiêu biểu',
+                                bieu_tuong_the_phu: 'bx bx-check-shield',
+                                mau_nen_the_phu: '#DBEAFE',
+                                mau_chu_the_phu: '#1D4ED8',
                                 category: item.ten_danh_muc || 'Danh lam thắng cảnh',
                                 categoryBg: '#E6F4F8',
                                 categoryColor: '#126782',
                                 tags: ['#CheckIn', '#DuLichĐaNang'],
-                                latLng: latLngText,
+                                toa_do: chuoi_toa_do,
                                 district: district,
                                 hours: hoursText,
                                 isFree: isFree,
@@ -768,7 +768,7 @@ export default {
                 this.showToast('Đã hoàn tất đồng bộ với máy chủ OpenStreetMap (OSM) Overpass API! Cập nhật node tọa độ WGS84 chính xác 100%.', 'success');
             }, 1200);
         },
-        openModalThemDiaDiem() {
+        moModalThemDiaDiem() {
             this.dang_sua_dia_diem = false;
             this.form_dia_diem = {
                 id: null,
@@ -777,11 +777,11 @@ export default {
                 category: 'Danh lam thắng cảnh',
                 district: 'Quận Sơn Trà',
                 address: '',
-                latLng: '16.0544° N, 108.2022° E',
+                toa_do: '16.0544° N, 108.2022° E',
                 hours: '07:00 - 18:00',
                 price: 'Miễn phí vé',
-                tagsText: '#NgắmCảnh, #NhiếpẢnh',
-                subTag: '',
+                chuoi_the: '#NgắmCảnh, #NhiếpẢnh',
+                the_phu: '',
                 has360: true
             };
             if (this.modalPoiInstance) this.modalPoiInstance.show();
@@ -795,11 +795,11 @@ export default {
                 category: poi.category,
                 district: poi.district,
                 address: poi.address,
-                latLng: poi.latLng,
+                toa_do: poi.toa_do,
                 hours: poi.hours,
                 price: poi.price,
-                tagsText: (poi.tags || []).join(', '),
-                subTag: poi.subTag || '',
+                chuoi_the: (poi.tags || []).join(', '),
+                the_phu: poi.the_phu || '',
                 has360: poi.has360
             };
             if (this.modalPoiInstance) this.modalPoiInstance.show();
@@ -818,7 +818,7 @@ export default {
                 ma_dia_diem: this.form_dia_diem.id,
                 ten_dia_diem: this.form_dia_diem.name,
                 dia_chi: this.form_dia_diem.address,
-                mo_ta: this.form_dia_diem.subTag || 'Địa điểm du lịch Đà Nẵng',
+                mo_ta: this.form_dia_diem.the_phu || 'Địa điểm du lịch Đà Nẵng',
                 gia_tham_khao: priceValue
             };
 
@@ -837,7 +837,7 @@ export default {
                     this.showToast('Đã xảy ra lỗi khi lưu địa điểm!', 'error');
                 });
         },
-        openModalXoaDiaDiem(poi) {
+        moModalXoaDiaDiem(poi) {
             this.delete_dia_diem = { ...poi };
             if (this.modalXoaInstance) this.modalXoaInstance.show();
         },

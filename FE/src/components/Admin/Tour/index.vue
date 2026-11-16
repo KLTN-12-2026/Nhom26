@@ -19,7 +19,7 @@
                     <i class="bx bx-refresh font-16" style="color: #126782;"></i>
                     <span>Tải Lại Dữ Liệu</span>
                 </button>
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="openModalQuyChuan">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-sm d-flex align-items-center gap-2" @click="moModalQuyChuan">
                     <i class="bx bx-book-content font-16" style="color: #126782;"></i>
                     <span>Quy Chuẩn Duyệt Tour</span>
                 </button>
@@ -205,7 +205,7 @@
                             </div>
 
                             <div 
-                                v-for="tour in list_tour_loc" 
+                                v-for="tour in list_tour_phan_trang" 
                                 :key="tour.id"
                                 class="tour-queue-card p-3 rounded-4 transition-all cursor-pointer border"
                                 :class="tour_chon.id === tour.id ? 'active-tour-card' : 'bg-white hover-shadow'"
@@ -213,8 +213,8 @@
                             >
                                 <!-- Top Badges -->
                                 <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" :style="{ backgroundColor: tour.tagBg, color: tour.tagColor }">
-                                        {{ tour.tagText }}
+                                    <span class="badge rounded-pill font-9 fw-bold px-2 py-0-5" :style="{ backgroundColor: tour.mau_nen_the, color: tour.mau_chu_the }">
+                                        {{ tour.chu_the }}
                                     </span>
                                     <span class="font-10 text-muted d-flex align-items-center gap-1">
                                         <i class="bx bx-time-five font-12"></i>
@@ -234,10 +234,10 @@
                                         </h6>
                                         <div class="d-flex align-items-center justify-content-between font-11">
                                             <span class="text-muted text-truncate" style="max-width: 130px;">
-                                                {{ tour.partnerName }}
+                                                {{ tour.ten_doi_tac }}
                                             </span>
                                             <span class="fw-bold font-12" style="color: #126782;">
-                                                {{ tour.adultPriceStr }}
+                                                {{ tour.gia_nguoi_lon_chuoi }}
                                             </span>
                                         </div>
                                     </div>
@@ -248,10 +248,34 @@
                                     <span class="text-muted d-flex align-items-center gap-1 text-truncate" style="max-width: 150px;">
                                         <i class="bx bx-map-pin" style="color: #126782;"></i> {{ tour.district }}
                                     </span>
-                                    <span class="badge rounded-pill font-9 fw-semibold px-2 py-0-5" :style="{ backgroundColor: tour.statusBg, color: tour.statusColor, border: '1px solid ' + tour.statusBorder }">
-                                        {{ tour.statusLabel }}
+                                    <span class="badge rounded-pill font-9 fw-semibold px-2 py-0-5" :style="{ backgroundColor: tour.mau_nen_trang_thai, color: tour.mau_chu_trang_thai, border: '1px solid ' + tour.vien_trang_thai }">
+                                        {{ tour.nhan_trang_thai }}
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Controls -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 px-3 mt-2 rounded-4 bg-white border font-11 shadow-2xs">
+                            <span class="text-muted font-11">
+                                <b>{{ list_tour_loc.length > 0 ? (trang_hien_tai - 1) * so_muc_moi_trang + 1 : 0 }}–{{ Math.min(trang_hien_tai * so_muc_moi_trang, list_tour_loc.length) }}</b> / <b>{{ list_tour_loc.length }}</b> tour
+                            </span>
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-16"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-16"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -288,19 +312,19 @@
                             <span class="badge rounded-pill font-11 fw-bold px-3 py-1" style="background-color: #E6F4F8; color: #126782; border: 1px solid rgba(18, 103, 130, 0.2);">
                                 {{ tour_chon.category }}
                             </span>
-                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" :style="{ backgroundColor: tour_chon.statusBg, color: tour_chon.statusColor, border: '1px solid ' + tour_chon.statusBorder }">
-                                {{ tour_chon.statusLabel }}
+                            <span class="badge rounded-pill font-11 fw-bold px-3 py-1" :style="{ backgroundColor: tour_chon.mau_nen_trang_thai, color: tour_chon.mau_chu_trang_thai, border: '1px solid ' + tour_chon.vien_trang_thai }">
+                                {{ tour_chon.nhan_trang_thai }}
                             </span>
                         </div>
 
                         <!-- Partner Profile Badge -->
                         <div class="d-flex align-items-center gap-2 p-1-5 px-3 rounded-pill border bg-light shadow-2xs">
                             <div class="partner-avatar-circle rounded-circle d-flex align-items-center justify-content-center text-white font-11 fw-bold" style="background-color: #126782; width: 30px; height: 30px;">
-                                {{ getInitials(tour_chon.partnerName) }}
+                                {{ layChuCaiDau(tour_chon.ten_doi_tac) }}
                             </div>
                             <div>
                                 <div class="font-12 fw-bold text-dark d-flex align-items-center gap-1">
-                                    <span>{{ tour_chon.partnerName }}</span>
+                                    <span>{{ tour_chon.ten_doi_tac }}</span>
                                     <i class="bx bxs-check-circle font-14" style="color: #126782;"></i>
                                 </div>
                                 <div class="d-flex align-items-center gap-2 font-10">
@@ -605,8 +629,8 @@
                                         class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light"
                                     >
                                         <div>
-                                            <b class="text-dark">{{ formatDate(lkh.ngay_khoi_hanh) }}</b>
-                                            <span class="text-muted ms-1">({{ formatTime(lkh.gio_khoi_hanh) }})</span>
+                                            <b class="text-dark">{{ dinhDangNgay(lkh.ngay_khoi_hanh) }}</b>
+                                            <span class="text-muted ms-1">({{ dinhDangGio(lkh.gio_khoi_hanh) }})</span>
                                         </div>
                                         <span class="font-10 text-muted">Còn {{ lkh.so_cho_con_lai }}/{{ lkh.tong_so_cho }} chỗ</span>
                                     </div>
@@ -656,7 +680,7 @@
                             </div>
                             <div>
                                 <h6 class="font-14 fw-bold text-dark mb-0">Quyết Định Kiểm Duyệt Tour</h6>
-                                <span class="font-11 text-muted">Phản hồi sẽ được gửi tự động qua email & dashboard đối tác {{ tour_chon.partnerName }}</span>
+                                <span class="font-11 text-muted">Phản hồi sẽ được gửi tự động qua email & dashboard đối tác {{ tour_chon.ten_doi_tac }}</span>
                             </div>
                         </div>
 
@@ -746,6 +770,8 @@ export default {
             nhan_sap_xep: 'Tất cả',
             loc_trang_thai: 'all',
             key_search: '',
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1,
             ghi_chu_duyet: '',
             hien_modal_quy_chuan: false,
             xu_ly: false,
@@ -781,7 +807,7 @@ export default {
                 const k = this.key_search.toLowerCase().trim();
                 list = list.filter(t => 
                     (t.name && t.name.toLowerCase().includes(k)) ||
-                    (t.partnerName && t.partnerName.toLowerCase().includes(k)) ||
+                    (t.ten_doi_tac && t.ten_doi_tac.toLowerCase().includes(k)) ||
                     (t.code && t.code.toLowerCase().includes(k)) ||
                     (t.district && t.district.toLowerCase().includes(k))
                 );
@@ -789,14 +815,35 @@ export default {
 
             // Sắp xếp
             if (this.nhan_sap_xep === 'Giá cao nhất') {
-                list.sort((a, b) => b.adultPrice - a.adultPrice);
+                list.sort((a, b) => b.gia_nguoi_lon - a.gia_nguoi_lon);
             }
 
             return list;
+        },
+        list_tour_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_tour_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_tour_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const total = this.tongSoTrang;
+            const current = this.trang_hien_tai;
+            const delta = 2;
+            const range = [];
+            for (let i = Math.max(1, current - delta); i <= Math.min(total, current + delta); i++) {
+                range.push(i);
+            }
+            return range;
         }
     },
     watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
         loc_trang_thai() {
+            this.trang_hien_tai = 1;
             this.$nextTick(() => {
                 if (this.list_tour_loc.length > 0) {
                     const exists = this.list_tour_loc.find(t => t.id === this.tour_chon.id);
@@ -823,7 +870,7 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        formatDate(dateString) {
+        dinhDangNgay(dateString) {
             if (!dateString) return 'Chưa cập nhật';
             try {
                 const d = new Date(dateString);
@@ -833,11 +880,11 @@ export default {
                 return dateString;
             }
         },
-        formatTime(timeString) {
+        dinhDangGio(timeString) {
             if (!timeString) return '';
             return String(timeString).substring(0, 5);
         },
-        getInitials(name) {
+        layChuCaiDau(name) {
             if (!name) return 'DT';
             const words = name.trim().split(/\s+/);
             if (words.length >= 2) {
@@ -851,30 +898,30 @@ export default {
                     if (res.data && res.data.status) {
                         const raw = res.data.data || [];
                         this.list_tour = raw.map((item, idx) => {
-                            const adultPrice = Number(item.gia_nguoi_lon || item.gia_tour || 0);
-                            const childPrice = Number(item.gia_tre_em || (adultPrice * 0.7));
+                            const gia_nguoi_lon = Number(item.gia_nguoi_lon || item.gia_tour || 0);
+                            const gia_tre_em = Number(item.gia_tre_em || (gia_nguoi_lon * 0.7));
 
-                            let statusLabel = 'Chờ duyệt';
-                            let statusBg = '#FEF3C7';
-                            let statusColor = '#B45309';
-                            let statusBorder = '#FDE68A';
+                            let nhan_trang_thai = 'Chờ duyệt';
+                            let mau_nen_trang_thai = '#FEF3C7';
+                            let mau_chu_trang_thai = '#B45309';
+                            let vien_trang_thai = '#FDE68A';
 
                             const st = String(item.trang_thai_duyet || '').toLowerCase();
                             if (st === 'da_duyet' || st === 'approved') {
-                                statusLabel = 'Đã duyệt';
-                                statusBg = '#DCFCE7';
-                                statusColor = '#15803D';
-                                statusBorder = '#BBF7D0';
+                                nhan_trang_thai = 'Đã duyệt';
+                                mau_nen_trang_thai = '#DCFCE7';
+                                mau_chu_trang_thai = '#15803D';
+                                vien_trang_thai = '#BBF7D0';
                             } else if (st === 'tu_choi' || st === 'rejected') {
-                                statusLabel = 'Từ chối';
-                                statusBg = '#FEE2E2';
-                                statusColor = '#B91C1C';
-                                statusBorder = '#FECACA';
+                                nhan_trang_thai = 'Từ chối';
+                                mau_nen_trang_thai = '#FEE2E2';
+                                mau_chu_trang_thai = '#B91C1C';
+                                vien_trang_thai = '#FECACA';
                             } else if (st === 'can_bo_sung' || st === 'supplement') {
-                                statusLabel = 'Cần bổ sung';
-                                statusBg = '#FFEDD5';
-                                statusColor = '#C2410C';
-                                statusBorder = '#FED7AA';
+                                nhan_trang_thai = 'Cần bổ sung';
+                                mau_nen_trang_thai = '#FFEDD5';
+                                mau_chu_trang_thai = '#C2410C';
+                                vien_trang_thai = '#FED7AA';
                             }
 
                             return {
@@ -883,10 +930,10 @@ export default {
                                 code: `TOUR-DN-${String(item.ma_tour).padStart(4, '0')}`,
                                 name: item.ten_tour,
                                 category: item.so_ngay > 1 ? `${item.so_ngay}N${item.so_ngay - 1}Đ • Khám phá Đà Nẵng` : 'Tour 1 Ngày • Khám phá Đà Nẵng',
-                                partnerName: item.ten_doi_tac || 'Doanh nghiệp Lữ Hành',
-                                adultPrice: adultPrice,
-                                adultPriceStr: adultPrice.toLocaleString('vi-VN') + ' đ',
-                                childPriceStr: childPrice.toLocaleString('vi-VN') + ' VNĐ',
+                                ten_doi_tac: item.ten_doi_tac || 'Doanh nghiệp Lữ Hành',
+                                gia_nguoi_lon: gia_nguoi_lon,
+                                gia_nguoi_lon_chuoi: gia_nguoi_lon.toLocaleString('vi-VN') + ' đ',
+                                gia_tre_em_chuoi: gia_tre_em.toLocaleString('vi-VN') + ' VNĐ',
                                 image: item.hinh_anh || item.hinh_anh_dai_dien || 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=150&auto=format&fit=crop&q=60',
                                 has360: idx % 2 === 0,
                                 district: item.vi_tri_cu_the || item.diem_tap_trung || 'TP Đà Nẵng',
@@ -900,15 +947,15 @@ export default {
                                 trang_thai: item.trang_thai,
                                 ly_do_tu_choi: item.ly_do_tu_choi,
                                 created_at: item.created_at,
-                                created_at_formatted: this.formatDate(item.created_at),
+                                created_at_formatted: this.dinhDangNgay(item.created_at),
 
-                                statusLabel: statusLabel,
-                                statusBg: statusBg,
-                                statusColor: statusColor,
-                                statusBorder: statusBorder,
-                                tagText: idx === 0 ? '#Ưu tiên cao nhất' : '#Đà Nẵng City',
-                                tagBg: '#E6F4F8',
-                                tagColor: '#126782',
+                                nhan_trang_thai: nhan_trang_thai,
+                                mau_nen_trang_thai: mau_nen_trang_thai,
+                                mau_chu_trang_thai: mau_chu_trang_thai,
+                                vien_trang_thai: vien_trang_thai,
+                                chu_the: idx === 0 ? '#Ưu tiên cao nhất' : '#Đà Nẵng City',
+                                mau_nen_the: '#E6F4F8',
+                                mau_chu_the: '#126782',
 
                                 // Tuyến điểm & OSM
                                 tuyen_diem: Array.isArray(item.tuyen_diem) ? item.tuyen_diem : [],
@@ -943,7 +990,7 @@ export default {
             this.tour_chon = { ...tour };
             this.ghi_chu_duyet = tour.ly_do_tu_choi || '';
         },
-        openModalQuyChuan() {
+        moModalQuyChuan() {
             this.hien_modal_quy_chuan = true;
         },
         xuatDanhSach() {
@@ -984,7 +1031,7 @@ export default {
                 ly_do_tu_choi: this.ghi_chu_duyet
             }).then(res => {
                 if (res.data && res.data.status) {
-                    this.showToast(`Đã gửi yêu cầu chỉnh sửa tour cho đối tác ${this.tour_chon.partnerName}.`, 'info');
+                    this.showToast(`Đã gửi yêu cầu chỉnh sửa tour cho đối tác ${this.tour_chon.ten_doi_tac}.`, 'info');
                     this.loadData();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu', 'error');
@@ -1169,5 +1216,52 @@ export default {
 
 .transition-all {
     transition: all 0.2s ease;
+}
+
+.pagination-circle-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 11px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-icon-round {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

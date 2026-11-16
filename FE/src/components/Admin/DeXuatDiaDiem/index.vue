@@ -15,7 +15,7 @@
 
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="loadData">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="layDuLieu">
                     <i class="bx bx-refresh font-16" style="color: #126782;"></i>
                     <span>Tải Lại Dữ Liệu</span>
                 </button>
@@ -187,7 +187,7 @@
                             </div>
 
                             <div 
-                                v-for="p in list_de_xuat_loc" 
+                                v-for="p in list_de_xuat_phan_trang" 
                                 :key="p.id"
                                 class="poi-queue-card p-3 rounded-4 transition-all cursor-pointer border"
                                 :class="de_xuat_chon.id === p.id ? 'active-poi-card' : 'bg-white hover-shadow'"
@@ -217,7 +217,7 @@
                                         :alt="p.ten_dia_diem"
                                         class="rounded-3 object-fit-cover border flex-shrink-0"
                                         style="width: 48px; height: 48px;"
-                                        @error="handleImgError"
+                                        @error="xuLyLoiAnh"
                                     />
                                     <div class="overflow-hidden">
                                         <h6 class="font-13 fw-bold mb-0 text-truncate" style="color: #17324D;" :title="p.ten_dia_diem">
@@ -246,11 +246,35 @@
                                     <!-- Badge Trạng thái duyệt thực tế -->
                                     <span 
                                         class="badge rounded-pill font-10 fw-bold px-2 py-0-5"
-                                        :style="getBadgeStatusStyle(p.status)"
+                                        :style="layKieuHuyHieuTrangThai(p.status)"
                                     >
-                                        {{ getStatusText(p.status) }}
+                                        {{ layNhanTrangThai(p.status) }}
                                     </span>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Footer -->
+                        <div v-if="list_de_xuat_loc.length > 0" class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mt-3 font-12">
+                            <div class="text-muted">
+                                Hiển thị <b>{{ (trang_hien_tai - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai * so_muc_moi_trang, list_de_xuat_loc.length) }}</b> trong <b>{{ list_de_xuat_loc.length }}</b>
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="trang_hien_tai--">
+                                    <i class="bx bx-chevron-left font-18"></i>
+                                </button>
+                                <button 
+                                    v-for="page in dsTrangHienThi" 
+                                    :key="page" 
+                                    class="btn btn-sm pagination-circle-btn" 
+                                    :class="{ 'active': trang_hien_tai === page }"
+                                    @click="trang_hien_tai = page"
+                                >
+                                    {{ page }}
+                                </button>
+                                <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
+                                    <i class="bx bx-chevron-right font-18"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -273,15 +297,15 @@
                                 :alt="de_xuat_chon.ten_dia_diem"
                                 class="rounded-4 object-fit-cover border flex-shrink-0 shadow-2xs"
                                 style="width: 58px; height: 58px;"
-                                @error="handleImgError"
+                                @error="xuLyLoiAnh"
                             />
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                                     <span 
                                         class="badge rounded-pill font-10 fw-bold px-2-5 py-0-5"
-                                        :style="getBadgeStatusStyle(de_xuat_chon.status)"
+                                        :style="layKieuHuyHieuTrangThai(de_xuat_chon.status)"
                                     >
-                                        {{ getStatusBadgeLabel(de_xuat_chon.status) }}
+                                        {{ layNhanHuyHieuTrangThai(de_xuat_chon.status) }}
                                     </span>
                                     <span class="font-11 text-muted font-mono">MÃ ĐIỂM: {{ de_xuat_chon.code }}</span>
                                     <span class="badge rounded-pill font-10 fw-semibold px-2 py-0-5 bg-light text-dark border">
@@ -439,7 +463,7 @@
 
                                         <!-- Lat/Lng GPS Tag -->
                                         <span class="badge rounded-pill px-2-5 py-1 font-mono bg-light text-dark border">
-                                            <i class="bx bx-crosshair font-12 me-1 text-danger"></i> Tọa độ OSM: {{ formatCoordinate(de_xuat_chon.vi_do) }}, {{ formatCoordinate(de_xuat_chon.kinh_do) }}
+                                            <i class="bx bx-crosshair font-12 me-1 text-danger"></i> Tọa độ OSM: {{ dinhDangToaDo(de_xuat_chon.vi_do) }}, {{ dinhDangToaDo(de_xuat_chon.kinh_do) }}
                                         </span>
 
                                         <!-- Mã Xã/Phường -->
@@ -702,7 +726,9 @@ export default {
             ly_do_nhap: '',
 
             list_de_xuat: [],
-            de_xuat_chon: {}
+            de_xuat_chon: {},
+            so_muc_moi_trang: 10,
+            trang_hien_tai: 1
         };
     },
     computed: {
@@ -743,10 +769,34 @@ export default {
                 );
             }
             return list;
+        },
+        list_de_xuat_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_de_xuat_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrang() {
+            return Math.ceil(this.list_de_xuat_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThi() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrang, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
         }
     },
     watch: {
+        key_search() {
+            this.trang_hien_tai = 1;
+        },
         loc_trang_thai() {
+            this.trang_hien_tai = 1;
             if (this.list_de_xuat_loc.length > 0) {
                 const exists = this.list_de_xuat_loc.find(p => p.id === this.de_xuat_chon.id);
                 if (!exists) {
@@ -756,7 +806,7 @@ export default {
         }
     },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
     },
     methods: {
         showToast(message, type = 'info') {
@@ -767,7 +817,7 @@ export default {
                 else this.$toast.info(message);
             }
         },
-        formatDate(dt) {
+        dinhDangNgay(dt) {
             if (!dt) return 'Chưa cập nhật';
             try {
                 const d = new Date(dt);
@@ -781,29 +831,29 @@ export default {
                 return dt;
             }
         },
-        formatCoordinate(val) {
+        dinhDangToaDo(val) {
             if (val === null || val === undefined || val === '') return 'N/A';
             const num = Number(val);
             return isNaN(num) ? val : num.toFixed(6);
         },
-        handleImgError(e) {
+        xuLyLoiAnh(e) {
             e.target.src = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=60';
         },
-        getStatusText(st) {
+        layNhanTrangThai(st) {
             if (st === 'approved') return 'Đã Duyệt';
             if (st === 'pending') return 'Chờ Duyệt';
             if (st === 'supplement') return 'Cần Bổ Sung';
             if (st === 'rejected') return 'Từ Chối';
             return 'Chờ Duyệt';
         },
-        getStatusBadgeLabel(st) {
+        layNhanHuyHieuTrangThai(st) {
             if (st === 'approved') return 'ĐỊA ĐIỂM ĐÃ PHÊ DUYỆT';
             if (st === 'pending') return 'CHỜ THẨM ĐỊNH';
             if (st === 'supplement') return 'CẦN BỔ SUNG TỌA ĐỘ / HỒ SƠ';
             if (st === 'rejected') return 'ĐÃ TỪ CHỐI / THU HỒI';
             return 'CHỜ DUYỆT';
         },
-        getBadgeStatusStyle(st) {
+        layKieuHuyHieuTrangThai(st) {
             if (st === 'approved') {
                 return { backgroundColor: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' };
             } else if (st === 'supplement') {
@@ -814,7 +864,7 @@ export default {
             return { backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' };
         },
 
-        loadData() {
+        layDuLieu() {
             api.get('/api/admin/dia-diem/get-data')
                 .then(res => {
                     if (res.data && (res.data.status || res.data.data)) {
@@ -872,7 +922,7 @@ export default {
                                 trang_thai: Number(item.trang_thai ?? 1),
                                 ly_do_tu_choi: item.ly_do_tu_choi,
                                 created_at: item.created_at,
-                                created_at_formatted: this.formatDate(item.created_at)
+                                created_at_formatted: this.dinhDangNgay(item.created_at)
                             };
                         });
 
@@ -916,7 +966,7 @@ export default {
             }).then(res => {
                 if (res.data && res.data.status) {
                     this.showToast(`Đã PHÊ DUYỆT thành công địa điểm "${this.de_xuat_chon.ten_dia_diem}"!`, 'success');
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi phê duyệt địa điểm', 'error');
                 }
@@ -949,7 +999,7 @@ export default {
                     this.showToast(`Đã TỪ CHỐI địa điểm "${this.de_xuat_chon.ten_dia_diem}".`, 'warning');
                     this.hien_modal_tu_choi = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi từ chối địa điểm', 'error');
                 }
@@ -982,7 +1032,7 @@ export default {
                     this.showToast(`Đã gửi YÊU CẦU BỔ SUNG cho địa điểm "${this.de_xuat_chon.ten_dia_diem}"!`, 'info');
                     this.hien_modal_bo_sung = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi gửi yêu cầu bổ sung', 'error');
                 }
@@ -1015,7 +1065,7 @@ export default {
                     this.showToast(`Đã THU HỒI địa điểm "${this.de_xuat_chon.ten_dia_diem}".`, 'warning');
                     this.hien_modal_thu_hoi = false;
                     this.ly_do_nhap = '';
-                    this.loadData();
+                    this.layDuLieu();
                 } else {
                     this.showToast(res.data.message || 'Lỗi khi thu hồi địa điểm', 'error');
                 }
@@ -1137,5 +1187,51 @@ export default {
 @keyframes modalScaleIn {
     0% { transform: scale(0.95); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
+}
+
+.pagination-circle-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 12px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>

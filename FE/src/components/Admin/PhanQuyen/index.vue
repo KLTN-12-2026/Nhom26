@@ -23,15 +23,15 @@
                     <i class="bx bx-id-card font-16" style="color: #126782;"></i>
                     <span>Quản Lý Chức Vụ</span>
                 </router-link>
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-1.5" @click="openModalSaoChep" style="color: #172B4D; border: 1px solid #E2E8F0;">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-1.5" @click="moModalSaoChep" style="color: #172B4D; border: 1px solid #E2E8F0;">
                     <i class="bx bx-copy font-16" style="color: #64748B;"></i>
                     <span>Sao Chép Quyền</span>
                 </button>
-                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-1.5" @click="openModalKhoiPhuc" style="color: #172B4D; border: 1px solid #E2E8F0;">
+                <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-1.5" @click="moModalKhoiPhuc" style="color: #172B4D; border: 1px solid #E2E8F0;">
                     <i class="bx bx-reset font-16" style="color: #64748B;"></i>
                     <span>Khôi Phục Mặc Định</span>
                 </button>
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1.5" @click="loadData">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1.5" @click="layDuLieu">
                     <i class="bx bx-refresh font-16" :class="{ 'bx-spin': dang_tai }"></i>
                     <span>Làm Mới Dữ Liệu</span>
                 </button>
@@ -202,7 +202,7 @@
                             </thead>
                             <tbody>
                                 <tr 
-                                    v-for="item in list_kha_dung_loc" 
+                                    v-for="item in list_kha_dung_phan_trang" 
                                     :key="item.ma_chuc_nang || item.id" 
                                     class="transfer-row cursor-pointer"
                                     :class="{ 'row-selected': ds_chon_kha_dung.includes(item.ma_chuc_nang || item.id) }"
@@ -262,6 +262,30 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Table 1 Pagination Footer -->
+                    <div v-if="list_kha_dung_loc.length > 0" class="p-2.5 px-3 border-top bg-white font-11 text-muted d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            Hiển thị <b>{{ (trang_hien_tai_kd - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai_kd * so_muc_moi_trang, list_kha_dung_loc.length) }}</b> / <b>{{ list_kha_dung_loc.length }}</b>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai_kd === 1" @click="trang_hien_tai_kd--">
+                                <i class="bx bx-chevron-left font-16"></i>
+                            </button>
+                            <button 
+                                v-for="page in dsTrangHienThiKD" 
+                                :key="page" 
+                                class="btn btn-sm pagination-circle-btn" 
+                                :class="{ 'active': trang_hien_tai_kd === page }"
+                                @click="trang_hien_tai_kd = page"
+                            >
+                                {{ page }}
+                            </button>
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai_kd >= tongSoTrangKD" @click="trang_hien_tai_kd++">
+                                <i class="bx bx-chevron-right font-16"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Table 1 Footer -->
@@ -371,7 +395,7 @@
                             </thead>
                             <tbody>
                                 <tr 
-                                    v-for="item in list_da_cap_loc" 
+                                    v-for="item in list_da_cap_phan_trang" 
                                     :key="item.ma_chuc_nang || item.id" 
                                     class="transfer-row cursor-pointer"
                                     :class="{ 'row-selected-danger': ds_chon_da_cap.includes(item.ma_chuc_nang || item.id) }"
@@ -432,6 +456,30 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Table 2 Pagination Footer -->
+                    <div v-if="list_da_cap_loc.length > 0" class="p-2.5 px-3 border-top bg-white font-11 text-muted d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            Hiển thị <b>{{ (trang_hien_tai_dc - 1) * so_muc_moi_trang + 1 }} – {{ Math.min(trang_hien_tai_dc * so_muc_moi_trang, list_da_cap_loc.length) }}</b> / <b>{{ list_da_cap_loc.length }}</b>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai_dc === 1" @click="trang_hien_tai_dc--">
+                                <i class="bx bx-chevron-left font-16"></i>
+                            </button>
+                            <button 
+                                v-for="page in dsTrangHienThiDC" 
+                                :key="page" 
+                                class="btn btn-sm pagination-circle-btn" 
+                                :class="{ 'active': trang_hien_tai_dc === page }"
+                                @click="trang_hien_tai_dc = page"
+                            >
+                                {{ page }}
+                            </button>
+                            <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai_dc >= tongSoTrangDC" @click="trang_hien_tai_dc++">
+                                <i class="bx bx-chevron-right font-16"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Table 2 Footer -->
@@ -610,13 +658,71 @@ export default {
             if (this.list_kha_dung_loc.length === 0) return false;
             return this.list_kha_dung_loc.every(fn => this.ds_chon_kha_dung.includes(fn.ma_chuc_nang || fn.id));
         },
+        list_kha_dung_phan_trang() {
+            const start = (this.trang_hien_tai_kd - 1) * this.so_muc_moi_trang;
+            return this.list_kha_dung_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrangKD() {
+            return Math.ceil(this.list_kha_dung_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThiKD() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai_kd - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrangKD, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
+        },
+        list_da_cap_phan_trang() {
+            const start = (this.trang_hien_tai_dc - 1) * this.so_muc_moi_trang;
+            return this.list_da_cap_loc.slice(start, start + this.so_muc_moi_trang);
+        },
+        tongSoTrangDC() {
+            return Math.ceil(this.list_da_cap_loc.length / this.so_muc_moi_trang) || 1;
+        },
+        dsTrangHienThiDC() {
+            const pages = [];
+            const maxVisible = 5;
+            let start = Math.max(1, this.trang_hien_tai_dc - Math.floor(maxVisible / 2));
+            let end = Math.min(this.tongSoTrangDC, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+            for (let i = start; i <= end; i++) {
+                pages.push(i);
+            }
+            return pages;
+        },
         daChonTatCaDaCap() {
             if (this.list_da_cap_loc.length === 0) return false;
             return this.list_da_cap_loc.every(fn => this.ds_chon_da_cap.includes(fn.ma_chuc_nang || fn.id));
         }
     },
+    watch: {
+        id_chuc_vu_chon() {
+            this.trang_hien_tai_kd = 1;
+            this.trang_hien_tai_dc = 1;
+        },
+        tu_khoa_kha_dung() {
+            this.trang_hien_tai_kd = 1;
+        },
+        loc_nhom_kha_dung() {
+            this.trang_hien_tai_kd = 1;
+        },
+        tu_khoa_da_cap() {
+            this.trang_hien_tai_dc = 1;
+        },
+        loc_nhom_da_cap() {
+            this.trang_hien_tai_dc = 1;
+        }
+    },
     mounted() {
-        this.loadData();
+        this.layDuLieu();
 
         if (window.bootstrap) {
             if (this.$refs.modalSaoChepQuyen) {
@@ -679,7 +785,7 @@ export default {
             }
             return coastalStyles[Math.abs(hash) % coastalStyles.length];
         },
-        loadData() {
+        layDuLieu() {
             this.dang_tai = true;
 
             // 1. Tải danh sách Chức Vụ
@@ -705,7 +811,7 @@ export default {
                     }
 
                     if (this.id_chuc_vu_chon) {
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     }
                 })
                 .catch(err => {
@@ -716,7 +822,7 @@ export default {
                     this.dang_tai = false;
                 });
         },
-        loadQuyenDaCap(roleId) {
+        layQuyenDaCap(roleId) {
             if (!roleId) return;
             api.get(`/api/admin/phan-quyen/danh-sach-da-cap?id_chuc_vu=${roleId}`)
                 .then(res => {
@@ -736,7 +842,7 @@ export default {
         khiDoiChucVu() {
             this.ds_chon_kha_dung = [];
             this.ds_chon_da_cap = [];
-            this.loadQuyenDaCap(this.id_chuc_vu_chon);
+            this.layQuyenDaCap(this.id_chuc_vu_chon);
         },
 
         // --- TƯƠNG TÁC BẢNG 1: CHỨC NĂNG KHẢ DỤNG ---
@@ -764,7 +870,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(`Đã cấp quyền "${item.ten_chuc_nang}"!`, 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Cấp quyền thất bại!', 'error');
                     }
@@ -784,7 +890,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(res.data.message || 'Cấp quyền thành công!', 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Cấp quyền thất bại!', 'error');
                     }
@@ -805,7 +911,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(`Đã cấp tất cả ${allIds.length} chức năng!`, 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Cấp tất cả thất bại!', 'error');
                     }
@@ -841,7 +947,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(`Đã thu hồi quyền "${item.ten_chuc_nang}"!`, 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Thu hồi quyền thất bại!', 'error');
                     }
@@ -861,7 +967,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(res.data.message || 'Thu hồi quyền thành công!', 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Thu hồi quyền thất bại!', 'error');
                     }
@@ -882,7 +988,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(`Đã thu hồi tất cả ${allIds.length} chức năng!`, 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                     } else {
                         this.showToast(res.data.message || 'Thu hồi tất cả thất bại!', 'error');
                     }
@@ -894,7 +1000,7 @@ export default {
         },
 
         // --- CÁC THAO TÁC CẤU HÌNH & HỆ THỐNG ---
-        openModalSaoChep() {
+        moModalSaoChep() {
             this.sao_chep = {
                 id_chuc_vu_nguon: ''
             };
@@ -917,7 +1023,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(res.data.message || 'Sao chép quyền thành công!', 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                         if (this.modalSaoChepInstance) this.modalSaoChepInstance.hide();
                     } else {
                         this.showToast(res.data.message || 'Sao chép quyền thất bại!', 'error');
@@ -928,7 +1034,7 @@ export default {
                     this.showToast('Lỗi máy chủ khi sao chép quyền!', 'error');
                 });
         },
-        openModalKhoiPhuc() {
+        moModalKhoiPhuc() {
             if (this.modalKhoiPhucInstance) {
                 this.modalKhoiPhucInstance.show();
             }
@@ -941,7 +1047,7 @@ export default {
                 .then(res => {
                     if (res.data.status) {
                         this.showToast(res.data.message || 'Đã khôi phục phân quyền mặc định thành công!', 'success');
-                        this.loadQuyenDaCap(this.id_chuc_vu_chon);
+                        this.layQuyenDaCap(this.id_chuc_vu_chon);
                         if (this.modalKhoiPhucInstance) this.modalKhoiPhucInstance.hide();
                     } else {
                         this.showToast(res.data.message || 'Khôi phục thất bại!', 'error');
@@ -1140,5 +1246,51 @@ export default {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.pagination-circle-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 11px;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease-in-out;
+}
+.pagination-circle-btn:hover {
+    border-color: #126782;
+    color: #126782;
+}
+.pagination-circle-btn.active {
+    background-color: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+}
+.btn-icon-round {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: #64748B;
+    transition: all 0.15s ease-in-out;
+}
+.btn-icon-round:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.btn-icon-round:not(:disabled):hover {
+    background-color: #E2E8F0;
+    color: #126782;
 }
 </style>
