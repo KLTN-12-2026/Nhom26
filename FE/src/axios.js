@@ -17,42 +17,57 @@ const api = axios.create({
 });
 
 // Interceptor: tự động gắn token vào mỗi request (chuẩn 'xs' theo CODING_STYLE)
-api.interceptors.request.use(
-    (config) => {
-        const token = localStorage.getItem('xs')
-            || localStorage.getItem('admin_token')
-            || localStorage.getItem('nguoi_dung_token')
-            || localStorage.getItem('token')
-            || sessionStorage.getItem('xs')
-            || sessionStorage.getItem('admin_token')
-            || sessionStorage.getItem('token');
+const attachToken = (config) => {
+    const token = localStorage.getItem('xs')
+        || localStorage.getItem('token_admin')
+        || localStorage.getItem('admin_token')
+        || localStorage.getItem('nguoi_dung_token')
+        || localStorage.getItem('token')
+        || sessionStorage.getItem('xs')
+        || sessionStorage.getItem('token_admin')
+        || sessionStorage.getItem('admin_token')
+        || sessionStorage.getItem('token');
 
-        if (token) {
-            config.headers['Authorization'] = `Bearer ${token}`;
+    if (token) {
+        config.headers = config.headers || {};
+        config.headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    // Khi gửi FormData (upload file), bỏ Content-Type mặc định để trình duyệt tự gắn boundary multipart/form-data
+    if (config.data instanceof FormData && config.headers) {
+        if (typeof config.headers.setContentType === 'function') {
+            config.headers.setContentType(null);
+        } else {
+            delete config.headers['Content-Type'];
         }
+    }
 
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
+    return config;
+};
+
+api.interceptors.request.use(attachToken, (error) => Promise.reject(error));
+axios.interceptors.request.use(attachToken, (error) => Promise.reject(error));
 
 // Interceptor: xử lý response lỗi 401 (token hết hạn / chưa đăng nhập)
-api.interceptors.response.use(
-    (response) => response,
-    (error) => {
-        if (error.response && error.response.status === 401) {
-            // Xóa token hết hạn và chuyển về trang đăng nhập
-            localStorage.removeItem('xs');
-            localStorage.removeItem('admin_token');
-            localStorage.removeItem('nguoi_dung_token');
-            localStorage.removeItem('token');
-            sessionStorage.removeItem('xs');
-            sessionStorage.removeItem('admin_token');
-            sessionStorage.removeItem('token');
-            window.location.href = '/dang-nhap';
-        }
-        return Promise.reject(error);
+const handle401 = (error) => {
+    if (error.response && error.response.status === 401) {
+        // Xóa token hết hạn và chuyển về trang đăng nhập
+        localStorage.removeItem('xs');
+        localStorage.removeItem('token_admin');
+        localStorage.removeItem('admin_token');
+        localStorage.removeItem('token_partner');
+        localStorage.removeItem('token_client');
+        localStorage.removeItem('nguoi_dung_token');
+        localStorage.removeItem('token');
+        localStorage.removeItem('nguoi_dung');
+        localStorage.removeItem('admin');
+        sessionStorage.clear();
+        window.location.href = '/dang-nhap';
     }
-);
+    return Promise.reject(error);
+};
+
+api.interceptors.response.use((response) => response, handle401);
+axios.interceptors.response.use((response) => response, handle401);
 
 export default api;

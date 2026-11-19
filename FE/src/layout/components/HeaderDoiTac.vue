@@ -19,7 +19,7 @@
 
             <!-- Right: Action Button, Bell, Partner Profile -->
             <div class="header-right">
-                <!-- Pink Pill Button: + Tạo Tour Mới -->
+                <!-- Partner Emerald Pill Button: + Tạo Tour Mới -->
                 <router-link to="/doitac/tour-du-lich" class="btn btn-create-tour">
                     <i class="bx bx-plus me-1"></i> Tạo Tour Mới
                 </router-link>
@@ -32,12 +32,12 @@
                     </button>
                     <div class="dropdown-menu dropdown-menu-end notification-panel shadow-lg border-0">
                         <div class="panel-header">
-                            <h6 class="mb-0 fw-bold">Thông Báo Đơn Đặt & Chỗ Trống</h6>
-                            <span class="badge bg-pink text-white font-11">3 mới</span>
+                            <h6 class="mb-0 fw-bold">Thông Báo Đơn Đặt &amp; Chỗ Trống</h6>
+                            <span class="badge bg-pure-black text-white font-11">3 mới</span>
                         </div>
                         <div class="panel-body">
                             <router-link to="/doitac/xu-ly-dat-tour" class="notif-item unread">
-                                <div class="notif-icon bg-pink-light text-pink">
+                                <div class="notif-icon bg-light text-dark">
                                     <i class="bx bx-receipt"></i>
                                 </div>
                                 <div class="notif-content">
@@ -47,7 +47,7 @@
                                 </div>
                             </router-link>
                             <router-link to="/doitac/lich-khoi-hanh" class="notif-item unread">
-                                <div class="notif-icon bg-warning-light text-warning">
+                                <div class="notif-icon bg-light text-dark">
                                     <i class="bx bx-time"></i>
                                 </div>
                                 <div class="notif-content">
@@ -57,7 +57,7 @@
                                 </div>
                             </router-link>
                             <router-link to="/doitac/danh-gia" class="notif-item">
-                                <div class="notif-icon bg-success-light text-success">
+                                <div class="notif-icon bg-light text-dark">
                                     <i class="bx bx-star"></i>
                                 </div>
                                 <div class="notif-content">
@@ -68,7 +68,7 @@
                             </router-link>
                         </div>
                         <div class="panel-footer">
-                            <router-link to="/doitac/xu-ly-dat-tour" class="view-all-link">Xem tất cả đơn đặt</router-link>
+                            <router-link to="/doitac/xu-ly-dat-tour" class="view-all-link">Xem tất cả đơn đặt &rarr;</router-link>
                         </div>
                     </div>
                 </div>
@@ -94,13 +94,13 @@
                         </li>
                         <li>
                             <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/doitac/tai-khoan">
-                                <i class="bx bx-shield-quarter text-muted"></i> Tài Khoản & Bảo Mật
+                                <i class="bx bx-shield-quarter text-muted"></i> Tài Khoản &amp; Bảo Mật
                             </router-link>
                         </li>
                         <li><hr class="dropdown-divider my-1"></li>
                         <li>
                             <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger" href="javascript:;" @click="handleLogout">
-                                <i class="bx bx-log-out text-danger"></i> Đăng Xuất
+                                <i class="bx bx-log-out text-danger"></i> Đăng Xuất An Toàn
                             </a>
                         </li>
                     </ul>
@@ -116,29 +116,28 @@ export default {
     data() {
         return {
             searchQuery: ''
-        }
+        };
     },
     methods: {
         handleLogout() {
-            if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản đối tác?')) {
-                localStorage.removeItem('xs');
-                localStorage.removeItem('token_doitac');
-                this.$router.push('/doitac/login');
+            if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản đối tác doanh nghiệp?')) {
+                localStorage.removeItem('token_partner');
+                this.$router.push('/login');
             }
         }
     }
-}
+};
 </script>
 
 <style scoped>
 .doitac-header {
     height: 64px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #f1f5f9;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
     position: sticky;
     top: 0;
     z-index: 1030;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 1px 4px rgba(19, 78, 74, 0.05);
 }
 
 .header-inner {
@@ -150,7 +149,7 @@ export default {
     gap: 16px;
 }
 
-/* Left Area & Search Omnibar */
+/* Left: Omnibar Search */
 .header-left {
     display: flex;
     align-items: center;
@@ -162,7 +161,7 @@ export default {
 .mobile-menu-toggle {
     background: none;
     border: none;
-    color: #475569;
+    color: #1F2937;
     font-size: 1.5rem;
     cursor: pointer;
     padding: 6px;
@@ -170,10 +169,6 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.mobile-menu-toggle:hover {
-    background-color: #f1f5f9;
 }
 
 .omnibar-search {
@@ -186,7 +181,7 @@ export default {
 .search-icon {
     position: absolute;
     left: 14px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 1.15rem;
     pointer-events: none;
 }
@@ -194,20 +189,20 @@ export default {
 .search-input {
     width: 100%;
     height: 38px;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     padding: 0 16px 0 38px;
     font-size: 0.82rem;
-    color: #1e293b;
+    color: #1F2937;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
-    background-color: #ffffff;
-    border-color: #f43f5e;
+    background-color: #FFFFFF;
+    border-color: #0F766E;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
 }
 
 /* Right Area */
@@ -218,11 +213,10 @@ export default {
     flex-shrink: 0;
 }
 
-/* Pink Pill Button "+ Tạo Tour Mới" */
 .btn-create-tour {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    border: none;
-    color: #ffffff !important;
+    background: #0F766E;
+    color: #FFFFFF;
+    border: 1px solid #0F766E;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 7px 18px;
@@ -230,26 +224,25 @@ export default {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.28);
-    transition: all 0.2s ease;
-    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    transition: all 0.2s;
 }
 
 .btn-create-tour:hover {
+    background: #134E4A;
+    border-color: #134E4A;
+    color: #FFFFFF;
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(225, 29, 72, 0.38);
-    color: #ffffff;
 }
 
-/* Icon Buttons (Bell) */
 .icon-action-btn {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
-    font-size: 1.2rem;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #1F2937;
+    font-size: 1.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -258,9 +251,9 @@ export default {
 }
 
 .icon-action-btn:hover {
-    background-color: #fff1f2;
-    border-color: #fecdd3;
-    color: #e11d48;
+    background-color: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
 }
 
 .notification-badge-dot {
@@ -269,79 +262,82 @@ export default {
     right: 7px;
     width: 8px;
     height: 8px;
-    background: #e11d48;
+    background: #14B8A6;
     border-radius: 50%;
-    border: 1.5px solid #ffffff;
+    border: 1.5px solid #FFFFFF;
 }
 
-/* Partner Profile Badge */
+/* Partner Profile */
 .partner-profile-trigger {
     display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    padding: 4px 6px;
-    border-radius: 8px;
-    transition: background 0.15s;
+    padding: 4px 8px;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 .partner-profile-trigger:hover {
-    background-color: #f8fafc;
+    background-color: #F0FDFA;
+    border-color: #14B8A6;
 }
 
 .partner-avatar {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
-    color: #ffffff;
+    background-color: #134E4A;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: 0.76rem;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.2);
+    font-weight: 800;
+    font-size: 0.8rem;
+    border: 2px solid #14B8A6;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
 }
 
 .partner-info-box {
     display: flex;
     flex-direction: column;
     text-align: left;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 .partner-corp-name {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #1F2937;
     white-space: nowrap;
 }
 
 .partner-code {
-    font-size: 0.68rem;
-    color: #64748b;
-    font-weight: 500;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #0F766E;
 }
 
 .dropdown-arrow {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 1rem;
 }
 
-/* Notification panel styling */
+/* Notification Panel */
 .notification-panel {
-    width: 320px;
+    width: 340px;
     padding: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     margin-top: 8px !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .panel-header {
     padding: 12px 16px;
-    background: #fafafa;
-    border-bottom: 1px solid #f1f5f9;
+    background: #F0FDFA;
+    border-bottom: 1px solid #E2E8F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -356,14 +352,14 @@ export default {
     display: flex;
     padding: 12px 16px;
     gap: 12px;
-    border-bottom: 1px solid #f8fafc;
+    border-bottom: 1px solid #E2E8F0;
     text-decoration: none;
     color: inherit;
     transition: background 0.15s;
 }
 
 .notif-item:hover {
-    background: #fff1f2;
+    background: #F0FDFA;
 }
 
 .notif-icon {
@@ -375,70 +371,42 @@ export default {
     justify-content: center;
     font-size: 1.1rem;
     flex-shrink: 0;
+    border: 1px solid #E2E8F0;
 }
 
 .notif-title {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #1F2937;
 }
 
 .notif-desc {
     font-size: 0.73rem;
-    color: #64748b;
+    color: #64748B;
     margin-top: 2px;
 }
 
 .notif-time {
     font-size: 0.68rem;
-    color: #94a3b8;
+    color: #64748B;
     margin-top: 4px;
 }
 
 .panel-footer {
     padding: 10px;
     text-align: center;
-    background: #fafafa;
-    border-top: 1px solid #f1f5f9;
+    background: #F0FDFA;
+    border-top: 1px solid #E2E8F0;
 }
 
 .view-all-link {
     font-size: 0.78rem;
-    font-weight: 600;
-    color: #e11d48;
+    font-weight: 700;
+    color: #0F766E;
     text-decoration: none;
 }
 
 .view-all-link:hover {
     text-decoration: underline;
-}
-
-.text-pink {
-    color: #e11d48 !important;
-}
-
-.bg-pink {
-    background-color: #e11d48 !important;
-}
-
-.bg-pink-light {
-    background-color: #ffe4e6 !important;
-}
-
-.bg-warning-light {
-    background-color: #fef3c7 !important;
-}
-
-.bg-success-light {
-    background-color: #dcfce7 !important;
-}
-
-@media (max-width: 767.98px) {
-    .header-inner {
-        padding: 0 14px;
-    }
-    .header-left {
-        max-width: none;
-    }
 }
 </style>

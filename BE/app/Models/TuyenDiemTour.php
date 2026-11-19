@@ -12,11 +12,11 @@ class TuyenDiemTour extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'tuyen_diem_tour';
+    protected $table = 'tuyen_diem_tours';
 
     protected $primaryKey = 'id';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

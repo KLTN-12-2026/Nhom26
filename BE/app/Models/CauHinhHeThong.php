@@ -12,21 +12,17 @@ class CauHinhHeThong extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'cau_hinh_he_thong';
+    protected $table = 'cau_hinh_he_thongs';
 
     protected $primaryKey = 'khoa_cau_hinh';
     protected $keyType = 'string';
     public $incrementing = false;
 
-    const CREATED_AT = null;
-    const UPDATED_AT = 'ngay_cap_nhat';
-
+    public $timestamps = true;
 
     protected $fillable = [
         'khoa_cau_hinh',
         'gia_tri',
         'mo_ta',
-        'ngay_cap_nhat',
     ];
-
 }

@@ -327,83 +327,83 @@
 
                             <svg class="danang-osm-svg" viewBox="0 0 540 460" fill="none">
                                 <!-- Water / Vịnh Đà Nẵng & Biển Đông -->
-                                <rect width="540" height="460" fill="#e0f2fe" />
+                                <rect width="540" height="460" fill="#D2E5EE" />
 
                                 <!-- Coastline Land mass of Da Nang -->
                                 <path 
                                     d="M0,0 L330,0 C345,40 380,50 440,70 C470,95 480,140 430,155 C380,165 370,180 380,240 C390,300 420,380 440,460 L0,460 Z" 
-                                    fill="#f1f5f9" 
-                                    stroke="#cbd5e1" 
+                                    fill="#F5FAFC" 
+                                    stroke="#5F7A91" 
                                     stroke-width="1.5"
                                 />
 
                                 <!-- Son Tra Peninsula Mountain Polygon -->
                                 <path 
                                     d="M340,45 C380,30 460,40 480,80 C490,120 440,150 400,140 C370,135 330,90 340,45 Z" 
-                                    fill="#dcfce7" 
-                                    stroke="#86efac" 
+                                    fill="rgba(23, 190, 187, 0.22)" 
+                                    stroke="#17BEBB" 
                                     stroke-width="1.5"
                                 />
 
                                 <!-- Bà Nà Hills Mountain Zone -->
                                 <path 
                                     d="M20,180 C60,160 120,190 130,240 C140,290 80,320 30,300 Z" 
-                                    fill="#fef3c7" 
-                                    stroke="#fde68a" 
+                                    fill="rgba(255, 180, 84, 0.28)" 
+                                    stroke="#FFB454" 
                                     stroke-width="1"
                                 />
 
                                 <!-- Han River Line -->
                                 <path 
                                     d="M270,460 C260,370 270,280 290,200 C305,150 330,120 350,90" 
-                                    stroke="#38bdf8" 
+                                    stroke="#17BEBB" 
                                     stroke-width="11" 
                                     stroke-linecap="round"
                                     fill="none" 
                                 />
 
                                 <!-- Main Roads (Võ Nguyên Giáp, Nguyễn Văn Linh, Lê Duẩn) -->
-                                <path d="M290,200 L380,240" stroke="#f472b6" stroke-width="3" stroke-dasharray="4 2" fill="none" />
-                                <path d="M150,300 L280,250" stroke="#94a3b8" stroke-width="2.5" fill="none" />
-                                <path d="M380,140 L380,440" stroke="#38bdf8" stroke-width="2.5" fill="none" />
+                                <path d="M290,200 L380,240" stroke="#126782" stroke-width="3" stroke-dasharray="4 2" fill="none" />
+                                <path d="M150,300 L280,250" stroke="#5F7A91" stroke-width="2.5" fill="none" />
+                                <path d="M380,140 L380,440" stroke="#17BEBB" stroke-width="2.5" fill="none" />
 
                                 <!-- Pin 1: Bán đảo Sơn Trà -->
                                 <g transform="translate(440, 85)" class="osm-map-marker" @click="selectMapPoiById(1)">
-                                    <circle r="16" fill="#ec4899" opacity="0.3" class="marker-glow-ring" />
-                                    <circle r="12" fill="#ec4899" />
+                                    <circle r="16" fill="#17BEBB" opacity="0.3" class="marker-glow-ring" />
+                                    <circle r="12" fill="#126782" />
                                     <path d="M-4,-2 L0,-7 L4,-2 L2,-2 L2,4 L-2,4 L-2,-2 Z" fill="#ffffff" />
-                                    <rect x="-45" y="-32" width="90" height="20" rx="10" fill="#db2777" />
+                                    <rect x="-45" y="-32" width="90" height="20" rx="10" fill="#126782" />
                                     <text x="0" y="-18" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Sơn Trà (Free)</text>
                                 </g>
 
                                 <!-- Pin 2: Cầu Rồng -->
                                 <g transform="translate(320, 210)" class="osm-map-marker" @click="selectMapPoiById(4)">
-                                    <circle r="11" fill="#8b5cf6" />
-                                    <text x="0" y="4" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">★</text>
-                                    <rect x="-35" y="-28" width="70" height="18" rx="9" fill="#7c3aed" />
-                                    <text x="0" y="-16" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Cầu Rồng ✦</text>
+                                    <circle r="11" fill="#17324D" />
+                                    <text x="0" y="4" font-size="10" font-weight="800" fill="#FFB454" text-anchor="middle">★</text>
+                                    <rect x="-35" y="-28" width="70" height="18" rx="9" fill="#17324D" />
+                                    <text x="0" y="-16" font-size="10" font-weight="700" fill="#FFB454" text-anchor="middle">Cầu Rồng ✦</text>
                                 </g>
 
                                 <!-- Pin 3: Bãi biển Mỹ Khê -->
                                 <g transform="translate(390, 240)" class="osm-map-marker" @click="selectMapPoiById(3)">
-                                    <circle r="11" fill="#06b6d4" />
-                                    <text x="0" y="4" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
-                                    <rect x="-45" y="-28" width="90" height="18" rx="9" fill="#0891b2" />
-                                    <text x="0" y="-16" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Mỹ Khê - 4.9★</text>
+                                    <circle r="11" fill="#17BEBB" />
+                                    <text x="0" y="4" font-size="10" font-weight="800" fill="#17324D" text-anchor="middle">3</text>
+                                    <rect x="-45" y="-28" width="90" height="18" rx="9" fill="#17BEBB" />
+                                    <text x="0" y="-16" font-size="10" font-weight="700" fill="#17324D" text-anchor="middle">Mỹ Khê - 4.9★</text>
                                 </g>
 
                                 <!-- Pin 4: Bảo tàng Chăm -->
                                 <g transform="translate(295, 235)" class="osm-map-marker" @click="selectMapPoiById(5)">
-                                    <circle r="10" fill="#64748b" />
-                                    <rect x="-50" y="16" width="100" height="18" rx="9" fill="#334155" />
-                                    <text x="0" y="28" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">Bảo tàng Chăm 🏛️</text>
+                                    <circle r="10" fill="#3C5972" />
+                                    <rect x="-50" y="16" width="100" height="18" rx="9" fill="#17324D" />
+                                    <text x="0" y="28" font-size="9.5" font-weight="600" fill="#F5FAFC" text-anchor="middle">Bảo tàng Chăm 🏛️</text>
                                 </g>
 
                                 <!-- Pin 5: Sun World Bà Nà Hills -->
                                 <g transform="translate(80, 250)" class="osm-map-marker" @click="selectMapPoiById(6)">
-                                    <circle r="10" fill="#a855f7" />
-                                    <text x="0" y="4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
-                                    <text x="14" y="4" font-size="10" font-weight="700" fill="#581c87">Sun World Bà Nà Hills 🏰</text>
+                                    <circle r="10" fill="#FFB454" />
+                                    <text x="0" y="4" font-size="10" font-weight="700" fill="#17324D" text-anchor="middle">6</text>
+                                    <text x="14" y="4" font-size="10" font-weight="700" fill="#17324D">Sun World Bà Nà Hills 🏰</text>
                                 </g>
                             </svg>
 
@@ -753,19 +753,19 @@ export default {
 .explore-locations-page {
     padding: 10px 0 60px 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1e293b;
+    color: #17324D;
 }
 
 .text-pink {
-    color: #ec4899 !important;
+    color: #126782 !important;
 }
 
 .text-purple {
-    color: #8b5cf6 !important;
+    color: #17324D !important;
 }
 
 .text-cyan {
-    color: #06b6d4 !important;
+    color: #17BEBB !important;
 }
 
 /* ==========================================================================
@@ -790,13 +790,13 @@ export default {
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #9333ea 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
     flex-shrink: 0;
 }
 
@@ -810,20 +810,20 @@ export default {
 .db-badge {
     font-size: 11.5px;
     font-weight: 800;
-    color: #ec4899;
+    color: #126782;
     letter-spacing: 0.6px;
 }
 
 .db-count {
     font-size: 12px;
     font-weight: 700;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 .banner-main-title {
     font-size: 24px;
     font-weight: 900;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.25;
     margin: 0;
     letter-spacing: -0.4px;
@@ -838,18 +838,18 @@ export default {
 
 .coords-pill {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     padding: 7px 14px;
     border-radius: 20px;
     font-size: 12.5px;
-    color: #475569;
+    color: #3C5972;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.04);
 }
 
 .btn-ai-tour-suggest {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #d946ef 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     border: none;
     font-size: 13.5px;
@@ -859,13 +859,13 @@ export default {
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
     transition: all 0.25s ease;
 }
 
 .btn-ai-tour-suggest:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.45);
 }
 
 /* ==========================================================================
@@ -873,10 +873,10 @@ export default {
    ========================================================================== */
 .search-controls-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 24px;
     padding: 22px 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
     margin-bottom: 22px;
 }
 
@@ -891,22 +891,22 @@ export default {
     position: relative;
     display: flex;
     align-items: center;
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1.5px solid #D2E5EE;
     border-radius: 14px;
     padding: 0 14px;
     transition: all 0.2s ease;
 }
 
 .search-input-box:focus-within {
-    border-color: #ec4899;
+    border-color: #126782;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.14);
 }
 
 .search-icon {
     font-size: 20px;
-    color: #94a3b8;
+    color: #5F7A91;
     margin-right: 10px;
 }
 
@@ -916,14 +916,14 @@ export default {
     outline: none;
     background: transparent;
     font-size: 14px;
-    color: #0f172a;
+    color: #17324D;
     padding: 12px 0;
 }
 
 .btn-voice-search {
     background: transparent;
     border: none;
-    color: #64748b;
+    color: #5F7A91;
     font-size: 18px;
     cursor: pointer;
     padding: 4px;
@@ -932,14 +932,14 @@ export default {
 }
 
 .btn-voice-search:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .key-shortcut {
     font-size: 11px;
-    color: #94a3b8;
+    color: #5F7A91;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #D2E5EE;
     padding: 2px 6px;
     border-radius: 6px;
     font-weight: 700;
@@ -949,15 +949,15 @@ export default {
     position: relative;
     display: flex;
     align-items: center;
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
+    background: #F5FAFC;
+    border: 1.5px solid #D2E5EE;
     border-radius: 14px;
     padding: 0 14px;
     transition: all 0.2s ease;
 }
 
 .filter-select-box:focus-within {
-    border-color: #ec4899;
+    border-color: #126782;
     background: #ffffff;
 }
 
@@ -973,7 +973,7 @@ export default {
     background: transparent;
     font-size: 13.5px;
     font-weight: 600;
-    color: #1e293b;
+    color: #17324D;
     cursor: pointer;
     appearance: none;
     padding: 12px 24px 12px 0;
@@ -983,7 +983,7 @@ export default {
     position: absolute;
     right: 14px;
     pointer-events: none;
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 18px;
 }
 
@@ -993,7 +993,7 @@ export default {
     align-items: center;
     gap: 12px;
     padding-top: 14px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #D2E5EE;
     margin-bottom: 12px;
     flex-wrap: wrap;
 }
@@ -1001,7 +1001,7 @@ export default {
 .row-label {
     font-size: 12px;
     font-weight: 800;
-    color: #475569;
+    color: #3C5972;
     letter-spacing: 0.6px;
     display: flex;
     align-items: center;
@@ -1016,9 +1016,9 @@ export default {
 }
 
 .category-pill-btn {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     background: #ffffff;
-    color: #475569;
+    color: #3C5972;
     font-size: 12.5px;
     font-weight: 600;
     padding: 6px 14px;
@@ -1028,16 +1028,16 @@ export default {
 }
 
 .category-pill-btn:hover {
-    border-color: #fbcfe8;
-    color: #ec4899;
+    border-color: #17BEBB;
+    color: #126782;
 }
 
 .category-pill-btn.active {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border-color: transparent;
     color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 2px 10px rgba(18, 103, 130, 0.3);
 }
 
 /* AI Tags Row */
@@ -1057,9 +1057,9 @@ export default {
 }
 
 .ai-tag-btn {
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #475569;
+    border: 1px solid #D2E5EE;
+    background: #F5FAFC;
+    color: #3C5972;
     font-size: 12px;
     font-weight: 700;
     padding: 4px 12px;
@@ -1068,11 +1068,12 @@ export default {
     transition: all 0.2s ease;
 }
 
-.tag-pink.active { background: #fdf2f8; border-color: #ec4899; color: #ec4899; }
-.tag-purple.active { background: #faf5ff; border-color: #8b5cf6; color: #8b5cf6; }
-.tag-blue.active { background: #eff6ff; border-color: #3b82f6; color: #2563eb; }
-.tag-orange.active { background: #fff7ed; border-color: #f97316; color: #ea580c; }
-.tag-yellow.active { background: #fefce8; border-color: #eab308; color: #ca8a04; }
+.tag-pink.active { background: #F5FAFC; border-color: #126782; color: #126782; }
+.tag-purple.active { background: #17324D; border-color: #17324D; color: #FFB454; }
+.tag-blue.active { background: rgba(23, 190, 187, 0.14); border-color: #17BEBB; color: #126782; }
+.tag-orange.active { background: #FFB454; border-color: #FFB454; color: #17324D; }
+.tag-gray.active { background: #F5FAFC; border-color: #17324D; color: #17324D; }
+.tag-yellow.active { background: rgba(255, 180, 84, 0.22); border-color: #FFB454; color: #17324D; }
 
 /* Price and status row */
 .price-status-row {
@@ -1080,7 +1081,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #D2E5EE;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -1093,9 +1094,9 @@ export default {
 }
 
 .price-btn {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     background: #ffffff;
-    color: #64748b;
+    color: #5F7A91;
     font-size: 12px;
     font-weight: 600;
     padding: 5px 12px;
@@ -1105,9 +1106,9 @@ export default {
 }
 
 .price-btn.active {
-    background: #1e293b;
-    border-color: #1e293b;
-    color: #ffffff;
+    background: #17324D;
+    border-color: #17324D;
+    color: #F5FAFC;
     font-weight: 700;
 }
 
@@ -1118,9 +1119,9 @@ export default {
     cursor: pointer;
     font-size: 12.5px;
     font-weight: 700;
-    color: #166534;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    color: #126782;
+    background: #F5FAFC;
+    border: 1px solid #17BEBB;
     padding: 4px 12px;
     border-radius: 20px;
 }
@@ -1129,7 +1130,7 @@ export default {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #22c55e;
+    background: #17BEBB;
 }
 
 .toggle-checkbox {
@@ -1150,11 +1151,11 @@ export default {
 
 .results-count-text {
     font-size: 14.5px;
-    color: #334155;
+    color: #3C5972;
 }
 
 .results-count-text strong {
-    color: #ec4899;
+    color: #126782;
 }
 
 .results-sort-actions {
@@ -1166,8 +1167,8 @@ export default {
 .btn-sort-ai,
 .btn-adv-filter {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 12.5px;
     font-weight: 600;
     padding: 6px 14px;
@@ -1180,8 +1181,8 @@ export default {
 
 .btn-sort-ai:hover,
 .btn-adv-filter:hover {
-    border-color: #cbd5e1;
-    background: #f8fafc;
+    border-color: #126782;
+    background: #F5FAFC;
 }
 
 /* Location Cards Stack */
@@ -1193,25 +1194,26 @@ export default {
 
 .location-card-item {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 22px;
     padding: 16px;
     display: flex;
     gap: 18px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.05);
     transition: all 0.25s ease;
     cursor: pointer;
 }
 
 .location-card-item:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
-    border-color: #fbcfe8;
+    box-shadow: 0 10px 26px rgba(18, 103, 130, 0.1);
+    border-color: #17BEBB;
+    background: #F5FAFC;
 }
 
 .location-card-item.is-selected {
-    border: 2px solid #ec4899;
-    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.15);
+    border: 2px solid #126782;
+    box-shadow: 0 8px 24px rgba(18, 103, 130, 0.16);
 }
 
 .card-thumb-wrap {
@@ -1247,15 +1249,18 @@ export default {
 }
 
 .badge-pink {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #ffffff;
 }
 
 .badge-purple {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: #17324D;
+    color: #FFB454;
 }
 
 .badge-cyan {
-    background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+    background: #FFB454;
+    color: #17324D;
 }
 
 .btn-favorite-heart {
@@ -1265,20 +1270,20 @@ export default {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
-    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #D2E5EE;
+    color: #5F7A91;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.14);
     transition: all 0.2s ease;
 }
 
 .btn-favorite-heart:hover {
-    color: #ec4899;
+    color: #126782;
     transform: scale(1.1);
 }
 
@@ -1298,15 +1303,15 @@ export default {
 .location-address-meta {
     font-size: 12px;
     font-weight: 700;
-    color: #64748b;
+    color: #5F7A91;
     display: flex;
     align-items: center;
 }
 
 .location-rating-badge {
-    background: #fffbeb;
-    border: 1px solid #fef3c7;
-    color: #b45309;
+    background: #F5FAFC;
+    border: 1px solid #FFB454;
+    color: #17324D;
     font-size: 11.5px;
     font-weight: 800;
     padding: 2px 8px;
@@ -1317,21 +1322,21 @@ export default {
 }
 
 .star-icon {
-    color: #f59e0b;
+    color: #FFB454;
     font-size: 13px;
 }
 
 .location-name-title {
     font-size: 16.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.35;
     margin-bottom: 6px;
 }
 
 .location-desc-snippet {
     font-size: 12.5px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.5;
     margin-bottom: 10px;
     flex: 1;
@@ -1357,8 +1362,9 @@ export default {
 }
 
 .hash-tag-pill {
-    background: #f1f5f9;
-    color: #475569;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
@@ -1367,7 +1373,7 @@ export default {
 
 .item-hours {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     display: flex;
     align-items: center;
 }
@@ -1377,18 +1383,18 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding-top: 10px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #D2E5EE;
     flex-wrap: wrap;
     gap: 8px;
 }
 
 .distance-text {
     font-size: 12px;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 .distance-text strong {
-    color: #0f172a;
+    color: #17324D;
 }
 
 .actions-group {
@@ -1400,17 +1406,17 @@ export default {
 .link-detail-poi {
     font-size: 12.5px;
     font-weight: 700;
-    color: #475569;
+    color: #3C5972;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .link-detail-poi:hover {
-    color: #ec4899;
+    color: #126782;
 }
 
 .btn-add-ai-planner {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
@@ -1421,17 +1427,18 @@ export default {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.3);
     transition: all 0.2s ease;
 }
 
 .btn-add-ai-planner:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.45);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.42);
 }
 
 .btn-add-ai-planner.added {
-    background: #10b981;
+    background: #17324D;
+    color: #FFB454;
     box-shadow: none;
 }
 
@@ -1442,14 +1449,14 @@ export default {
     justify-content: space-between;
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #D2E5EE;
     flex-wrap: wrap;
     gap: 12px;
 }
 
 .pagination-info {
     font-size: 13px;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 .pagination-controls {
@@ -1463,9 +1470,9 @@ export default {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     background: #ffffff;
-    color: #475569;
+    color: #3C5972;
     font-size: 13px;
     font-weight: 700;
     display: flex;
@@ -1476,10 +1483,10 @@ export default {
 }
 
 .btn-page-num.active {
-    background: #ec4899;
-    border-color: #ec4899;
+    background: #126782;
+    border-color: #126782;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.32);
 }
 
 .btn-page-nav:disabled {
@@ -1500,15 +1507,15 @@ export default {
 
 .osm-map-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(23, 50, 77, 0.06);
 }
 
 .map-controls-header {
     padding: 12px 16px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #D2E5EE;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1521,9 +1528,9 @@ export default {
 }
 
 .layer-tab-btn {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     background: #ffffff;
-    color: #64748b;
+    color: #5F7A91;
     font-size: 11.5px;
     font-weight: 700;
     padding: 5px 12px;
@@ -1533,16 +1540,16 @@ export default {
 }
 
 .layer-tab-btn.active {
-    background: #ec4899;
-    border-color: #ec4899;
+    background: #126782;
+    border-color: #126782;
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.3);
+    box-shadow: 0 2px 6px rgba(18, 103, 130, 0.3);
 }
 
 .osm-viewport-container {
     position: relative;
     height: 480px;
-    background: #e0f2fe;
+    background: #D2E5EE;
     overflow: hidden;
 }
 
@@ -1551,11 +1558,11 @@ export default {
     top: 10px;
     left: 10px;
     z-index: 10;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(203, 213, 225, 0.8);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #D2E5EE;
     font-size: 11px;
     font-weight: 700;
-    color: #334155;
+    color: #17324D;
     padding: 4px 10px;
     border-radius: 12px;
     display: flex;
@@ -1568,7 +1575,7 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #10b981;
+    background: #17BEBB;
 }
 
 .danang-osm-svg {
@@ -1611,20 +1618,20 @@ export default {
     height: 32px;
     border-radius: 8px;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #334155;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.12);
     transition: all 0.2s ease;
 }
 
 .btn-tool-osm:hover {
-    color: #ec4899;
-    border-color: #fbcfe8;
+    color: #126782;
+    border-color: #126782;
 }
 
 /* Floating Selected POI Popover on Map */
@@ -1634,10 +1641,10 @@ export default {
     left: 14px;
     right: 14px;
     background: rgba(255, 255, 255, 0.98);
-    border: 1.5px solid #fbcfe8;
+    border: 1.5px solid #17BEBB;
     border-radius: 18px;
     padding: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 10px 30px rgba(23, 50, 77, 0.16);
     z-index: 20;
     backdrop-filter: blur(10px);
 }
@@ -1650,7 +1657,7 @@ export default {
 }
 
 .badge-popover-live {
-    background: #ec4899;
+    background: #126782;
     color: #ffffff;
     font-size: 10px;
     font-weight: 800;
@@ -1661,13 +1668,13 @@ export default {
 .badge-popover-tag {
     font-size: 11px;
     font-weight: 700;
-    color: #0284c7;
+    color: #126782;
 }
 
 .btn-popover-close {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 18px;
     cursor: pointer;
     padding: 0;
@@ -1700,13 +1707,13 @@ export default {
 .popover-title {
     font-size: 14px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 4px;
 }
 
 .popover-desc {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.4;
     margin-bottom: 6px;
     display: -webkit-box;
@@ -1724,11 +1731,11 @@ export default {
 }
 
 .popover-price {
-    color: #166534;
+    color: #17324D;
 }
 
 .popover-osrm {
-    color: #ec4899;
+    color: #126782;
 }
 
 .popover-actions-row {
@@ -1739,9 +1746,9 @@ export default {
 
 .btn-directions-osrm {
     flex: 1;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 11.5px;
     font-weight: 700;
     padding: 7px 10px;
@@ -1754,13 +1761,13 @@ export default {
 }
 
 .btn-directions-osrm:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #D2E5EE;
+    color: #17324D;
 }
 
 .btn-popover-add-planner {
     flex: 1;
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #ffffff;
     font-size: 11.5px;
     font-weight: 700;
@@ -1771,13 +1778,13 @@ export default {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 2px 6px rgba(18, 103, 130, 0.32);
     transition: all 0.2s ease;
 }
 
 .btn-popover-add-planner:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.5);
+    box-shadow: 0 4px 10px rgba(18, 103, 130, 0.45);
 }
 
 .map-card-footer-info {
@@ -1787,17 +1794,17 @@ export default {
     padding: 10px 16px;
     font-size: 11.5px;
     background: #ffffff;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #D2E5EE;
 }
 
 .footer-left-status {
-    color: #475569;
+    color: #3C5972;
     display: flex;
     align-items: center;
 }
 
 .link-full-map {
-    color: #ec4899;
+    color: #126782;
     font-weight: 700;
     text-decoration: none;
     display: flex;
@@ -1806,11 +1813,11 @@ export default {
 
 /* TSP Algorithm Trigger Box */
 .ai-tsp-algo-card {
-    background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 100%);
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 20px;
     padding: 18px 20px;
-    box-shadow: 0 4px 18px rgba(236, 72, 153, 0.08);
+    box-shadow: 0 4px 18px rgba(18, 103, 130, 0.08);
 }
 
 .algo-card-inner {
@@ -1824,14 +1831,14 @@ export default {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #ec4899;
+    background: #126782;
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.3);
 }
 
 .algo-text-content {
@@ -1842,20 +1849,20 @@ export default {
 .algo-title {
     font-size: 13.5px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     margin-bottom: 2px;
 }
 
 .algo-desc {
     font-size: 11.5px;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.45;
     margin: 0;
 }
 
 .btn-run-tsp {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    color: #ffffff;
+    background: #17324D;
+    color: #FFB454;
     font-size: 13px;
     font-weight: 700;
     padding: 10px 18px;
@@ -1863,15 +1870,15 @@ export default {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    box-shadow: 0 4px 14px rgba(23, 50, 77, 0.25);
     transition: all 0.25s ease;
     white-space: nowrap;
 }
 
 .btn-run-tsp:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5);
-    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(23, 50, 77, 0.38);
+    color: #FFB454;
 }
 
 /* ==========================================================================

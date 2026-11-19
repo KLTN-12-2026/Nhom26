@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DanhGiaTour;
+use App\Models\DanhGia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -10,32 +10,38 @@ class DanhGiaController extends Controller
 {
     public function getData()
     {
-        $reviews = DanhGiaTour::leftJoin('tours', 'danh_gia_tours.ma_tour', '=', 'tours.ma_tour')
-            ->leftJoin('doi_tacs', 'tours.ma_doi_tac', '=', 'doi_tacs.ma_doi_tac')
-            ->leftJoin('khach_hangs', 'danh_gia_tours.ma_khach_hang', '=', 'khach_hangs.ma_khach_hang')
+        $reviews = DanhGia::leftJoin('tour_du_lichs', 'danh_gias.ma_tour', '=', 'tour_du_lichs.ma_tour')
+            ->leftJoin('ho_so_doi_tacs', 'tour_du_lichs.ma_doi_tac', '=', 'ho_so_doi_tacs.ma_doi_tac')
+            ->leftJoin('nguoi_dungs', 'danh_gias.ma_nguoi_dung', '=', 'nguoi_dungs.ma_nguoi_dung')
+            ->leftJoin('dia_diems', 'danh_gias.ma_dia_diem', '=', 'dia_diems.ma_dia_diem')
             ->select(
-                'danh_gia_tours.id',
-                'danh_gia_tours.ma_tour',
-                'danh_gia_tours.ma_khach_hang',
-                'danh_gia_tours.so_sao',
-                'danh_gia_tours.binh_luan',
-                'danh_gia_tours.ngay_danh_gia',
-                'danh_gia_tours.trang_thai',
-                'danh_gia_tours.created_at',
-                'tours.ten_tour',
-                'doi_tacs.ten_doi_tac',
-                'khach_hangs.ho_va_ten as ten_khach_hang',
-                'khach_hangs.email as email_khach_hang'
+                'danh_gias.ma_danh_gia',
+                'danh_gias.ma_danh_gia as id',
+                'danh_gias.ma_tour',
+                'danh_gias.ma_dia_diem',
+                'danh_gias.ma_nguoi_dung as ma_khach_hang',
+                'danh_gias.so_sao',
+                'danh_gias.noi_dung',
+                'danh_gias.noi_dung as binh_luan',
+                'danh_gias.trang_thai',
+                'danh_gias.created_at',
+                'tour_du_lichs.ten_tour',
+                'ho_so_doi_tacs.ten_cong_ty as ten_doi_tac',
+                'dia_diems.ten_dia_diem',
+                'nguoi_dungs.ho_va_ten as ten_khach_hang',
+                'nguoi_dungs.email as email_khach_hang'
             )
-            ->orderBy('danh_gia_tours.id', 'desc')
+            ->orderBy('danh_gias.ma_danh_gia', 'desc')
             ->get();
 
-        // Thống kê tóm tắt
         $totalReviews = $reviews->count();
         $avgScore = $totalReviews > 0 ? round($reviews->avg('so_sao'), 2) : 5.0;
         $fiveStarCount = $reviews->where('so_sao', 5)->count();
-        $hiddenOrLowCount = $reviews->filter(function ($item) {
-            return $item->trang_thai == 0 || $item->so_sao <= 2;
+        $needReviewCount = $reviews->filter(function ($item) {
+            return $item->trang_thai === 'bi_an' || $item->trang_thai === 0 || $item->so_sao <= 2;
+        })->count();
+        $approvedCount = $reviews->filter(function ($item) {
+            return $item->trang_thai === 'hien_thi' || $item->trang_thai === 1;
         })->count();
 
         return response()->json([
@@ -45,15 +51,16 @@ class DanhGiaController extends Controller
                 'total'           => $totalReviews,
                 'avg_score'       => $avgScore,
                 'five_star_count' => $fiveStarCount,
-                'need_review'     => $hiddenOrLowCount,
+                'need_review'     => $needReviewCount,
+                'approved_count'  => $approvedCount,
             ]
         ]);
     }
 
     public function changeStatus(Request $request)
     {
-        $id = $request->id;
-        $review = DanhGiaTour::find($id);
+        $id = $request->ma_danh_gia ?? $request->id;
+        $review = DanhGia::where('ma_danh_gia', $id)->first();
 
         if (!$review) {
             return response()->json([
@@ -62,20 +69,30 @@ class DanhGiaController extends Controller
             ]);
         }
 
-        $review->trang_thai = $review->trang_thai == 1 ? 0 : 1;
+        if ($request->has('trang_thai')) {
+            $review->trang_thai = $request->trang_thai;
+        } else {
+            $isHien = ($review->trang_thai === 'hien_thi' || $review->trang_thai == 1);
+            $review->trang_thai = $isHien ? 'bi_an' : 'hien_thi';
+        }
+
+        if ($request->filled('ly_do_an')) {
+            $review->ly_do_an = $request->ly_do_an;
+        }
+        $review->ngay_kiem_duyet = now();
         $review->save();
 
         return response()->json([
             'status'     => true,
-            'message'    => $review->trang_thai == 1 ? 'Đã cho phép hiển thị đánh giá!' : 'Đã ẩn đánh giá!',
+            'message'    => ($review->trang_thai === 'hien_thi' || $review->trang_thai == 1) ? 'Đã cho phép hiển thị đánh giá!' : 'Đã ẩn đánh giá!',
             'trang_thai' => $review->trang_thai
         ]);
     }
 
     public function destroy(Request $request)
     {
-        $id = $request->id;
-        $review = DanhGiaTour::find($id);
+        $id = $request->ma_danh_gia ?? $request->id;
+        $review = DanhGia::where('ma_danh_gia', $id)->first();
 
         if (!$review) {
             return response()->json([

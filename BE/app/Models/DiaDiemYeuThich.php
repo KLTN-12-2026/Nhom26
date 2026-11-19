@@ -12,18 +12,17 @@ class DiaDiemYeuThich extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'dia_diem_yeu_thich';
+    protected $table = 'dia_diem_yeu_thichs';
 
     protected $primaryKey = ['ma_nguoi_dung', 'ma_dia_diem'];
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [
         'ma_nguoi_dung',
         'ma_dia_diem',
-        'ngay_luu',
     ];
 
 }

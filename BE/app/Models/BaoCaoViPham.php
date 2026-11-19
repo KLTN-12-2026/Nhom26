@@ -4,21 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BaoCaoViPham extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'bao_cao_vi_pham';
+    protected $table = 'bao_cao_vi_phams';
 
     protected $primaryKey = 'ma_bao_cao';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = 'ngay_cap_nhat';
-
+    public $timestamps = true;
 
     protected $fillable = [
         'nguoi_bao_cao_id',
@@ -31,8 +30,10 @@ class BaoCaoViPham extends Model
         'nguoi_xu_ly_id',
         'ket_qua_xu_ly',
         'ngay_xu_ly',
-        'ngay_tao',
-        'ngay_cap_nhat',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_bao_cao'] ?? null;
+    }
 }

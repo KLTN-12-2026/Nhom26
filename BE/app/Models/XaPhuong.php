@@ -12,13 +12,13 @@ class XaPhuong extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'xa_phuong';
+    protected $table = 'xa_phuongs';
 
     protected $primaryKey = 'ma_xa';
     protected $keyType = 'string';
     public $incrementing = false;
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import './axios'
 
 import ClientLayout from './layout/wrapper/client.vue'
 import DoiTacLayout from './layout/wrapper/doitac.vue'
@@ -9,6 +10,7 @@ import BlankLayout from './layout/wrapper/blank.vue'
 
 import ToastPlugin from 'vue-toast-notification';
 import 'vue-toast-notification/dist/theme-bootstrap.css';
+import './assets/css/pure-black-white-theme.css';
 
 const app = createApp(App)
 

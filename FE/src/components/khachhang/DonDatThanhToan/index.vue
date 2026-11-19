@@ -672,17 +672,81 @@ export default {
 .don-dat-thanh-toan-page {
     max-width: 100%;
     overflow-x: hidden;
+    color: #17324D;
 }
 
-/* Color tokens */
-.text-pink { color: #db2777 !important; }
-.text-teal { color: #0d9488 !important; }
-.text-purple { color: #7c3aed !important; }
-.bg-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important; }
-.bg-purple { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important; }
-.bg-teal { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important; }
-.bg-teal-subtle { background-color: #ccfbf1 !important; }
-.bg-purple-subtle { background-color: #ede9fe !important; }
+.don-dat-thanh-toan-page .card {
+    border-color: #D2E5EE !important;
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.05) !important;
+}
+
+.don-dat-thanh-toan-page .text-dark { color: #17324D !important; }
+.don-dat-thanh-toan-page .text-secondary { color: #3C5972 !important; }
+.don-dat-thanh-toan-page .text-muted { color: #5F7A91 !important; }
+.don-dat-thanh-toan-page .bg-light { background-color: #F5FAFC !important; }
+.don-dat-thanh-toan-page .border-top,
+.don-dat-thanh-toan-page .border-bottom { border-color: #D2E5EE !important; }
+.don-dat-thanh-toan-page .text-warning { color: #FFB454 !important; }
+.don-dat-thanh-toan-page .text-success { color: #10B981 !important; }
+.don-dat-thanh-toan-page .bg-success { background-color: #10B981 !important; }
+.don-dat-thanh-toan-page .badge.bg-warning {
+    background-color: #FFB454 !important;
+    color: #17324D !important;
+}
+.don-dat-thanh-toan-page .alert-info {
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE !important;
+    color: #17324D;
+}
+.don-dat-thanh-toan-page .btn-secondary {
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.don-dat-thanh-toan-page .btn-secondary:hover {
+    background-color: #D2E5EE;
+    color: #17324D;
+}
+.don-dat-thanh-toan-page .form-control,
+.don-dat-thanh-toan-page .form-select {
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.don-dat-thanh-toan-page .form-control:focus,
+.don-dat-thanh-toan-page .form-select:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.16);
+}
+.don-dat-thanh-toan-page .form-check-input:checked {
+    background-color: #126782;
+    border-color: #126782;
+}
+.don-dat-thanh-toan-page .form-check-input:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.16);
+}
+
+/* Color tokens (Variant 1: Ocean-Turquoise, Variant 2: Deep Harbor Navy-Gold) */
+.text-pink { color: #126782 !important; }
+.text-teal { color: #126782 !important; }
+.text-purple { color: #17324D !important; }
+.bg-pink { background: linear-gradient(135deg, #126782 0%, #17BEBB 100%) !important; }
+.bg-purple { background: linear-gradient(135deg, #17324D 0%, #126782 100%) !important; }
+.bg-teal { background: linear-gradient(135deg, #126782 0%, #17BEBB 100%) !important; }
+.bg-teal-subtle { background-color: rgba(23, 190, 187, 0.14) !important; }
+.bg-purple-subtle {
+    background-color: #F5FAFC !important;
+    border: 1px solid #D2E5EE;
+}
+.btn-pink {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border: none;
+    color: #FFFFFF;
+}
+.btn-pink:hover {
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    color: #FFFFFF;
+}
 
 /* Stepper */
 .step-num {
@@ -693,32 +757,36 @@ export default {
 .step-line {
     width: 40px;
     height: 2px;
-    background-color: #e2e8f0;
+    background-color: #D2E5EE;
 }
 .step-line-active {
-    background-color: #db2777;
+    background: linear-gradient(90deg, #126782 0%, #17BEBB 100%);
 }
 
 /* Step badges */
 .badge-step-pink {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 .badge-step-purple {
-    background: #faf5ff;
-    color: #7c3aed;
-    border: 1px solid #ede9fe;
+    background: rgba(23, 50, 77, 0.08);
+    color: #17324D;
+    border: 1px solid #D2E5EE;
 }
 .badge-step-cyan {
-    background: #f0fdfa;
-    color: #0d9488;
-    border: 1px solid #ccfbf1;
+    background: rgba(23, 190, 187, 0.14);
+    color: #126782;
+    border: 1px solid rgba(23, 190, 187, 0.45);
 }
 .badge-star-pill {
-    background: #fef3c7;
-    color: #b45309;
+    background: #FFB454;
+    color: #17324D;
     font-size: 0.72rem;
+    font-weight: 700;
+}
+.badge-star-pill i {
+    color: #17324D !important;
 }
 
 /* Tour Thumbnail */
@@ -726,36 +794,43 @@ export default {
     width: 88px;
     height: 64px;
     flex-shrink: 0;
+    border-color: #D2E5EE !important;
 }
 
 /* Sub cards */
 .sub-schedule-card {
-    background: #fff1f2;
-    border-color: #fecdd3 !important;
+    background: #F5FAFC;
+    border-color: #D2E5EE !important;
 }
 .badge-seat-pink {
-    background: #f43f5e;
-    color: #fff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 0.7rem;
+    font-weight: 700;
 }
 .sub-pickup-card {
-    background: #f0fdfa;
-    border-color: #ccfbf1 !important;
+    background: #F5FAFC;
+    border-color: #D2E5EE !important;
 }
 .pickup-option {
-    background: #fff;
+    background: #FFFFFF;
+    border-color: #D2E5EE !important;
     transition: all 0.2s;
     cursor: pointer;
 }
+.pickup-option:hover {
+    border-color: #17BEBB !important;
+}
 .pickup-option.active {
-    border-color: #0d9488 !important;
-    background-color: #f0fdfa;
+    border-color: #126782 !important;
+    background-color: rgba(23, 190, 187, 0.1);
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.08);
 }
 
 /* Passenger Counters */
 .counter-card {
-    background: #faf5ff;
-    border-color: #f3e8ff !important;
+    background: #F5FAFC;
+    border-color: #D2E5EE !important;
 }
 .btn-counter {
     width: 30px;
@@ -764,25 +839,31 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e2e8f0;
-    background-color: #fff;
-    color: #475569;
+    border: 1px solid #D2E5EE;
+    background-color: #FFFFFF;
+    color: #17324D;
+}
+.btn-counter:hover:not(:disabled) {
+    border-color: #126782;
+    color: #126782;
 }
 .btn-counter-pink {
-    background: #db2777 !important;
-    border-color: #db2777 !important;
+    background: #126782 !important;
+    border-color: #126782 !important;
 }
 .btn-counter-purple {
-    background: #7c3aed !important;
-    border-color: #7c3aed !important;
+    background: #17324D !important;
+    border-color: #17324D !important;
 }
 .counter-num {
     min-width: 24px;
+    color: #17324D;
 }
 
 /* Passenger Input Forms */
 .passenger-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
+    background-color: #F5FAFC !important;
 }
 .passenger-num-circle {
     width: 22px;
@@ -796,15 +877,18 @@ export default {
 
 /* Payment Methods */
 .payment-method-card {
-    background: #fff;
+    background: #FFFFFF;
+    border-color: #D2E5EE !important;
     transition: all 0.2s;
 }
 .payment-method-card:hover {
-    background-color: #f8fafc;
+    background-color: #F5FAFC;
+    border-color: #17BEBB !important;
 }
 .payment-method-card.active {
-    border-color: #db2777 !important;
-    background: #fdf2f8;
+    border-color: #126782 !important;
+    background: #F5FAFC;
+    box-shadow: 0 0 0 1px #126782, 0 4px 12px rgba(18, 103, 130, 0.1);
 }
 .pay-icon-box {
     width: 44px;
@@ -812,17 +896,18 @@ export default {
     flex-shrink: 0;
 }
 .pay-icon-vnpay {
-    background: #fff1f2;
-    color: #e11d48;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
 }
 .pay-icon-momo {
-    background: linear-gradient(135deg, #a21caf 0%, #701a75 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
 }
 .pay-icon-visa {
-    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
 }
 .pay-icon-bank {
-    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
 }
 
 /* Summary Right Column */
@@ -833,42 +918,48 @@ export default {
 .summary-icon-box {
     width: 40px;
     height: 40px;
-    background: #fdf2f8;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 .badge-waiting-pill {
-    background: #fef3c7;
-    color: #b45309;
-    border: 1px solid #fde68a;
+    background: #FFB454;
+    color: #17324D;
+    border: 1px solid #FFB454;
+    font-weight: 700;
 }
 .dot-warning {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #f59e0b;
+    background-color: #17324D;
     display: inline-block;
 }
 .btn-apply-voucher {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
     border: none;
     font-size: 0.78rem;
 }
+.btn-apply-voucher:hover {
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+}
 .applied-voucher-pill {
-    background: #fff1f2;
-    border: 1px dashed #fecdd3;
+    background: #F5FAFC;
+    border: 1px dashed #17BEBB;
 }
 .total-price-large {
     font-size: 1.75rem;
     line-height: 1.1;
 }
 .btn-confirm-booking {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border: none;
     font-size: 0.88rem;
-    box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.28);
     transition: all 0.2s;
 }
 .btn-confirm-booking:hover:not(:disabled) {
-    opacity: 0.95;
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    box-shadow: 0 8px 22px rgba(23, 50, 77, 0.3);
     transform: translateY(-2px);
 }
 .btn-confirm-booking:disabled {
@@ -878,11 +969,13 @@ export default {
 
 /* Bonus Gift Card */
 .bg-gift-gradient {
-    background: linear-gradient(135deg, #f43f5e 0%, #db2777 50%, #9333ea 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 65%, #17BEBB 100%);
+    box-shadow: 0 8px 22px rgba(23, 50, 77, 0.22) !important;
 }
 .gift-icon-box {
     width: 46px;
     height: 46px;
     flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(255, 180, 84, 0.55);
 }
 </style>

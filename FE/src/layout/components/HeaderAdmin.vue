@@ -3,12 +3,12 @@
         <div class="header-inner">
             <!-- Left: Toggle & Omnibar Search -->
             <div class="header-left">
-                <!-- Mobile Toggle -->
+                <!-- Mobile Toggle Button -->
                 <button class="mobile-menu-toggle d-lg-none" type="button" @click="$emit('toggle-sidebar')" aria-label="Mở Menu">
                     <i class="bx bx-menu"></i>
                 </button>
 
-                <!-- Omnibar Search -->
+                <!-- Omnibar Search in Coastal Slate -->
                 <div class="omnibar-search">
                     <i class="bx bx-search search-icon"></i>
                     <input 
@@ -27,7 +27,7 @@
                     <i class="bx bx-help-circle"></i>
                 </button>
 
-                <!-- Notifications Bell with Red Dot -->
+                <!-- Notifications Bell with Dot -->
                 <div class="dropdown">
                     <button class="icon-action-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Thông báo hệ thống">
                         <i class="bx bx-bell"></i>
@@ -36,11 +36,11 @@
                     <div class="dropdown-menu dropdown-menu-end notification-panel shadow-lg border-0">
                         <div class="panel-header">
                             <h6 class="mb-0 fw-bold font-13 text-dark">Thông Báo Ban Quản Trị</h6>
-                            <span class="badge bg-pink text-white font-11">3 mới</span>
+                            <span class="badge bg-pure-black text-white font-11">3 mới</span>
                         </div>
                         <div class="panel-body">
                             <router-link to="/admin/doi-tac" class="notif-item unread">
-                                <div class="notif-icon bg-pink-light text-pink">
+                                <div class="notif-icon bg-light text-dark">
                                     <i class="bx bx-building"></i>
                                 </div>
                                 <div class="notif-content">
@@ -50,7 +50,7 @@
                                 </div>
                             </router-link>
                             <router-link to="/admin/tour" class="notif-item unread">
-                                <div class="notif-icon bg-warning-light text-warning">
+                                <div class="notif-icon bg-light text-dark">
                                     <i class="bx bx-flag"></i>
                                 </div>
                                 <div class="notif-content">
@@ -60,7 +60,7 @@
                                 </div>
                             </router-link>
                             <router-link to="/admin/bao-cao-vi-pham" class="notif-item">
-                                <div class="notif-icon bg-danger-light text-danger">
+                                <div class="notif-icon bg-light text-danger">
                                     <i class="bx bx-error-alt"></i>
                                 </div>
                                 <div class="notif-content">
@@ -71,7 +71,7 @@
                             </router-link>
                         </div>
                         <div class="panel-footer">
-                            <router-link to="/admin/thong-ke" class="view-all-link">Xem tất cả cảnh báo</router-link>
+                            <router-link to="/admin/thong-ke" class="view-all-link">Xem tất cả cảnh báo &rarr;</router-link>
                         </div>
                     </div>
                 </div>
@@ -80,14 +80,14 @@
                 <div class="dropdown">
                     <a class="admin-profile-trigger" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <img 
-                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" 
-                            alt="Trần Hoàng Long" 
+                            :src="adminUser.anh_dai_dien || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" 
+                            :alt="adminUser.ho_ten || adminUser.ho_va_ten || 'Trần Hoàng Long'" 
                             class="admin-avatar-img rounded-circle"
                         />
                         <div class="admin-info-box d-none d-sm-flex">
-                            <span class="admin-user-name">Trần Hoàng Long</span>
-                            <span class="badge bg-pink text-white rounded-pill px-2 py-0.5 font-9 fw-bold">
-                                SUPER ADMIN
+                            <span class="admin-user-name">{{ adminUser.ho_ten || adminUser.ho_va_ten || 'Trần Hoàng Long' }}</span>
+                            <span class="badge bg-pure-black text-pure-white rounded-pill px-2 py-0-5 font-9 fw-bold">
+                                {{ adminUser.vai_tro ? adminUser.vai_tro.toUpperCase() : 'SUPER ADMIN' }}
                             </span>
                         </div>
                         <i class="bx bx-chevron-down dropdown-arrow d-none d-sm-inline"></i>
@@ -100,8 +100,13 @@
                             </router-link>
                         </li>
                         <li>
+                            <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/admin/chuc-vu">
+                                <i class="bx bx-id-card text-muted"></i> Quản Lý Chức Vụ
+                            </router-link>
+                        </li>
+                        <li>
                             <router-link class="dropdown-item d-flex align-items-center gap-2 py-2" to="/admin/phan-quyen">
-                                <i class="bx bx-shield-quarter text-muted"></i> Phân Quyền & Chức Vụ
+                                <i class="bx bx-shield-quarter text-muted"></i> Phân Quyền Hệ Thống
                             </router-link>
                         </li>
                         <li><hr class="dropdown-divider my-1"></li>
@@ -121,8 +126,17 @@
 export default {
     name: 'HeaderAdmin',
     data() {
+        let user = null;
+        try {
+            user = JSON.parse(localStorage.getItem('admin') || localStorage.getItem('nguoi_dung') || 'null');
+        } catch (e) {}
+
         return {
-            searchQuery: ''
+            searchQuery: '',
+            adminUser: user || {
+                ho_ten: 'Trần Hoàng Long (Super Admin)',
+                vai_tro: 'SUPER ADMIN'
+            }
         };
     },
     methods: {
@@ -135,7 +149,12 @@ export default {
             if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị viên Admin Portal?')) {
                 localStorage.removeItem('xs');
                 localStorage.removeItem('token_admin');
-                this.$router.push('/admin/dashboard');
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('nguoi_dung_token');
+                localStorage.removeItem('token');
+                localStorage.removeItem('admin');
+                localStorage.removeItem('nguoi_dung');
+                this.$router.push('/dang-nhap');
             }
         }
     }
@@ -145,12 +164,12 @@ export default {
 <style scoped>
 .admin-header {
     height: 64px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #f1f5f9;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
     position: sticky;
     top: 0;
     z-index: 1030;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 1px 4px rgba(16, 42, 67, 0.05);
 }
 
 .header-inner {
@@ -174,7 +193,7 @@ export default {
 .mobile-menu-toggle {
     background: none;
     border: none;
-    color: #475569;
+    color: #172B4D;
     font-size: 1.5rem;
     cursor: pointer;
     padding: 6px;
@@ -194,7 +213,7 @@ export default {
 .search-icon {
     position: absolute;
     left: 14px;
-    color: #94a3b8;
+    color: #64748B;
     font-size: 1.15rem;
     pointer-events: none;
 }
@@ -202,20 +221,20 @@ export default {
 .search-input {
     width: 100%;
     height: 38px;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F5F7FA;
+    border: 1px solid #E2E8F0;
     border-radius: 999px;
     padding: 0 16px 0 38px;
     font-size: 0.82rem;
-    color: #1e293b;
+    color: #172B4D;
     transition: all 0.2s ease;
 }
 
 .search-input:focus {
-    background-color: #ffffff;
-    border-color: #f43f5e;
+    background-color: #FFFFFF;
+    border-color: #126782;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.14);
 }
 
 /* Right Area */
@@ -230,9 +249,9 @@ export default {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #172B4D;
     font-size: 1.25rem;
     display: flex;
     align-items: center;
@@ -242,9 +261,9 @@ export default {
 }
 
 .icon-action-btn:hover {
-    background-color: #fff1f2;
-    border-color: #fecdd3;
-    color: #e11d48;
+    background-color: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
 }
 
 .notification-badge-dot {
@@ -253,9 +272,9 @@ export default {
     right: 7px;
     width: 8px;
     height: 8px;
-    background: #e11d48;
+    background: #17BEBB;
     border-radius: 50%;
-    border: 1.5px solid #ffffff;
+    border: 1.5px solid #FFFFFF;
 }
 
 /* Admin Profile */
@@ -264,20 +283,22 @@ export default {
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    padding: 4px 6px;
-    border-radius: 8px;
-    transition: background 0.15s;
+    padding: 4px 8px;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 .admin-profile-trigger:hover {
-    background-color: #f8fafc;
+    background-color: #F5F7FA;
+    border-color: #17BEBB;
 }
 
 .admin-avatar-img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     object-fit: cover;
-    border: 2px solid #ffe4e6;
+    border: 2px solid #126782;
 }
 
 .admin-info-box {
@@ -290,12 +311,12 @@ export default {
 .admin-user-name {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #172B4D;
     white-space: nowrap;
 }
 
 .dropdown-arrow {
-    color: #94a3b8;
+    color: #64748B;
     font-size: 1rem;
 }
 
@@ -303,15 +324,16 @@ export default {
 .notification-panel {
     width: 340px;
     padding: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     margin-top: 8px !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .panel-header {
     padding: 12px 16px;
-    background: #fafafa;
-    border-bottom: 1px solid #f1f5f9;
+    background: #F5F7FA;
+    border-bottom: 1px solid #E2E8F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -326,14 +348,14 @@ export default {
     display: flex;
     padding: 12px 16px;
     gap: 12px;
-    border-bottom: 1px solid #f8fafc;
+    border-bottom: 1px solid #E2E8F0;
     text-decoration: none;
     color: inherit;
     transition: background 0.15s;
 }
 
 .notif-item:hover {
-    background: #fff1f2;
+    background: #F5F7FA;
 }
 
 .notif-icon {
@@ -345,47 +367,51 @@ export default {
     justify-content: center;
     font-size: 1.1rem;
     flex-shrink: 0;
+    border: 1px solid #E2E8F0;
 }
 
 .notif-title {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #172B4D;
 }
 
 .notif-desc {
     font-size: 0.73rem;
-    color: #64748b;
+    color: #64748B;
     margin-top: 2px;
 }
 
 .notif-time {
     font-size: 0.68rem;
-    color: #94a3b8;
+    color: #64748B;
     margin-top: 4px;
 }
 
 .panel-footer {
     padding: 10px;
     text-align: center;
-    background: #fafafa;
-    border-top: 1px solid #f1f5f9;
+    background: #F5F7FA;
+    border-top: 1px solid #E2E8F0;
 }
 
 .view-all-link {
     font-size: 0.78rem;
-    font-weight: 600;
-    color: #e11d48;
+    font-weight: 700;
+    color: #126782;
     text-decoration: none;
 }
 
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
-.bg-warning-light { background-color: #fef3c7 !important; }
-.bg-danger-light { background-color: #fee2e2 !important; }
+.view-all-link:hover {
+    text-decoration: underline;
+}
 
 .font-9 {
     font-size: 0.58rem;
+}
+
+.py-0-5 {
+    padding-top: 2px;
+    padding-bottom: 2px;
 }
 </style>

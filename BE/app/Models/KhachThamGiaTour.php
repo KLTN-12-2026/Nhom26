@@ -12,11 +12,11 @@ class KhachThamGiaTour extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'khach_tham_gia_tour';
+    protected $table = 'khach_tham_gia_tours';
 
     protected $primaryKey = 'ma_khach';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

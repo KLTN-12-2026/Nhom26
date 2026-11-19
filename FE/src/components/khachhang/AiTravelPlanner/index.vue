@@ -291,34 +291,34 @@
                             <!-- Vector / Stylized Da Nang Coastal Map -->
                             <svg viewBox="0 0 700 240" fill="none" class="map-svg-art">
                                 <!-- Background Water -->
-                                <rect width="700" height="240" fill="#dbeafe" />
+                                <rect width="700" height="240" fill="#D2E5EE" />
                                 <!-- Land mass Da Nang -->
-                                <path d="M0,40 Q180,60 260,20 Q340,-20 420,50 Q480,110 490,170 Q430,240 380,240 L0,240 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+                                <path d="M0,40 Q180,60 260,20 Q340,-20 420,50 Q480,110 490,170 Q430,240 380,240 L0,240 Z" fill="#F5FAFC" stroke="#5F7A91" stroke-opacity="0.35" stroke-width="2" />
                                 <!-- Son Tra peninsula -->
-                                <path d="M420,50 Q490,10 540,60 Q560,110 500,120 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+                                <path d="M420,50 Q490,10 540,60 Q560,110 500,120 Z" fill="#FFFFFF" stroke="#17BEBB" stroke-opacity="0.6" stroke-width="1.5" />
                                 <!-- Coastline road Vo Nguyen Giap -->
-                                <path d="M430,120 Q440,160 420,240" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 2" />
+                                <path d="M430,120 Q440,160 420,240" stroke="#FFB454" stroke-width="3" stroke-dasharray="4 2" />
                                 <!-- Han River -->
-                                <path d="M300,40 Q315,100 280,160 Q270,200 260,240" stroke="#93c5fd" stroke-width="8" stroke-linecap="round" />
+                                <path d="M300,40 Q315,100 280,160 Q270,200 260,240" stroke="#17BEBB" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round" />
                                 <!-- Location Pins -->
                                 <g transform="translate(290, 80)">
-                                    <circle cx="0" cy="0" r="14" fill="#ec4899" fill-opacity="0.3" />
-                                    <circle cx="0" cy="0" r="7" fill="#be185d" />
-                                    <text x="12" y="4" font-size="11" font-weight="bold" fill="#0f172a">DAD Airport (Node 0)</text>
+                                    <circle cx="0" cy="0" r="14" fill="#126782" fill-opacity="0.25" />
+                                    <circle cx="0" cy="0" r="7" fill="#126782" />
+                                    <text x="12" y="4" font-size="11" font-weight="bold" fill="#17324D">DAD Airport (Node 0)</text>
                                 </g>
                                 <g transform="translate(435, 140)">
-                                    <circle cx="0" cy="0" r="14" fill="#3b82f6" fill-opacity="0.3" />
-                                    <circle cx="0" cy="0" r="7" fill="#1d4ed8" />
-                                    <text x="12" y="4" font-size="11" font-weight="bold" fill="#0f172a">Bãi biển Mỹ Khê</text>
+                                    <circle cx="0" cy="0" r="14" fill="#17BEBB" fill-opacity="0.3" />
+                                    <circle cx="0" cy="0" r="7" fill="#17BEBB" />
+                                    <text x="12" y="4" font-size="11" font-weight="bold" fill="#17324D">Bãi biển Mỹ Khê</text>
                                 </g>
                                 <g transform="translate(480, 70)">
-                                    <circle cx="0" cy="0" r="6" fill="#10b981" />
-                                    <text x="10" y="4" font-size="10" fill="#475569">Sơn Trà & Linh Ứng</text>
+                                    <circle cx="0" cy="0" r="6" fill="#FFB454" stroke="#17324D" stroke-width="1.5" />
+                                    <text x="10" y="4" font-size="10" fill="#3C5972">Sơn Trà &amp; Linh Ứng</text>
                                 </g>
                             </svg>
                             <!-- Bottom Map Anchor Bar -->
                             <div class="map-anchor-bar">
-                                <i class="bx bx-navigation font-16 text-danger"></i>
+                                <i class="bx bx-navigation font-16 text-gold"></i>
                                 <span>Tọa độ neo thuật toán: <strong>16.0592° N, 108.2435° E</strong> (Khu vực Bãi biển Mỹ Khê)</span>
                             </div>
                         </div>
@@ -563,22 +563,53 @@ export default {
 <style scoped>
 .ai-planner-wrapper {
     font-family: inherit;
-    color: #1e293b;
+    color: #17324D;
+}
+
+.ai-planner-wrapper .text-danger,
+.ai-planner-wrapper .text-primary {
+    color: #126782 !important;
+}
+
+.ai-planner-wrapper .text-dark,
+.ai-planner-wrapper .text-purple {
+    color: #17324D !important;
+}
+
+.ai-planner-wrapper .text-muted {
+    color: #5F7A91 !important;
+}
+
+.ai-planner-wrapper .text-gold {
+    color: #FFB454 !important;
+}
+
+.ai-planner-wrapper .form-control,
+.ai-planner-wrapper .form-select {
+    border: 1.5px solid #D2E5EE;
+    color: #17324D;
+    border-radius: 10px;
+}
+
+.ai-planner-wrapper .form-control:focus,
+.ai-planner-wrapper .form-select:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.2);
 }
 
 /* ================= 1. HERO BANNER ================= */
 .ai-hero-banner {
-    background: linear-gradient(135deg, #a21caf 0%, #db2777 45%, #e11d48 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 55%, #17BEBB 100%);
     border-radius: 20px;
     padding: 28px 32px;
-    box-shadow: 0 10px 30px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 10px 30px rgba(18, 103, 130, 0.25);
 }
 
 .hero-tag-pill {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(245, 250, 252, 0.16);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
+    border: 1px solid rgba(245, 250, 252, 0.32);
+    color: #F5FAFC;
     font-size: 0.72rem;
     font-weight: 700;
     padding: 4px 14px;
@@ -590,20 +621,20 @@ export default {
     font-size: 1.65rem;
     font-weight: 800;
     line-height: 1.25;
-    color: #ffffff;
+    color: #FFFFFF;
     letter-spacing: -0.3px;
 }
 
 .hero-desc {
     font-size: 0.82rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(245, 250, 252, 0.92);
 }
 
 .hero-stat-card {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(23, 50, 77, 0.45);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(245, 250, 252, 0.28);
     border-radius: 14px;
     padding: 10px 16px;
     display: flex;
@@ -624,48 +655,48 @@ export default {
 }
 
 .stat-icon-circle.pink-glow {
-    background: #ffffff;
-    color: #db2777;
+    background: #F5FAFC;
+    color: #126782;
 }
 
 .stat-icon-circle.cyan-glow {
-    background: #0284c7;
-    color: #ffffff;
+    background: #17BEBB;
+    color: #17324D;
 }
 
 .stat-label {
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(245, 250, 252, 0.82);
 }
 
 .stat-value {
     font-size: 0.95rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 .stat-value.cyan-text {
-    color: #a5f3fc;
+    color: #FFB454;
 }
 
 /* ================= 2. STEP CARD CONTAINER ================= */
 .step-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 18px;
     padding: 24px 26px;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-    border: 1px solid #f1f5f9;
+    box-shadow: 0 2px 12px rgba(23, 50, 77, 0.05);
+    border: 1px solid #D2E5EE;
 }
 
 .step-num {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1.5px solid #fbcfe8;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1.5px solid #D2E5EE;
     font-weight: 800;
     font-size: 0.85rem;
     display: flex;
@@ -676,13 +707,13 @@ export default {
 .step-title {
     font-size: 1rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .step-badge-code {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 0.72rem;
     font-weight: 600;
     padding: 2px 10px;
@@ -693,7 +724,7 @@ export default {
 .field-label {
     font-size: 0.72rem;
     font-weight: 700;
-    color: #475569;
+    color: #3C5972;
     letter-spacing: 0.3px;
     display: flex;
     align-items: center;
@@ -701,7 +732,7 @@ export default {
 
 .field-sub {
     font-size: 0.75rem;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 /* Date Input & Duration */
@@ -710,13 +741,13 @@ export default {
 }
 
 .date-input {
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1.5px solid #D2E5EE;
     border-radius: 10px;
     padding: 8px 12px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .date-icon {
@@ -724,14 +755,14 @@ export default {
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #5F7A91;
     pointer-events: none;
 }
 
 .duration-pill {
-    background: #f3e8ff;
-    color: #7e22ce;
-    border: 1.5px solid #e9d5ff;
+    background: #F5FAFC;
+    color: #17324D;
+    border: 1.5px solid #17BEBB;
     border-radius: 10px;
     padding: 8px 12px;
     font-size: 0.85rem;
@@ -743,8 +774,8 @@ export default {
 
 /* Group Selection */
 .selection-box {
-    border: 1.5px solid #f1f5f9;
-    background: #ffffff;
+    border: 1.5px solid #D2E5EE;
+    background: #FFFFFF;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -753,60 +784,64 @@ export default {
 
 .group-box {
     padding: 14px 10px;
-    background: #fdf2f8;
-    border-color: #fce7f3;
+    background: #F5FAFC;
+    border-color: #D2E5EE;
 }
 
 .group-box:hover {
-    border-color: #f472b6;
+    border-color: #17BEBB;
 }
 
 .group-box.active {
-    background: #db2777 !important;
-    border-color: #db2777 !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.35);
+    background: #126782 !important;
+    border-color: #126782 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.32);
 }
 
 .group-box.active .selection-icon,
 .group-box.active .selection-text {
-    color: #ffffff !important;
+    color: #FFFFFF !important;
 }
 
 .selection-icon {
     font-size: 1.35rem;
-    color: #db2777;
+    color: #126782;
 }
 
 .selection-text {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #334155;
+    color: #17324D;
 }
 
 /* Transport Selection */
 .speed-hint {
     font-size: 0.72rem;
     font-weight: 700;
-    color: #0284c7;
+    color: #126782;
 }
 
 .transport-box {
     padding: 10px 12px;
-    background: #f8fafc;
-    border-color: #e2e8f0;
+    background: #F5FAFC;
+    border-color: #D2E5EE;
+}
+
+.transport-box:hover {
+    border-color: #17BEBB;
 }
 
 .transport-box.active {
-    background: #e0f2fe !important;
-    border-color: #38bdf8 !important;
+    background: rgba(23, 190, 187, 0.12) !important;
+    border-color: #126782 !important;
 }
 
 .radio-indicator {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 2px solid #cbd5e1;
+    border: 2px solid #D2E5EE;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -814,44 +849,44 @@ export default {
 }
 
 .transport-box.active .radio-indicator {
-    border-color: #0284c7;
+    border-color: #126782;
 }
 
 .radio-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #0284c7;
+    background: #126782;
 }
 
 .transport-icon-box {
     font-size: 1.4rem;
-    color: #0284c7;
+    color: #126782;
 }
 
 .transport-title {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .transport-sub {
     font-size: 0.68rem;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 /* Budget Slider */
 .budget-big-number {
     font-size: 1.25rem;
     font-weight: 800;
-    color: #db2777;
+    color: #126782;
     line-height: 1.2;
 }
 
 .budget-tier-tag {
     font-size: 0.65rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #5F7A91;
 }
 
 /* Stepped Budget Slider with Notches */
@@ -871,7 +906,7 @@ export default {
     width: 100%;
     height: 8px;
     border-radius: 999px;
-    background: linear-gradient(to right, #db2777 0%, #f472b6 50%, #e2e8f0 50%, #e2e8f0 100%);
+    background: linear-gradient(to right, #126782 0%, #17BEBB 50%, #D2E5EE 50%, #D2E5EE 100%);
     outline: none;
     cursor: pointer;
     position: relative;
@@ -885,25 +920,25 @@ export default {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #db2777;
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.5);
+    background: #126782;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.45);
     cursor: grab;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .custom-stepped-slider::-webkit-slider-thumb:hover {
     transform: scale(1.18);
-    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.7);
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.65);
 }
 
 .custom-stepped-slider::-moz-range-thumb {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #db2777;
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.5);
+    background: #126782;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(18, 103, 130, 0.45);
     cursor: grab;
 }
 
@@ -932,31 +967,31 @@ export default {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #cbd5e1;
-    border: 2.5px solid #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    background: #D2E5EE;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(23, 50, 77, 0.14);
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .notch-item:hover .notch-pin {
     transform: scale(1.3);
-    background: #ec4899;
+    background: #17BEBB;
 }
 
 .notch-item.active .notch-pin {
-    background: #db2777;
+    background: #126782;
 }
 
 .notch-item.current .notch-pin {
     transform: scale(1.4);
-    background: #be185d;
-    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.3);
+    background: #17324D;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.35);
 }
 
 .notch-label {
     font-size: 0.65rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: #5F7A91;
     margin-top: 10px;
     white-space: nowrap;
     transition: all 0.2s;
@@ -964,40 +999,46 @@ export default {
 }
 
 .notch-item.active .notch-label {
-    color: #475569;
+    color: #3C5972;
 }
 
 .notch-item.current .notch-label {
-    color: #db2777;
+    color: #126782;
     font-weight: 800;
 }
 
 .slider-labels {
     font-size: 0.72rem;
-    color: #64748b;
+    color: #5F7A91;
 }
 
 /* Pace Selection */
 .pace-box {
     padding: 12px 14px;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1.5px solid #D2E5EE;
+}
+
+.pace-box:hover {
+    border-color: #17BEBB;
 }
 
 .pace-box.active {
-    background: #fdf2f8 !important;
-    border-color: #f472b6 !important;
+    background: #F5FAFC !important;
+    border-color: #126782 !important;
+    box-shadow: 0 3px 10px rgba(18, 103, 130, 0.1);
 }
 
 .pace-name {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
 }
 
 .pace-density-pill {
-    background: #f1f5f9;
-    color: #475569;
+    background: #F5FAFC;
+    color: #3C5972;
+    border: 1px solid #D2E5EE;
     font-size: 0.65rem;
     font-weight: 700;
     padding: 2px 6px;
@@ -1005,21 +1046,22 @@ export default {
 }
 
 .pace-density-pill.active-pill {
-    background: #db2777;
-    color: #ffffff;
+    background: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
 }
 
 .pace-desc {
     font-size: 0.7rem;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.35;
 }
 
 /* Preference Chips (Tag Sở Thích) */
 .badge-rec-pink {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #FFB454;
+    color: #17324D;
+    border: 1px solid #FFB454;
     font-size: 0.7rem;
     font-weight: 700;
     padding: 2px 10px;
@@ -1041,55 +1083,69 @@ export default {
     transition: all 0.15s ease;
 }
 
-/* Individual chip color schemes like image */
+/* Coastal chip variants */
 .chip-rose {
-    background: #db2777;
-    color: #ffffff;
+    background: #126782;
+    color: #FFFFFF;
 }
 
 .chip-indigo {
-    background: #4f46e5;
-    color: #ffffff;
+    background: #17324D;
+    color: #F5FAFC;
 }
 
 .chip-teal {
-    background: #0891b2;
-    color: #ffffff;
+    background: #17BEBB;
+    color: #17324D;
+    font-weight: 700;
 }
 
 .chip-magenta {
-    background: #be185d;
-    color: #ffffff;
+    background: #FFB454;
+    color: #17324D;
+    font-weight: 700;
 }
 
 .chip-outline-purple {
-    background: #f8fafc;
-    border-color: #e9d5ff;
-    color: #7e22ce;
+    background: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
 }
 
 .chip-outline-blue {
-    background: #f8fafc;
-    border-color: #bae6fd;
-    color: #0369a1;
+    background: #F5FAFC;
+    border-color: #126782;
+    color: #126782;
 }
 
 .chip-outline-pink {
-    background: #f8fafc;
-    border-color: #fbcfe8;
-    color: #be185d;
+    background: #F5FAFC;
+    border-color: #FFB454;
+    color: #17324D;
 }
 
 .chip-outline-violet {
-    background: #f8fafc;
-    border-color: #ddd6fe;
-    color: #6d28d9;
+    background: #F5FAFC;
+    border-color: #17324D;
+    color: #17324D;
 }
 
 .chip-outline-cyan {
-    background: #f8fafc;
-    border-color: #cffafe;
-    color: #0e7490;
+    background: #F5FAFC;
+    border-color: #17BEBB;
+    color: #126782;
+}
+
+.pref-chip[class*="chip-outline"].selected {
+    background: #126782;
+    border-color: #126782;
+    color: #FFFFFF;
+}
+
+.pref-chip:not(.selected):not([class*="chip-outline"]) {
+    background: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #3C5972;
 }
 
 .chip-icon {
@@ -1100,9 +1156,9 @@ export default {
 .osm-map-preview-card {
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #D2E5EE;
     position: relative;
-    background: #dbeafe;
+    background: #D2E5EE;
 }
 
 .map-visual-box {
@@ -1123,9 +1179,9 @@ export default {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(23, 50, 77, 0.88);
     backdrop-filter: blur(4px);
-    color: #ffffff;
+    color: #F5FAFC;
     padding: 6px 14px;
     font-size: 0.75rem;
     display: flex;
@@ -1136,8 +1192,8 @@ export default {
 /* Bottom Actions */
 .btn-run-algorithm {
     flex: 1 1 auto;
-    background: linear-gradient(135deg, #a21caf 0%, #db2777 50%, #e11d48 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     border: none;
     border-radius: 999px;
     padding: 14px 28px;
@@ -1148,20 +1204,20 @@ export default {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: 0 8px 24px rgba(219, 39, 119, 0.4);
+    box-shadow: 0 8px 24px rgba(18, 103, 130, 0.35);
     cursor: pointer;
     transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .btn-run-algorithm:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 28px rgba(219, 39, 119, 0.5);
+    box-shadow: 0 10px 28px rgba(18, 103, 130, 0.48);
 }
 
 .btn-save-preset {
-    background: #ede9fe;
-    color: #6d28d9;
-    border: 1px solid #ddd6fe;
+    background: #F5FAFC;
+    color: #17324D;
+    border: 1.5px solid #17324D;
     border-radius: 999px;
     padding: 14px 24px;
     font-size: 0.85rem;
@@ -1175,35 +1231,38 @@ export default {
 }
 
 .btn-save-preset:hover {
-    background: #ddd6fe;
+    background: #17324D;
+    color: #F5FAFC;
 }
 
 /* ================= 3. RIGHT SIDEBAR CARDS ================= */
 .side-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 18px;
     padding: 22px;
-    border: 1px solid #f1f5f9;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    border: 1px solid #D2E5EE;
+    box-shadow: 0 2px 12px rgba(23, 50, 77, 0.05);
 }
 
 .dot-status-green {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #10b981;
+    background: #17BEBB;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.28);
 }
 
 .engine-ready-text {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #059669;
+    color: #126782;
     letter-spacing: 0.5px;
 }
 
 .badge-version {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: #F5FAFC;
+    color: #17324D;
+    border: 1px solid #D2E5EE;
     font-size: 0.65rem;
     font-weight: 700;
     padding: 2px 8px;
@@ -1213,7 +1272,7 @@ export default {
 .side-card-title {
     font-size: 0.95rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
 }
 
 /* Doughnut Circle Gauge */
@@ -1227,7 +1286,7 @@ export default {
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    background: conic-gradient(#db2777 0% 96.4%, #f1f5f9 96.4% 100%);
+    background: conic-gradient(#126782 0% 60%, #17BEBB 60% 96.4%, #D2E5EE 96.4% 100%);
     padding: 14px;
     display: flex;
     align-items: center;
@@ -1237,26 +1296,26 @@ export default {
 .gauge-inner-circle {
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 8px rgba(23, 50, 77, 0.06);
 }
 
 .gauge-number {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1;
 }
 
 .gauge-label {
     font-size: 0.62rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #5F7A91;
     margin-top: 3px;
 }
 
@@ -1267,22 +1326,22 @@ export default {
 }
 
 .dot-stat.pink-bg {
-    background: #ec4899;
+    background: #126782;
 }
 
 .dot-stat.cyan-bg {
-    background: #0284c7;
+    background: #17BEBB;
 }
 
 .divider-subtle {
-    border-color: #f1f5f9;
+    border-color: #D2E5EE;
 }
 
 /* Pipeline Checklist */
 .pipeline-title {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #64748b;
+    color: #5F7A91;
     letter-spacing: 0.5px;
 }
 
@@ -1292,22 +1351,22 @@ export default {
     gap: 8px;
     font-size: 0.75rem;
     margin-bottom: 6px;
-    color: #475569;
+    color: #3C5972;
 }
 
 .pipeline-item.done i {
-    color: #10b981;
+    color: #17BEBB;
     font-size: 0.95rem;
 }
 
 .pipeline-item.pending i {
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 0.95rem;
 }
 
 .pipeline-item u {
     font-family: monospace;
-    color: #be185d;
+    color: #126782;
     font-weight: 600;
 }
 
@@ -1315,15 +1374,15 @@ export default {
 .sample-label {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #6d28d9;
+    color: #17324D;
     letter-spacing: 0.4px;
 }
 
 .badge-hot-pink {
-    background: #db2777;
-    color: #ffffff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 0.62rem;
-    font-weight: 700;
+    font-weight: 800;
     padding: 2px 8px;
     border-radius: 999px;
 }
@@ -1331,18 +1390,19 @@ export default {
 .sample-tour-title {
     font-size: 0.88rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.35;
 }
 
 .sample-tour-desc {
     font-size: 0.72rem;
-    color: #64748b;
+    color: #5F7A91;
     line-height: 1.45;
 }
 
 .day-segments-list {
-    background: #f8fafc;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     border-radius: 12px;
     padding: 8px 12px;
 }
@@ -1352,7 +1412,7 @@ export default {
     align-items: center;
     justify-content: space-between;
     padding: 6px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #D2E5EE;
     font-size: 0.72rem;
 }
 
@@ -1362,7 +1422,7 @@ export default {
 
 .segment-text {
     font-weight: 600;
-    color: #334155;
+    color: #3C5972;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1370,9 +1430,9 @@ export default {
 }
 
 .poi-counter-badge {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #6d28d9;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     font-size: 0.65rem;
     font-weight: 800;
     padding: 2px 6px;
@@ -1381,20 +1441,20 @@ export default {
 }
 
 .poi-counter-badge.highlight {
-    background: #fdf2f8;
-    border-color: #fbcfe8;
-    color: #be185d;
+    background: #FFB454;
+    border-color: #FFB454;
+    color: #17324D;
 }
 
 .btn-load-sample-wizard {
     width: 100%;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
+    background: #FFFFFF;
+    border: 1.5px solid #D2E5EE;
     border-radius: 999px;
     padding: 8px 14px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #17324D;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1403,34 +1463,41 @@ export default {
 }
 
 .btn-load-sample-wizard:hover {
-    background: #fdf2f8;
-    border-color: #f472b6;
-    color: #db2777;
+    background: #F5FAFC;
+    border-color: #126782;
+    color: #126782;
 }
 
 /* Weather Widget Card */
 .weather-widget-card {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    background: linear-gradient(135deg, #F5FAFC 0%, rgba(23, 190, 187, 0.14) 100%);
     border-radius: 16px;
     padding: 16px 18px;
-    border: 1px solid #7dd3fc;
+    border: 1px solid #D2E5EE;
 }
 
 .weather-sun-icon {
-    font-size: 2.2rem;
-    color: #0284c7;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #FFB454;
+    color: #17324D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
     flex-shrink: 0;
 }
 
 .weather-headline {
     font-size: 0.8rem;
     font-weight: 800;
-    color: #0369a1;
+    color: #17324D;
 }
 
 .weather-sub {
     font-size: 0.7rem;
-    color: #0284c7;
+    color: #3C5972;
     margin-top: 2px;
 }
 

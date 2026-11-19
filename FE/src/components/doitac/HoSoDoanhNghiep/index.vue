@@ -5,29 +5,29 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                        <span class="badge-tag-pill tag-pink">
+                        <span class="badge-tag-pill tag-emerald">
                             <i class="bx bx-buildings me-1"></i> HỒ SƠ ĐỐI TÁC LỮ HÀNH ĐÀ NẴNG
                         </span>
-                        <span class="badge bg-cyan-light text-cyan rounded-pill px-3 py-1 font-11 fw-bold">
+                        <span class="badge badge-status-approved rounded-pill px-3 py-1 font-11 fw-bold">
                             <i class="bx bx-check-shield me-1"></i> Pháp Nhân KYC Level 3
                         </span>
                         <span class="font-11 text-muted fw-bold">ID: #PARTNER-DN-089</span>
                     </div>
                     <h2 class="page-title mb-1">Thông Tin Doanh Nghiệp & Định Danh Pháp Nhân (KYC)</h2>
                     <p class="page-desc text-muted mb-0">
-                        Hồ sơ pháp lý được đồng bộ và xác thực bởi <strong class="text-purple">Sở Du Lịch TP. Đà Nẵng</strong> và <strong class="text-pink">Ban Quản Trị Da Nang SmartTrip AI</strong>. Dữ liệu mã hóa bảo mật chuẩn cấp phép B2B.
+                        Hồ sơ pháp lý được đồng bộ và xác thực bởi <strong class="text-deep-teal">Sở Du Lịch TP. Đà Nẵng</strong> và <strong class="text-emerald">Ban Quản Trị Da Nang SmartTrip AI</strong>. Dữ liệu mã hóa bảo mật chuẩn cấp phép B2B.
                     </p>
                 </div>
 
                 <!-- Top Right Action Buttons -->
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <button class="btn btn-outline-pink btn-sm px-3 py-2 rounded-3 fw-bold font-12" type="button" @click="xuatChungNhanKYC">
+                    <button class="btn btn-outline-emerald btn-sm px-3 py-2 rounded-3 fw-bold font-12" type="button" @click="xuatChungNhanKYC">
                         <i class="bx bx-download me-1 font-16 align-middle"></i> XUẤT FILE CHỨNG NHẬN KYC
                     </button>
-                    <button class="btn btn-purple-gradient text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="moModalNangHang">
+                    <button class="btn btn-teal-accent px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="moModalNangHang">
                         <i class="bx bx-crown me-1 font-16 align-middle"></i> NÂNG HẠNG VIP
                     </button>
-                    <button class="btn btn-pink-gradient text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="moModalCapNhatHoSo">
+                    <button class="btn btn-emerald-primary text-white px-3 py-2 rounded-3 fw-bold font-12 shadow-sm" type="button" @click="moModalCapNhatHoSo">
                         <i class="bx bx-edit-alt me-1 font-16 align-middle"></i> CẬP NHẬT HỒ SƠ
                     </button>
                 </div>
@@ -43,9 +43,9 @@
                         <div>
                             <span class="kpi-label">CẤP ĐỘ ĐỐI TÁC</span>
                             <div class="kpi-value text-dark">KYC LEVEL 3</div>
-                            <div class="font-11 fw-bold text-pink text-uppercase tracking-wider">DIAMOND</div>
+                            <div class="font-11 fw-bold text-emerald text-uppercase tracking-wider">DIAMOND</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-pink">
+                        <div class="kpi-icon-wrap icon-emerald">
                             <i class="bx bx-diamond font-20"></i>
                         </div>
                     </div>
@@ -58,13 +58,13 @@
                     <div class="d-flex justify-content-between align-items-start mb-1">
                         <div>
                             <span class="kpi-label">TÌNH TRẠNG HỒ SƠ</span>
-                            <div class="kpi-value text-purple d-flex align-items-center gap-2">
-                                <span class="status-pulse-dot bg-purple"></span>
+                            <div class="kpi-value text-approved d-flex align-items-center gap-2">
+                                <span class="status-pulse-dot bg-approved-dot"></span>
                                 Đã Phê Duyệt Toàn Phần
                             </div>
                             <div class="font-11 text-muted">Xác thực tự động OCR & Ký số</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-purple">
+                        <div class="kpi-icon-wrap icon-approved">
                             <i class="bx bx-badge-check font-20"></i>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                             <div class="kpi-value text-dark">15/01/2022</div>
                             <div class="font-11 text-muted">(Hiệu lực 5 năm)</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-blue">
+                        <div class="kpi-icon-wrap icon-info">
                             <i class="bx bx-calendar-check font-20"></i>
                         </div>
                     </div>
@@ -96,7 +96,7 @@
                             <div class="kpi-value text-dark">Hệ thống VNAT & Danang Smart</div>
                             <div class="font-11 text-muted">Realtime API Gateway</div>
                         </div>
-                        <div class="kpi-icon-wrap icon-dark">
+                        <div class="kpi-icon-wrap icon-deep-teal">
                             <i class="bx bx-sync font-20"></i>
                         </div>
                     </div>
@@ -113,7 +113,7 @@
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-badge bg-pink-subtle text-pink">
+                                <div class="section-icon-badge bg-emerald-subtle text-emerald">
                                     <i class="bx bx-buildings font-18"></i>
                                 </div>
                                 <div>
@@ -135,7 +135,7 @@
                                 <span class="fw-bold text-dark font-13">
                                     {{ doanhNghiep.ten_phap_nhan }}
                                 </span>
-                                <i class="bx bxs-check-circle text-pink font-18"></i>
+                                <i class="bx bxs-check-circle text-emerald font-18"></i>
                             </div>
                         </div>
 
@@ -146,7 +146,7 @@
                                     Tên Thương Hiệu Viết Tắt
                                 </label>
                                 <div class="field-display-box d-flex align-items-center justify-content-between">
-                                    <span class="fw-semibold text-purple font-12">{{ doanhNghiep.ten_viet_tat }}</span>
+                                    <span class="fw-semibold text-deep-teal font-12">{{ doanhNghiep.ten_viet_tat }}</span>
                                     <i class="bx bx-globe text-muted"></i>
                                 </div>
                             </div>
@@ -156,7 +156,7 @@
                                 </label>
                                 <div class="field-display-box d-flex align-items-center justify-content-between">
                                     <span class="fw-bold text-dark font-12 font-monospace">{{ doanhNghiep.ma_so_thue }}</span>
-                                    <span class="badge bg-info-subtle text-info font-10 px-2 py-1 rounded-pill">Thuế điện tử: OK</span>
+                                    <span class="badge badge-status-approved font-10 px-2 py-1 rounded-pill">Thuế điện tử: OK</span>
                                 </div>
                             </div>
                         </div>
@@ -168,13 +168,13 @@
                             </label>
                             <div class="license-banner-box d-flex align-items-center justify-content-between p-3 rounded-3">
                                 <div class="d-flex align-items-start gap-2">
-                                    <i class="bx bx-id-card text-pink font-22 mt-1"></i>
+                                    <i class="bx bx-id-card text-emerald font-22 mt-1"></i>
                                     <div>
                                         <div class="fw-bold text-dark font-13">Số GP: {{ doanhNghiep.so_giay_phep }}</div>
                                         <div class="font-11 text-muted">Phạm vi: {{ doanhNghiep.pham_vi_hoat_dong }}</div>
                                     </div>
                                 </div>
-                                <span class="badge bg-pink text-white font-11 px-2 py-1 rounded-2 fw-bold">Hạng A1</span>
+                                <span class="badge bg-emerald-primary text-white font-11 px-2 py-1 rounded-2 fw-bold">Hạng A1</span>
                             </div>
                         </div>
 
@@ -215,8 +215,8 @@
                                     Hotline Điều Hành Tour (24/7)
                                 </label>
                                 <div class="field-display-box d-flex align-items-center gap-2">
-                                    <i class="bx bx-mobile-vibration text-pink font-16"></i>
-                                    <span class="fw-bold text-pink font-12">{{ doanhNghiep.hotline_dieu_hanh }}</span>
+                                    <i class="bx bx-mobile-vibration text-emerald font-16"></i>
+                                    <span class="fw-bold text-emerald font-12">{{ doanhNghiep.hotline_dieu_hanh }}</span>
                                 </div>
                             </div>
                         </div>
@@ -238,8 +238,8 @@
                                 </label>
                                 <div class="field-display-box d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center gap-2">
-                                        <i class="bx bx-globe text-primary font-16"></i>
-                                        <a :href="'https://' + doanhNghiep.website" target="_blank" class="fw-semibold text-primary font-12 text-decoration-none">
+                                        <i class="bx bx-globe text-emerald font-16"></i>
+                                        <a :href="'https://' + doanhNghiep.website" target="_blank" class="fw-semibold text-emerald font-12 text-decoration-none">
                                             {{ doanhNghiep.website }}
                                         </a>
                                     </div>
@@ -255,7 +255,7 @@
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-badge bg-purple-subtle text-purple">
+                                <div class="section-icon-badge bg-teal-soft text-deep-teal">
                                     <i class="bx bx-map-pin font-18"></i>
                                 </div>
                                 <div>
@@ -276,7 +276,7 @@
                             <div class="address-display-box p-3 rounded-3 mb-2">
                                 <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                                     <div class="d-flex align-items-start gap-2">
-                                        <i class="bx bxs-map-pin text-pink font-20 mt-1 flex-shrink-0"></i>
+                                        <i class="bx bxs-map-pin text-emerald font-20 mt-1 flex-shrink-0"></i>
                                         <div>
                                             <div class="fw-bold text-dark font-13">{{ doanhNghiep.dia_chi_tru_so }}</div>
                                             <div class="font-11 text-muted mt-1">
@@ -285,7 +285,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 font-11 fw-bold flex-shrink-0" @click="moBanDoChinh">
+                                    <button class="btn btn-outline-emerald btn-sm rounded-pill px-3 py-1 font-11 fw-bold flex-shrink-0" @click="moBanDoChinh">
                                         <i class="bx bx-map-alt me-1"></i> Xem Bản Đồ
                                     </button>
                                 </div>
@@ -297,23 +297,23 @@
                             <!-- Background Map Graphic Simulation -->
                             <div class="map-artistic-layer">
                                 <svg width="100%" height="220" viewBox="0 0 700 220" preserveAspectRatio="xMidYMid slice">
-                                    <rect width="700" height="220" fill="#e2edf8" />
+                                    <rect width="700" height="220" fill="#F0FDFA" />
                                     <!-- River Path (Sông Hàn) -->
-                                    <path d="M 380,-10 C 370,50 390,100 420,150 C 440,180 430,220 425,230 L 480,230 C 485,210 495,170 475,140 C 445,95 435,50 440,-10 Z" fill="#93c5fd" opacity="0.85" />
+                                    <path d="M 380,-10 C 370,50 390,100 420,150 C 440,180 430,220 425,230 L 480,230 C 485,210 495,170 475,140 C 445,95 435,50 440,-10 Z" fill="#99F6E4" opacity="0.85" />
                                     <!-- Bridges (Cầu Rồng, Cầu Sông Hàn) -->
-                                    <line x1="370" y1="95" x2="455" y2="105" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
-                                    <line x1="395" y1="165" x2="470" y2="175" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+                                    <line x1="370" y1="95" x2="455" y2="105" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+                                    <line x1="395" y1="165" x2="470" y2="175" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
                                     <!-- Land road vectors -->
                                     <path d="M 0,90 Q 250,85 370,95" stroke="#ffffff" stroke-width="4" fill="none" />
                                     <path d="M 455,105 Q 580,120 700,110" stroke="#ffffff" stroke-width="4" fill="none" />
-                                    <path d="M 320,0 L 320,220" stroke="#f1f5f9" stroke-width="3" />
-                                    <path d="M 220,0 L 220,220" stroke="#f1f5f9" stroke-width="2" />
-                                    <path d="M 540,0 L 540,220" stroke="#f1f5f9" stroke-width="2" />
+                                    <path d="M 320,0 L 320,220" stroke="#E2E8F0" stroke-width="3" />
+                                    <path d="M 220,0 L 220,220" stroke="#E2E8F0" stroke-width="2" />
+                                    <path d="M 540,0 L 540,220" stroke="#E2E8F0" stroke-width="2" />
                                     <!-- Districts label -->
-                                    <text x="240" y="60" fill="#64748b" font-size="12" font-weight="bold">Q. Hải Châu</text>
-                                    <text x="520" y="60" fill="#64748b" font-size="12" font-weight="bold">Q. Sơn Trà</text>
-                                    <text x="350" y="145" fill="#3b82f6" font-size="10" font-weight="bold">Sông Hàn</text>
-                                    <text x="330" y="210" fill="#94a3b8" font-size="9">Đà Nẵng Center</text>
+                                    <text x="240" y="60" fill="#64748B" font-size="12" font-weight="bold">Q. Hải Châu</text>
+                                    <text x="520" y="60" fill="#64748B" font-size="12" font-weight="bold">Q. Sơn Trà</text>
+                                    <text x="350" y="145" fill="#0F766E" font-size="10" font-weight="bold">Sông Hàn</text>
+                                    <text x="330" y="210" fill="#64748B" font-size="9">Đà Nẵng Center</text>
                                 </svg>
                             </div>
 
@@ -331,7 +331,7 @@
 
                             <!-- Bottom Map Controls Badge -->
                             <div class="map-satellite-badge">
-                                <span class="badge bg-dark bg-opacity-75 text-white font-10 px-2 py-1 rounded-pill">
+                                <span class="badge bg-deep-teal text-white font-10 px-2 py-1 rounded-pill">
                                     <i class="bx bx-layer me-1"></i> Bản đồ vệ tinh SmartTrip
                                 </span>
                             </div>
@@ -347,7 +347,7 @@
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-badge bg-cyan-subtle text-cyan">
+                                <div class="section-icon-badge bg-emerald-subtle text-emerald">
                                     <i class="bx bx-file-blank font-18"></i>
                                 </div>
                                 <div>
@@ -355,7 +355,7 @@
                                     <p class="font-11 text-muted mb-0">Chứng thư đã quét AI OCR & Chữ ký số</p>
                                 </div>
                             </div>
-                            <span class="badge bg-pink text-white font-10 fw-bold px-2 py-1 rounded-pill">
+                            <span class="badge badge-status-approved font-10 fw-bold px-2 py-1 rounded-pill">
                                 3/3 Hợp lệ
                             </span>
                         </div>
@@ -365,7 +365,7 @@
                             <!-- Doc 1: DKKD -->
                             <div class="document-item d-flex align-items-center justify-content-between p-2 rounded-2 border">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="doc-icon-wrap bg-danger-subtle text-danger rounded-2 p-2">
+                                    <div class="doc-icon-wrap bg-danger-soft text-danger-semantic rounded-2 p-2">
                                         <i class="bx bxs-file-pdf font-20"></i>
                                     </div>
                                     <div>
@@ -383,7 +383,7 @@
                             <!-- Doc 2: Giấy phép LHQT -->
                             <div class="document-item d-flex align-items-center justify-content-between p-2 rounded-2 border">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="doc-icon-wrap bg-purple-subtle text-purple rounded-2 p-2">
+                                    <div class="doc-icon-wrap bg-teal-soft text-deep-teal rounded-2 p-2">
                                         <i class="bx bxs-certification font-20"></i>
                                     </div>
                                     <div>
@@ -401,7 +401,7 @@
                             <!-- Doc 3: BH Lữ Hành -->
                             <div class="document-item d-flex align-items-center justify-content-between p-2 rounded-2 border">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="doc-icon-wrap bg-primary-subtle text-primary rounded-2 p-2">
+                                    <div class="doc-icon-wrap bg-info-soft text-info-semantic rounded-2 p-2">
                                         <i class="bx bxs-shield-plus font-20"></i>
                                     </div>
                                     <div>
@@ -418,8 +418,8 @@
                         </div>
 
                         <!-- Qualified Note Callout -->
-                        <div class="alert alert-light-pink border border-pink-subtle rounded-3 p-3 mb-0 d-flex gap-2">
-                            <i class="bx bx-info-circle text-pink font-18 flex-shrink-0 mt-1"></i>
+                        <div class="alert alert-emerald-soft rounded-3 p-3 mb-0 d-flex gap-2">
+                            <i class="bx bx-info-circle text-emerald font-18 flex-shrink-0 mt-1"></i>
                             <div class="font-11 text-muted">
                                 Hồ sơ lữ hành của bạn đã đủ điều kiện tham gia hệ thống tour tức thời và nhận đặt tour thanh toán tự động qua cổng bảo chứng Da Nang SmartTrip.
                             </div>
@@ -432,7 +432,7 @@
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="section-icon-badge bg-purple-subtle text-purple">
+                                <div class="section-icon-badge bg-teal-soft text-deep-teal">
                                     <i class="bx bx-credit-card-front font-18"></i>
                                 </div>
                                 <div>
@@ -440,7 +440,7 @@
                                     <p class="font-11 text-muted mb-0">Tài khoản nhận doanh thu tour và ký quỹ bảo lãnh</p>
                                 </div>
                             </div>
-                            <span class="status-pulse-dot bg-success"></span>
+                            <span class="status-pulse-dot bg-approved-dot"></span>
                         </div>
 
                         <!-- Virtual Bank Card Representation (MB Bank Card) -->
@@ -468,7 +468,7 @@
                                     <div class="font-9 text-white-50 text-uppercase">CHỦ TÀI KHOẢN THỤ HƯỞNG</div>
                                     <div class="font-11 fw-bold text-uppercase">CÔNG TY CP DU LỊCH VÀ KHÁM PHÁ ĐÀ NẴNG</div>
                                 </div>
-                                <span class="badge bg-white text-purple font-10 px-2 py-1 rounded-pill fw-bold">
+                                <span class="badge bg-white text-emerald font-10 px-2 py-1 rounded-pill fw-bold">
                                     Auto-Payout
                                 </span>
                             </div>
@@ -497,20 +497,20 @@
                         <!-- Timeline Items -->
                         <div class="audit-timeline">
                             <!-- Item 1: Tái xác thực KYC Level 3 -->
-                            <div class="timeline-entry position-relative pb-3 ps-4 border-start border-2 border-pink">
-                                <span class="timeline-dot bg-pink"></span>
+                            <div class="timeline-entry position-relative pb-3 ps-4 border-start border-2 border-emerald">
+                                <span class="timeline-dot bg-emerald-dot"></span>
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="fw-bold text-dark font-12">Tái xác thực KYC Level 3 Diamond</span>
                                     <span class="font-10 text-muted">15/01/2024 09:28</span>
                                 </div>
                                 <div class="font-11 text-muted">
-                                    Phê duyệt bởi: <strong class="text-pink">Admin_DanangDoT #01</strong> (Sở Du Lịch)
+                                    Phê duyệt bởi: <strong class="text-emerald">Admin_DanangDoT #01</strong> (Sở Du Lịch)
                                 </div>
                             </div>
 
                             <!-- Item 2: Cập nhật tài khoản nhận thanh toán -->
-                            <div class="timeline-entry position-relative pb-3 ps-4 border-start border-2 border-purple">
-                                <span class="timeline-dot bg-purple"></span>
+                            <div class="timeline-entry position-relative pb-3 ps-4 border-start border-2 border-deep-teal">
+                                <span class="timeline-dot bg-deep-teal-dot"></span>
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="fw-bold text-dark font-12">Cập nhật tài khoản nhận thanh toán MB Bank</span>
                                     <span class="font-10 text-muted">20/12/2023 14:15</span>
@@ -521,8 +521,8 @@
                             </div>
 
                             <!-- Item 3: Khởi tạo hồ sơ -->
-                            <div class="timeline-entry position-relative ps-4 border-start border-2 border-primary">
-                                <span class="timeline-dot bg-primary"></span>
+                            <div class="timeline-entry position-relative ps-4 border-start border-2 border-info-semantic">
+                                <span class="timeline-dot bg-info-dot"></span>
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="fw-bold text-dark font-12">Khởi tạo hồ sơ pháp nhân lữ hành B2B</span>
                                     <span class="font-10 text-muted">15/01/2022 10:00</span>
@@ -534,7 +534,7 @@
                         </div>
 
                         <div class="text-center mt-3 pt-2 border-top">
-                            <a href="javascript:;" class="font-12 fw-bold text-pink text-decoration-none" @click="moModalLichSuDayDu">
+                            <a href="javascript:;" class="font-12 fw-bold text-emerald text-decoration-none" @click="moModalLichSuDayDu">
                                 Xem toàn bộ 14 nhật ký nghiệp vụ <i class="bx bx-right-arrow-alt"></i>
                             </a>
                         </div>
@@ -547,7 +547,7 @@
         <div class="security-policy-banner card border-0 shadow-sm rounded-3 p-3">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="shield-badge-wrap bg-light-pink text-pink rounded-3 p-3">
+                    <div class="shield-badge-wrap bg-emerald-subtle text-emerald rounded-3 p-3">
                         <i class="bx bx-shield-quarter font-24"></i>
                     </div>
                     <div>
@@ -562,7 +562,7 @@
                     <button class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 font-11 fw-bold" @click="moQuyCheB2B">
                         Quy chế hoạt động B2B
                     </button>
-                    <button class="btn btn-pink-light btn-sm rounded-3 px-3 py-2 font-11 fw-bold text-pink" @click="lienHeHoTroPhapLy">
+                    <button class="btn btn-teal-soft btn-sm rounded-3 px-3 py-2 font-11 fw-bold" @click="lienHeHoTroPhapLy">
                         Liên hệ hỗ trợ pháp lý
                     </button>
                 </div>
@@ -576,7 +576,7 @@
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title fw-bold text-dark font-16">
-                            <i class="bx bx-edit text-pink me-2"></i> Cập Nhật Thông Tin Pháp Nhân Doanh Nghiệp
+                            <i class="bx bx-edit text-emerald me-2"></i> Cập Nhật Thông Tin Pháp Nhân Doanh Nghiệp
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
@@ -622,7 +622,7 @@
                             </div>
                             <div class="text-end pt-3 border-top">
                                 <button type="button" class="btn btn-light px-4 me-2 rounded-3" data-bs-dismiss="modal">Hủy Bỏ</button>
-                                <button type="submit" class="btn btn-pink-gradient text-white px-4 rounded-3 fw-bold">Lưu & Gửi Thẩm Định</button>
+                                <button type="submit" class="btn btn-emerald-primary text-white px-4 rounded-3 fw-bold">Lưu & Gửi Thẩm Định</button>
                             </div>
                         </form>
                     </div>
@@ -634,15 +634,15 @@
         <div class="modal fade" id="modalNangHangVIP" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header border-bottom bg-purple-subtle">
-                        <h5 class="modal-title fw-bold text-purple font-16">
+                    <div class="modal-header border-bottom bg-teal-soft">
+                        <h5 class="modal-title fw-bold text-deep-teal font-16">
                             <i class="bx bx-crown me-2"></i> Chương Trình Đối Tác VIP Diamond
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4 text-center">
                         <div class="badge-icon-giant mb-3">
-                            <i class="bx bx-diamond font-40 text-purple"></i>
+                            <i class="bx bx-diamond font-40 text-emerald"></i>
                         </div>
                         <h5 class="fw-bold text-dark mb-2">Đối Tác Đang Ở Cấp Độ KYC Level 3</h5>
                         <p class="font-12 text-muted mb-3">
@@ -650,19 +650,19 @@
                         </p>
                         <div class="p-3 bg-light rounded-3 text-start mb-3 font-12">
                             <div class="d-flex align-items-center gap-2 mb-2">
-                                <i class="bx bx-check text-success font-18"></i>
+                                <i class="bx bx-check text-approved font-18"></i>
                                 <span>Ưu tiên đề xuất Top 1 trên ứng dụng Du Khách SmartTrip AI</span>
                             </div>
                             <div class="d-flex align-items-center gap-2 mb-2">
-                                <i class="bx bx-check text-success font-18"></i>
+                                <i class="bx bx-check text-approved font-18"></i>
                                 <span>Hạn mức ký quỹ bảo lãnh lên tới 500.000.000 đ</span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
-                                <i class="bx bx-check text-success font-18"></i>
+                                <i class="bx bx-check text-approved font-18"></i>
                                 <span>Chuyên viên hỗ trợ nghiệp vụ 1-1 riêng biệt</span>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-purple-gradient text-white w-100 py-2 rounded-3 fw-bold" @click="dangKyNangCap">
+                        <button type="button" class="btn btn-emerald-primary text-white w-100 py-2 rounded-3 fw-bold" @click="dangKyNangCap">
                             Gửi Yêu Cầu Nâng Cấp Level 4 Premier
                         </button>
                     </div>
@@ -676,16 +676,16 @@
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header border-bottom">
                         <h5 class="modal-title fw-bold text-dark font-15">
-                            <i class="bx bx-file text-pink me-2"></i> {{ activeDoc.title }}
+                            <i class="bx bx-file text-emerald me-2"></i> {{ activeDoc.title }}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4 text-center">
                         <div class="doc-preview-mockup border rounded-3 p-4 bg-light mb-3">
-                            <i class="bx bxs-file-pdf font-50 text-danger mb-2"></i>
+                            <i class="bx bxs-file-pdf font-50 text-danger-semantic mb-2"></i>
                             <div class="fw-bold text-dark font-13">{{ activeDoc.filename }}</div>
                             <div class="font-11 text-muted">Dung lượng: {{ activeDoc.size }} • Đã quét OCR thành công</div>
-                            <div class="badge bg-success-subtle text-success font-10 px-2 py-1 mt-2">
+                            <div class="badge badge-status-approved font-10 px-2 py-1 mt-2">
                                 <i class="bx bx-check-shield me-1"></i> Chữ Ký Số Hợp Lệ (VNPT-CA)
                             </div>
                         </div>
@@ -695,7 +695,7 @@
                     </div>
                     <div class="modal-footer border-top">
                         <button type="button" class="btn btn-secondary btn-sm rounded-3" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-pink-gradient text-white btn-sm rounded-3 fw-bold" @click="taiGiayTo">
+                        <button type="button" class="btn btn-emerald-primary text-white btn-sm rounded-3 fw-bold" @click="taiGiayTo">
                             <i class="bx bx-download me-1"></i> Tải Về Bản Gốc
                         </button>
                     </div>
@@ -867,14 +867,14 @@ export default {
 <style scoped>
 .partner-kyc-profile-page {
     font-family: inherit;
-    color: #1e293b;
+    color: #1F2937;
 }
 
 /* Headers & Titles */
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
     letter-spacing: -0.02em;
 }
 
@@ -883,7 +883,7 @@ export default {
     line-height: 1.5;
 }
 
-/* Badges */
+/* Badges & Semantic Utilities */
 .badge-tag-pill {
     display: inline-flex;
     align-items: center;
@@ -895,112 +895,157 @@ export default {
     text-transform: uppercase;
 }
 
-.tag-pink {
-    background-color: #ffe4e6;
-    color: #e11d48;
+.tag-emerald {
+    background-color: #CCFBF1;
+    color: #134E4A;
+    border: 1px solid #99F6E4;
 }
 
-.bg-cyan-light {
-    background-color: #ecfeff;
+.badge-status-approved {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
 }
 
-.text-cyan {
-    color: #0891b2 !important;
+.text-deep-teal {
+    color: #134E4A !important;
 }
 
-.text-pink {
-    color: #e11d48 !important;
+.text-emerald {
+    color: #0F766E !important;
 }
 
-.text-purple {
-    color: #8b5cf6 !important;
+.text-approved {
+    color: #15803D !important;
 }
 
-.bg-pink {
-    background-color: #e11d48 !important;
+.text-danger-semantic {
+    color: #B91C1C !important;
 }
 
-.bg-purple {
-    background-color: #8b5cf6 !important;
+.text-info-semantic {
+    color: #1D4ED8 !important;
 }
 
-.bg-pink-subtle {
-    background-color: #ffe4e6;
+.bg-emerald-primary {
+    background-color: #0F766E !important;
 }
 
-.bg-purple-subtle {
-    background-color: #f3e8ff;
+.bg-deep-teal {
+    background-color: #134E4A !important;
 }
 
-.bg-cyan-subtle {
-    background-color: #cffafe;
+.bg-emerald-subtle {
+    background-color: #CCFBF1 !important;
 }
 
-.alert-light-pink {
-    background-color: #fff1f2;
+.bg-teal-soft {
+    background-color: #F0FDFA !important;
 }
 
-.border-pink-subtle {
-    border-color: #fecdd3 !important;
+.bg-danger-soft {
+    background-color: #FEE2E2 !important;
 }
 
-.border-pink {
-    border-color: #e11d48 !important;
+.bg-info-soft {
+    background-color: #DBEAFE !important;
 }
 
-.border-purple {
-    border-color: #8b5cf6 !important;
+.bg-approved-dot {
+    background-color: #15803D !important;
 }
 
-/* Gradient Buttons */
-.btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    border: none;
+.bg-emerald-dot {
+    background-color: #0F766E !important;
+}
+
+.bg-deep-teal-dot {
+    background-color: #134E4A !important;
+}
+
+.bg-info-dot {
+    background-color: #1D4ED8 !important;
+}
+
+.alert-emerald-soft {
+    background-color: #F0FDFA;
+    border: 1px solid #99F6E4;
+}
+
+.border-emerald {
+    border-color: #0F766E !important;
+}
+
+.border-deep-teal {
+    border-color: #134E4A !important;
+}
+
+.border-info-semantic {
+    border-color: #1D4ED8 !important;
+}
+
+/* Partner Emerald-Teal Buttons */
+.btn-emerald-primary {
+    background-color: #0F766E;
+    color: #FFFFFF;
+    border: 1px solid #0F766E;
     transition: all 0.2s;
 }
 
-.btn-pink-gradient:hover {
+.btn-emerald-primary:hover {
+    background-color: #115E59;
+    border-color: #115E59;
+    color: #FFFFFF;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
 }
 
-.btn-purple-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-    border: none;
+.btn-teal-accent {
+    background-color: #14B8A6;
+    color: #134E4A;
+    border: 1px solid #0F766E;
     transition: all 0.2s;
 }
 
-.btn-purple-gradient:hover {
+.btn-teal-accent:hover {
+    background-color: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.28);
 }
 
-.btn-outline-pink {
-    color: #e11d48;
-    border-color: #f43f5e;
-    background: #ffffff;
+.btn-outline-emerald {
+    color: #0F766E;
+    border: 1px solid #0F766E;
+    background: #FFFFFF;
+    transition: all 0.2s;
 }
 
-.btn-outline-pink:hover {
-    background-color: #ffe4e6;
-    color: #be123c;
+.btn-outline-emerald:hover {
+    background-color: #F0FDFA;
+    color: #134E4A;
+    border-color: #134E4A;
 }
 
-.btn-pink-light {
-    background-color: #ffe4e6;
-    border: none;
+.btn-teal-soft {
+    background-color: #CCFBF1;
+    color: #134E4A;
+    border: 1px solid #99F6E4;
+    transition: all 0.2s;
 }
 
-.btn-pink-light:hover {
-    background-color: #fecdd3;
+.btn-teal-soft:hover {
+    background-color: #99F6E4;
+    color: #134E4A;
 }
 
 /* KPI Cards */
 .kpi-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 12px;
     padding: 18px 20px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #E2E8F0;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -1012,7 +1057,7 @@ export default {
 .kpi-label {
     font-size: 0.68rem;
     font-weight: 700;
-    color: #64748b;
+    color: #64748B;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -1034,24 +1079,24 @@ export default {
     flex-shrink: 0;
 }
 
-.icon-pink {
-    background: #ffe4e6;
-    color: #e11d48;
+.icon-emerald {
+    background: #CCFBF1;
+    color: #0F766E;
 }
 
-.icon-purple {
-    background: #f3e8ff;
-    color: #8b5cf6;
+.icon-approved {
+    background: #DCFCE7;
+    color: #15803D;
 }
 
-.icon-blue {
-    background: #e0f2fe;
-    color: #0284c7;
+.icon-info {
+    background: #DBEAFE;
+    color: #1D4ED8;
 }
 
-.icon-dark {
-    background: #f1f5f9;
-    color: #475569;
+.icon-deep-teal {
+    background: #CCFBF1;
+    color: #134E4A;
 }
 
 .status-pulse-dot {
@@ -1059,7 +1104,7 @@ export default {
     height: 8px;
     border-radius: 50%;
     display: inline-block;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.22);
 }
 
 /* Section Icons */
@@ -1075,35 +1120,35 @@ export default {
 
 /* Field display box */
 .field-display-box {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
     padding: 8px 12px;
     min-height: 38px;
 }
 
 .highlight-box {
-    background-color: #ffffff;
-    border-color: #fbcfe8;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.04);
+    background-color: #FFFFFF;
+    border-color: #99F6E4;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.06);
 }
 
 .license-banner-box {
-    background: #faf5ff;
-    border: 1px dashed #d8b4fe;
+    background: #F0FDFA;
+    border: 1px dashed #14B8A6;
 }
 
 .address-display-box {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F0FDFA;
+    border: 1px solid #E2E8F0;
 }
 
 /* Mini Vector Map Container */
 .mini-map-container {
     height: 220px;
-    background-color: #e2edf8;
+    background-color: #F0FDFA;
     position: relative;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #E2E8F0;
 }
 
 .map-marker-pin {
@@ -1118,13 +1163,13 @@ export default {
 .pin-dot {
     width: 28px;
     height: 28px;
-    background: #e11d48;
+    background: #0F766E;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 8px rgba(225, 29, 72, 0.5);
-    border: 2px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.45);
+    border: 2px solid #FFFFFF;
     z-index: 2;
 }
 
@@ -1134,7 +1179,7 @@ export default {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background-color: rgba(225, 29, 72, 0.35);
+    background-color: rgba(20, 184, 166, 0.35);
     animation: marker-pulse 2s infinite;
     z-index: 1;
 }
@@ -1151,7 +1196,7 @@ export default {
 }
 
 .marker-caption {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 6px;
     padding: 4px 8px;
     margin-top: 5px;
@@ -1160,18 +1205,18 @@ export default {
     align-items: center;
     text-align: center;
     white-space: nowrap;
-    border: 1px solid #fecdd3;
+    border: 1px solid #99F6E4;
 }
 
 .caption-title {
     font-size: 0.68rem;
     font-weight: 700;
-    color: #e11d48;
+    color: #0F766E;
 }
 
 .caption-address {
     font-size: 0.62rem;
-    color: #64748b;
+    color: #64748B;
 }
 
 .map-satellite-badge {
@@ -1183,8 +1228,8 @@ export default {
 
 /* Virtual B2B Bank Card */
 .virtual-b2b-card {
-    background: linear-gradient(135deg, #3b0764 0%, #581c87 50%, #7e22ce 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, #134E4A 0%, #115E59 50%, #0F766E 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
 }
 
@@ -1212,18 +1257,18 @@ export default {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 2px solid #ffffff;
+    border: 2px solid #FFFFFF;
 }
 
 /* Document Item */
 .document-item {
-    background: #ffffff;
+    background: #FFFFFF;
     transition: background 0.15s, border-color 0.15s;
 }
 
 .document-item:hover {
-    background: #fff1f2;
-    border-color: #fecdd3 !important;
+    background: #F0FDFA;
+    border-color: #99F6E4 !important;
 }
 
 .font-9 {

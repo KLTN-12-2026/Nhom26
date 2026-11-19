@@ -560,11 +560,44 @@ export default {
 </script>
 
 <style scoped>
+.ho-so-so-thich-page {
+    color: #17324D;
+}
+
+.ho-so-so-thich-page .card {
+    border: 1px solid #D2E5EE !important;
+    box-shadow: 0 4px 18px rgba(23, 50, 77, 0.05) !important;
+}
+
+.ho-so-so-thich-page .text-dark { color: #17324D !important; }
+.ho-so-so-thich-page .text-secondary { color: #3C5972 !important; }
+.ho-so-so-thich-page .text-muted { color: #5F7A91 !important; }
+.ho-so-so-thich-page .text-primary { color: #126782 !important; }
+.ho-so-so-thich-page .profile-meta-row .text-danger { color: #126782 !important; }
+.ho-so-so-thich-page .border-top { border-color: #D2E5EE !important; }
+.ho-so-so-thich-page .btn-secondary {
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.ho-so-so-thich-page .btn-secondary:hover {
+    background-color: #D2E5EE;
+    color: #17324D;
+}
+.ho-so-so-thich-page .form-control {
+    border-color: #D2E5EE;
+    color: #17324D;
+}
+.ho-so-so-thich-page .form-control:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.16);
+}
+
 /* ==========================================================================
    1. USER PROFILE HEADER
    ========================================================================== */
 .profile-header-card {
-    border: 1px solid #f1f5f9;
+    border: 1px solid #D2E5EE;
 }
 
 .profile-avatar-wrapper {
@@ -575,8 +608,8 @@ export default {
 .profile-avatar-img {
     width: 96px;
     height: 96px;
-    border: 3px solid #f472b6;
-    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+    border: 3px solid #17BEBB;
+    box-shadow: 0 4px 16px rgba(18, 103, 130, 0.24);
 }
 
 .verified-badge-icon {
@@ -586,19 +619,19 @@ export default {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #ec4899;
-    color: #ffffff;
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 15px;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.18);
 }
 
 .badge-explorer-pill {
-    background: #f3e8ff;
-    color: #9333ea;
+    background: #FFB454;
+    color: #17324D;
     font-size: 11.5px;
     font-weight: 700;
     padding: 4px 12px;
@@ -608,7 +641,7 @@ export default {
 }
 
 .meta-dot {
-    color: #cbd5e1;
+    color: #D2E5EE;
 }
 
 .profile-bio-text {
@@ -617,29 +650,30 @@ export default {
 }
 
 .btn-edit-profile {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 13px;
     transition: all 0.2s ease;
 }
 
 .btn-edit-profile:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #FFFFFF;
+    border-color: #126782;
+    color: #126782;
 }
 
 .btn-create-trip {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     font-size: 13px;
-    box-shadow: 0 6px 18px rgba(219, 39, 119, 0.35);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.28);
     transition: all 0.25s ease;
 }
 
 .btn-create-trip:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(219, 39, 119, 0.5);
-    background: linear-gradient(135deg, #f472b6 0%, #be185d 100%);
+    box-shadow: 0 8px 24px rgba(23, 50, 77, 0.35);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
 }
 
 /* Stats mini grid */
@@ -650,15 +684,15 @@ export default {
 }
 
 .stat-mini-card {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     transition: all 0.25s ease;
 }
 
 .stat-mini-card:hover {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    background: #FFFFFF;
+    border-color: #17BEBB;
+    box-shadow: 0 6px 16px rgba(18, 103, 130, 0.08);
     transform: translateY(-2px);
 }
 
@@ -673,27 +707,27 @@ export default {
     flex-shrink: 0;
 }
 
-.icon-pink { background: #fdf2f8; color: #db2777; }
-.icon-purple { background: #f3e8ff; color: #9333ea; }
-.icon-cyan { background: #e0f2fe; color: #0284c7; }
-.icon-rose { background: #ffe4e6; color: #e11d48; }
+.icon-pink { background: rgba(18, 103, 130, 0.12); color: #126782; }
+.icon-purple { background: rgba(23, 50, 77, 0.1); color: #17324D; }
+.icon-cyan { background: rgba(23, 190, 187, 0.16); color: #126782; }
+.icon-rose { background: #FFB454; color: #17324D; }
 
-.text-pink { color: #db2777 !important; }
-.text-purple { color: #9333ea !important; }
-.text-cyan { color: #0284c7 !important; }
-.text-rose { color: #e11d48 !important; }
+.text-pink { color: #126782 !important; }
+.text-purple { color: #17324D !important; }
+.text-cyan { color: #126782 !important; }
+.text-rose { color: #17324D !important; }
 
 .stat-mini-val {
     font-size: 22px;
     font-weight: 800;
-    color: #0f172a;
+    color: #17324D;
     line-height: 1.1;
 }
 
 .stat-mini-label {
     font-size: 12px;
     font-weight: 700;
-    color: #475569;
+    color: #3C5972;
     margin-bottom: 2px;
 }
 
@@ -706,38 +740,39 @@ export default {
    2. NAV TAB PILLS BAR
    ========================================================================== */
 .btn-tab-pill {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     transition: all 0.2s ease;
 }
 
 .btn-tab-pill:hover {
-    background: #f8fafc;
-    color: #0f172a;
+    background: #F5FAFC;
+    border-color: #17BEBB;
+    color: #17324D;
 }
 
 .btn-tab-pill.active {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    border-color: #db2777;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.3);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    border-color: #126782;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(18, 103, 130, 0.28);
 }
 
 /* ==========================================================================
    3. ALGO BANNER
    ========================================================================== */
 .algo-banner-card {
-    background: #fbf8ff;
-    border: 1px solid #ede4ff !important;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE !important;
 }
 
 .algo-icon-circle {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #7c3aed;
-    color: #ffffff;
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -745,8 +780,8 @@ export default {
 }
 
 .badge-algo-ver {
-    background: #fdf2f8;
-    color: #db2777;
+    background: #FFB454;
+    color: #17324D;
     font-size: 10.5px;
     font-weight: 800;
     padding: 3px 8px;
@@ -759,30 +794,30 @@ export default {
 }
 
 .algo-desc-text code {
-    background: rgba(124, 58, 237, 0.08);
-    color: #7c3aed;
+    background: rgba(18, 103, 130, 0.1);
+    color: #126782;
     padding: 2px 6px;
     border-radius: 4px;
 }
 
 .btn-reset-algo {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #475569;
+    background: #FFFFFF;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     transition: all 0.2s ease;
 }
 
 .btn-reset-algo:hover {
-    background: #f8fafc;
-    border-color: #94a3b8;
-    color: #0f172a;
+    background: #FFFFFF;
+    border-color: #126782;
+    color: #126782;
 }
 
 /* ==========================================================================
    4. PREFERENCE GROUP CARDS
    ========================================================================== */
 .pref-group-card {
-    border: 1px solid #f1f5f9;
+    border: 1px solid #D2E5EE;
 }
 
 .cat-icon-circle {
@@ -803,10 +838,10 @@ export default {
     letter-spacing: 0.6px;
 }
 
-.tag-pink { background: #fdf2f8; color: #db2777; }
-.tag-purple { background: #f3e8ff; color: #9333ea; }
-.tag-rose { background: #ffe4e6; color: #e11d48; }
-.tag-cyan { background: #e0f2fe; color: #0284c7; }
+.tag-pink { background: #F5FAFC; color: #126782; border: 1px solid #D2E5EE; }
+.tag-purple { background: rgba(23, 50, 77, 0.08); color: #17324D; border: 1px solid #D2E5EE; }
+.tag-rose { background: #FFB454; color: #17324D; }
+.tag-cyan { background: rgba(23, 190, 187, 0.16); color: #126782; border: 1px solid rgba(23, 190, 187, 0.45); }
 
 .cat-desc-text {
     line-height: 1.5;
@@ -814,15 +849,15 @@ export default {
 
 /* Row items */
 .pref-item-row {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     transition: all 0.2s ease;
 }
 
 .pref-item-row:hover {
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    background: #FFFFFF;
+    border-color: #17BEBB;
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.08);
 }
 
 .item-name {
@@ -847,25 +882,26 @@ export default {
     cursor: pointer;
 }
 
-.star-pink { color: #ec4899; }
-.star-purple { color: #a855f7; }
-.star-rose { color: #f43f5e; }
-.star-cyan { color: #0ea5e9; }
-.star-empty { color: #cbd5e1; }
+.star-pink { color: #FFB454; }
+.star-purple { color: #FFB454; }
+.star-rose { color: #FFB454; }
+.star-cyan { color: #FFB454; }
+.star-empty { color: #D2E5EE; }
 
 /* ==========================================================================
    5. BOTTOM ACTION BAR
    ========================================================================== */
 .bottom-action-bar {
-    border: 1px solid #f1f5f9;
+    border: 1px solid #D2E5EE;
 }
 
 .bot-icon-circle {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #fdf2f8;
-    color: #db2777;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #126782;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -873,28 +909,28 @@ export default {
 }
 
 .btn-retrain-ai {
-    background: #ede9fe;
-    color: #7c3aed;
+    background: #17324D;
+    color: #F5FAFC;
     border: none;
     transition: all 0.2s ease;
 }
 
 .btn-retrain-ai:hover {
-    background: #ddd6fe;
-    color: #6d28d9;
+    background: #126782;
+    color: #FFFFFF;
 }
 
 .btn-save-pref {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border: none;
-    box-shadow: 0 6px 18px rgba(219, 39, 119, 0.35);
+    box-shadow: 0 6px 18px rgba(18, 103, 130, 0.28);
     transition: all 0.25s ease;
 }
 
 .btn-save-pref:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(219, 39, 119, 0.5);
-    background: linear-gradient(135deg, #f472b6 0%, #be185d 100%);
+    box-shadow: 0 8px 24px rgba(23, 50, 77, 0.35);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
 }
 
 .smaller {

@@ -13,14 +13,11 @@ class DiaDiem extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'dia_diem';
+    protected $table = 'dia_diems';
 
     protected $primaryKey = 'ma_dia_diem';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = 'ngay_cap_nhat';
-
-    const DELETED_AT = 'ngay_xoa';
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_danh_muc',
@@ -28,6 +25,7 @@ class DiaDiem extends Model
         'ma_huyen_cu',
         'nguoi_tao_id',
         'ten_dia_diem',
+        'hinh_anh',
         'mo_ta',
         'dia_chi',
         'vi_do',
@@ -40,8 +38,10 @@ class DiaDiem extends Model
         'trang_thai_duyet',
         'nguoi_duyet_id',
         'ly_do_tu_choi',
-        'ngay_tao',
-        'ngay_cap_nhat',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_dia_diem'] ?? null;
+    }
 }

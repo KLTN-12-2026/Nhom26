@@ -2,14 +2,14 @@
     <footer class="admin-footer">
         <div class="footer-inner">
             <div class="footer-left">
-                <span class="status-dot-pink"></span>
+                <span class="status-dot-pure-black"></span>
                 <span class="sync-info-text">
                     SmartTrip AI Admin Portal TP. Đà Nẵng: <strong>856 Đối tác</strong> • <strong>1.240 Tour hoạt động</strong> • WAF Shield Active
                 </span>
             </div>
             <div class="footer-right">
                 <span class="security-badge">
-                    <i class="bx bx-shield-quarter text-pink me-1"></i> An Ninh Mạng Quốc Gia & GDPR
+                    <i class="bx bx-shield-quarter text-pure-black me-1"></i> An Ninh Mạng Quốc Gia &amp; GDPR
                 </span>
                 <span class="link-divider">|</span>
                 <span class="time-stamp">
@@ -52,11 +52,11 @@ export default {
 
 <style scoped>
 .admin-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #f1f5f9;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
     padding: 12px 24px;
     font-size: 0.75rem;
-    color: #64748b;
+    color: #64748B;
     margin-top: auto;
 }
 
@@ -74,18 +74,18 @@ export default {
     gap: 8px;
 }
 
-.status-dot-pink {
+.status-dot-pure-black {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #e11d48;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    background-color: #17BEBB;
+    box-shadow: 0 0 0 3px rgba(23, 190, 187, 0.22);
     display: inline-block;
     flex-shrink: 0;
 }
 
 .sync-info-text strong {
-    color: #0f172a;
+    color: #172B4D;
 }
 
 .footer-right {
@@ -98,26 +98,26 @@ export default {
 .security-badge {
     display: flex;
     align-items: center;
-    color: #475569;
+    color: #64748B;
     font-weight: 500;
 }
 
-.text-pink {
-    color: #e11d48 !important;
+.text-pure-black {
+    color: #126782 !important;
 }
 
 .link-divider {
-    color: #cbd5e1;
+    color: #E2E8F0;
 }
 
 .time-stamp {
-    color: #64748b;
+    color: #64748B;
     display: flex;
     align-items: center;
 }
 
 .time-stamp strong {
-    color: #0f172a;
+    color: #172B4D;
     font-family: monospace;
     font-size: 0.8rem;
     margin-left: 2px;

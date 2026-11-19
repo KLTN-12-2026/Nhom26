@@ -20,7 +20,7 @@
                     <span class="pulse-indicator"></span>
                     <strong class="text-dark">28 Lịch khởi hành hôm nay</strong>
                 </span>
-                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 fw-semibold" @click="showKycModal = true">
+                <button type="button" class="btn btn-kyc-policy btn-sm rounded-pill px-3 py-2 fw-semibold" @click="showKycModal = true">
                     <i class="bx bx-shield-quarter me-1"></i>Xem chính sách KYC
                 </button>
             </div>
@@ -218,7 +218,7 @@
                             <th class="col-tour-header" style="width: 40%;">
                                 <div class="tour-header-box p-2 p-md-3 rounded-4 position-relative">
                                     <div class="d-flex justify-content-between align-items-start gap-1">
-                                        <span class="badge badge-vip text-white rounded-pill px-2 py-1 small fw-bold mb-2">
+                                        <span class="badge badge-vip rounded-pill px-2 py-1 small fw-bold mb-2">
                                             LỰA CHỌN VIP
                                         </span>
                                         <button type="button" class="btn-close-column" @click="handleRemoveTourCompare(0)">
@@ -237,7 +237,7 @@
                             <th class="col-tour-header" style="width: 40%;">
                                 <div class="tour-header-box p-2 p-md-3 rounded-4 position-relative">
                                     <div class="d-flex justify-content-between align-items-start gap-1">
-                                        <span class="badge badge-popular text-white rounded-pill px-2 py-1 small fw-bold mb-2">
+                                        <span class="badge badge-popular rounded-pill px-2 py-1 small fw-bold mb-2">
                                             LỰA CHỌN PHỔ BIẾN
                                         </span>
                                         <button type="button" class="btn-close-column" @click="handleRemoveTourCompare(1)">
@@ -470,7 +470,7 @@
                                 </div>
                             </td>
                             <td class="tour-data-cell border-0 pt-3">
-                                <router-link to="/client/don-dat-thanh-toan" class="btn btn-book-tour-purple w-100 rounded-pill py-2 fw-bold text-white shadow-sm mb-2 text-center text-decoration-none d-block">
+                                <router-link to="/client/don-dat-thanh-toan" class="btn btn-book-tour-purple w-100 rounded-pill py-2 fw-bold shadow-sm mb-2 text-center text-decoration-none d-block">
                                     Đặt Tour Sơn Trà - Hội An
                                 </router-link>
                                 <div class="text-center">
@@ -589,7 +589,7 @@
                                     <!-- Booking button -->
                                     <router-link 
                                         to="/client/don-dat-thanh-toan" 
-                                        class="btn btn-booking rounded-pill px-3 py-1 fw-bold text-white text-decoration-none small"
+                                        class="btn btn-booking rounded-pill px-3 py-1 fw-bold text-decoration-none small"
                                         :class="item.btn_color_class || 'btn-pink-gradient'"
                                     >
                                         Xem &amp; Đặt Chỗ
@@ -634,7 +634,7 @@
                             class="w-100 object-fit-cover" 
                             style="height: 190px; filter: saturate(1.1) brightness(0.95);"
                         >
-                        <div class="osm-preview-overlay position-absolute bottom-0 start-0 w-100 p-2 text-center text-white small" style="background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);">
+                        <div class="osm-preview-overlay position-absolute bottom-0 start-0 w-100 p-2 text-center text-white small" style="background: rgba(23, 50, 77, 0.72); backdrop-filter: blur(4px);">
                             <i class="bx bx-radar text-pink me-1"></i>Trực quan hóa 28 trạm dừng thực tế trên bản đồ Đà Nẵng
                         </div>
                     </div>
@@ -659,7 +659,7 @@
                         <button type="button" class="btn-close" @click="showKycModal = false"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <div class="alert alert-danger bg-pink-50 border-0 rounded-4 text-pink p-3 mb-3 d-flex align-items-center gap-3">
+                        <div class="alert kyc-modal-alert bg-pink-50 rounded-4 text-pink p-3 mb-3 d-flex align-items-center gap-3">
                             <i class="bx bxs-shield fs-2"></i>
                             <div class="small">
                                 <strong>Cam kết vàng từ Ban Quản Lý Du Lịch Đà Nẵng SmartTrip:</strong> Tất cả đối tác lữ hành cung cấp dịch vụ trên nền tảng đều có giấy phép kinh doanh lữ hành nội địa &amp; quốc tế hợp lệ, ký quỹ ngân hàng bảo lãnh khách hàng.
@@ -937,44 +937,80 @@ export default {
 .danh-muc-tour-page {
     max-width: 100%;
     overflow-x: hidden;
+    color: #17324D;
+}
+
+/* Coastal Bootstrap Utility Overrides */
+.text-dark {
+    color: #17324D !important;
+}
+.text-secondary {
+    color: #3C5972 !important;
+}
+.text-muted {
+    color: #5F7A91 !important;
+}
+.text-warning {
+    color: #FFB454 !important;
+}
+.text-success {
+    color: #126782 !important;
+}
+.border {
+    border-color: #D2E5EE !important;
+}
+.border-top {
+    border-top-color: #D2E5EE !important;
+}
+.border-success-subtle {
+    border-color: #17BEBB !important;
+}
+.border-pink-subtle {
+    border-color: #17BEBB !important;
+}
+.border-pink {
+    border-color: #126782 !important;
+}
+.border-purple {
+    border-color: #17324D !important;
 }
 
 /* Page Theme Colors */
 .text-pink {
-    color: #db2777 !important;
+    color: #126782 !important;
 }
 .text-indigo {
-    color: #4f46e5 !important;
+    color: #17324D !important;
 }
 .text-teal {
-    color: #0d9488 !important;
+    color: #126782 !important;
 }
 .text-purple {
-    color: #7c3aed !important;
+    color: #17324D !important;
 }
 
 /* 1. KYC Partner Banner */
 .kyc-partner-banner {
-    background: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 50%, #faf5ff 100%);
-    border: 1px solid #fbcfe8;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 .kyc-icon-circle {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
 }
 .kyc-icon-circle-sm {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     color: #fff;
     display: flex;
     align-items: center;
@@ -982,29 +1018,40 @@ export default {
     font-size: 20px;
 }
 .kyc-banner-title {
-    color: #db2777;
+    color: #126782;
     font-size: 0.85rem;
     letter-spacing: 0.5px;
+}
+.btn-kyc-policy {
+    background: #ffffff;
+    border: 1px solid #126782;
+    color: #126782;
+    transition: all 0.2s;
+}
+.btn-kyc-policy:hover {
+    background: #126782;
+    color: #ffffff;
 }
 .pulse-indicator {
     width: 8px;
     height: 8px;
-    background-color: #10b981;
+    background-color: #17BEBB;
     border-radius: 50%;
     display: inline-block;
-    box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 0 rgba(23, 190, 187, 0.4);
     animation: pulse 1.8s infinite;
 }
 @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(23, 190, 187, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(23, 190, 187, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(23, 190, 187, 0); }
 }
 
 /* 2. Header & Stats */
 .route-tag-pill {
-    background: #fce7f3;
-    color: #db2777;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #D2E5EE;
     font-size: 0.78rem;
     font-weight: 600;
 }
@@ -1013,7 +1060,7 @@ export default {
     letter-spacing: -0.5px;
 }
 .stat-box {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
     min-width: 90px;
     transition: transform 0.2s ease;
 }
@@ -1031,39 +1078,40 @@ export default {
 
 /* 3. Search & Filter Bar */
 .filter-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
 }
 .search-icon {
     left: 18px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 1.25rem;
 }
 .search-input {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #17324D;
     font-size: 0.9rem;
     height: 48px;
 }
 .search-input:focus {
     background-color: #fff;
-    border-color: #ec4899;
-    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+    border-color: #126782;
+    box-shadow: 0 0 0 3px rgba(18, 103, 130, 0.14);
 }
 .btn-clear {
     right: 145px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #5F7A91;
 }
 .btn-apply-filter {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border: none;
     font-size: 0.85rem;
     padding-top: 8px;
     padding-bottom: 8px;
-    box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 4px 10px rgba(18, 103, 130, 0.28);
     transition: all 0.2s;
 }
 .btn-apply-filter:hover {
@@ -1074,52 +1122,53 @@ export default {
     min-width: 130px;
 }
 .btn-filter-pill {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background-color: #F5FAFC;
+    border: 1px solid #D2E5EE;
+    color: #3C5972;
     font-size: 0.8rem;
     padding: 4px 14px;
     font-weight: 500;
     transition: all 0.2s;
 }
 .btn-filter-pill:hover {
-    background-color: #f1f5f9;
+    background-color: #D2E5EE;
+    color: #17324D;
 }
 .btn-filter-pill.active {
-    background: #db2777;
+    background: #126782;
     color: #fff;
-    border-color: #db2777;
+    border-color: #126782;
     font-weight: 600;
 }
 
 /* 4. Comparison Bar */
 .comparison-bar {
-    background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
-    border: 1px solid #e9d5ff;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
 }
 .compare-badge-icon {
     width: 44px;
     height: 44px;
-    background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
-    box-shadow: 0 4px 10px rgba(126, 34, 206, 0.25);
+    background: #17324D;
+    box-shadow: 0 4px 10px rgba(23, 50, 77, 0.22);
 }
 .compare-chip {
     border: 1px solid transparent;
 }
 .chip-pink {
     background: #fff;
-    color: #db2777;
-    border-color: #fbcfe8;
+    color: #126782;
+    border-color: #17BEBB;
 }
 .chip-purple {
     background: #fff;
-    color: #7c3aed;
-    border-color: #ddd6fe;
+    color: #17324D;
+    border-color: #FFB454;
 }
 .btn-chip-remove {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #5F7A91;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -1130,11 +1179,11 @@ export default {
     color: #ef4444;
 }
 .btn-view-compare {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
     border: none;
     font-size: 0.85rem;
     letter-spacing: 0.3px;
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
 }
 .btn-icon-round {
     width: 38px;
@@ -1143,13 +1192,13 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-color: #cbd5e1;
-    color: #64748b;
+    border-color: #D2E5EE;
+    color: #5F7A91;
 }
 
 /* 5. Matrix Table */
 .matrix-card {
-    border-color: #f1f5f9 !important;
+    border-color: #D2E5EE !important;
     overflow: hidden;
     width: 100%;
 }
@@ -1166,7 +1215,7 @@ export default {
 }
 .matrix-table th, .matrix-table td {
     padding: 12px 10px;
-    border-color: #f1f5f9;
+    border-color: #D2E5EE;
     vertical-align: top;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -1195,23 +1244,25 @@ export default {
     }
 }
 .tour-header-box {
-    background: #faf5ff;
-    border: 1px solid #f3e8ff;
+    background: #F5FAFC;
+    border: 1px solid #D2E5EE;
     min-width: 0;
     overflow: hidden;
 }
 .badge-vip {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: #FFB454;
+    color: #17324D;
     font-size: 0.68rem;
 }
 .badge-popular {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: #17324D;
+    color: #F5FAFC;
     font-size: 0.68rem;
 }
 .btn-close-column {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #5F7A91;
     font-size: 1.25rem;
     padding: 0;
     cursor: pointer;
@@ -1220,9 +1271,9 @@ export default {
     color: #ef4444;
 }
 .badge-route-pink {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fce7f3;
+    background: #F5FAFC;
+    color: #126782;
+    border: 1px solid #17BEBB;
     font-size: 0.72rem;
     font-weight: 500;
     padding: 3px 6px;
@@ -1231,9 +1282,9 @@ export default {
     line-height: 1.25;
 }
 .badge-route-purple {
-    background: #f5f3ff;
-    color: #7c3aed;
-    border: 1px solid #ede9fe;
+    background: rgba(255, 180, 84, 0.16);
+    color: #17324D;
+    border: 1px solid #FFB454;
     font-size: 0.72rem;
     font-weight: 500;
     padding: 3px 6px;
@@ -1242,66 +1293,77 @@ export default {
     line-height: 1.25;
 }
 .btn-book-tour-pink {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #ffffff;
     border: none;
     font-size: 0.85rem;
     padding: 8px 8px;
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
     white-space: normal;
 }
+.btn-book-tour-pink:hover {
+    color: #ffffff;
+    opacity: 0.95;
+}
 .btn-book-tour-purple {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: #17324D;
+    color: #FFB454;
     border: none;
     font-size: 0.85rem;
     padding: 8px 8px;
-    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.24);
     white-space: normal;
+}
+.btn-book-tour-purple:hover {
+    color: #FFB454;
+    opacity: 0.95;
 }
 
 /* 6. Featured Tours Cards */
 .sort-select {
     width: auto;
-    background-color: #f8fafc;
-    border-color: #e2e8f0;
+    background-color: #F5FAFC;
+    border-color: #D2E5EE;
+    color: #17324D;
     font-size: 0.85rem;
 }
 .tour-card {
-    border: 1px solid #f1f5f9 !important;
+    border: 1px solid #D2E5EE !important;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .tour-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 12px 28px rgba(23, 50, 77, 0.1) !important;
 }
 .card-media-wrap {
     height: 200px;
     overflow: hidden;
 }
 .badge-kyc-verify {
-    background: rgba(255, 255, 255, 0.92);
-    color: #059669;
+    background: rgba(245, 250, 252, 0.94);
+    color: #126782;
     font-weight: 600;
     font-size: 0.7rem;
     backdrop-filter: blur(4px);
 }
 .badge-purple-sub {
-    background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
-    color: #fff;
+    background: #17324D;
+    color: #FFB454;
     font-size: 0.7rem;
 }
 .badge-blue-sub {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color: #fff;
+    background: #17BEBB;
+    color: #17324D;
     font-size: 0.7rem;
 }
 .badge-pink-sub {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    color: #fff;
+    background: #FFB454;
+    color: #17324D;
     font-size: 0.7rem;
 }
 .seats-notice-pill {
-    background: rgba(15, 23, 42, 0.82);
-    color: #fff;
+    background: rgba(23, 50, 77, 0.85);
+    color: #F5FAFC;
     backdrop-filter: blur(4px);
     font-size: 0.72rem;
 }
@@ -1309,7 +1371,7 @@ export default {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #ef4444;
+    background-color: #17BEBB;
     display: inline-block;
 }
 .card-tour-title {
@@ -1330,8 +1392,9 @@ export default {
     line-height: 1.5;
 }
 .badge-card-tag {
-    background: #f1f5f9;
-    color: #475569;
+    background: #F5FAFC;
+    color: #3C5972;
+    border: 1px solid #D2E5EE;
     font-size: 0.72rem;
     font-weight: 500;
 }
@@ -1350,59 +1413,77 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #64748b;
+    border: 1px solid #D2E5EE;
+    background: #F5FAFC;
+    color: #5F7A91;
     font-size: 1rem;
     transition: all 0.2s;
 }
 .btn-compare-toggle:hover {
-    background: #f1f5f9;
-    color: #db2777;
+    background: #D2E5EE;
+    color: #126782;
 }
 .btn-compare-toggle.active {
-    background: #db2777;
+    background: #126782;
     color: #fff;
-    border-color: #db2777;
+    border-color: #126782;
 }
 .btn-booking {
     font-size: 0.8rem;
     transition: all 0.2s;
 }
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-    box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    background: linear-gradient(135deg, #126782 0%, #17BEBB 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(18, 103, 130, 0.28);
+}
+.btn-pink-gradient:hover {
+    color: #ffffff;
+    opacity: 0.94;
 }
 .btn-cyan-gradient {
-    background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    background: #17BEBB;
+    color: #17324D;
+    box-shadow: 0 4px 10px rgba(23, 190, 187, 0.28);
+}
+.btn-cyan-gradient:hover {
+    color: #17324D;
+    opacity: 0.94;
 }
 .btn-purple-gradient {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    background: #17324D;
+    color: #FFB454;
+    box-shadow: 0 4px 10px rgba(23, 50, 77, 0.25);
+}
+.btn-purple-gradient:hover {
+    color: #FFB454;
+    opacity: 0.94;
 }
 
 /* 7. OpenStreetMap Banner */
 .osm-interactive-banner {
-    background: linear-gradient(135deg, #be185d 0%, #a21caf 50%, #6d28d9 100%);
+    background: linear-gradient(135deg, #17324D 0%, #126782 100%);
+}
+.osm-preview-overlay .text-pink {
+    color: #17BEBB !important;
 }
 .btn-osm-main {
-    background-color: #fff;
-    color: #be185d;
+    background-color: #FFB454;
+    color: #17324D;
     font-size: 0.85rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(23, 50, 77, 0.22);
     transition: all 0.2s;
 }
 .btn-osm-main:hover {
-    background-color: #fff1f2;
-    color: #9d174d;
+    background-color: #F5FAFC;
+    color: #17324D;
 }
 .osm-decor-shape-1 {
     position: absolute;
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    background: radial-gradient(circle, rgba(23,190,187,0.18) 0%, rgba(23,190,187,0) 70%);
     top: -100px;
     right: 10%;
     z-index: 1;
@@ -1412,7 +1493,7 @@ export default {
     width: 200px;
     height: 200px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+    background: radial-gradient(circle, rgba(255,180,84,0.14) 0%, rgba(255,180,84,0) 70%);
     bottom: -50px;
     left: 5%;
     z-index: 1;
@@ -1420,6 +1501,7 @@ export default {
 
 /* Modal styling */
 .bg-pink-50 {
-    background-color: #fdf2f8 !important;
+    background-color: #F5FAFC !important;
+    border: 1px solid #D2E5EE !important;
 }
 </style>

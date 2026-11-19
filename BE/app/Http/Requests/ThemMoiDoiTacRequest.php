@@ -16,25 +16,33 @@ class ThemMoiDoiTacRequest extends FormRequest
         if ($this->ma_doi_tac === '' || $this->ma_doi_tac === null) {
             $this->request->remove('ma_doi_tac');
         }
-        if ($this->mat_khau === '' || $this->mat_khau === null) {
-            $this->request->remove('mat_khau');
+        if (!$this->filled('ten_cong_ty')) {
+            $ten = $this->ten_doi_tac ?? $this->companyName;
+            if ($ten !== null) {
+                $this->merge(['ten_cong_ty' => $ten]);
+            }
+        }
+        if (!$this->filled('email_lien_he') && $this->filled('email')) {
+            $this->merge(['email_lien_he' => $this->email]);
+        }
+        if (!$this->filled('dia_chi') && $this->filled('address')) {
+            $this->merge(['dia_chi' => $this->address]);
         }
     }
 
     public function rules(): array
     {
         return [
-            'ma_doi_tac'         => 'nullable|string|max:50|unique:doi_tacs,ma_doi_tac',
-            'ten_doi_tac'        => 'required|string|max:255',
-            'ma_so_thue'         => 'nullable|string|max:50',
-            'ten_nguoi_dai_dien' => 'nullable|string|max:255',
-            'email'              => 'required|email|unique:doi_tacs,email',
-            'mat_khau'           => 'nullable|string|min:6',
-            'so_dien_thoai'      => 'nullable|string|max:20',
-            'dia_chi'            => 'nullable|string|max:500',
-            'is_block'           => 'nullable|integer',
-            'trang_thai_duyet'   => 'nullable|string|max:50',
-            'ly_do_tu_choi'      => 'nullable|string',
+            'ten_cong_ty'              => 'required|string|max:255',
+            'ma_so_thue'               => 'nullable|string|max:50|unique:ho_so_doi_tacs,ma_so_thue',
+            'ma_nguoi_dai_dien'        => 'nullable|integer|exists:nguoi_dungs,ma_nguoi_dung',
+            'email_lien_he'            => 'nullable|email|max:255',
+            'so_dien_thoai'            => 'nullable|string|max:20',
+            'dia_chi'                  => 'nullable|string|max:255',
+            'giay_phep_kinh_doanh_url' => 'nullable|string|max:255',
+            'trang_thai'               => 'nullable|integer|in:0,1',
+            'trang_thai_duyet'         => 'nullable|string|max:20',
+            'ly_do_tu_choi'            => 'nullable|string',
         ];
     }
 
@@ -44,25 +52,27 @@ class ThemMoiDoiTacRequest extends FormRequest
             'required' => ':attribute không được để trống.',
             'email'    => ':attribute không đúng định dạng email.',
             'string'   => ':attribute phải là chuỗi ký tự.',
+            'integer'  => ':attribute phải là số nguyên.',
             'max'      => ':attribute không được vượt quá :max ký tự.',
-            'min'      => ':attribute phải có tối thiểu :min ký tự.',
             'unique'   => ':attribute đã tồn tại trong hệ thống.',
+            'exists'   => ':attribute không tồn tại trong hệ thống.',
+            'in'       => ':attribute giá trị không hợp lệ.',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'ma_doi_tac'         => 'Mã đối tác',
-            'ten_doi_tac'        => 'Tên doanh nghiệp / Đối tác',
-            'ten_nguoi_dai_dien' => 'Người đại diện',
-            'email'              => 'Email',
-            'mat_khau'           => 'Mật khẩu',
-            'so_dien_thoai'      => 'Số điện thoại',
-            'dia_chi'            => 'Địa chỉ',
-            'is_block'           => 'Trạng thái khóa',
-            'trang_thai_duyet'   => 'Trạng thái duyệt',
-            'ly_do_tu_choi'      => 'Lý do từ chối',
+            'ten_cong_ty'              => 'Tên công ty / Đối tác',
+            'ma_so_thue'               => 'Mã số thuế',
+            'ma_nguoi_dai_dien'        => 'Người đại diện',
+            'email_lien_he'            => 'Email liên hệ',
+            'so_dien_thoai'            => 'Số điện thoại',
+            'dia_chi'                  => 'Địa chỉ',
+            'giay_phep_kinh_doanh_url' => 'Giấy phép kinh doanh',
+            'trang_thai'               => 'Trạng thái hoạt động',
+            'trang_thai_duyet'         => 'Trạng thái duyệt',
+            'ly_do_tu_choi'            => 'Lý do từ chối',
         ];
     }
 }

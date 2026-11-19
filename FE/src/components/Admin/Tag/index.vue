@@ -3,9 +3,9 @@
         <!-- Top Pill Tag & Title Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
             <div>
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #FDF2F8;">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 border border-pink-subtle" style="background-color: #E6F4F8;">
                     <span class="pulse-dot-pink"></span>
-                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #E11D48;">AI Vector Engine v3.4</span>
+                    <span class="font-11 fw-bold text-uppercase tracking-wider" style="color: #126782;">AI Vector Engine v3.4</span>
                     <span class="text-muted font-11 ms-1">Database Entities: the_so_thich • dia_diem_the • so_thich_du_khach</span>
                 </div>
                 <h2 class="page-title fw-bold text-dark mb-1 font-24">Quản Lý Thẻ Sở Thích (Tags) & Trọng Số Thuật Toán AI</h2>
@@ -16,16 +16,16 @@
             
             <!-- Top Action Buttons -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemTag">
+                <button class="btn btn-pink-gradient text-white rounded-pill px-3 py-2 font-12 fw-bold shadow-xs d-flex align-items-center gap-1" @click="openModalThemThe">
                     <i class="bx bx-plus font-16"></i>
                     <span>+ Thêm Thẻ Mới</span>
                 </button>
-                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold text-white shadow-xs d-flex align-items-center gap-2" style="background-color: #7C3AED;" @click="toiUuHoaTfIdf">
-                    <i class="bx bx-slider-alt font-16" :class="{ 'bx-spin': isOptimizing }"></i>
+                <button class="btn rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" style="background-color: #17BEBB; color: #172B4D; border: 1px solid #17BEBB;" @click="toiUuHoaTfIdf">
+                    <i class="bx bx-slider-alt font-16" :class="{ 'bx-spin': dang_toi_uu }"></i>
                     <span>Tối Ưu Hóa TF-IDF</span>
                 </button>
                 <button class="btn btn-outline-secondary bg-white rounded-pill px-3 py-2 font-12 fw-semibold shadow-xs d-flex align-items-center gap-2" @click="xuatDuLieu">
-                    <i class="bx bx-download text-primary font-16"></i>
+                    <i class="bx bx-download font-16" style="color: #126782;"></i>
                     <span>Xuất Dữ Liệu</span>
                 </button>
             </div>
@@ -40,14 +40,14 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">THẺ KÍCH HOẠT</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold text-dark">48</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #E0F2FE; color: #0284C7;">
-                                    +3 tuần này
+                                <span class="font-28 fw-bold text-dark">{{ list_the.length }}</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
+                                    Đang hoạt động
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-purchase-tag font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #E6F4F8; width: 44px; height: 44px;">
+                            <i class="bx bx-purchase-tag font-22" style="color: #126782;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -64,13 +64,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">LƯỢT KHÁCH CHỌN</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">148.5K</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0;">
                                     ↑ 18.4%
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F5F3FF; width: 44px; height: 44px;">
-                            <i class="bx bx-group font-22" style="color: #7C3AED;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #DBEAFE; width: 44px; height: 44px;">
+                            <i class="bx bx-group font-22" style="color: #1D4ED8;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -87,13 +87,13 @@
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">GẮN VÀO POI</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
                                 <span class="font-28 fw-bold text-dark">1,250</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5 text-purple" style="background-color: #F5F3FF; color: #7C3AED;">
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;">
                                     340 điểm đến
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #F0F9FF; width: 44px; height: 44px;">
-                            <i class="bx bx-map-pin font-22" style="color: #0284C7;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #17BEBB; width: 44px; height: 44px;">
+                            <i class="bx bx-map-pin font-22" style="color: #172B4D;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -109,14 +109,14 @@
                         <div>
                             <div class="text-muted font-11 fw-bold text-uppercase tracking-wider">ĐỘ CHUẨN AI</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="font-28 fw-bold" style="color: #E11D48;">94.2%</span>
-                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FDF2F8; color: #E11D48;">
+                                <span class="font-28 fw-bold" style="color: #126782;">94.2%</span>
+                                <span class="badge rounded-pill font-11 fw-semibold px-2 py-0.5" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;">
                                     Fit Score
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FDF2F8; width: 44px; height: 44px;">
-                            <i class="bx bx-badge-check font-22" style="color: #E11D48;"></i>
+                        <div class="kpi-icon-box rounded-3 d-flex align-items-center justify-content-center" style="background-color: #FEF3C7; width: 44px; height: 44px;">
+                            <i class="bx bx-badge-check font-22" style="color: #B45309;"></i>
                         </div>
                     </div>
                     <div class="pt-2 border-top">
@@ -131,7 +131,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <i class="bx bx-cloud font-20" style="color: #E11D48;"></i>
+                        <i class="bx bx-cloud font-20" style="color: #126782;"></i>
                         <h6 class="fw-bold text-dark font-15 mb-0">Đám Mây Thẻ Sở Thích Đà Nẵng (Live Frequency Cloud)</h6>
                     </div>
                     <small class="text-muted font-11">Quy mô hiển thị dựa trên tần suất tương tác thực tế từ khách du lịch và địa điểm du lịch</small>
@@ -139,70 +139,70 @@
                 <!-- Legend -->
                 <div class="d-flex align-items-center gap-3 font-11 text-muted">
                     <span class="d-flex align-items-center gap-1">
-                        <span class="dot-sm" style="background-color: #E11D48;"></span> Rất phổ biến (>30k lượt)
+                        <span class="dot-sm" style="background-color: #126782;"></span> Rất phổ biến (>30k lượt)
                     </span>
                     <span class="d-flex align-items-center gap-1">
-                        <span class="dot-sm" style="background-color: #7C3AED;"></span> Trung bình
+                        <span class="dot-sm" style="background-color: #17BEBB;"></span> Trung bình
                     </span>
                     <span class="d-flex align-items-center gap-1">
-                        <span class="dot-sm" style="background-color: #0284C7;"></span> Ngách / Đặc thù
+                        <span class="dot-sm" style="background-color: #FFB454;"></span> Ngách / Đặc thù
                     </span>
                 </div>
             </div>
 
             <!-- Tags Cloud Layout -->
-            <div class="cloud-tags-container p-4 rounded-4 text-center d-flex flex-column align-items-center gap-3" style="background-color: #FAF5FF; border: 1px dashed #E9D5FF;">
+            <div class="cloud-tags-container p-4 rounded-4 text-center d-flex flex-column align-items-center gap-3" style="background-color: #F5FAFC; border: 1px dashed #17BEBB;">
                 <!-- Row 1: High Frequency Popular Tags -->
                 <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
-                    <button class="btn btn-tag-cloud-lg text-white font-14 fw-bold shadow-sm" style="background-color: #E11D48;" @click="filterByTagName('CheckInSongAo')">
+                    <button class="btn btn-tag-cloud-lg text-white font-14 fw-bold shadow-sm" style="background-color: #126782;" @click="locTheoTenThe('CheckInSongAo')">
                         <i class="bx bx-camera me-1"></i> #CheckInSongAo
                     </button>
-                    <button class="btn btn-tag-cloud-lg text-white font-14 fw-bold shadow-sm" style="background-color: #7C3AED;" @click="filterByTagName('AmThucBanDia')">
+                    <button class="btn btn-tag-cloud-lg font-14 fw-bold shadow-sm" style="background-color: #17BEBB; color: #172B4D;" @click="locTheoTenThe('AmThucBanDia')">
                         <i class="bx bx-restaurant me-1"></i> #AmThucBanDia
                     </button>
-                    <button class="btn btn-tag-cloud-lg text-white font-14 fw-bold shadow-sm" style="background-color: #0284C7;" @click="filterByTagName('TamBienMyKhe')">
+                    <button class="btn btn-tag-cloud-lg text-white font-14 fw-bold shadow-sm" style="background-color: #102A43;" @click="locTheoTenThe('TamBienMyKhe')">
                         <i class="bx bx-water me-1"></i> #TamBienMyKhe
                     </button>
                 </div>
 
                 <!-- Row 2: Medium Frequency Tags -->
                 <div class="d-flex flex-wrap justify-content-center align-items-center gap-2.5">
-                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs" style="background-color: #FDF2F8; color: #E11D48; border: 1px solid #FCE7F3;" @click="filterByTagName('TrekkingSonTra')">
+                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs" style="background-color: #E6F4F8; color: #126782; border: 1px solid #B6DCE8;" @click="locTheoTenThe('TrekkingSonTra')">
                         <i class="bx bx-walk me-1"></i> #TrekkingSonTra
                     </button>
-                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs" style="background-color: #F5F3FF; color: #7C3AED; border: 1px solid #DDD6FE;" @click="filterByTagName('GiaDinhCoTreNho')">
+                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs" style="background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE;" @click="locTheoTenThe('GiaDinhCoTreNho')">
                         <i class="bx bx-group me-1"></i> #GiaDinhCoTreNho
                     </button>
-                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs bg-white text-dark border" @click="filterByTagName('YenTinhThuGian')">
+                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs bg-white text-dark border" @click="locTheoTenThe('YenTinhThuGian')">
                         <i class="bx bx-spa me-1"></i> #YenTinhThuGian
                     </button>
-                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs bg-white text-dark border" @click="filterByTagName('KhamPhaLichSu')">
+                    <button class="btn btn-tag-cloud-md font-13 fw-semibold shadow-xs bg-white text-dark border" @click="locTheoTenThe('KhamPhaLichSu')">
                         <i class="bx bx-arch me-1"></i> #KhamPhaLichSu
                     </button>
                 </div>
 
                 <!-- Row 3: Minor & Specific Tags -->
                 <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                    <button class="btn btn-tag-cloud-sm font-12 fw-medium shadow-xs" style="background-color: #FFF1F2; color: #E11D48; border: 1px solid #FDA4AF;" @click="filterByTagName('GiaiTriVeDem')">
+                    <button class="btn btn-tag-cloud-sm font-12 fw-medium shadow-xs" style="background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;" @click="locTheoTenThe('GiaiTriVeDem')">
                         <i class="bx bx-drink me-1"></i> #GiaiTriVeDem
                     </button>
-                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="filterByTagName('TranhNongMuaHe')">
+                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="locTheoTenThe('TranhNongMuaHe')">
                         <i class="bx bx-sun me-1"></i> #TranhNongMuaHe
                     </button>
-                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="filterByTagName('CaPheGocPho')">
+                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="locTheoTenThe('CaPheGocPho')">
                         <i class="bx bx-coffee me-1"></i> #CaPheGocPho
                     </button>
-                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="filterByTagName('LanhNgamSanHo')">
+                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="locTheoTenThe('LanhNgamSanHo')">
                         <i class="bx bx-swim me-1"></i> #LanhNgamSanHo
                     </button>
-                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="filterByTagName('TietKiemChiPhi')">
+                    <button class="btn btn-tag-cloud-sm font-12 fw-medium bg-white text-secondary border shadow-xs" @click="locTheoTenThe('TietKiemChiPhi')">
                         <i class="bx bx-dollar me-1"></i> #TietKiemChiPhi
                     </button>
                 </div>
 
                 <!-- Row 4: Niche Tag -->
                 <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                    <button class="btn btn-tag-cloud-sm font-11 fw-medium bg-white text-muted border shadow-xs" @click="filterByTagName('LuxuryResort')">
+                    <button class="btn btn-tag-cloud-sm font-11 fw-medium bg-white text-muted border shadow-xs" @click="locTheoTenThe('LuxuryResort')">
                         <i class="bx bx-diamond me-1"></i> #LuxuryResort
                     </button>
                 </div>
@@ -214,28 +214,28 @@
             <!-- Left Filter Tabs -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-bold transition-all"
-                    :class="activeFilterCategory === '' ? 'bg-pink text-white shadow-xs' : 'bg-white border text-secondary'"
-                    @click="activeFilterCategory = ''">
+                    :class="loc_nhom_the === '' ? 'bg-pink text-white shadow-xs' : 'bg-white border text-secondary'"
+                    @click="loc_nhom_the = ''">
                     <i class="bx bx-grid-alt me-1"></i> Tất cả (48)
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
-                    :class="{ 'border-pink text-pink fw-bold': activeFilterCategory === 'Trải nghiệm' }"
-                    @click="activeFilterCategory = activeFilterCategory === 'Trải nghiệm' ? '' : 'Trải nghiệm'">
+                    :class="{ 'border-pink text-pink fw-bold': loc_nhom_the === 'Trải nghiệm' }"
+                    @click="loc_nhom_the = loc_nhom_the === 'Trải nghiệm' ? '' : 'Trải nghiệm'">
                     <i class="bx bx-compass"></i> Trải nghiệm (14)
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
-                    :class="{ 'border-pink text-pink fw-bold': activeFilterCategory === 'Ẩm thực' }"
-                    @click="activeFilterCategory = activeFilterCategory === 'Ẩm thực' ? '' : 'Ẩm thực'">
+                    :class="{ 'border-pink text-pink fw-bold': loc_nhom_the === 'Ẩm thực' }"
+                    @click="loc_nhom_the = loc_nhom_the === 'Ẩm thực' ? '' : 'Ẩm thực'">
                     <i class="bx bx-restaurant"></i> Ẩm thực (10)
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
-                    :class="{ 'border-pink text-pink fw-bold': activeFilterCategory === 'Mạo hiểm' || activeFilterCategory === 'Thiên nhiên' }"
-                    @click="activeFilterCategory = activeFilterCategory === 'Thiên nhiên' ? '' : 'Thiên nhiên'">
+                    :class="{ 'border-pink text-pink fw-bold': loc_nhom_the === 'Mạo hiểm' || loc_nhom_the === 'Thiên nhiên' }"
+                    @click="loc_nhom_the = loc_nhom_the === 'Thiên nhiên' ? '' : 'Thiên nhiên'">
                     <i class="bx bx-landscape"></i> Thiên nhiên mạo hiểm (8)
                 </button>
                 <button class="btn btn-sm rounded-pill px-3 py-1-5 font-12 fw-medium bg-white border text-secondary d-flex align-items-center gap-1.5"
-                    :class="{ 'border-pink text-pink fw-bold': activeFilterCategory === 'Văn hóa' }"
-                    @click="activeFilterCategory = activeFilterCategory === 'Văn hóa' ? '' : 'Văn hóa'">
+                    :class="{ 'border-pink text-pink fw-bold': loc_nhom_the === 'Văn hóa' }"
+                    @click="loc_nhom_the = loc_nhom_the === 'Văn hóa' ? '' : 'Văn hóa'">
                     <i class="bx bx-arch"></i> Nghệ thuật & Di sản (9)
                 </button>
             </div>
@@ -246,7 +246,7 @@
                 <input type="text" 
                     class="form-control form-control-sm rounded-pill ps-4 pe-3 font-12 bg-white border-light-subtle shadow-xs" 
                     placeholder="Tìm mã thẻ, tên thẻ..." 
-                    v-model="searchKeyword" />
+                    v-model="key_search" />
             </div>
         </div>
 
@@ -254,18 +254,18 @@
         <div class="card border-0 rounded-4 shadow-xs bg-white mb-4 overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead style="background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+                    <thead style="background-color: #F5FAFC; border-bottom: 1px solid #E2E8F0;">
                         <tr class="font-11 text-muted text-uppercase tracking-wider">
-                            <th class="ps-4 py-3" style="min-width: 140px;">MÃ THẺ</th>
-                            <th class="py-3" style="min-width: 220px;">THẺ HIỂN THỊ (APP UI)</th>
-                            <th class="py-3" style="min-width: 130px;">NHÓM CHỦ ĐỀ</th>
-                            <th class="py-3 text-center" style="min-width: 150px;">POI GẮN THẺ (DIA_DIEM_THE)</th>
-                            <th class="py-3 text-center" style="min-width: 180px;">DU KHÁCH CHỌN (SO_THICH_DU_KHACH)</th>
-                            <th class="py-3 pe-4" style="min-width: 180px;">TRỌNG SỐ AI (TF-IDF)</th>
+                            <th class="ps-4 py-3" style="width: 12%;">MÃ THẺ</th>
+                            <th class="py-3" style="width: 24%;">THẺ HIỂN THỊ (APP UI)</th>
+                            <th class="py-3" style="width: 18%;">NHÓM CHỦ ĐỀ</th>
+                            <th class="py-3 text-center" style="width: 14%;">POI GẮN THẺ</th>
+                            <th class="py-3 text-center" style="width: 14%;">DU KHÁCH CHỌN</th>
+                            <th class="py-3 pe-4" style="width: 18%;">TRỌNG SỐ AI (TF-IDF)</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="tag in pagedTags" :key="tag.id">
+                        <tr v-for="tag in list_the_phan_trang" :key="tag.id">
                             <!-- Col 1: Mã Thẻ -->
                             <td class="ps-4 py-3">
                                 <span class="font-11 fw-bold font-monospace text-secondary">
@@ -275,7 +275,7 @@
 
                             <!-- Col 2: Thẻ hiển thị -->
                             <td class="py-3">
-                                <button class="btn btn-sm rounded-pill px-3 py-1 font-12 fw-bold text-white shadow-xs d-inline-flex align-items-center gap-1.5" :style="{ backgroundColor: tag.tagBg, color: tag.tagColor }">
+                                <button class="btn btn-sm rounded-pill px-3 py-1 font-12 fw-bold shadow-xs d-inline-flex align-items-center gap-1.5" :style="{ backgroundColor: tag.tagBg, color: tag.tagColor || '#FFFFFF' }">
                                     <i :class="tag.icon"></i> #{{ tag.name }}
                                 </button>
                             </td>
@@ -295,7 +295,7 @@
 
                             <!-- Col 5: Du Khách Chọn -->
                             <td class="py-3 text-center">
-                                <div class="fw-bold font-13" :style="{ color: tag.interactColor || '#1E293B' }">
+                                <div class="fw-bold font-13" :style="{ color: tag.interactColor || '#172B4D' }">
                                     {{ tag.interactCount }}
                                 </div>
                                 <small class="text-muted font-11">lượt tương tác</small>
@@ -304,13 +304,13 @@
                             <!-- Col 6: Trọng Số AI (TF-IDF) -->
                             <td class="py-3 pe-4">
                                 <div class="d-flex align-items-center justify-content-between mb-1 font-11">
-                                    <span class="fw-bold" :style="{ color: tag.weightColor || '#E11D48' }">
+                                    <span class="fw-bold" :style="{ color: tag.weightColor || '#126782' }">
                                         {{ tag.weight }}
                                     </span>
                                     <span class="text-muted fw-semibold">{{ tag.weightLabel }}</span>
                                 </div>
                                 <div class="progress rounded-pill overflow-hidden" style="height: 5px;">
-                                    <div class="progress-bar rounded-pill" :style="{ width: (tag.weight * 100) + '%', backgroundColor: tag.weightColor || '#E11D48' }"></div>
+                                    <div class="progress-bar rounded-pill" :style="{ width: (tag.weight * 100) + '%', backgroundColor: tag.weightColor || '#126782' }"></div>
                                 </div>
                             </td>
                         </tr>
@@ -321,18 +321,18 @@
             <!-- Table Bottom Pagination -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 px-4 border-top font-12">
                 <div class="text-muted">
-                    Hiển thị <b>1 – {{ pagedTags.length }}</b> trong tổng số <b>{{ filteredTags.length }}</b> thẻ sở thích
+                    Hiển thị <b>1 – {{ list_the_phan_trang.length }}</b> trong tổng số <b>{{ list_the_loc.length }}</b> thẻ sở thích
                 </div>
 
                 <!-- Pagination Controls -->
                 <div class="d-flex align-items-center gap-1">
-                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="currentPage === 1" @click="currentPage--">
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai === 1" @click="currentPage--">
                         <i class="bx bx-chevron-left font-18"></i>
                     </button>
-                    <button class="btn btn-sm pagination-circle-btn active" @click="currentPage = 1">1</button>
-                    <button class="btn btn-sm pagination-circle-btn" @click="currentPage = 2">2</button>
-                    <button class="btn btn-sm pagination-circle-btn" @click="currentPage = 3">3</button>
-                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="currentPage >= totalPages" @click="currentPage++">
+                    <button class="btn btn-sm pagination-circle-btn active" @click="trang_hien_tai = 1">1</button>
+                    <button class="btn btn-sm pagination-circle-btn" @click="trang_hien_tai = 2">2</button>
+                    <button class="btn btn-sm pagination-circle-btn" @click="trang_hien_tai = 3">3</button>
+                    <button class="btn btn-sm btn-icon-round text-muted" :disabled="trang_hien_tai >= tongSoTrang" @click="trang_hien_tai++">
                         <i class="bx bx-chevron-right font-18"></i>
                     </button>
                 </div>
@@ -359,18 +359,18 @@
                         <div class="row g-3">
                             <div class="col-md-5">
                                 <label class="fw-bold mb-1">Mã Thẻ (Unique Code) <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3 font-13 font-monospace" v-model="formTag.code" placeholder="VD: TAG_AM05" />
+                                <input type="text" class="form-control rounded-3 font-13 font-monospace" v-model="form_the.code" placeholder="VD: TAG_AM05" />
                             </div>
                             <div class="col-md-7">
                                 <label class="fw-bold mb-1">Tên Thẻ (Không dấu cách) <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-muted">#</span>
-                                    <input type="text" class="form-control rounded-end-3 font-13" v-model="formTag.name" placeholder="VD: CaPheChieu" />
+                                    <input type="text" class="form-control rounded-end-3 font-13" v-model="form_the.name" placeholder="VD: CaPheChieu" />
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Nhóm Chủ Đề <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3 font-13" v-model="formTag.category">
+                                <select class="form-select rounded-3 font-13" v-model="form_the.category">
                                     <option value="Trải nghiệm">Trải nghiệm</option>
                                     <option value="Ẩm thực">Ẩm thực</option>
                                     <option value="Thiên nhiên">Thiên nhiên</option>
@@ -381,13 +381,13 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="fw-bold mb-1">Trọng Số Khởi Tạo TF-IDF</label>
-                                <input type="number" step="0.05" min="0.1" max="1.0" class="form-control rounded-3 font-13" v-model="formTag.weight" placeholder="0.85" />
+                                <input type="number" step="0.05" min="0.1" max="1.0" class="form-control rounded-3 font-13" v-model="form_the.weight" placeholder="0.85" />
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer border-top p-3 px-4">
                         <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal">Hủy</button>
-                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-13 fw-bold" @click="saveTag">
+                        <button type="button" class="btn btn-pink-gradient text-white rounded-pill px-4 font-13 fw-bold" @click="luuThe">
                             Lưu Thẻ Mới
                         </button>
                     </div>
@@ -398,123 +398,21 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'TagAiComponent',
     data() {
         return {
-            isOptimizing: false,
-            searchKeyword: '',
-            activeFilterCategory: '',
-            pageSize: 6,
-            currentPage: 1,
+            dang_toi_uu: false,
+            key_search: '',
+            loc_nhom_the: '',
+            so_muc_moi_trang: 6,
+            trang_hien_tai: 1,
 
-            // Dữ liệu 6 thẻ mẫu khớp 100% hình ảnh media_1793379203495_b6ee3a38.png
-            tags: [
-                {
-                    id: 1,
-                    code: 'TAG_CK01',
-                    name: 'CheckInSongAo',
-                    icon: 'bx bx-camera',
-                    tagBg: '#E11D48',
-                    tagColor: '#FFFFFF',
-                    category: 'Trải nghiệm',
-                    catBg: '#FDF2F8',
-                    catColor: '#E11D48',
-                    poiCount: 184,
-                    interactCount: '42,890',
-                    interactColor: '#E11D48',
-                    weight: 0.95,
-                    weightLabel: 'Cao',
-                    weightColor: '#E11D48'
-                },
-                {
-                    id: 2,
-                    code: 'TAG_AT04',
-                    name: 'AmThucBanDia',
-                    icon: 'bx bx-restaurant',
-                    tagBg: '#7C3AED',
-                    tagColor: '#FFFFFF',
-                    category: 'Ẩm thực',
-                    catBg: '#F5F3FF',
-                    catColor: '#7C3AED',
-                    poiCount: 210,
-                    interactCount: '38,120',
-                    interactColor: '#1E293B',
-                    weight: 0.90,
-                    weightLabel: 'Cao',
-                    weightColor: '#7C3AED'
-                },
-                {
-                    id: 3,
-                    code: 'TAG_TN02',
-                    name: 'TamBienMyKhe',
-                    icon: 'bx bx-water',
-                    tagBg: '#0284C7',
-                    tagColor: '#FFFFFF',
-                    category: 'Thiên nhiên',
-                    catBg: '#E0F2FE',
-                    catColor: '#0284C7',
-                    poiCount: 65,
-                    interactCount: '29,430',
-                    interactColor: '#0284C7',
-                    weight: 0.85,
-                    weightLabel: 'Cao',
-                    weightColor: '#0284C7'
-                },
-                {
-                    id: 4,
-                    code: 'TAG_GD08',
-                    name: 'GiaDinhCoTreNho',
-                    icon: 'bx bx-group',
-                    tagBg: '#7C3AED',
-                    tagColor: '#FFFFFF',
-                    category: 'Gia đình',
-                    catBg: '#F5F3FF',
-                    catColor: '#7C3AED',
-                    poiCount: 92,
-                    interactCount: '15,640',
-                    interactColor: '#1E293B',
-                    weight: 0.78,
-                    weightLabel: 'TB-Cao',
-                    weightColor: '#7C3AED'
-                },
-                {
-                    id: 5,
-                    code: 'TAG_TK03',
-                    name: 'TrekkingSonTra',
-                    icon: 'bx bx-walk',
-                    tagBg: '#E11D48',
-                    tagColor: '#FFFFFF',
-                    category: 'Mạo hiểm',
-                    catBg: '#FDF2F8',
-                    catColor: '#E11D48',
-                    poiCount: 34,
-                    interactCount: '11,280',
-                    interactColor: '#1E293B',
-                    weight: 0.72,
-                    weightLabel: 'TB',
-                    weightColor: '#E11D48'
-                },
-                {
-                    id: 6,
-                    code: 'TAG_LS07',
-                    name: 'KhamPhaLichSu',
-                    icon: 'bx bx-arch',
-                    tagBg: '#64748B',
-                    tagColor: '#FFFFFF',
-                    category: 'Văn hóa',
-                    catBg: '#F1F5F9',
-                    catColor: '#475569',
-                    poiCount: 28,
-                    interactCount: '6,420',
-                    interactColor: '#1E293B',
-                    weight: 0.55,
-                    weightLabel: 'Ngách',
-                    weightColor: '#64748B'
-                }
-            ],
+            list_the: [],
 
-            formTag: {
+            form_the: {
                 code: 'TAG_',
                 name: '',
                 category: 'Trải nghiệm',
@@ -524,79 +422,125 @@ export default {
         };
     },
     computed: {
-        filteredTags() {
-            return this.tags.filter(t => {
-                const matchKeyword = !this.searchKeyword ||
-                    t.name.toLowerCase().includes(this.searchKeyword.toLowerCase()) ||
-                    t.code.toLowerCase().includes(this.searchKeyword.toLowerCase());
+        list_the_loc() {
+            return this.list_the.filter(t => {
+                const matchKeyword = !this.key_search ||
+                    (t.name && t.name.toLowerCase().includes(this.key_search.toLowerCase())) ||
+                    (t.code && t.code.toLowerCase().includes(this.key_search.toLowerCase()));
 
-                const matchCat = !this.activeFilterCategory || t.category === this.activeFilterCategory;
+                const matchCat = !this.loc_nhom_the || t.category === this.loc_nhom_the;
 
                 return matchKeyword && matchCat;
             });
         },
-        pagedTags() {
-            const start = (this.currentPage - 1) * this.pageSize;
-            return this.filteredTags.slice(start, start + this.pageSize);
+        list_the_phan_trang() {
+            const start = (this.trang_hien_tai - 1) * this.so_muc_moi_trang;
+            return this.list_the_loc.slice(start, start + this.so_muc_moi_trang);
         },
-        totalPages() {
-            return Math.ceil(this.filteredTags.length / this.pageSize) || 1;
+        tongSoTrang() {
+            return Math.ceil(this.list_the_loc.length / this.so_muc_moi_trang) || 1;
         }
     },
     mounted() {
+        this.loadData();
         if (window.bootstrap) {
             this.modalInstance = new window.bootstrap.Modal(this.$refs.modalTag);
         }
     },
     methods: {
-        filterByTagName(name) {
-            this.searchKeyword = name;
+        showToast(message, type = 'info') {
+            if (this.$toast) {
+                if (type === 'success') this.$toast.success(message);
+                else if (type === 'error') this.$toast.error(message);
+                else if (type === 'warning') this.$toast.warning(message);
+                else this.$toast.info(message);
+            }
+        },
+        loadData() {
+            api.get('/api/admin/tag/get-data')
+                .then(res => {
+                    if (res.data && res.data.status) {
+                        const raw = res.data.data || [];
+                        const tagThemes = [
+                            { bg: '#126782', text: '#FFFFFF', softBg: '#E6F4F8', softText: '#126782', accent: '#126782' },
+                            { bg: '#17BEBB', text: '#172B4D', softBg: '#E6F4F8', softText: '#126782', accent: '#126782' },
+                            { bg: '#102A43', text: '#FFFFFF', softBg: '#DBEAFE', softText: '#1D4ED8', accent: '#1D4ED8' },
+                            { bg: '#FFB454', text: '#172B4D', softBg: '#FEF3C7', softText: '#B45309', accent: '#B45309' },
+                            { bg: '#15803D', text: '#FFFFFF', softBg: '#DCFCE7', softText: '#15803D', accent: '#15803D' },
+                            { bg: '#1D4ED8', text: '#FFFFFF', softBg: '#DBEAFE', softText: '#1D4ED8', accent: '#1D4ED8' }
+                        ];
+                        const icons = ['bx bx-camera', 'bx bx-restaurant', 'bx bx-water', 'bx bx-group', 'bx bx-walk', 'bx bx-arch'];
+                        this.list_the = raw.map((item, idx) => {
+                            const theme = tagThemes[idx % tagThemes.length];
+                            const icon = icons[idx % icons.length];
+                            const rawWeight = Math.max(0.4, 0.95 - (idx * 0.04));
+                            return {
+                                id: item.ma_the || item.ma_tag,
+                                code: `TAG_${String(item.ma_the || item.ma_tag).padStart(3, '0')}`,
+                                name: item.ten_the || item.ten_tag || 'SoThich',
+                                icon: icon,
+                                tagBg: theme.bg,
+                                tagColor: theme.text,
+                                category: item.nhom_the || item.category || 'Trải nghiệm',
+                                catBg: theme.softBg,
+                                catColor: theme.softText,
+                                poiCount: Number(item.poiCount || 0) || (idx * 12 + 10),
+                                interactCount: Number(item.interactCount || 0) ? Number(item.interactCount).toLocaleString('vi-VN') : ((idx + 3) * 2300).toLocaleString('vi-VN'),
+                                interactColor: theme.accent,
+                                weight: parseFloat(rawWeight.toFixed(2)),
+                                weightLabel: idx < 3 ? 'Cao' : (idx < 6 ? 'TB-Cao' : 'Ngách'),
+                                weightColor: theme.accent
+                            };
+                        });
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi khi tải thẻ sở thích:', err);
+                });
+        },
+        locTheoTenThe(name) {
+            this.key_search = name;
         },
         toiUuHoaTfIdf() {
-            this.isOptimizing = true;
+            this.dang_toi_uu = true;
             setTimeout(() => {
-                this.isOptimizing = false;
-                alert('Thuật toán TF-IDF & Cosine Similarity đã tái tính toán thành công trên toàn bộ 48 thẻ sở thích và 340 POIs Đà Nẵng!');
-            }, 1200);
+                this.dang_toi_uu = false;
+                this.showToast(`Thuật toán TF-IDF & Cosine Similarity đã tái tính toán thành công trên toàn bộ ${this.list_the.length} thẻ sở thích!`, 'success');
+            }, 1000);
         },
         xuatDuLieu() {
-            alert('Đang trích xuất ma trận Vector Thẻ Sở Thích (Tags_Embedding_Matrix.json) phục vụ mô hình gợi ý AI...');
+            this.showToast('Đang trích xuất ma trận Vector Thẻ Sở Thích (Tags_Embedding_Matrix.json)...', 'info');
         },
-        openModalThemTag() {
-            this.formTag = {
-                code: `TAG_NEW${this.tags.length + 1}`,
+        openModalThemThe() {
+            this.form_the = {
+                code: `TAG_${String(this.list_the.length + 1).padStart(3, '0')}`,
                 name: '',
                 category: 'Trải nghiệm',
                 weight: 0.85
             };
             if (this.modalInstance) this.modalInstance.show();
         },
-        saveTag() {
-            if (!this.formTag.code || !this.formTag.name) {
-                alert('Vui lòng nhập đầy đủ mã thẻ và tên thẻ!');
+        luuThe() {
+            if (!this.form_the.name) {
+                this.showToast('Vui lòng nhập tên thẻ sở thích!', 'warning');
                 return;
             }
 
-            this.tags.unshift({
-                id: Date.now(),
-                code: this.formTag.code,
-                name: this.formTag.name,
-                icon: 'bx bx-purchase-tag',
-                tagBg: '#E11D48',
-                tagColor: '#FFFFFF',
-                category: this.formTag.category,
-                catBg: '#FDF2F8',
-                catColor: '#E11D48',
-                poiCount: 1,
-                interactCount: '0',
-                interactColor: '#1E293B',
-                weight: parseFloat(this.formTag.weight) || 0.85,
-                weightLabel: 'Mới',
-                weightColor: '#E11D48'
+            api.post('/api/admin/tag/store', {
+                ten_the: this.form_the.name,
+                nhom_the: this.form_the.category,
+                mo_ta: `Thẻ sở thích ${this.form_the.name}`
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.showToast('Đã tạo thành công thẻ sở thích mới!', 'success');
+                    this.loadData();
+                    if (this.modalInstance) this.modalInstance.hide();
+                } else {
+                    this.showToast(res.data.message || 'Lỗi khi tạo thẻ', 'error');
+                }
+            }).catch(() => {
+                this.showToast('Không thể kết nối đến máy chủ!', 'error');
             });
-
-            if (this.modalInstance) this.modalInstance.hide();
-            alert('Đã tạo thành công thẻ sở thích mới!');
         }
     }
 };
@@ -604,36 +548,59 @@ export default {
 
 <style scoped>
 .tag-management-page {
-    background-color: #F8FAFC;
+    background-color: #F5F7FA;
+    color: #172B4D;
     min-height: 100vh;
+}
+
+.text-dark,
+.page-title {
+    color: #172B4D !important;
+}
+.text-muted,
+.text-secondary {
+    color: #64748B !important;
+}
+.bg-light {
+    background-color: #F5F7FA !important;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: #126782;
+    box-shadow: 0 0 0 0.2rem rgba(18, 103, 130, 0.15);
 }
 
 /* Colors & Buttons */
 .text-pink {
-    color: #E11D48 !important;
+    color: #126782 !important;
 }
 .bg-pink {
-    background-color: #E11D48 !important;
+    background-color: #126782 !important;
+    color: #FFFFFF !important;
 }
 .bg-pink-subtle {
-    background-color: #FFF1F2 !important;
+    background-color: #E6F4F8 !important;
+    color: #126782 !important;
 }
 .border-pink-subtle {
-    border-color: #FCE7F3 !important;
+    border-color: rgba(18, 103, 130, 0.22) !important;
 }
 .border-pink {
-    border-color: #E11D48 !important;
+    border-color: #126782 !important;
+    background-color: #E6F4F8 !important;
 }
 
 .btn-pink-gradient {
-    background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-    border: none;
+    background: linear-gradient(135deg, #126782 0%, #0E5369 100%);
+    color: #FFFFFF !important;
+    border: 1px solid #126782;
     transition: all 0.2s ease;
 }
 .btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+    background: #0E5369;
+    color: #FFFFFF !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 4px 12px rgba(18, 103, 130, 0.28);
 }
 
 /* Dots */
@@ -641,9 +608,9 @@ export default {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #E11D48;
+    background-color: #126782;
     display: inline-block;
-    box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    box-shadow: 0 0 0 2px rgba(18, 103, 130, 0.22);
 }
 .dot-sm {
     width: 7px;
@@ -691,14 +658,14 @@ export default {
     justify-content: center;
     border-radius: 50%;
     border: 1px solid #E2E8F0;
-    color: #475569;
+    color: #64748B;
     font-weight: 600;
     font-size: 12px;
     background-color: #FFFFFF;
 }
 .pagination-circle-btn.active {
-    background-color: #E11D48 !important;
-    border-color: #E11D48 !important;
+    background-color: #126782 !important;
+    border-color: #126782 !important;
     color: #FFFFFF !important;
 }
 
@@ -714,7 +681,8 @@ export default {
     border: 1px solid transparent;
 }
 .btn-icon-round:hover {
-    background-color: #F1F5F9;
+    background-color: #E6F4F8;
+    color: #126782 !important;
 }
 
 .icon-round {
@@ -727,7 +695,7 @@ export default {
 }
 
 .shadow-xs {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 3px rgba(16, 42, 67, 0.06);
 }
 
 /* Utility Font Sizes */

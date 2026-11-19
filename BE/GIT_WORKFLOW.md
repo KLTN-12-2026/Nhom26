@@ -1,5 +1,6 @@
-# 🦊 HƯỚNG DẪN GIT TOÀN TẬP
-### Dành cho team 5 người — Dự án Laravel API Backend trên GitLab
+# 🐙 HƯỚNG DẪN GIT TOÀN TẬP
+### Dành cho team 5 người — Dự án Fullstack Laravel API & Vue.js trên GitHub
+### Kho lưu trữ chính thức: https://github.com/KLTN-12-2026/Nhom26.git
 
 ---
 
@@ -19,10 +20,10 @@
 1. [Git là gì? Tại sao cần dùng?](#1-git-là-gì)
 2. [Cài đặt & Cấu hình ban đầu](#2-cài-đặt--cấu-hình)
 3. [Mô hình nhánh của dự án](#3-mô-hình-nhánh)
-4. [Thiết lập repo GitLab (làm 1 lần)](#4-thiết-lập-repo-gitlab)
+4. [Thiết lập repo GitHub (làm 1 lần)](#4-thiết-lập-repo-github)
 5. [Quy trình làm việc hàng ngày](#5-quy-trình-làm-việc-hàng-ngày)
 6. [Quy tắc đặt tên branch & commit](#6-quy-tắc-đặt-tên)
-7. [Merge Request (MR) trên GitLab](#7-merge-request)
+7. [Pull Request (PR) trên GitHub](#7-pull-request)
 8. [Xử lý Conflict](#8-xử-lý-conflict)
 9. [Bảng lệnh Git hay dùng](#9-bảng-lệnh-hay-dùng)
 10. [Lỗi phổ biến & cách fix](#10-lỗi-phổ-biến--cách-fix)
@@ -41,12 +42,12 @@
 - **Quay lại** phiên bản cũ khi code bị lỗi
 - **Phân nhánh** để thử tính năng mới mà không ảnh hưởng code đang chạy
 
-**GitLab** là website lưu trữ code Git trên cloud, có giao diện web để review code và quản lý dự án.
+**GitHub** là nền tảng lưu trữ code Git trên cloud phổ biến nhất thế giới, cung cấp giao diện web mạnh mẽ để review code qua Pull Request (PR), quản lý dự án (Issues, Projects) và tích hợp CI/CD.
 
 ### Luồng dữ liệu Git
 
 ```
-[Máy của bạn]                          [GitLab - Cloud]
+[Máy của bạn]                          [GitHub - Cloud]
 ─────────────────────────────────────────────────────────
  Working Dir  →(git add)→  Staging  →(git push)→  Remote
     ↑                                      |
@@ -58,11 +59,11 @@
 | **Working Directory** | Thư mục code đang làm việc |
 | **Staging Area** | Vùng chuẩn bị commit (sau `git add`) |
 | **Local Repository** | Lịch sử commit trên máy bạn |
-| **Remote Repository** | Repo trên GitLab |
+| **Remote Repository** | Repo trên GitHub (`origin`) |
 | **Branch** | Nhánh làm việc độc lập |
 | **Commit** | Một bản lưu checkpoint của code |
 | **Merge** | Gộp code từ 2 nhánh lại |
-| **Pull Request / MR** | Yêu cầu gộp code, được review trước |
+| **Pull Request (PR)** | Yêu cầu gộp code, được review trước |
 
 ---
 
@@ -92,22 +93,31 @@ git config --global core.editor "code --wait"
 git config --list
 ```
 
-> ⚠️ **Quan trọng:** `user.email` phải trùng với email đăng ký GitLab để hiển thị avatar đúng.
+> ⚠️ **Quan trọng:** `user.email` phải trùng với email tài khoản GitHub của bạn để hiển thị đúng avatar và tính điểm đóng góp (contributions streak) trên GitHub.
 
-### 2.3 — Cấu hình SSH Key (để không nhập password mỗi lần push)
+### 2.3 — Cấu hình xác thực GitHub (SSH hoặc Personal Access Token)
 
+#### Cách 1: Dùng SSH Key (Khuyên dùng)
 ```bash
 # Bước 1: Tạo SSH key
-ssh-keygen -t ed25519 -C "email@gmail.com"
+ssh-keygen -t ed25519 -C "email_github_cua_ban@gmail.com"
 # Nhấn Enter 3 lần (chấp nhận mặc định)
 
 # Bước 2: Copy public key
-# Windows:
+# Windows (PowerShell):
+cat ~/.ssh/id_ed25519.pub
+# Hoặc CMD:
 type %USERPROFILE%\.ssh\id_ed25519.pub
 
-# Bước 3: Thêm vào GitLab
-# GitLab → Avatar → Preferences → SSH Keys → Paste key → Add
+# Bước 3: Thêm vào GitHub
+# GitHub → Avatar (góc trên bên phải) → Settings → SSH and GPG keys → New SSH key
+# Title: Đặt tên máy (vd: Laptop-Ca-Nhan)
+# Key type: Authentication Key
+# Key: Dán toàn bộ nội dung vừa copy vào → Click "Add SSH key"
 ```
+
+#### Cách 2: Dùng HTTPS + Git Credential Manager
+Khi clone hoặc push qua link HTTPS `https://github.com/KLTN-12-2026/Nhom26.git`, cửa sổ đăng nhập GitHub (GitHub Login UI / Browser) sẽ hiện lên 1 lần duy nhất, bạn chỉ cần bấm **Sign in with your browser** là hoàn tất.
 
 ---
 
@@ -130,154 +140,138 @@ Dự án dùng mô hình **Git Flow đơn giản hóa** với 3 loại nhánh:
 
 | Nhánh | Ai push? | Mục đích | Tạo từ đâu? |
 |---|---|---|---|
-| `main` | **Git Master** (chỉ merge MR) | Code đang chạy thật | — |
-| `dev` | **Git Master** (chỉ merge MR) | Tích hợp code cả team | `main` |
-| `feature/*` | Mỗi Dev tự push | Làm tính năng mới | `dev` |
-| `bugfix/*` | Mỗi Dev tự push | Sửa lỗi trong dev | `dev` |
+| `main` | **Git Master** (chỉ merge PR) | Code đang chạy thật / chuẩn chung | — |
+| `dev` | **Git Master** (chỉ merge PR) | Tích hợp code cả team (nếu có tách dev) | `main` |
+| `feature/*` | Mỗi Dev tự push | Làm tính năng mới được giao | `main` (hoặc `dev`) |
+| `bugfix/*` | Mỗi Dev tự push | Sửa lỗi trong quá trình phát triển | `main` (hoặc `dev`) |
 | `hotfix/*` | Git Master | Vá lỗi khẩn trên production | `main` |
 
 ### Vòng đời của một feature
 
 ```
-dev  →  feature/xxx  →  (MR)  →  dev  →  (MR)  →  main
- ↑         làm việc      review     tích hợp  release
+main  →  feature/xxx  →  (Pull Request)  →  Review & Test  →  Merge vào main
 ```
 
 ---
 
-## 4. THIẾT LẬP REPO GITLAB
+## 4. THIẾT LẬP REPO GITHUB
 
-> **Chỉ làm 1 lần khi bắt đầu dự án. Một người làm, 4 người còn lại chỉ cần clone.**
+> **Repo chính thức của dự án:** `https://github.com/KLTN-12-2026/Nhom26.git`
 
-### 4.1 — Tạo Project trên GitLab
+### 4.1 — Thông tin Repository trên GitHub
 
 ```
-1. Đăng nhập gitlab.com
-2. New Project → Create blank project
-3. Project name: kltnt12-BE
-4. Visibility Level: Private
-5. Bỏ tick "Initialize repository with a README"
-6. Create project
+Organization: KLTN-12-2026
+Repository:   Nhom26
+HTTPS URL:    https://github.com/KLTN-12-2026/Nhom26.git
+SSH URL:      git@github.com:KLTN-12-2026/Nhom26.git
 ```
 
-### 4.2 — Đẩy code lên lần đầu (trên máy người tạo repo)
+### 4.2 — Cấu hình remote kết nối GitHub (trên máy local)
 
 ```bash
-cd C:\laragon\www\kltnt12\BE
+# Kiểm tra remote hiện tại
+git remote -v
 
-git init
-git add .
-git commit -m "chore: khởi tạo dự án Laravel"
-git branch -M main
-git remote add origin git@gitlab.com:ten-nhom/kltnt12-BE.git
-git push -u origin main
+# Nếu chưa có origin, thêm origin trỏ về GitHub:
+git remote add origin https://github.com/KLTN-12-2026/Nhom26.git
 
-# Tạo nhánh dev
-git checkout -b dev
-git push -u origin dev
+# Nếu origin đang trỏ về địa chỉ khác, cập nhật lại:
+git remote set-url origin https://github.com/KLTN-12-2026/Nhom26.git
+
+# Kiểm tra lại kết nối:
+git fetch origin
 ```
 
-### 4.3 — Tạo file .gitignore (TRƯỚC KHI commit lần đầu)
+### 4.3 — Tạo file .gitignore (Bắt buộc)
 
-Tạo file `.gitignore` ở thư mục gốc BE:
+Dự án gồm cả `BE/` (Laravel) và `FE/` (Vue.js). File `.gitignore` ở thư mục gốc phải bỏ qua các file nhạy cảm:
 
 ```gitignore
-# Laravel
-/vendor
-/node_modules
-/public/hot
-/public/storage
-/storage/*.key
-.env
-.env.backup
-.env.production
-.env.testing
+# Laravel Backend
+/BE/vendor
+/BE/node_modules
+/BE/.env
+/BE/.env.backup
+/BE/storage/*.key
+/BE/storage/logs/*.log
+/BE/storage/framework/cache/data/*
+/BE/storage/framework/sessions/*
+/BE/storage/framework/views/*
+/BE/bootstrap/cache/*.php
 
-# Testing
-.phpunit.result.cache
-/coverage
+# Vue Frontend
+/FE/node_modules
+/FE/dist
+/FE/.env.local
 
-# IDE
-/.idea
-/.vscode
-*.sublime-project
-*.sublime-workspace
-
-# OS
+# IDE & OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-
-# Database
-*.sqlite
-*.sqlite3
-
-# Logs
 *.log
-/storage/logs/*.log
-
-# Cache
-/storage/framework/cache/data/*
-/storage/framework/sessions/*
-/storage/framework/views/*
-/bootstrap/cache/*.php
 ```
 
-### 4.4 — Protected Branches (Quan trọng!)
+### 4.4 — Protected Branches trên GitHub (Quan trọng!)
+
+Thiết lập để bảo vệ nhánh `main` không bị ghi đè:
 
 ```
-GitLab → Settings → Repository → Protected Branches
+GitHub → Repository (Nhom26) → Settings → Branches → Add branch protection rule
+(hoặc Settings → Rules → Rulesets)
 
-Nhánh: main
-  ✅ Allowed to merge: Maintainers only
-  ❌ Allowed to push: No one
-
-Nhánh: dev
-  ✅ Allowed to merge: Maintainers only
-  ❌ Allowed to push: No one
+Branch name pattern: main
+  ✅ Require a pull request before merging
+     - Require approvals: 1 (yêu cầu ít nhất 1 người review duyệt)
+  ✅ Do not allow bypassing the above settings (áp dụng cho cả Admin)
 ```
 
-> Cài này giúp **không ai push thẳng vào main/dev** được, buộc phải tạo MR.
+> Cài đặt này giúp **không ai push thẳng vào `main`**, bắt buộc phải tạo Pull Request (PR) để Git Master / thành viên khác review trước khi merge.
 
-### 4.5 — Mời thành viên
+### 4.5 — Mời thành viên (Collaborators)
 
 ```
-GitLab → Project → Members → Invite Members
+GitHub → Repository (Nhom26) → Settings → Collaborators → Add people
 
-Người tạo repo       → Maintainer  (Git Master)
-4 thành viên còn lại → Developer
+- Nhập username GitHub hoặc email của từng thành viên trong team 5 người.
+- Mỗi thành viên kiểm tra email hoặc vào thông báo GitHub để Accept Invite.
 ```
 
 ### 4.6 — Clone về máy (Mỗi thành viên làm)
 
 ```bash
-# Chuyển đến thư mục muốn đặt project
-cd C:\laragon\www
+# Chuyển đến thư mục muốn đặt dự án
+cd "D:\DO AN TOT NGHIEP"
 
-# Clone repo
-git clone git@gitlab.com:ten-nhom/kltnt12-BE.git kltnt12/BE
+# Clone repo GitHub về máy
+git clone https://github.com/KLTN-12-2026/Nhom26.git kltnt12nhom26
 
 # Vào thư mục
-cd kltnt12/BE
+cd kltnt12nhom26
 
 # Kiểm tra remote
 git remote -v
-# origin  git@gitlab.com:ten-nhom/kltnt12-BE.git (fetch)
-# origin  git@gitlab.com:ten-nhom/kltnt12-BE.git (push)
-
-# Xem nhánh có sẵn
-git branch -a
-# * main
-#   remotes/origin/main
-#   remotes/origin/dev
-
-# Track nhánh dev về local
-git checkout -b dev origin/dev
+# origin  https://github.com/KLTN-12-2026/Nhom26.git (fetch)
+# origin  https://github.com/KLTN-12-2026/Nhom26.git (push)
 ```
 
 ### 4.7 — Cài dependencies sau khi clone
 
 ```bash
+# Cài Backend (Laravel)
+cd BE
 composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+
+# Cài Frontend (Vue.js)
+cd ../FE
+npm install
+npm run dev
+```
 cp .env.example .env
 php artisan key:generate
 # Cấu hình DB trong .env rồi:
@@ -298,7 +292,7 @@ php artisan db:seed
 #### ❓ Tại sao BẮT BUỘC phải làm đúng quy trình này?
 1. **Tránh xung đột (Merge Conflict) thảm họa:** Trong khi bạn nghỉ hoặc làm việc khác, đồng đội đã merge code mới (tạo bảng mới, cập nhật route, sửa controller...) vào `main`. Nếu không `git pull origin main` trước, nhánh mới của bạn sẽ sinh ra từ code cũ ➔ khi xong merge vào sẽ bị xung đột nặng nề!
 2. **Bảo vệ nhánh `main`:** Nhánh `main` là code chuẩn dùng chung của cả nhóm. Tuyệt đối **KHÔNG ĐƯỢC PHÉP CODE TRỰC TIẾP TRÊN `main`**.
-3. **Mỗi chức năng một nhánh riêng:** Giúp bạn tự do test, commit, sửa lỗi mà không làm ảnh hưởng đến code của người khác; Git Master cũng dễ dàng review và duyệt code qua Merge Request (MR).
+3. **Mỗi chức năng một nhánh riêng:** Giúp bạn tự do test, commit, sửa lỗi mà không làm ảnh hưởng đến code của người khác; Git Master cũng dễ dàng review và duyệt code qua Pull Request (PR).
 
 ---
 
@@ -450,7 +444,7 @@ git commit -m "seed: thêm NguyenLieuSeeder với 10 nguyên liệu mẫu"
 
 ---
 
-### ☁️ CUỐI BUỔI — Push lên GitLab
+### ☁️ CUỐI BUỔI — Push lên GitHub
 
 ```bash
 # Lần đầu push nhánh mới (-u để set upstream)
@@ -462,20 +456,20 @@ git push
 # Kết quả mong đợi:
 # Enumerating objects: 15, done.
 # Counting objects: 100% (15/15), done.
-# To gitlab.com:ten-nhom/kltnt12-BE.git
+# To https://github.com/KLTN-12-2026/Nhom26.git
 #  * [new branch]      feature/quan-ly-nguyen-lieu -> feature/quan-ly-nguyen-lieu
 ```
 
 ---
 
-### 🔁 GIỮA CHỪNG — Cập nhật code mới từ dev (khi người khác đã merge)
+### 🔁 GIỮA CHỪNG — Cập nhật code mới từ main (khi người khác đã merge)
 
 ```bash
-# Khi đang ở feature branch và muốn lấy code mới từ dev
-git checkout dev
-git pull origin dev
+# Khi đang ở feature branch và muốn lấy code mới nhất từ main
+git checkout main
+git pull origin main
 git checkout feature/quan-ly-nguyen-lieu
-git merge dev
+git merge main
 
 # Nếu có conflict: xem phần 8 để xử lý
 # Nếu không có conflict:
@@ -484,21 +478,21 @@ git push
 
 ---
 
-### ✅ HOÀN THÀNH TASK — Tạo Merge Request
+### ✅ HOÀN THÀNH TASK — Tạo Pull Request (PR)
 
 ```bash
-# 1. Cập nhật code mới từ dev lần cuối
-git checkout dev
-git pull origin dev
+# 1. Cập nhật code mới từ main lần cuối
+git checkout main
+git pull origin main
 git checkout feature/quan-ly-nguyen-lieu
-git merge dev
+git merge main
 
 # 2. Resolve conflict nếu có (xem phần 8)
 
-# 3. Push lên GitLab
+# 3. Push lên GitHub
 git push
 
-# 4. Vào GitLab tạo MR (xem phần 7)
+# 4. Vào GitHub tạo PR (xem phần 7)
 ```
 
 ---
@@ -567,25 +561,26 @@ git commit -m "."
 
 ---
 
-## 7. MERGE REQUEST
+## 7. PULL REQUEST (PR)
 
-### 7.1 — Tạo MR trên GitLab
+### 7.1 — Tạo PR trên GitHub
 
 ```
-Vào GitLab repo → Merge Requests → New Merge Request
-
-Source branch: feature/quan-ly-nguyen-lieu
-Target branch: dev
-→ Click "Compare branches and continue"
+1. Truy cập repo GitHub: https://github.com/KLTN-12-2026/Nhom26
+2. Chọn tab "Pull requests" → Bấm nút "New pull request"
+3. Thiết lập nhánh:
+   base: main (nhánh đích muốn gộp vào)
+   compare: feature/quan-ly-nguyen-lieu (nhánh của bạn)
+4. Bấm "Create pull request"
 ```
 
-**Điền thông tin MR:**
+**Điền thông tin PR:**
 
 ```markdown
 Title: [feat] Thêm module quản lý nguyên liệu
 
 Description:
-## 📋 Đã làm trong MR này
+## 📋 Đã làm trong PR này
 - Tạo migration bảng `nguyen_lieus`
 - Tạo Model `NguyenLieu` với SoftDeletes, constants TRANG_THAI
 - Tạo `NguyenLieuController` với: getData, store, update, destroy, changeStatus
@@ -607,38 +602,42 @@ Description:
 - Validate đầy đủ theo chuẩn CODING_STYLE.md
 ```
 
-**Cài thêm:**
+**Cài đặt bên cột phải (GitHub Sidebar):**
 ```
-Assignee: @git_master (người review)
-Labels: In Progress → Ready (khi gửi)
+Reviewers: Chọn Git Master hoặc thành viên cần review
+Assignees: Gán chính bạn (người thực hiện PR)
+Labels: enhancement / bug / documentation...
 ```
 
-### 7.2 — Review MR (Git Master làm)
+### 7.2 — Review PR (Git Master làm)
 
 ```
-Vào MR → Tab "Changes"
+Vào PR → Tab "Files changed"
 
 Review những điều sau:
-□ Tên file, class đúng convention?
+□ Tên file, class đúng convention CODING_STYLE.md?
 □ Có SoftDeletes trong Model?
 □ Route dùng POST cho delete/update?
-□ Response có status 0/1?
+□ Response có status 0/1, HTTP status 200?
 □ Validate đầy đủ trong FormRequest?
-□ Không có file thừa (.env, vendor/)?
+□ Không có file thừa (.env, vendor/, node_modules/)?
 
 Nếu cần sửa:
-→ Click vào dòng code → Comment → Submit review
+→ Bấm dấu "+" trên dòng code → Comment yêu cầu sửa → Bấm "Start a review" (hoặc "Add single comment")
+→ Sau khi review xong, bấm "Review changes" → Chọn "Request changes" hoặc "Comment"
 
 Nếu OK:
-→ Approve → Merge → Delete source branch ✅
+→ Bấm "Review changes" → Chọn "Approve" → "Submit review"
+→ Bấm nút "Merge pull request" → "Confirm merge"
+→ Bấm "Delete branch" để dọn dẹp nhánh feature trên GitHub ✅
 ```
 
-### 7.3 — Vòng đời MR
+### 7.3 — Vòng đời PR
 
 ```
-Tạo MR → In Review → (cần sửa?) → Approved → Merged → Branch xóa
+Tạo PR → In Review → (cần sửa?) → Approved → Merged → Branch xóa
               ↓ yes
-         Sửa code → Push → MR tự cập nhật → Review lại
+         Sửa code ở máy → Push → PR trên GitHub tự động cập nhật → Review lại
 ```
 
 ---
@@ -876,20 +875,21 @@ git push
 
 ---
 
-### ❌ Lỗi 2: Push bị cấm vào main/dev (Protected Branch)
+### ❌ Lỗi 2: Push bị cấm vào main (Protected Branch)
 
 ```
-remote: GitLab: You are not allowed to push code to protected branches on this project.
+remote: error: GH006: Protected branch update failed for refs/heads/main.
+remote: error: Changes must be made through a pull request.
 ```
 
-**Fix:** Đây là đúng! Bạn phải tạo feature branch và tạo MR, không push thẳng vào main/dev.
+**Fix:** Đây là cơ chế bảo vệ đúng! Bạn phải tạo feature branch và tạo Pull Request (PR), không push thẳng vào `main`.
 
 ```bash
-# Sai: đang ở nhánh dev cố push
+# Sai: đang ở nhánh main cố push trực tiếp
 # Đúng:
 git checkout -b feature/ten-tinh-nang
 git push -u origin feature/ten-tinh-nang
-# Rồi tạo MR
+# Sau đó lên GitHub tạo Pull Request
 ```
 
 ---
@@ -1083,15 +1083,15 @@ git checkout v1.0.0
 □ Báo team trên chat những gì đã làm hôm nay
 ```
 
-### ✅ Trước khi tạo MR
+### ✅ Trước khi tạo PR
 
 ```
 □ git pull origin main && git merge main (lấy code mới nhất vào nhánh mình)
 □ Resolve conflict nếu có
-□ Test lại toàn bộ API mình vừa viết
+□ Test lại toàn bộ API / giao diện mình vừa viết
 □ git push
-□ Tạo MR với description đầy đủ
-□ Assign cho Git Master
+□ Lên GitHub tạo PR với description đầy đủ và rõ ràng
+□ Assign Reviewer cho Git Master / thành viên khác
 ```
 
 ---
@@ -1119,6 +1119,9 @@ git checkout v1.0.0
 │                 │ git checkout feature/ten-chuc-nang        │
 │                 │ git merge main                            │
 ├─────────────────┼───────────────────────────────────────────┤
+│ TẠO PULL REQ    │ Vào github.com/KLTN-12-2026/Nhom26        │
+│                 │ Pull requests → New pull request          │
+├─────────────────┼───────────────────────────────────────────┤
 │ XEM NHANH       │ git status    → file thay đổi            │
 │                 │ git log -5    → 5 commit gần nhất         │
 │                 │ git branch    → nhánh hiện tại            │
@@ -1141,4 +1144,4 @@ git checkout v1.0.0
 
 ---
 
-*Tài liệu: GIT_WORKFLOW.md | Dự án kltnt12 | Cập nhật: 2026-10-03*
+*Tài liệu: GIT_WORKFLOW.md | Dự án KLTN-12-2026 Nhom26 | Cập nhật: 2026-11-19*

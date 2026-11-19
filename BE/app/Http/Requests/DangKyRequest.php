@@ -15,7 +15,7 @@ class DangKyRequest extends FormRequest
     {
         return [
             'ho_va_ten'     => 'required|string|max:255',
-            'email'         => 'required|email|max:255|unique:khach_hangs,email',
+            'email'         => 'required|email|max:255|unique:nguoi_dungs,email',
             'so_dien_thoai' => 'nullable|string|max:20',
             'mat_khau'      => 'required|string|min:6',
             'xac_nhan_mk'   => 'nullable|same:mat_khau',
@@ -29,9 +29,10 @@ class DangKyRequest extends FormRequest
             'string'   => ':attribute phải là chuỗi ký tự.',
             'max'      => ':attribute không được vượt quá :max ký tự.',
             'min'      => ':attribute phải có ít nhất :min ký tự.',
-            'email'    => ':attribute không đúng định dạng email.',
-            'unique'   => ':attribute đã được sử dụng trên hệ thống.',
-            'same'     => ':attribute không khớp với mật khẩu.',
+            'email'        => ':attribute không đúng định dạng email.',
+            'unique'       => ':attribute đã tồn tại trên hệ thống.',
+            'email.unique' => 'Địa chỉ email này đã tồn tại trong bảng người dùng! Vui lòng chọn email khác hoặc đăng nhập.',
+            'same'         => ':attribute không khớp với mật khẩu.',
         ];
     }
 

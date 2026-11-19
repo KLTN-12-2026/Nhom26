@@ -12,11 +12,11 @@ class PhanQuyen extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'phan_quyen';
+    protected $table = 'phan_quyens';
 
     protected $primaryKey = 'ma_phan_quyen';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

@@ -4,7 +4,7 @@
         <div class="page-header mb-4">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="header-icon-circle bg-pink-gradient text-white shadow-sm">
+                    <div class="header-icon-circle bg-emerald-deep text-white shadow-sm">
                         <i class="bx bx-receipt font-24"></i>
                     </div>
                     <div>
@@ -16,10 +16,10 @@
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <div class="urgent-alert-pill d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
-                        <span class="status-dot-pulse bg-danger"></span>
-                        <span class="font-12 fw-bold text-pink">Có {{ demDonChoDuyet }} đơn chờ xác nhận cần duyệt ngay!</span>
+                        <span class="status-dot-pulse bg-amber-dot"></span>
+                        <span class="font-12 fw-bold text-amber-warning">Có {{ demDonChoDuyet }} đơn chờ xác nhận cần duyệt ngay!</span>
                     </div>
-                    <button class="btn btn-purple-gradient text-white px-3 py-2 rounded-3 fw-bold font-13 shadow-sm" type="button" @click="moModalScanQR">
+                    <button class="btn btn-teal-accent px-3 py-2 rounded-3 fw-bold font-13 shadow-sm" type="button" @click="moModalScanQR">
                         <i class="bx bx-qr-scan me-1 font-16 align-middle"></i> Quét Mã Check-in
                     </button>
                 </div>
@@ -33,15 +33,15 @@
                 <div class="kpi-card shadow-sm h-100">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
-                            <span class="kpi-label text-pink">CHỜ XÁC NHẬN (DAT_TOUR)</span>
+                            <span class="kpi-label text-amber-warning">CHỜ XÁC NHẬN (DAT_TOUR)</span>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="kpi-value text-dark">05</span>
-                                <span class="badge bg-pink-light text-pink rounded-pill px-2 py-1 font-11 fw-bold">
+                                <span class="badge badge-status-warning rounded-pill px-2 py-1 font-11 fw-bold">
                                     Gấp • Giữ chỗ
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-wrap icon-pink">
+                        <div class="kpi-icon-wrap icon-amber">
                             <i class="bx bx-hourglass"></i>
                         </div>
                     </div>
@@ -59,12 +59,12 @@
                             <span class="kpi-label">ĐÃ XÁC NHẬN</span>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="kpi-value text-dark">42</span>
-                                <span class="badge bg-purple-light text-purple rounded-pill px-2 py-1 font-11 fw-bold">
+                                <span class="badge badge-status-info rounded-pill px-2 py-1 font-11 fw-bold">
                                     Sẵn sàng đi
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-wrap icon-purple">
+                        <div class="kpi-icon-wrap icon-info">
                             <i class="bx bx-check-shield"></i>
                         </div>
                     </div>
@@ -82,12 +82,12 @@
                             <span class="kpi-label">ĐÃ HOÀN THÀNH</span>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="kpi-value text-dark">186</span>
-                                <span class="badge bg-cyan-light text-cyan rounded-pill px-2 py-1 font-11 fw-bold">
+                                <span class="badge badge-status-approved rounded-pill px-2 py-1 font-11 fw-bold">
                                     +14% tuần
                                 </span>
                             </div>
                         </div>
-                        <div class="kpi-icon-wrap icon-cyan">
+                        <div class="kpi-icon-wrap icon-emerald">
                             <i class="bx bx-check-circle"></i>
                         </div>
                     </div>
@@ -105,7 +105,7 @@
                             <span class="kpi-label">ĐÃ HỦY / TỪ CHỐI</span>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="kpi-value text-dark">08</span>
-                                <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-1 font-11 fw-bold">
+                                <span class="badge badge-status-danger rounded-pill px-2 py-1 font-11 fw-bold">
                                     Tự động hoàn
                                 </span>
                             </div>
@@ -202,7 +202,7 @@
                             </div>
 
                             <!-- Countdown timer if urgent -->
-                            <div v-if="don.dem_nguoc" class="countdown-pill px-2 py-1 rounded-pill font-11 fw-bold text-danger">
+                            <div v-if="don.dem_nguoc" class="countdown-pill px-2 py-1 rounded-pill font-11 fw-bold text-danger-semantic">
                                 <i class="bx bx-time-five me-1"></i> Giữ chỗ còn: {{ don.dem_nguoc }}
                             </div>
 
@@ -232,20 +232,20 @@
                             <div class="flex-grow-1 min-w-0">
                                 <h5 class="fw-bold text-dark font-15 mb-1">{{ don.ten_tour }}</h5>
                                 <div class="font-12 text-muted mb-1">
-                                    <i class="bx bx-calendar text-pink me-1"></i>
+                                    <i class="bx bx-calendar text-emerald me-1"></i>
                                     Khởi hành: <strong class="text-dark">{{ don.ngay_khoi_hanh }}</strong> ({{ don.gio_khoi_hanh }})
                                 </div>
                                 <div class="font-12 text-muted mb-1">
-                                    <i class="bx bx-group text-purple me-1"></i>
+                                    <i class="bx bx-group text-emerald me-1"></i>
                                     Đoàn khách: <strong class="text-dark">{{ don.so_luong_khach_text }}</strong>
                                 </div>
                                 <div v-if="don.diem_don" class="font-12 text-muted">
-                                    <i class="bx bx-map-pin text-danger me-1"></i>
+                                    <i class="bx bx-map-pin text-emerald me-1"></i>
                                     Đón tại: <span class="text-dark">{{ don.diem_don }}</span>
                                 </div>
                                 <!-- Extra for cancel request -->
-                                <div v-if="don.ly_do_huy" class="cancel-reason-box p-2 rounded-3 bg-light border mt-2 font-12">
-                                    <div class="fw-semibold text-danger mb-1">
+                                <div v-if="don.ly_do_huy" class="cancel-reason-box p-2 rounded-3 mt-2 font-12">
+                                    <div class="fw-semibold text-danger-semantic mb-1">
                                         <i class="bx bx-error-circle me-1"></i> Lý do hủy: {{ don.ly_do_huy }}
                                     </div>
                                     <div class="font-11 text-muted">
@@ -270,7 +270,7 @@
                                 <div class="customer-invoice-subbox p-3 rounded-3 bg-light border h-100">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <span class="font-10 fw-bold text-secondary text-uppercase">NGƯỜI ĐẶT (NGUOI_DUNG)</span>
-                                        <span class="badge bg-purple-light text-purple font-10 rounded-pill">{{ don.chi_tiet_nguoi_dat.hang_thanh_vien }}</span>
+                                        <span class="badge badge-teal-soft font-10 rounded-pill">{{ don.chi_tiet_nguoi_dat.hang_thanh_vien }}</span>
                                     </div>
                                     <div class="fw-bold text-dark font-13 mb-1">{{ don.chi_tiet_nguoi_dat.ho_ten }}</div>
                                     <div class="d-flex align-items-center gap-3 font-11 text-muted">
@@ -285,14 +285,14 @@
                                 <div class="customer-invoice-subbox p-3 rounded-3 bg-light border h-100">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                         <span class="font-10 fw-bold text-secondary text-uppercase">HÓA ĐƠN & THANH TOÁN</span>
-                                        <span class="badge bg-cyan-light text-cyan font-10 rounded-pill">{{ don.chi_tiet_thanh_toan.cong_thanh_toan }}</span>
+                                        <span class="badge badge-status-approved font-10 rounded-pill">{{ don.chi_tiet_thanh_toan.cong_thanh_toan }}</span>
                                     </div>
                                     <div class="d-flex align-items-baseline justify-content-between mb-1 font-11">
                                         <span class="text-muted">
                                             Gốc: <del>{{ formatVND(don.chi_tiet_thanh_toan.gia_goc) }}</del> 
-                                            <span class="text-danger ms-1">-{{ formatVND(don.chi_tiet_thanh_toan.voucher_giam) }} ({{ don.chi_tiet_thanh_toan.ma_voucher }})</span>
+                                            <span class="text-danger-semantic ms-1">-{{ formatVND(don.chi_tiet_thanh_toan.voucher_giam) }} ({{ don.chi_tiet_thanh_toan.ma_voucher }})</span>
                                         </span>
-                                        <span class="fw-bold font-15 text-pink">{{ formatVND(don.chi_tiet_thanh_toan.tong_tien) }}</span>
+                                        <span class="fw-bold font-15 text-emerald">{{ formatVND(don.chi_tiet_thanh_toan.tong_tien) }}</span>
                                     </div>
                                     <div class="font-10 text-muted">
                                         Mã GD: {{ don.chi_tiet_thanh_toan.ma_gd }} • {{ don.chi_tiet_thanh_toan.ghi_chu_vat }}
@@ -308,7 +308,7 @@
 
                         <!-- Bank Account Info for Cancel / Refund -->
                         <div v-if="don.thong_tin_hoan_tien" class="font-12 text-secondary mb-3">
-                            <i class="bx bx-credit-card me-1 text-primary"></i>
+                            <i class="bx bx-credit-card me-1 text-emerald"></i>
                             Khách: <strong class="text-dark">{{ don.thong_tin_hoan_tien.ten_chu_tk }}</strong> 
                             (STK: <span class="font-monospace text-dark">{{ don.thong_tin_hoan_tien.stk }}</span> - {{ don.thong_tin_hoan_tien.ngan_hang }})
                         </div>
@@ -319,7 +319,7 @@
                             <div>
                                 <a 
                                     href="javascript:void(0)" 
-                                    class="text-pink font-12 fw-semibold text-decoration-none"
+                                    class="text-emerald font-12 fw-semibold text-decoration-none"
                                     @click.stop="chonDonXemChiTiet(don)"
                                 >
                                     <i class="bx bx-file-find me-1"></i> Xem Chi Tiết Đoàn Khách & Hóa Đơn
@@ -331,13 +331,13 @@
                                 <!-- Status 1: Chờ xác nhận -->
                                 <template v-if="don.trang_thai === 'cho_xac_nhan'">
                                     <button 
-                                        class="btn btn-outline-danger btn-sm rounded-3 px-3 font-12 fw-semibold"
+                                        class="btn btn-outline-danger-semantic btn-sm rounded-3 px-3 font-12 fw-semibold"
                                         @click.stop="tuChoiDon(don)"
                                     >
                                         <i class="bx bx-x me-1"></i> Từ Chối Đơn
                                     </button>
                                     <button 
-                                        class="btn btn-pink-gradient btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm"
+                                        class="btn btn-emerald-primary btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm"
                                         @click.stop="xacNhanDatCho(don)"
                                     >
                                         <i class="bx bx-check-circle me-1"></i> Xác Nhận Đặt Chỗ (Xuất E-ticket QR)
@@ -353,7 +353,7 @@
                                         <i class="bx bx-receipt me-1"></i> Kiểm Tra Sao Kê
                                     </button>
                                     <button 
-                                        class="btn btn-purple btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm"
+                                        class="btn btn-emerald-primary btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm"
                                         @click.stop="xacNhanNhanTien(don)"
                                     >
                                         <i class="bx bx-check me-1"></i> Xác Nhận Đã Nhận Tiền
@@ -375,7 +375,7 @@
                                         <i class="bx bx-envelope me-1"></i> Gửi Email Vé
                                     </button>
                                     <button 
-                                        class="btn btn-cyan btn-sm text-white rounded-3 px-3 font-12 fw-semibold shadow-sm"
+                                        class="btn btn-teal-accent btn-sm rounded-3 px-3 font-12 fw-semibold shadow-sm"
                                         @click.stop="quetCheckIn(don)"
                                     >
                                         <i class="bx bx-qr-scan me-1"></i> Quét Check-in Ngày Đi
@@ -385,7 +385,7 @@
                                 <!-- Status 4: Yêu cầu hủy -->
                                 <template v-else-if="don.trang_thai === 'yeu_cau_huy'">
                                     <button 
-                                        class="btn btn-pink-gradient btn-sm text-white rounded-3 px-4 font-12 fw-semibold shadow-sm"
+                                        class="btn btn-emerald-primary btn-sm text-white rounded-3 px-4 font-12 fw-semibold shadow-sm"
                                         @click.stop="pheDuyetHoanTien(don)"
                                     >
                                         <i class="bx bx-check-double me-1"></i> Phê Duyệt Hoàn Tiền Tự Động
@@ -403,18 +403,18 @@
                 <div class="card border-0 shadow-sm rounded-4 passenger-manifest-card p-3 p-md-4 bg-white">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="manifest-icon bg-purple-light text-purple rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="manifest-icon bg-teal-soft text-emerald rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-group font-18"></i>
                             </div>
                             <h6 class="fw-bold text-dark mb-0 font-14">Danh Sách Hành Khách</h6>
                         </div>
-                        <span class="badge bg-pink-light text-pink rounded-pill font-11 px-2 py-1 fw-bold">
+                        <span class="badge badge-teal-soft rounded-pill font-11 px-2 py-1 fw-bold">
                             {{ donDangXem?.danh_sach_khach?.length || 0 }} Hành Khách
                         </span>
                     </div>
 
                     <div class="text-muted font-11 mb-3">
-                        Đang xem chi tiết đơn: <strong class="text-pink font-monospace">{{ donDangXem?.ma_don }}</strong>
+                        Đang xem chi tiết đơn: <strong class="text-emerald font-monospace">{{ donDangXem?.ma_don }}</strong>
                     </div>
 
                     <!-- Passenger Items Loop -->
@@ -433,7 +433,7 @@
                                 <span>SĐT: <strong class="text-dark">{{ pax.sdt }}</strong></span>
                             </div>
                             <div v-if="pax.ngay_sinh" class="font-11 text-muted mb-1">
-                                Ngày sinh: <strong class="text-dark">{{ pax.ngay_sinh }}</strong> • Vé: <strong class="text-purple">{{ pax.ti_le_ve }}</strong>
+                                Ngày sinh: <strong class="text-dark">{{ pax.ngay_sinh }}</strong> • Vé: <strong class="text-emerald">{{ pax.ti_le_ve }}</strong>
                             </div>
                             <!-- Note or Allergy -->
                             <div v-if="pax.ghi_chu" class="font-11 fw-semibold" :class="pax.ghi_chu_class">
@@ -446,7 +446,7 @@
                     <div class="insurance-box p-3 rounded-3 border mb-3 bg-white">
                         <div class="d-flex justify-content-between align-items-center mb-1 font-12">
                             <span class="fw-bold text-dark">Bảo hiểm du lịch bắt buộc:</span>
-                            <span class="badge bg-cyan-light text-cyan font-11 rounded-pill">Đã tích hợp (MIC Đà Nẵng)</span>
+                            <span class="badge badge-status-approved font-11 rounded-pill">Đã tích hợp (MIC Đà Nẵng)</span>
                         </div>
                         <p class="font-11 text-muted mb-0">
                             Hồ sơ danh sách đã sẵn sàng xuất gửi ban quản lý cảng tàu và trạm kiểm soát Sơn Trà.
@@ -454,7 +454,7 @@
                     </div>
 
                     <!-- Print Manifest Button -->
-                    <button class="btn btn-purple btn-sm text-white w-100 rounded-3 py-2 fw-semibold font-12 shadow-sm" @click="inBangKeKhach">
+                    <button class="btn btn-emerald-primary btn-sm text-white w-100 rounded-3 py-2 fw-semibold font-12 shadow-sm" @click="inBangKeKhach">
                         <i class="bx bx-printer me-1"></i> In Bảng Kê Khách Lên Tour
                     </button>
                 </div>
@@ -463,7 +463,7 @@
                 <div class="card border-0 shadow-sm rounded-4 operational-log-card p-3 p-md-4 bg-white">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="log-icon bg-cyan-light text-cyan rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="log-icon bg-teal-soft text-emerald rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-history font-18"></i>
                             </div>
                             <h6 class="fw-bold text-dark mb-0 font-14">Nhật Ký Nghiệp Vụ</h6>
@@ -497,7 +497,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-purple text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-emerald-deep text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-qr-scan font-22"></i>
                             </div>
                             <div>
@@ -519,7 +519,7 @@
                             <label class="form-label font-12 fw-bold text-dark text-start w-100">Hoặc nhập mã vé E-ticket thủ công:</label>
                             <div class="input-group input-group-sm">
                                 <input type="text" class="form-control font-monospace text-uppercase" v-model="maTicketNhapTay" placeholder="ETK-..." />
-                                <button class="btn btn-purple text-white px-3" @click="kiemTraMaTicket">Kiểm Tra</button>
+                                <button class="btn btn-emerald-primary text-white px-3" @click="kiemTraMaTicket">Kiểm Tra</button>
                             </div>
                         </div>
                     </div>
@@ -537,7 +537,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-pink text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-emerald-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-check-circle font-22"></i>
                             </div>
                             <div>
@@ -549,7 +549,7 @@
                     </div>
 
                     <div class="modal-body p-4">
-                        <div class="alert alert-success d-flex align-items-center gap-2 font-12 py-2 mb-3">
+                        <div class="alert alert-status-approved d-flex align-items-center gap-2 font-12 py-2 mb-3">
                             <i class="bx bx-check-shield font-20"></i>
                             <div>Đã xác nhận thanh toán đủ {{ donThaoTac?.chi_tiet_thanh_toan?.tong_tien ? formatVND(donThaoTac.chi_tiet_thanh_toan.tong_tien) : '' }} qua VNPAY.</div>
                         </div>
@@ -566,7 +566,7 @@
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalXacNhan = false">Hủy</button>
-                        <button class="btn btn-sm btn-pink-gradient text-white px-4 fw-semibold" @click="xacNhanXuatVe">
+                        <button class="btn btn-sm btn-emerald-primary text-white px-4 fw-semibold" @click="xacNhanXuatVe">
                             <i class="bx bx-check me-1"></i> Đồng Ý Xuất Vé Ngay
                         </button>
                     </div>
@@ -580,7 +580,7 @@
                 <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
                     <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-danger text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-danger-semantic text-white rounded-circle d-flex align-items-center justify-content-center">
                                 <i class="bx bx-x font-24"></i>
                             </div>
                             <div>
@@ -608,7 +608,7 @@
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
                         <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalTuChoi = false">Hủy</button>
-                        <button class="btn btn-sm btn-danger px-4 fw-semibold" @click="xacNhanTuChoi">
+                        <button class="btn btn-sm btn-danger-semantic text-white px-4 fw-semibold" @click="xacNhanTuChoi">
                             Xác Nhận Từ Chối
                         </button>
                     </div>
@@ -646,7 +646,7 @@ export default {
                     ma_don: '#TOUR-BK-98214',
                     ma_tour_tuyen: 'SONTRA_HOIAN',
                     badge_text: 'ƯU TIÊN XỬ LÝ',
-                    badge_class: 'bg-pink-gradient text-white',
+                    badge_class: 'badge-status-warning',
                     thoi_gian_tao: '08:42 • 24/11/2025',
                     dem_nguoc: '35 phút',
                     sub_badge: null,
@@ -689,7 +689,7 @@ export default {
                             ngay_sinh: null,
                             ti_le_ve: null,
                             ghi_chu: '🥢 Ghi chú: Ăn chay trường ngày rằm',
-                            ghi_chu_class: 'text-primary'
+                            ghi_chu_class: 'text-emerald'
                         },
                         {
                             ho_ten: 'Nguyễn Thị Bích Phượng',
@@ -705,13 +705,13 @@ export default {
                         {
                             ho_ten: 'Trần Bảo Nam',
                             loai_ve: 'Trẻ em (7 tuổi)',
-                            loai_ve_class: 'bg-purple-light text-purple border',
+                            loai_ve_class: 'badge-teal-soft',
                             cccd: null,
                             sdt: '0918.234.567',
                             ngay_sinh: '14/06/2018',
                             ti_le_ve: '70% Vé Lớn',
                             ghi_chu: '⚠️ Yêu cầu ghế ngồi an toàn trên xe 16 chỗ',
-                            ghi_chu_class: 'text-warning'
+                            ghi_chu_class: 'text-amber-warning'
                         }
                     ]
                 },
@@ -719,7 +719,7 @@ export default {
                     ma_don: '#TOUR-BK-98215',
                     ma_tour_tuyen: 'LAN_SAN_HO',
                     badge_text: 'CHỜ ĐỐI SOÁT',
-                    badge_class: 'bg-purple-light text-purple',
+                    badge_class: 'badge-status-warning',
                     thoi_gian_tao: 'Khởi hành: 26/11/2025',
                     dem_nguoc: null,
                     sub_badge: null,
@@ -754,7 +754,7 @@ export default {
                             ngay_sinh: null,
                             ti_le_ve: null,
                             ghi_chu: 'Khách yêu cầu hướng dẫn viên biết lặn biển chuyên nghiệp',
-                            ghi_chu_class: 'text-primary'
+                            ghi_chu_class: 'text-emerald'
                         },
                         {
                             ho_ten: 'Đỗ Quỳnh Chi',
@@ -773,13 +773,13 @@ export default {
                     ma_don: '#TOUR-BK-98190',
                     ma_tour_tuyen: 'DU_THUYEN',
                     badge_text: 'ĐÃ XÁC NHẬN',
-                    badge_class: 'bg-cyan-light text-cyan',
+                    badge_class: 'badge-status-info',
                     thoi_gian_tao: 'Khởi hành: 25/11/2025 • 08:00',
                     dem_nguoc: null,
                     sub_badge: {
                         text: 'Đã phát hành QR E-Ticket',
                         icon: 'bx bx-check',
-                        class: 'bg-cyan-light text-cyan border border-cyan-subtle'
+                        class: 'badge-status-approved'
                     },
                     hinh_thuc_tt_tag: null,
                     ghi_chu_thoi_gian_huy: null,
@@ -811,7 +811,7 @@ export default {
                             ngay_sinh: null,
                             ti_le_ve: null,
                             ghi_chu: 'Yêu cầu bàn view tầng 2 mạn thuyền',
-                            ghi_chu_class: 'text-primary'
+                            ghi_chu_class: 'text-emerald'
                         },
                         {
                             ho_ten: 'Mai Văn Toàn',
@@ -838,13 +838,13 @@ export default {
                         {
                             ho_ten: 'Mai Gia Hưng',
                             loai_ve: 'Trẻ em',
-                            loai_ve_class: 'bg-purple-light text-purple border',
+                            loai_ve_class: 'badge-teal-soft',
                             cccd: null,
                             sdt: '0934.123.456',
                             ngay_sinh: '20/10/2019',
                             ti_le_ve: '50% Vé Lớn',
                             ghi_chu: 'Yêu cầu áo phao size nhỏ',
-                            ghi_chu_class: 'text-warning'
+                            ghi_chu_class: 'text-amber-warning'
                         }
                     ]
                 },
@@ -852,13 +852,13 @@ export default {
                     ma_don: '#TOUR-BK-97880',
                     ma_tour_tuyen: 'SONTRA_HOIAN',
                     badge_text: 'YÊU CẦU HỦY TOUR',
-                    badge_class: 'bg-danger-subtle text-danger',
+                    badge_class: 'badge-status-danger',
                     thoi_gian_tao: '',
                     dem_nguoc: null,
                     sub_badge: {
                         text: 'Khớp điều kiện hoàn 100%',
                         icon: 'bx bx-check-double',
-                        class: 'bg-danger-subtle text-danger border border-danger-subtle'
+                        class: 'badge-status-danger'
                     },
                     hinh_thuc_tt_tag: null,
                     ghi_chu_thoi_gian_huy: 'Báo hủy trước 5 ngày',
@@ -874,7 +874,7 @@ export default {
                     gia_tien_don_gian: {
                         nhan: 'Số tiền hoàn lại',
                         gia_tri: 2450000,
-                        class: 'text-danger'
+                        class: 'text-danger-semantic'
                     },
                     chi_tiet_nguoi_dat: null,
                     chi_tiet_thanh_toan: null,
@@ -894,7 +894,7 @@ export default {
                             ngay_sinh: null,
                             ti_le_ve: null,
                             ghi_chu: 'Yêu cầu hoàn qua tài khoản Techcombank',
-                            ghi_chu_class: 'text-danger'
+                            ghi_chu_class: 'text-danger-semantic'
                         },
                         {
                             ho_ten: 'Vũ Thị Minh Loan',
@@ -914,19 +914,19 @@ export default {
             // Operational Activity Log (matching image)
             nhatKyNghiepVu: [
                 {
-                    dot_class: 'dot-pink',
+                    dot_class: 'dot-emerald',
                     tieu_de: 'Đơn #TOUR-BK-98214 vừa kích hoạt giữ chỗ',
                     thoi_gian: '10 phút trước',
                     nguoi_thuc_hien: 'Khách thanh toán thành công VNPAY'
                 },
                 {
-                    dot_class: 'dot-cyan',
+                    dot_class: 'dot-teal',
                     tieu_de: 'Điều hành duyệt E-ticket #ETK-0921 cho Mai Thu Thảo',
                     thoi_gian: '32 phút trước',
                     nguoi_thuc_hien: 'Điều hành viên: Nguyen Phuoc'
                 },
                 {
-                    dot_class: 'dot-purple',
+                    dot_class: 'dot-deep-teal',
                     tieu_de: 'Tự động gửi Zalo thông báo giờ đón chuyến 07:30',
                     thoi_gian: '1 giờ trước',
                     nguoi_thuc_hien: 'Bot Zalo ZNS'
@@ -995,15 +995,15 @@ export default {
             if (this.donThaoTac) {
                 this.donThaoTac.trang_thai = 'da_xac_nhan';
                 this.donThaoTac.badge_text = 'ĐÃ XÁC NHẬN';
-                this.donThaoTac.badge_class = 'bg-cyan-light text-cyan';
+                this.donThaoTac.badge_class = 'badge-status-info';
                 this.donThaoTac.dem_nguoc = null;
                 this.donThaoTac.sub_badge = {
                     text: 'Đã phát hành QR E-Ticket',
                     icon: 'bx bx-check',
-                    class: 'bg-cyan-light text-cyan border border-cyan-subtle'
+                    class: 'badge-status-approved'
                 };
                 this.nhatKyNghiepVu.unshift({
-                    dot_class: 'dot-cyan',
+                    dot_class: 'dot-emerald',
                     tieu_de: `Điều hành duyệt E-ticket cho đơn ${this.donThaoTac.ma_don}`,
                     thoi_gian: 'Vừa xong',
                     nguoi_thuc_hien: 'Điều hành viên: Bạn'
@@ -1022,7 +1022,7 @@ export default {
             if (this.donThaoTac) {
                 this.donThaoTac.trang_thai = 'da_tu_choi';
                 this.donThaoTac.badge_text = 'ĐÃ TỪ CHỐI';
-                this.donThaoTac.badge_class = 'bg-secondary text-white';
+                this.donThaoTac.badge_class = 'badge-status-danger';
                 this.donThaoTac.dem_nguoc = null;
                 alert(`Đã từ chối đơn ${this.donThaoTac.ma_don}. Lý do: "${this.lyDoTuChoi}".`);
             }
@@ -1036,11 +1036,11 @@ export default {
         xacNhanNhanTien(don) {
             don.trang_thai = 'da_xac_nhan';
             don.badge_text = 'ĐÃ XÁC NHẬN';
-            don.badge_class = 'bg-cyan-light text-cyan';
+            don.badge_class = 'badge-status-info';
             don.sub_badge = {
                 text: 'Đã phát hành QR E-Ticket',
                 icon: 'bx bx-check',
-                class: 'bg-cyan-light text-cyan border border-cyan-subtle'
+                class: 'badge-status-approved'
             };
             alert(`Đã xác nhận tiền vào tài khoản và cấp mã vé cho đơn ${don.ma_don}!`);
         },
@@ -1060,9 +1060,9 @@ export default {
         pheDuyetHoanTien(don) {
             if (confirm(`Xác nhận phê duyệt hoàn tiền ${this.formatVND(don.gia_tien_don_gian?.gia_tri)} cho khách qua tài khoản Techcombank?`)) {
                 don.badge_text = 'ĐÃ HOÀN TIỀN';
-                don.badge_class = 'bg-success text-white';
+                don.badge_class = 'badge-status-approved';
                 this.nhatKyNghiepVu.unshift({
-                    dot_class: 'dot-pink',
+                    dot_class: 'dot-teal',
                     tieu_de: `Đã hoàn tiền tự động 100% cho đơn ${don.ma_don}`,
                     thoi_gian: 'Vừa xong',
                     nguoi_thuc_hien: 'Cổng thanh toán tự động'
@@ -1080,7 +1080,7 @@ export default {
 
 <style scoped>
 .partner-xu-ly-dat-tour-page {
-    color: #1e293b;
+    color: #1F2937;
     font-family: inherit;
 }
 
@@ -1097,7 +1097,7 @@ export default {
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .page-desc {
@@ -1106,8 +1106,8 @@ export default {
 }
 
 .urgent-alert-pill {
-    background-color: #ffe4e6;
-    border: 1px solid #fecdd3;
+    background-color: #FEF3C7;
+    border: 1px solid #FDE68A;
 }
 
 .status-dot-pulse {
@@ -1117,10 +1117,14 @@ export default {
     display: inline-block;
 }
 
+.bg-amber-dot {
+    background-color: #F59E0B;
+}
+
 /* KPI Cards */
 .kpi-card {
-    background: #ffffff;
-    border: 1px solid #f1f5f9;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 16px;
     padding: 1.15rem 1.25rem;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -1128,14 +1132,14 @@ export default {
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 8px 20px rgba(19, 78, 74, 0.08) !important;
 }
 
 .kpi-label {
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: #64748b;
+    color: #64748B;
     display: block;
     margin-bottom: 0.35rem;
 }
@@ -1157,35 +1161,35 @@ export default {
     flex-shrink: 0;
 }
 
-.icon-pink { background-color: #ffe4e6; color: #e11d48; }
-.icon-purple { background-color: #f3e8ff; color: #9333ea; }
-.icon-cyan { background-color: #e0f2fe; color: #0284c7; }
-.icon-danger { background-color: #fee2e2; color: #dc2626; }
+.icon-amber { background-color: #FEF3C7; color: #B45309; }
+.icon-info { background-color: #DBEAFE; color: #1D4ED8; }
+.icon-emerald { background-color: #CCFBF1; color: #0F766E; }
+.icon-danger { background-color: #FEE2E2; color: #B91C1C; }
 
 /* Filter Card */
 .filter-card {
-    border: 1px solid #f1f5f9 !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 /* Booking Cards */
 .booking-order-card {
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #E2E8F0 !important;
     transition: all 0.2s;
     cursor: pointer;
 }
 
 .booking-order-card:hover {
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 8px 22px rgba(19, 78, 74, 0.08) !important;
 }
 
 .booking-order-card.card-selected {
-    border: 1.5px solid #ec4899 !important;
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.12) !important;
+    border: 1.5px solid #0F766E !important;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.14) !important;
 }
 
 .countdown-pill {
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
+    background-color: #FEE2E2;
+    border: 1px solid #FECACA;
 }
 
 .tour-thumb {
@@ -1195,19 +1199,19 @@ export default {
 }
 
 .customer-invoice-subbox {
-    border: 1px solid #e2e8f0 !important;
-    background-color: #f8fafc !important;
+    border: 1px solid #E2E8F0 !important;
+    background-color: #F0FDFA !important;
 }
 
 .cancel-reason-box {
-    background-color: #fef2f2;
-    border-color: #fee2e2 !important;
+    background-color: #FEE2E2;
+    border: 1px solid #FECACA !important;
 }
 
 /* Passenger Manifest & Logs Sidebar */
 .passenger-manifest-card,
 .operational-log-card {
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #E2E8F0 !important;
 }
 
 .manifest-icon,
@@ -1218,12 +1222,13 @@ export default {
 }
 
 .pax-item {
-    border-color: #e2e8f0 !important;
+    border-color: #E2E8F0 !important;
+    background-color: #F0FDFA !important;
 }
 
 .insurance-box {
-    background-color: #f8fafc;
-    border-color: #e2e8f0 !important;
+    background-color: #FFFFFF;
+    border-color: #E2E8F0 !important;
 }
 
 /* Timeline */
@@ -1234,52 +1239,108 @@ export default {
     flex-shrink: 0;
 }
 
-.dot-pink { background-color: #e11d48; }
-.dot-cyan { background-color: #0284c7; }
-.dot-purple { background-color: #9333ea; }
+.dot-emerald { background-color: #0F766E; }
+.dot-teal { background-color: #14B8A6; }
+.dot-deep-teal { background-color: #134E4A; }
 
-/* Utilities & Colors */
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
+/* Semantic Status Pills & Utilities */
+.text-emerald { color: #0F766E !important; }
+.bg-emerald-primary { background-color: #0F766E !important; }
+.bg-emerald-deep { background-color: #134E4A !important; }
+.bg-teal-soft { background-color: #CCFBF1 !important; }
+.text-amber-warning { color: #B45309 !important; }
+.text-danger-semantic { color: #B91C1C !important; }
+.bg-danger-semantic { background-color: #DC2626 !important; }
 
-.text-purple { color: #9333ea !important; }
-.bg-purple { background-color: #9333ea !important; }
-.bg-purple-light { background-color: #f3e8ff !important; }
-.btn-purple { background-color: #9333ea; border: none; }
-.btn-purple:hover { background-color: #7e22ce; color: #ffffff; }
-
-.text-cyan { color: #0284c7 !important; }
-.bg-cyan { background-color: #0284c7 !important; }
-.bg-cyan-light { background-color: #e0f2fe !important; }
-.btn-cyan { background-color: #0284c7; border: none; }
-.btn-cyan:hover { background-color: #0369a1; color: #ffffff; }
-
-.btn-pink-gradient {
-    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%);
-    border: none;
+.badge-teal-soft {
+    background-color: #CCFBF1 !important;
+    color: #0F766E !important;
+    border: 1px solid #99F6E4 !important;
 }
 
-.btn-pink-gradient:hover {
-    background: linear-gradient(135deg, #be123c 0%, #db2777 100%);
-    color: #ffffff;
+.badge-status-approved,
+.alert-status-approved {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
 }
 
-.btn-purple-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
-    border: none;
+.badge-status-warning {
+    background-color: #FEF3C7 !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
 }
 
-.btn-purple-gradient:hover {
-    background: linear-gradient(135deg, #6d28d9 0%, #7e22ce 100%);
-    color: #ffffff;
+.badge-status-danger {
+    background-color: #FEE2E2 !important;
+    color: #B91C1C !important;
+    border: 1px solid #FECACA !important;
+}
+
+.badge-status-info {
+    background-color: #DBEAFE !important;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE !important;
+}
+
+/* Partner Action Buttons */
+.btn-emerald-primary {
+    background-color: #0F766E !important;
+    border: 1px solid #0F766E !important;
+    color: #FFFFFF !important;
+    transition: all 0.2s ease;
+}
+
+.btn-emerald-primary:hover {
+    background-color: #115E59 !important;
+    border-color: #115E59 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-teal-accent {
+    background-color: #14B8A6 !important;
+    border: 1px solid #14B8A6 !important;
+    color: #134E4A !important;
+    transition: all 0.2s ease;
+}
+
+.btn-teal-accent:hover {
+    background-color: #0F766E !important;
+    border-color: #0F766E !important;
+    color: #FFFFFF !important;
+}
+
+.btn-outline-danger-semantic {
+    background-color: #FFFFFF;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-danger-semantic:hover {
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+.btn-danger-semantic {
+    background-color: #DC2626;
+    border: 1px solid #DC2626;
+    color: #FFFFFF;
+    transition: all 0.2s ease;
+}
+
+.btn-danger-semantic:hover {
+    background-color: #B91C1C;
+    border-color: #B91C1C;
+    color: #FFFFFF;
 }
 
 /* Modals */
 .modal-backdrop-custom {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(19, 78, 74, 0.58);
     backdrop-filter: blur(4px);
     z-index: 1050;
     display: flex;
@@ -1308,13 +1369,13 @@ export default {
     border: none;
     font-size: 1.5rem;
     line-height: 1;
-    color: #94a3b8;
+    color: #64748B;
     cursor: pointer;
     transition: color 0.15s;
 }
 
 .btn-close-modal:hover {
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .scanner-viewfinder {
@@ -1330,8 +1391,8 @@ export default {
     position: absolute;
     width: 80%;
     height: 2px;
-    background-color: #ef4444;
-    box-shadow: 0 0 8px #ef4444;
+    background-color: #14B8A6;
+    box-shadow: 0 0 8px #14B8A6;
     top: 50%;
 }
 

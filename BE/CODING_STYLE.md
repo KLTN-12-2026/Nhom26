@@ -11,7 +11,7 @@
 > 1. `git checkout main`
 > 2. `git pull origin main` *(kéo code mới nhất cả nhóm về máy)*
 > 3. `git checkout -b feature/<ten-chuc-nang-duoc-giao>` *(tạo nhánh riêng theo chức năng)*
-> 👉 Xem chi tiết toàn bộ quy trình Git tại: [`GIT_WORKFLOW.md`](file:///c:/laragon/www/kltnt12/BE/GIT_WORKFLOW.md)
+> 👉 Xem chi tiết toàn bộ quy trình Git tại: [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md)
 
 ---
 

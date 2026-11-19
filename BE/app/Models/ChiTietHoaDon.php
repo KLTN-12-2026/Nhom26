@@ -12,11 +12,11 @@ class ChiTietHoaDon extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'chi_tiet_hoa_don';
+    protected $table = 'chi_tiet_hoa_dons';
 
     protected $primaryKey = 'ma_chi_tiet';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [

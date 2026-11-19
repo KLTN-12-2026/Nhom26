@@ -21,7 +21,7 @@ class ThemMoiChucVuRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ma_chuc_vu'  => 'nullable|string|max:50|unique:chuc_vus,ma_chuc_vu',
+            'ma_chuc_vu'  => 'nullable|integer|unique:chuc_vus,ma_chuc_vu',
             'ten_chuc_vu' => 'required|string|max:255',
             'mo_ta'       => 'nullable|string',
             'trang_thai'  => 'nullable|integer',

@@ -13,19 +13,14 @@ class LichTrinh extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'lich_trinh';
+    protected $table = 'lich_trinhs';
 
     protected $primaryKey = 'ma_lich_trinh';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = 'ngay_cap_nhat';
-
-    const DELETED_AT = 'ngay_xoa';
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_nguoi_dung',
-        'ma_lich_trinh_goc',
-        'la_cong_khai',
         'ten_lich_trinh',
         'ngay_bat_dau',
         'ngay_ket_thuc',
@@ -36,8 +31,10 @@ class LichTrinh extends Model
         'tong_chi_phi_du_kien',
         'ti_le_phu_hop',
         'trang_thai',
-        'ngay_tao',
-        'ngay_cap_nhat',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_lich_trinh'] ?? null;
+    }
 }

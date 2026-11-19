@@ -12,13 +12,11 @@ class PhienDangNhap extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'phien_dang_nhap';
+    protected $table = 'phien_dang_nhaps';
 
     protected $primaryKey = 'ma_phien';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_nguoi_dung',
@@ -27,7 +25,10 @@ class PhienDangNhap extends Model
         'ip_address',
         'het_han_luc',
         'ngay_thu_hoi',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_phien'] ?? null;
+    }
 }

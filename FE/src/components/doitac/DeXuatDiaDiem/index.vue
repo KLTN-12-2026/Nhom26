@@ -5,10 +5,10 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                        <span class="badge-tag-pill tag-pink">
+                        <span class="badge-tag-pill tag-teal">
                             <i class="bx bx-broadcast me-1"></i> Kết nối cơ sở dữ liệu POI & OpenStreetMap (OSM)
                         </span>
-                        <span class="badge-tag-pill tag-cyan">
+                        <span class="badge-tag-pill tag-info">
                             <i class="bx bx-sparkles me-1"></i> SmartTrip AI Engine v3.4
                         </span>
                     </div>
@@ -32,7 +32,7 @@
                 <!-- Section 1: Thông Tin Cơ Bản Địa Điểm -->
                 <div class="form-section-card shadow-sm mb-4">
                     <div class="section-title-wrap mb-3">
-                        <div class="section-num-circle num-pink">1</div>
+                        <div class="section-num-circle num-teal-tint">1</div>
                         <div>
                             <h5 class="section-title mb-0">Thông Tin Cơ Bản Địa Điểm</h5>
                             <span class="section-subtitle text-muted">Tên hiển thị, phân loại trải nghiệm và phân cấp địa bàn</span>
@@ -44,7 +44,7 @@
                         <div class="mb-3">
                             <label class="form-label-custom">TÊN ĐỊA ĐIỂM / TÊN THƯƠNG HIỆU <span class="text-danger">*</span></label>
                             <div class="input-icon-wrap">
-                                <i class="bx bx-map-pin input-icon text-pink"></i>
+                                <i class="bx bx-map-pin input-icon text-teal-primary"></i>
                                 <input 
                                     type="text" 
                                     class="form-control form-control-custom" 
@@ -106,7 +106,7 @@
                 <div class="form-section-card shadow-sm mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="section-title-wrap">
-                            <div class="section-num-circle num-blue">2</div>
+                            <div class="section-num-circle num-info">2</div>
                             <div>
                                 <h5 class="section-title mb-0">Tọa Độ GPS & OpenStreetMap (OSM)</h5>
                                 <span class="section-subtitle text-muted">Khớp chuẩn xác hệ quy chiếu WGS84 phục vụ tính toán đường đi</span>
@@ -169,24 +169,24 @@
                                 <path d="M 300,30 Q 480,10 650,40" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6" />
 
                                 <!-- POI Labels on map -->
-                                <text x="180" y="80" font-size="11" font-weight="600" fill="#0369a1">Vịnh Đà Nẵng</text>
-                                <text x="490" y="55" font-size="11" font-weight="600" fill="#0369a1">Biển Xuân Thiều</text>
-                                <text x="240" y="155" font-size="10" font-weight="600" fill="#64748b">Suối Mơ Khởi Nam</text>
-                                <text x="440" y="130" font-size="10" font-weight="700" fill="#831843">Đèo Hải Vân</text>
+                                <text x="180" y="80" font-size="11" font-weight="600" fill="#1D4ED8">Vịnh Đà Nẵng</text>
+                                <text x="490" y="55" font-size="11" font-weight="600" fill="#1D4ED8">Biển Xuân Thiều</text>
+                                <text x="240" y="155" font-size="10" font-weight="600" fill="#64748B">Suối Mơ Khởi Nam</text>
+                                <text x="440" y="130" font-size="10" font-weight="700" fill="#134E4A">Đèo Hải Vân</text>
 
                                 <!-- Target GPS Pin for Suoi Luong with animated radar ripple -->
-                                <circle cx="370" cy="115" r="18" fill="#e11d48" opacity="0.25">
+                                <circle cx="370" cy="115" r="18" fill="#14B8A6" opacity="0.3">
                                     <animate attributeName="r" values="12;24;12" dur="2.5s" repeatCount="indefinite" />
                                     <animate attributeName="opacity" values="0.4;0.05;0.4" dur="2.5s" repeatCount="indefinite" />
                                 </circle>
-                                <circle cx="370" cy="115" r="7" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                                <text x="382" y="119" font-size="11" font-weight="800" fill="#9f1239">Khu Du Lịch Suối Lương</text>
+                                <circle cx="370" cy="115" r="7" fill="#0F766E" stroke="#ffffff" stroke-width="2.5" />
+                                <text x="382" y="119" font-size="11" font-weight="800" fill="#134E4A">Khu Du Lịch Suối Lương</text>
                             </svg>
 
                             <!-- Map Floating Bottom Ribbon -->
                             <div class="map-floating-bar d-flex justify-content-between align-items-center">
                                 <div class="osm-node-pill">
-                                    <i class="bx bx-radio-circle-marked text-pink me-1"></i>
+                                    <i class="bx bx-radio-circle-marked text-teal-primary me-1"></i>
                                     <span>OSM Node Preview: <strong>{{ form.vi_do }}, {{ form.kinh_do }}</strong> • Khu vực: Suối Lương & Đèo Hải Vân, Q. Liên Chiểu</span>
                                 </div>
                                 <button class="btn btn-pin-again" type="button" @click="ghimLaiDiem">
@@ -200,7 +200,7 @@
                 <!-- Section 3: Thông Tin Vận Hành & Trải Nghiệm -->
                 <div class="form-section-card shadow-sm mb-4">
                     <div class="section-title-wrap mb-3">
-                        <div class="section-num-circle num-purple">3</div>
+                        <div class="section-num-circle num-teal-soft">3</div>
                         <div>
                             <h5 class="section-title mb-0">Thông Tin Vận Hành & Trải Nghiệm</h5>
                             <span class="section-subtitle text-muted">Tham số định tuyến thời gian và chi phí cho du khách</span>
@@ -219,7 +219,7 @@
                             </div>
                             <div class="col-6 col-md-3">
                                 <label class="form-label-custom">VÉ THAM KHẢO</label>
-                                <input type="text" class="form-control form-control-custom text-center fw-bold text-pink" v-model="form.ve_tham_khao">
+                                <input type="text" class="form-control form-control-custom text-center fw-bold text-teal-primary" v-model="form.ve_tham_khao">
                             </div>
                             <div class="col-6 col-md-3">
                                 <label class="form-label-custom">THỜI LƯỢNG GỢI Ý</label>
@@ -232,7 +232,7 @@
                 <!-- Section 4: Thẻ Gắn Sở Thích SmartTrip AI -->
                 <div class="form-section-card shadow-sm mb-4">
                     <div class="section-title-wrap mb-3">
-                        <div class="section-num-circle num-magenta">4</div>
+                        <div class="section-num-circle num-teal-accent">4</div>
                         <div>
                             <h5 class="section-title mb-0">Thẻ Gắn Sở Thích SmartTrip AI</h5>
                             <span class="section-subtitle text-muted">Chọn các thẻ để thuật toán học máy phân bổ vào lộ trình phù hợp</span>
@@ -264,13 +264,13 @@
                 <div class="form-section-card shadow-sm mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="section-title-wrap">
-                            <div class="section-num-circle num-cyan">5</div>
+                            <div class="section-num-circle num-teal-deep">5</div>
                             <div>
                                 <h5 class="section-title mb-0">Thư Viện Ảnh Xác Thực (Tối đa 5 ảnh)</h5>
                                 <span class="section-subtitle text-muted">Ảnh chụp cổng vào, bãi đỗ xe du lịch, không gian cảnh quan chính</span>
                             </div>
                         </div>
-                        <span class="badge bg-cyan-subtle text-cyan font-11 fw-bold">
+                        <span class="badge bg-teal-light text-teal-primary font-11 fw-bold">
                             {{ uploadedImages.length }} / 5 Đã tải lên
                         </span>
                     </div>
@@ -292,7 +292,7 @@
                             <div class="col" v-if="uploadedImages.length < 5">
                                 <div class="upload-dropzone rounded-3 d-flex flex-column align-items-center justify-content-center text-center p-2" @click="triggerUpload">
                                     <div class="upload-icon-circle mb-2">
-                                        <i class="bx bx-camera text-pink fs-4"></i>
+                                        <i class="bx bx-camera text-teal-primary fs-4"></i>
                                     </div>
                                     <span class="font-12 fw-bold text-dark">Thêm ảnh mới</span>
                                     <span class="font-10 text-muted">JPG, PNG &lt; 5MB</span>
@@ -334,12 +334,12 @@
                 <div class="side-widget-card shadow-sm mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="widget-icon-box bg-purple-light text-purple">
+                            <div class="widget-icon-box bg-teal-light text-teal-primary">
                                 <i class="bx bx-git-repo-forked"></i>
                             </div>
                             <span class="widget-header-title">ĐỘ TƯƠNG THÍCH THUẬT TOÁN</span>
                         </div>
-                        <span class="badge bg-purple text-white font-11 fw-bold rounded-pill px-3 py-1">
+                        <span class="badge bg-teal-primary text-white font-11 fw-bold rounded-pill px-3 py-1">
                             94.8% AI Match
                         </span>
                     </div>
@@ -352,21 +352,21 @@
                     <div class="mb-3">
                         <div class="d-flex justify-content-between font-11 fw-semibold mb-1">
                             <span class="text-muted">Chuẩn hóa dữ liệu OSM Node</span>
-                            <span class="text-cyan fw-bold">Hoàn tất (100%)</span>
+                            <span class="text-teal-primary fw-bold">Hoàn tất (100%)</span>
                         </div>
                         <div class="progress" style="height: 6px;">
-                            <div class="progress-bar bg-cyan" style="width: 100%;"></div>
+                            <div class="progress-bar bg-teal-accent" style="width: 100%;"></div>
                         </div>
                     </div>
 
                     <!-- 2 KPI Numbers -->
                     <div class="row g-2 pt-2 border-top">
                         <div class="col-6 text-center border-end">
-                            <div class="kpi-num text-pink">120+</div>
+                            <div class="kpi-num text-teal-primary">120+</div>
                             <div class="kpi-sub font-11 text-muted">Khách/ngày dự kiến</div>
                         </div>
                         <div class="col-6 text-center">
-                            <div class="kpi-num text-purple">4.8 &starf;</div>
+                            <div class="kpi-num text-teal-deep">4.8 <span class="star-amber">&starf;</span></div>
                             <div class="kpi-sub font-11 text-muted">Chỉ số tiềm năng</div>
                         </div>
                     </div>
@@ -379,7 +379,7 @@
                             <h5 class="widget-main-title mb-0">Lịch Sử & Tiến Trình Duyệt</h5>
                             <span class="font-11 text-muted">Hồ sơ đối tác Danang Explorer Corp</span>
                         </div>
-                        <span class="badge bg-pink-light text-pink font-10 fw-bold rounded-pill px-2 py-1">
+                        <span class="badge bg-teal-light text-teal-primary font-10 fw-bold rounded-pill px-2 py-1">
                             4 Đang hoạt động
                         </span>
                     </div>
@@ -390,12 +390,12 @@
                         <div class="history-item-box p-3 rounded-3">
                             <div class="d-flex justify-content-between align-items-start mb-1">
                                 <h6 class="item-name font-12 fw-bold text-dark mb-0">Khu Trải Nghiệm Sinh Thái &...</h6>
-                                <span class="badge bg-purple-light text-purple font-10">Đang chờ duyệt</span>
+                                <span class="badge badge-semantic-pending font-10">Đang chờ duyệt</span>
                             </div>
                             <div class="font-11 text-muted mb-2">Gửi lúc: Hôm nay, 10:25 • Q. Liên Chiểu</div>
                             <div class="d-flex justify-content-between font-11 text-muted border-top pt-2">
                                 <span>Mã POI: <strong>#PROP-DN-2026-089</strong></span>
-                                <a href="javascript:;" class="text-pink fw-bold text-decoration-none">Chi tiết</a>
+                                <a href="javascript:;" class="text-teal-primary fw-bold text-decoration-none">Chi tiết</a>
                             </div>
                         </div>
 
@@ -403,22 +403,22 @@
                         <div class="history-item-box p-3 rounded-3">
                             <div class="d-flex justify-content-between align-items-start mb-1">
                                 <h6 class="item-name font-12 fw-bold text-dark mb-0">Vườn Nghệ Thuật Điêu Khắ...</h6>
-                                <span class="badge bg-cyan-light text-cyan font-10">
+                                <span class="badge badge-semantic-approved font-10">
                                     <i class="bx bx-check-circle me-1"></i>Đã duyệt (OSM)
                                 </span>
                             </div>
                             <div class="font-11 text-muted mb-2">Gửi lúc: 14/05/2024 • Q. Ngũ Hành Sơn</div>
                             <div class="d-flex justify-content-between font-11 text-muted border-top pt-2">
-                                <span>Node ID: <strong class="text-primary">849204828</strong></span>
+                                <span>Node ID: <strong class="text-teal-primary">849204828</strong></span>
                                 <span class="text-secondary">Đã nạp 14 tour tự động</span>
                             </div>
                         </div>
 
                         <!-- Item 3: Need Photos -->
-                        <div class="history-item-box p-3 rounded-3 border-warning-subtle">
+                        <div class="history-item-box p-3 rounded-3 border-pending-semantic">
                             <div class="d-flex justify-content-between align-items-start mb-1">
                                 <h6 class="item-name font-12 fw-bold text-dark mb-0">Trạm Chèo SUP Hoàng...</h6>
-                                <span class="badge bg-warning-subtle text-warning font-10">
+                                <span class="badge badge-semantic-pending font-10">
                                     <i class="bx bx-photo-album me-1"></i>Yêu cầu bổ sung ảnh
                                 </span>
                             </div>
@@ -427,27 +427,27 @@
                                 <strong>Yêu cầu từ BQT:</strong> Cần bổ sung tối thiểu 02 ảnh giấy phép chứng chỉ phao cứu sinh đường thủy.
                             </div>
                             <div class="text-end">
-                                <a href="javascript:;" class="text-pink fw-bold font-11 text-decoration-none" @click="moModalBoSungAnh">
+                                <a href="javascript:;" class="text-teal-primary fw-bold font-11 text-decoration-none" @click="moModalBoSungAnh">
                                     Tải bổ sung ngay &rarr;
                                 </a>
                             </div>
                         </div>
 
                         <!-- Item 4: Rejected -->
-                        <div class="history-item-box p-3 rounded-3 border-danger-subtle">
+                        <div class="history-item-box p-3 rounded-3 border-danger-semantic">
                             <div class="d-flex justify-content-between align-items-start mb-1">
                                 <h6 class="item-name font-12 fw-bold text-dark mb-0">Bến Thuyền Tự Phát Kênh Thọ...</h6>
-                                <span class="badge bg-danger-subtle text-danger font-10">Bị từ chối</span>
+                                <span class="badge badge-semantic-danger font-10">Bị từ chối</span>
                             </div>
                             <div class="font-11 text-muted mb-2">Gửi lúc: 02/05/2024 • Q. Sơn Trà</div>
-                            <div class="alert-box-mini p-2 rounded-2 bg-danger-light font-11 text-danger">
+                            <div class="alert-box-mini p-2 rounded-2 alert-danger-semantic font-11">
                                 <strong>Lý do từ chối:</strong> Địa điểm nằm trong vùng phân luồng an toàn hàng hải quân sự, cấm dừng đỗ thuyền đón khách du lịch theo quy định TP Đà Nẵng.
                             </div>
                         </div>
                     </div>
 
                     <div class="text-center pt-2">
-                        <a href="javascript:;" class="font-12 fw-bold text-pink text-decoration-none" @click="moDanhSachLuuTru">
+                        <a href="javascript:;" class="font-12 fw-bold text-teal-primary text-decoration-none" @click="moDanhSachLuuTru">
                             Xem toàn bộ 8 địa điểm lưu trữ &rarr;
                         </a>
                     </div>
@@ -455,7 +455,7 @@
 
                 <!-- Widget 3: Hỗ Trợ Định Vị OSM -->
                 <div class="side-widget-card help-osm-card shadow-sm p-3 rounded-4 d-flex align-items-center gap-3">
-                    <div class="help-icon-circle bg-pink-light text-pink">
+                    <div class="help-icon-circle bg-teal-light text-teal-primary">
                         <i class="bx bx-help-circle fs-4"></i>
                     </div>
                     <div class="font-12 text-secondary">
@@ -630,20 +630,22 @@ export default {
     letter-spacing: 0.4px;
 }
 
-.tag-pink {
-    background-color: #ffe4e6;
-    color: #e11d48;
+.tag-teal {
+    background-color: #CCFBF1;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
 }
 
-.tag-cyan {
-    background-color: #e0f2fe;
-    color: #0284c7;
+.tag-info {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
 }
 
 .page-title {
     font-size: 1.45rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
     letter-spacing: -0.3px;
 }
 
@@ -651,12 +653,13 @@ export default {
     font-size: 0.8rem;
     max-width: 720px;
     line-height: 1.45;
+    color: #64748B;
 }
 
 .btn-list-history {
-    background: #fdf2f8;
-    color: #db2777;
-    border: 1px solid #fbcfe8;
+    background: #F0FDFA;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 700;
@@ -665,16 +668,17 @@ export default {
 }
 
 .btn-list-history:hover {
-    background: #fce7f3;
-    color: #be185d;
+    background: #CCFBF1;
+    color: #134E4A;
+    border-color: #14B8A6;
 }
 
 /* Form Section Cards */
 .form-section-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 14px;
     padding: 20px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #E2E8F0;
 }
 
 .section-title-wrap {
@@ -695,44 +699,45 @@ export default {
     flex-shrink: 0;
 }
 
-.num-pink { background-color: #ffe4e6; color: #e11d48; }
-.num-blue { background-color: #e0f2fe; color: #0284c7; }
-.num-purple { background-color: #f3e8ff; color: #9333ea; }
-.num-magenta { background-color: #fce7f3; color: #db2777; }
-.num-cyan { background-color: #e0f7fa; color: #00838f; }
+.num-teal-tint { background-color: #CCFBF1; color: #0F766E; }
+.num-info { background-color: #DBEAFE; color: #1D4ED8; }
+.num-teal-soft { background-color: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+.num-teal-accent { background-color: #14B8A6; color: #134E4A; }
+.num-teal-deep { background-color: #134E4A; color: #FFFFFF; }
 
 .section-title {
     font-size: 0.95rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .section-subtitle {
     font-size: 0.72rem;
+    color: #64748B;
 }
 
 .form-label-custom {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #64748b;
+    color: #64748B;
     letter-spacing: 0.4px;
     margin-bottom: 5px;
     text-transform: uppercase;
 }
 
 .form-control-custom {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
     font-size: 0.82rem;
     padding: 8px 12px;
-    color: #1e293b;
-    background-color: #ffffff;
+    color: #1F2937;
+    background-color: #FFFFFF;
     transition: all 0.2s ease;
 }
 
 .form-control-custom:focus {
-    border-color: #e11d48;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     outline: none;
 }
 
@@ -755,9 +760,9 @@ export default {
 
 /* GPS Button */
 .btn-gps-locate {
-    background-color: #e0f2fe;
-    color: #0284c7;
-    border: 1px solid #bae6fd;
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
     font-size: 0.74rem;
     font-weight: 700;
     padding: 5px 12px;
@@ -768,15 +773,16 @@ export default {
 }
 
 .btn-gps-locate:hover {
-    background-color: #bae6fd;
-    color: #0369a1;
+    background-color: #CCFBF1;
+    color: #134E4A;
+    border-color: #99F6E4;
 }
 
 /* OSM Map Viewport */
 .osm-map-viewport {
     height: 190px;
-    border: 1px solid #cbd5e1;
-    background: #e2e8f0;
+    border: 1px solid #E2E8F0;
+    background: #E2E8F0;
 }
 
 .map-svg {
@@ -790,23 +796,23 @@ export default {
     right: 8px;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(4px);
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
     padding: 6px 12px;
 }
 
 .osm-node-pill {
     font-size: 0.68rem;
-    color: #334155;
+    color: #1F2937;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .btn-pin-again {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #0f172a;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #1F2937;
     font-size: 0.68rem;
     font-weight: 700;
     padding: 3px 10px;
@@ -816,8 +822,9 @@ export default {
 }
 
 .btn-pin-again:hover {
-    background: #f1f5f9;
-    border-color: #94a3b8;
+    background: #F0FDFA;
+    border-color: #0F766E;
+    color: #0F766E;
 }
 
 /* Tags Chips */
@@ -826,9 +833,9 @@ export default {
 }
 
 .btn-tag-chip {
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #475569;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
     font-size: 0.74rem;
     font-weight: 600;
     padding: 5px 12px;
@@ -840,30 +847,31 @@ export default {
 }
 
 .btn-tag-chip .tag-hash {
-    color: #94a3b8;
+    color: #64748B;
     margin-right: 2px;
 }
 
 .btn-tag-chip:hover {
-    border-color: #fecdd3;
-    color: #e11d48;
+    border-color: #99F6E4;
+    background: #F0FDFA;
+    color: #0F766E;
 }
 
 .btn-tag-chip.active {
-    background: #e11d48;
-    border-color: #e11d48;
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.28);
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
 }
 
 .btn-tag-chip.active .tag-hash {
-    color: #ffffff;
+    color: #FFFFFF;
 }
 
 /* Image Upload Cards */
 .uploaded-img-card {
     height: 96px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E2E8F0;
 }
 
 .img-cover {
@@ -874,8 +882,8 @@ export default {
     position: absolute;
     bottom: 4px;
     left: 4px;
-    background: rgba(15, 23, 42, 0.75);
-    color: #ffffff;
+    background: rgba(19, 78, 74, 0.85);
+    color: #FFFFFF;
     font-size: 0.62rem;
     font-weight: 600;
     padding: 2px 6px;
@@ -886,8 +894,8 @@ export default {
     position: absolute;
     top: 4px;
     right: 4px;
-    background: rgba(225, 29, 72, 0.85);
-    color: #ffffff;
+    background: rgba(185, 28, 28, 0.88);
+    color: #FFFFFF;
     border: none;
     width: 20px;
     height: 20px;
@@ -901,57 +909,58 @@ export default {
 }
 
 .btn-remove-img:hover {
-    background: #be123c;
+    background: #DC2626;
 }
 
 .upload-dropzone {
     height: 96px;
-    border: 1.5px dashed #f472b6;
-    background: #fdf2f8;
+    border: 1.5px dashed #14B8A6;
+    background: #F0FDFA;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .upload-dropzone:hover {
-    background: #fce7f3;
-    border-color: #e11d48;
+    background: #CCFBF1;
+    border-color: #0F766E;
 }
 
 .upload-icon-circle {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: #ffffff;
+    background: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 3px rgba(19, 78, 74, 0.08);
 }
 
 /* Checkbox & Bottom Actions */
 .custom-checkbox:checked {
-    background-color: #e11d48;
-    border-color: #e11d48;
+    background-color: #0F766E;
+    border-color: #0F766E;
 }
 
 .btn-submit-proposal {
-    background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
     border: none;
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 0.82rem;
     font-weight: 700;
     padding: 9px 20px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.28);
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
     transition: all 0.2s;
 }
 
 .btn-submit-proposal:hover:not(:disabled) {
+    background: linear-gradient(135deg, #115E59 0%, #134E4A 100%);
     transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(225, 29, 72, 0.38);
-    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(19, 78, 74, 0.36);
+    color: #FFFFFF;
 }
 
 .btn-submit-proposal:disabled {
@@ -960,9 +969,9 @@ export default {
 }
 
 .btn-save-draft {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #334155;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #1F2937;
     font-size: 0.82rem;
     font-weight: 700;
     padding: 9px 18px;
@@ -971,16 +980,17 @@ export default {
 }
 
 .btn-save-draft:hover {
-    background: #f8fafc;
-    border-color: #94a3b8;
+    background: #F0FDFA;
+    border-color: #0F766E;
+    color: #0F766E;
 }
 
 /* Right Sidebar Widgets */
 .side-widget-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 14px;
     padding: 20px;
-    border: 1px solid #f1f5f9;
+    border: 1px solid #E2E8F0;
 }
 
 .widget-icon-box {
@@ -996,14 +1006,14 @@ export default {
 .widget-header-title {
     font-size: 0.74rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
     letter-spacing: 0.4px;
 }
 
 .widget-main-title {
     font-size: 0.95rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #1F2937;
 }
 
 .kpi-num {
@@ -1014,8 +1024,8 @@ export default {
 
 /* History Box Items */
 .history-item-box {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
+    background: #F0FDFA;
+    border: 1px solid #E2E8F0;
 }
 
 .alert-box-mini {
@@ -1023,8 +1033,8 @@ export default {
 }
 
 .help-osm-card {
-    background: #fff1f2;
-    border: 1px solid #ffe4e6;
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
 }
 
 .help-icon-circle {
@@ -1037,17 +1047,41 @@ export default {
     flex-shrink: 0;
 }
 
-/* Utility Colors */
-.text-pink { color: #e11d48 !important; }
-.bg-pink { background-color: #e11d48 !important; }
-.bg-pink-light { background-color: #ffe4e6 !important; }
-.text-cyan { color: #0284c7 !important; }
-.bg-cyan { background-color: #0284c7 !important; }
-.bg-cyan-light { background-color: #e0f2fe !important; }
-.text-purple { color: #9333ea !important; }
-.bg-purple { background-color: #9333ea !important; }
-.bg-purple-light { background-color: #f3e8ff !important; }
-.bg-danger-light { background-color: #fee2e2 !important; }
+/* Utility & Semantic Colors */
+.text-teal-primary { color: #0F766E !important; }
+.text-teal-deep { color: #134E4A !important; }
+.bg-teal-primary { background-color: #0F766E !important; }
+.bg-teal-accent { background-color: #14B8A6 !important; }
+.bg-teal-light { background-color: #CCFBF1 !important; }
+.star-amber { color: #F59E0B !important; }
+
+.badge-semantic-approved {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
+}
+
+.badge-semantic-pending {
+    background-color: #FEF3C7 !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+}
+
+.badge-semantic-danger {
+    background-color: #FEE2E2 !important;
+    color: #B91C1C !important;
+    border: 1px solid #FECACA !important;
+}
+
+.border-pending-semantic { border-color: #FDE68A !important; }
+.border-danger-semantic { border-color: #FECACA !important; }
+
+.alert-danger-semantic {
+    background-color: #FEE2E2 !important;
+    color: #B91C1C !important;
+    border: 1px solid #FECACA;
+}
+
 .font-10 { font-size: 0.65rem !important; }
 .font-11 { font-size: 0.7rem !important; }
 .font-12 { font-size: 0.76rem !important; }

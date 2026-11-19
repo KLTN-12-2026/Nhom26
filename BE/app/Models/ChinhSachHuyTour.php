@@ -12,20 +12,21 @@ class ChinhSachHuyTour extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'chinh_sach_huy_tour';
+    protected $table = 'chinh_sach_huy_tours';
 
     protected $primaryKey = 'ma_chinh_sach';
 
-    const CREATED_AT = 'ngay_tao';
-    const UPDATED_AT = null;
-
+    public $timestamps = true;
 
     protected $fillable = [
         'ma_tour',
         'phien_ban',
         'so_gio_truoc_khoi_hanh',
         'ti_le_hoan_tien',
-        'ngay_tao',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->attributes['ma_chinh_sach'] ?? null;
+    }
 }

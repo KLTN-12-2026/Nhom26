@@ -12,11 +12,11 @@ class LichKhoiHanh extends Model
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
 
-    protected $table = 'lich_khoi_hanh';
+    protected $table = 'lich_khoi_hanhs';
 
     protected $primaryKey = 'ma_lich_khoi_hanh';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
 
     protected $fillable = [
