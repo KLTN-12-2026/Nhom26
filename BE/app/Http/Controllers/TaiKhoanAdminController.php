@@ -74,9 +74,12 @@ class TaiKhoanAdminController extends Controller
             ->orderBy('admins.ma_admin', 'asc')
             ->get();
 
+        $chucVus = ChucVu::where('trang_thai', true)->orWhereNull('trang_thai')->select('ma_chuc_vu', 'ten_chuc_vu')->get();
+
         return response()->json([
-            'status' => 1,
-            'data'   => $data,
+            'status'   => 1,
+            'data'     => $data,
+            'chuc_vus' => $chucVus,
         ]);
     }
 
