@@ -1,56 +1,85 @@
 <template>
     <div class="optimal-itinerary-container">
         <!-- 1. TOP SYSTEM OPTIMIZER STATUS NOTIFICATION -->
-        <div class="optimizer-status-banner">
+        <div class="optimizer-status-banner" v-if="coLichTrinh">
             <div class="status-left">
                 <div class="optimizer-icon-circle">
                     <i class="bx bx-bolt-circle"></i>
                 </div>
                 <div class="status-main-text">
-                    <strong>AI Optimizer v3.4:</strong> Giải thuật di truyền kết hợp Ma trận khoảng cách OSRM (Open Source Routing Machine).
+                    <strong>AI Optimizer v3.4:</strong> Giải thuật di truyền kết hợp Ma trận khoảng cách Bản đồ OpenFreeMap.
                 </div>
             </div>
             <div class="status-badges-group">
                 <span class="status-pill pill-pink">
-                    <i class="bx bx-check me-1"></i> 97.5% Tương thích sở thích
+                    <i class="bx bx-check me-1"></i> {{ thongTinChuyenDi.tiLePhuHop }}% Tương thích sở thích
                 </span>
                 <span class="status-pill pill-cyan">
-                    <i class="bx bx-tachometer me-1"></i> -42 phút di chuyển
+                    <i class="bx bx-tachometer me-1"></i> {{ thongTinChuyenDi.tongQuangDuongKm }} km tổng OpenFreeMap
                 </span>
                 <span class="status-pill pill-purple">
-                    <i class="bx bx-map-pin me-1"></i> 4/4 Điểm khóa OSRM
+                    <i class="bx bx-map-pin me-1"></i> {{ soDiaDiemDaKhoa }}/{{ tongSoDiaDiem }} Điểm khóa cố định
                 </span>
             </div>
         </div>
 
+        <!-- Loading banner -->
+        <div v-if="dangTaiDuLieu" class="card border-0 rounded-4 p-5 text-center shadow-sm bg-white my-3">
+            <div class="spinner-border text-primary mx-auto mb-2" role="status"></div>
+            <div class="text-secondary small">Đang tải chi tiết lịch trình tối ưu...</div>
+        </div>
+
+        <!-- Empty state khi chưa có lịch trình nào được lưu -->
+        <div v-else-if="!coLichTrinh" class="card border-0 rounded-4 p-5 text-center shadow-sm bg-white my-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light mb-3" style="width: 80px; height: 80px;">
+                <i class="bx bx-map-alt font-32 text-muted" style="font-size: 36px;"></i>
+            </div>
+            <h4 class="fw-bold text-navy mb-2">Chưa Có Lịch Trình Tối Ưu Nào Đang Mở</h4>
+            <p class="text-muted max-w-600 mx-auto mb-4 font-14">
+                Trang này hiển thị chi tiết các lịch trình đã được tối ưu. Lịch trình của bạn đã được lưu an toàn vào <strong>Lịch sử kế hoạch</strong> (hoặc hiện chưa có lịch trình nào được chọn). Bạn có thể xem lại trong Lịch sử kế hoạch hoặc tạo lịch trình mới với <strong>AI Travel Planner</strong>!
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <router-link to="/client/lich-su-ke-hoach" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold font-14">
+                    <i class="bx bx-history me-1"></i>Xem Trong Lịch Sử Kế Hoạch
+                </router-link>
+                <button type="button" class="btn btn-outline-info rounded-pill px-4 py-2 fw-bold font-14" @click="moModalCongDong">
+                    <i class="bx bx-world me-1"></i>Xem lịch trình được cộng đồng chia sẻ
+                </button>
+                <router-link to="/client/ai-travel-planner" class="btn btn-primary rounded-pill px-4 py-2 fw-bold font-14">
+                    <i class="bx bx-rocket me-1"></i>Đến Trang Lập Kế Hoạch AI Ngay
+                </router-link>
+            </div>
+        </div>
+
+        <template v-else>
         <!-- 2. TRIP HEADER SUMMARY CARD -->
         <div class="trip-header-card">
             <div class="trip-header-top">
                 <div class="trip-tags-row">
-                    <span class="badge-code">MÃ LỊCH TRÌNH: #DN-2025-3N2D</span>
-                    <span class="badge-pref">Sở thích: Văn hóa, Ẩm thực & Biển</span>
-                    <span class="badge-time"><i class="bx bx-time me-1"></i> Cập nhật: 3 phút trước</span>
+                    <span class="badge-code">MÃ LỊCH TRÌNH: {{ thongTinChuyenDi.maHienThi }}</span>
+                    <span class="badge-pref">Nhịp độ: {{ thongTinChuyenDi.nhanNhipDo }} • Ngân sách {{ dinhDangTienVND(thongTinChuyenDi.nganSach) }}</span>
+                    <span class="badge-time"><i class="bx bx-time me-1"></i> {{ thongTinChuyenDi.nhanTrangThai }}</span>
                 </div>
 
                 <div class="trip-actions-row">
-                    <button type="button" class="btn-trip-primary" @click="handleRecalculate">
-                        <i class="bx bx-refresh me-1 font-18" :class="{ 'bx-spin': isRecalculating }"></i>
+                    <button type="button" class="btn-trip-primary" @click="xuLyTinhToanLai" :disabled="dangTinhToanLai">
+                        <i class="bx bx-refresh me-1 font-18" :class="{ 'bx-spin': dangTinhToanLai }"></i>
                         <span>Tính toán lại lộ trình</span>
                     </button>
-                    <button type="button" class="btn-trip-outline" @click="handleSaveTrip">
+                    <button type="button" class="btn-trip-outline" @click="moModalCongDong">
+                        <i class="bx bx-world me-1"></i>
+                        <span>Lịch trình cộng đồng</span>
+                    </button>
+                    <button type="button" class="btn-trip-outline" @click="xuLyLuuLichTrinh" :disabled="dangLuuLichTrinh">
                         <i class="bx bx-bookmark me-1"></i>
-                        <span>Lưu lịch trình</span>
+                        <span>{{ dangLuuLichTrinh ? 'Đang lưu...' : 'Lưu lịch trình' }}</span>
                     </button>
                     <div class="trip-mini-actions">
-                        <button type="button" class="btn-icon-action" title="Sao chép lịch trình" @click="handleCopy">
-                            <i class="bx bx-copy"></i>
-                            <span class="btn-text">Sao chép</span>
-                        </button>
-                        <button type="button" class="btn-icon-action" title="Xuất PDF" @click="handleExportPDF">
+                        <button type="button" class="btn-icon-action" title="Xuất PDF" @click="xuLyXuatPDF">
                             <i class="bx bx-file"></i>
                             <span class="btn-text">Xuất PDF</span>
                         </button>
-                        <button type="button" class="btn-icon-action btn-danger-action" title="Xóa lịch trình" @click="handleDelete">
+                        <button type="button" class="btn-icon-action btn-danger-action" title="Xóa lịch trình" @click="xuLyXoaLichTrinh">
                             <i class="bx bx-trash"></i>
                         </button>
                     </div>
@@ -59,8 +88,8 @@
 
             <div class="trip-title-row">
                 <h1 class="trip-main-title">
-                    Hành Trình Khám Phá Đà Nẵng 3N2Đ: Biển Xanh & Di Sản
-                    <button type="button" class="btn-edit-title" title="Chỉnh sửa tên lịch trình" @click="editTripTitle">
+                    {{ thongTinChuyenDi.tieuDe }}
+                    <button type="button" class="btn-edit-title" title="Chỉnh sửa tên lịch trình" @click="suaTieuDeLichTrinh">
                         <i class="bx bx-edit-alt"></i>
                     </button>
                 </h1>
@@ -69,15 +98,15 @@
             <div class="trip-meta-row">
                 <div class="meta-item">
                     <i class="bx bx-calendar text-pink me-1"></i>
-                    <span>15/06/2025 – 17/06/2025 (3 ngày 2 đêm)</span>
+                    <span>{{ thongTinChuyenDi.chuoiThoiGian }} ({{ thongTinChuyenDi.soNgay }} ngày {{ thongTinChuyenDi.soNgay > 1 ? (thongTinChuyenDi.soNgay - 1) + ' đêm' : '' }})</span>
                 </div>
                 <div class="meta-item">
                     <i class="bx bx-user text-pink me-1"></i>
-                    <span>2 người lớn</span>
+                    <span>{{ thongTinChuyenDi.soKhach }} khách</span>
                 </div>
                 <div class="meta-item">
                     <i class="bx bx-cycling text-pink me-1"></i>
-                    <span>Phương tiện: Xe máy thuê tự lái</span>
+                    <span>Phương tiện: {{ thongTinChuyenDi.nhanPhuongTien }}</span>
                 </div>
             </div>
         </div>
@@ -86,41 +115,25 @@
         <div class="day-navigation-wrapper">
             <div class="day-tabs-row">
                 <div class="day-tabs-left">
-                    <button 
-                        type="button" 
-                        class="day-tab-btn" 
-                        :class="{ active: currentDay === 1 }"
-                        @click="switchDay(1)"
+                    <button
+                        v-for="dayNum in danhSachSoNgay"
+                        :key="dayNum"
+                        type="button"
+                        class="day-tab-btn"
+                        :class="{ active: ngayHienTai === dayNum }"
+                        @click="chuyenNgay(dayNum)"
                     >
-                        <i class="bx bx-sun me-1"></i>
-                        <span>Ngày 1 • 15/06</span>
-                    </button>
-                    <button 
-                        type="button" 
-                        class="day-tab-btn" 
-                        :class="{ active: currentDay === 2 }"
-                        @click="switchDay(2)"
-                    >
-                        <i class="bx bx-water me-1"></i>
-                        <span>Ngày 2 • 16/06</span>
-                    </button>
-                    <button 
-                        type="button" 
-                        class="day-tab-btn" 
-                        :class="{ active: currentDay === 3 }"
-                        @click="switchDay(3)"
-                    >
-                        <i class="bx bx-moon me-1"></i>
-                        <span>Ngày 3 • 17/06</span>
+                        <i class="bx" :class="dayNum === 1 ? 'bx-sun me-1' : (dayNum === 2 ? 'bx-water me-1' : 'bx-moon me-1')"></i>
+                        <span>Ngày {{ dayNum }}</span>
                     </button>
                 </div>
 
                 <div class="day-stats-right">
                     <span class="day-stat-badge">
-                        <i class="bx bx-map-pin me-1 text-pink"></i> {{ activeDayData.legsCount }} chặng
+                        <i class="bx bx-map-pin me-1 text-pink"></i> {{ duLieuNgayDangChon.danhSachDiem.length }} điểm dừng
                     </span>
                     <span class="day-stat-badge">
-                        <i class="bx bx-car me-1 text-cyan"></i> {{ activeDayData.totalDistance }} km
+                        <i class="bx bx-car me-1 text-cyan"></i> {{ duLieuNgayDangChon.tongQuangDuong }} km
                     </span>
                 </div>
             </div>
@@ -129,14 +142,14 @@
             <div class="day-controls-subbar">
                 <div class="controls-left">
                     <span class="control-tip">
-                        <i class="bx bx-move me-1"></i> Kéo thả sắp xếp
+                        <i class="bx bx-sync me-1"></i> Đổi địa điểm linh hoạt
                     </span>
                     <span class="control-tip">
-                        <i class="bx bx-lock-alt me-1"></i> Khóa điểm cố định
+                        <i class="bx bx-lock-alt me-1"></i> Khóa điểm cố định khi tối ưu lại
                     </span>
                 </div>
                 <div class="controls-right">
-                    <button type="button" class="btn-unlock-all" @click="unlockAllPOIs">
+                    <button type="button" class="btn-unlock-all" @click="moKhoaTatCaDiem">
                         <i class="bx bx-lock-open-alt me-1"></i> Mở toàn bộ khóa
                     </button>
                 </div>
@@ -154,11 +167,11 @@
                     </div>
                     <div class="departure-content">
                         <div class="departure-label-row">
-                            <span class="label-text">ĐIỂM XUẤT PHÁT</span>
-                            <span class="label-time">08:30 Sáng</span>
+                            <span class="label-text">ĐIỂM XUẤT PHÁT NGÀY {{ ngayHienTai }}</span>
+                            <span class="label-time">08:00 Sáng</span>
                         </div>
-                        <h4 class="departure-title">{{ activeDayData.departure.name }}</h4>
-                        <p class="departure-desc">{{ activeDayData.departure.note }}</p>
+                        <h4 class="departure-title">{{ duLieuNgayDangChon.diemXuatPhat.ten }}</h4>
+                        <p class="departure-desc">{{ duLieuNgayDangChon.diemXuatPhat.ghiChu }}</p>
                     </div>
                     <div class="departure-action">
                         <span class="badge-anchor">Điểm neo</span>
@@ -166,10 +179,14 @@
                 </div>
 
                 <!-- Loop through POIs with Transit Connectors -->
-                <div class="timeline-pois-container">
+                <div v-if="duLieuNgayDangChon.danhSachDiem.length === 0" class="card border rounded-4 p-4 text-center bg-white my-3">
+                    <div class="text-secondary small">Ngày {{ ngayHienTai }} chưa có điểm dừng. Hãy nhấn nút bên dưới để thêm địa điểm tham quan.</div>
+                </div>
+
+                <div v-else class="timeline-pois-container">
                     <div 
-                        v-for="(item, index) in activeDayData.pois" 
-                        :key="item.id"
+                        v-for="(item, index) in duLieuNgayDangChon.danhSachDiem" 
+                        :key="item.id + '-' + index"
                         class="timeline-poi-block"
                     >
                         <!-- Transit Connector -->
@@ -177,20 +194,20 @@
                             <div class="connector-line"></div>
                             <div class="transit-pill-box">
                                 <i class="bx bx-car transit-car-icon"></i>
-                                <span class="transit-text">{{ item.transit.distance }} • {{ item.transit.duration }} • qua {{ item.transit.route }}</span>
-                                <span class="transit-status-badge" v-if="item.transit.status">
-                                    {{ item.transit.status }}
+                                <span class="transit-text">{{ item.diChuyen.khoangCach }} • {{ item.diChuyen.thoiGian }} • {{ item.diChuyen.tuyenDuong }}</span>
+                                <span class="transit-status-badge" v-if="item.diChuyen.trangThai">
+                                    {{ item.diChuyen.trangThai }}
                                 </span>
                             </div>
                         </div>
 
                         <!-- POI Card -->
-                        <div class="poi-card-item" :class="{ 'is-locked': item.locked }">
+                        <div class="poi-card-item" :class="{ 'is-locked': item.daKhoa }">
                             <div class="poi-card-left-number">
-                                <div class="poi-number-circle" :class="'circle-' + item.color">
+                                <div class="poi-number-circle" :class="'circle-' + item.mauSac">
                                     {{ index + 1 }}
                                 </div>
-                                <div class="poi-drag-handle" title="Kéo để đổi thứ tự">
+                                <div class="poi-drag-handle" title="Thứ tự chặng">
                                     <i class="bx bx-dots-vertical-rounded"></i>
                                 </div>
                             </div>
@@ -198,80 +215,71 @@
                             <div class="poi-card-main-content">
                                 <div class="poi-top-meta">
                                     <div class="poi-badges-left">
-                                        <span class="poi-category-badge" :class="'cat-' + item.color">
-                                            {{ item.category }}
+                                        <span class="poi-category-badge" :class="'cat-' + item.mauSac">
+                                            {{ item.danhMuc }}
                                         </span>
                                         <span class="poi-time-badge">
-                                            <i class="bx bx-time-five me-1"></i> {{ item.timeRange }} ({{ item.duration }})
+                                            <i class="bx bx-time-five me-1"></i> {{ item.khungGio }}
                                         </span>
                                     </div>
 
                                     <div class="poi-actions-right">
-                                        <span class="poi-lock-status" v-if="item.lockReason">
-                                            {{ item.lockReason }}
+                                        <span class="poi-lock-status" :class="{ 'is-locked-badge': item.daKhoa }" v-if="item.lyDoKhoa">
+                                            <i v-if="item.daKhoa" class="bx bxs-lock-alt me-1 text-warning"></i>{{ item.lyDoKhoa }}
                                         </span>
                                         <button 
                                             type="button" 
                                             class="btn-poi-icon" 
-                                            :class="{ active: item.locked }"
-                                            :title="item.locked ? 'Mở khóa điểm này' : 'Khóa cố định giờ này'"
-                                            @click="toggleLock(item)"
+                                            :class="{ active: item.daKhoa }"
+                                            :title="item.daKhoa ? 'Mở khóa điểm này' : 'Khóa cố định điểm này'"
+                                            @click="batTatKhoaDiem(item)"
                                         >
-                                            <i class="bx" :class="item.locked ? 'bx-lock-alt' : 'bx-lock-open-alt'"></i>
+                                            <i class="bx" :class="item.daKhoa ? 'bx-lock-alt' : 'bx-lock-open-alt'"></i>
                                         </button>
-                                        <button type="button" class="btn-poi-icon" title="Đổi sang địa điểm tương đương" @click="swapPOI(item)">
+                                        <button 
+                                            type="button" 
+                                            class="btn-poi-icon" 
+                                            :class="{ 'poi-btn-disabled': item.daKhoa }"
+                                            :disabled="item.daKhoa"
+                                            :title="item.daKhoa ? 'Địa điểm đã khóa cố định, không thể đổi' : 'Đổi sang địa điểm khác cùng khu vực'" 
+                                            @click="doiDiaDiem(item, index)"
+                                        >
                                             <i class="bx bx-sync"></i>
                                         </button>
-                                        <button type="button" class="btn-poi-icon text-muted-hover" title="Xóa khỏi lịch trình" @click="removePOI(item.id)">
+                                        <button 
+                                            type="button" 
+                                            class="btn-poi-icon text-muted-hover" 
+                                            :class="{ 'poi-btn-disabled': item.daKhoa }"
+                                            :disabled="item.daKhoa"
+                                            :title="item.daKhoa ? 'Địa điểm đã khóa cố định, không thể xóa' : 'Xóa khỏi lịch trình'" 
+                                            @click="xoaDiaDiem(index)"
+                                        >
                                             <i class="bx bx-x"></i>
                                         </button>
                                     </div>
                                 </div>
 
-                                <h3 class="poi-name">{{ item.name }}</h3>
-                                <p class="poi-desc">{{ item.description }}</p>
+                                <h3 class="poi-name">{{ item.ten }}</h3>
+                                <p class="poi-desc">{{ item.moTa }}</p>
 
                                 <div class="poi-footer-tags">
-                                    <span class="poi-tag tag-price" v-if="item.ticket">
-                                        <i class="bx bx-purchase-tag me-1 text-pink"></i> {{ item.ticket }}
+                                    <span class="poi-tag tag-price" v-if="item.thongTinVe">
+                                        <i class="bx bx-purchase-tag me-1 text-pink"></i> {{ item.thongTinVe }}
                                     </span>
-                                    <span class="poi-tag tag-parking" v-if="item.parking">
-                                        <i class="bx bx-parking me-1 text-cyan"></i> {{ item.parking }}
-                                    </span>
-                                    <span class="poi-tag tag-tip" v-if="item.tip">
-                                        <i class="bx bx-sun me-1 text-warning"></i> {{ item.tip }}
-                                    </span>
-                                    <span class="poi-tag tag-rating" v-if="item.rating">
-                                        <i class="bx bxs-star me-1 text-warning"></i> {{ item.rating }}
-                                    </span>
-                                    <span class="poi-tag tag-address" v-if="item.address">
-                                        <i class="bx bx-map me-1 text-muted"></i> {{ item.address }}
+                                    <span class="poi-tag tag-address" v-if="item.diaChi">
+                                        <i class="bx bx-map me-1 text-muted"></i> {{ item.diaChi }}
                                     </span>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Optional AI Gap Suggestion slot (Between POI 2 & 3 on Day 1) -->
-                        <div class="ai-gap-suggest-box" v-if="index === 1 && currentDay === 1 && !hasAddedChamMuseum">
-                            <div class="gap-icon-wrap">
-                                <i class="bx bx-time"></i>
-                            </div>
-                            <div class="gap-text-wrap">
-                                <span class="gap-time">Trống 13:30 – 15:00:</span>
-                                <span class="gap-desc">Gợi ý ghé Bảo tàng Điêu khắc Chăm (cách 1.2km, ngay trên lộ trình)?</span>
-                            </div>
-                            <button type="button" class="btn-gap-add" @click="acceptChamSuggestion">
-                                <i class="bx bx-plus me-1"></i> Thêm
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Button "+ Thêm Điểm Tham Quan Vào Ngày" -->
                 <div class="add-poi-btn-wrapper">
-                    <button type="button" class="btn-add-poi-day" @click="openAddPoiModal">
+                    <button type="button" class="btn-add-poi-day" @click="moModalThemDiaDiem">
                         <i class="bx bx-plus-circle font-20 me-2"></i>
-                        <span>Thêm Điểm Tham Quan Vào Ngày {{ currentDay }}</span>
+                        <span>Thêm Điểm Tham Quan Vào Ngày {{ ngayHienTai }}</span>
                     </button>
                 </div>
 
@@ -281,13 +289,13 @@
                         <i class="bx bx-flag"></i>
                     </div>
                     <div class="summary-info-wrap">
-                        <h5 class="summary-title">Tổng kết ngày {{ currentDay }}</h5>
+                        <h5 class="summary-title">Tổng kết ngày {{ ngayHienTai }}</h5>
                         <div class="summary-text">
-                            Tổng quãng đường di chuyển: <strong>{{ activeDayData.totalDistance }} km</strong> • Thời gian di chuyển thực tế: <strong>{{ activeDayData.travelTime }}</strong>
+                            Tổng quãng đường di chuyển: <strong>{{ duLieuNgayDangChon.tongQuangDuong }} km</strong> • Thời gian di chuyển dự kiến: <strong>{{ duLieuNgayDangChon.thoiGianDiChuyen }}</strong>
                         </div>
                     </div>
                     <div class="summary-fatigue-badge">
-                        <span>Mức độ mệt mỏi: <strong>Rất nhẹ (Thư giãn)</strong></span>
+                        <span>Mật độ: <strong>{{ duLieuNgayDangChon.danhSachDiem.length <= 3 ? 'Nhẹ nhàng' : (duLieuNgayDangChon.danhSachDiem.length <= 5 ? 'Cân bằng' : 'Năng động') }}</strong></span>
                     </div>
                 </div>
             </div>
@@ -300,108 +308,22 @@
                         <div class="map-card-header">
                             <div class="map-title-box">
                                 <span class="live-dot-pulse"></span>
-                                <h4 class="map-heading">Bản Đồ Tối Ưu Lộ Trình OSRM</h4>
+                                <h4 class="map-heading">Bản Đồ OpenFreeMap Ngày {{ ngayHienTai }}</h4>
                             </div>
                             <div class="map-layer-badge">
-                                <i class="bx bx-layer me-1"></i> Lớp OSRM Live
+                                <i class="bx bx-layer me-1"></i> OpenFreeMap
                             </div>
                         </div>
 
-                        <!-- Visual Interactive Map Simulator -->
+                        <!-- Real Interactive Leaflet OpenFreeMap Container -->
                         <div class="map-viewport-container">
-                            <div class="map-grid-overlay"></div>
-                            
-                            <!-- SVG Map Vector Representation of Da Nang Coastline & Route -->
-                            <svg class="map-danang-svg" viewBox="0 0 500 360" fill="none">
-                                <!-- Ocean Water -->
-                                <rect width="500" height="360" fill="#D2E5EE" />
-
-                                <!-- Coastline / Land Shape (Da Nang, Son Tra, Han River) -->
-                                <path 
-                                    d="M0,0 L320,0 C340,30 390,40 430,70 C460,95 440,140 390,145 C350,150 340,165 350,210 C360,260 380,310 400,360 L0,360 Z" 
-                                    fill="#F5FAFC" 
-                                    stroke="#5F7A91" 
-                                    stroke-opacity="0.35" 
-                                    stroke-width="1.5"
-                                />
-
-                                <!-- Son Tra Peninsula Mountain mass -->
-                                <path 
-                                    d="M340,50 C370,30 420,40 440,75 C450,105 410,135 375,130 C355,125 330,85 340,50 Z" 
-                                    fill="#FFFFFF" 
-                                    stroke="#17BEBB" 
-                                    stroke-opacity="0.55" 
-                                    stroke-width="1.5"
-                                />
-
-                                <!-- Han River Stream -->
-                                <path 
-                                    d="M260,360 C250,290 255,220 270,170 C280,135 295,110 320,80" 
-                                    stroke="#17BEBB" 
-                                    stroke-opacity="0.4" 
-                                    stroke-width="9" 
-                                    stroke-linecap="round"
-                                    fill="none" 
-                                />
-
-                                <!-- Coastal Route Polyline Connecting POIs -->
-                                <path 
-                                    d="M135,260 Q240,170 380,95 Q320,200 340,215 Q345,260 320,250" 
-                                    stroke="#126782" 
-                                    stroke-width="4.5" 
-                                    stroke-linecap="round" 
-                                    stroke-linejoin="round"
-                                    stroke-dasharray="2 0"
-                                    fill="none"
-                                    class="route-animated-path"
-                                />
-
-                                <!-- Marker 0: Sân bay DAD -->
-                                <g transform="translate(135, 260)" class="map-marker-group">
-                                    <circle r="12" fill="#17324D" />
-                                    <circle r="5" fill="#FFB454" />
-                                    <text x="16" y="4" font-size="11" font-weight="700" fill="#17324D">Sân bay</text>
-                                </g>
-
-                                <!-- Marker 1: Chùa Linh Ứng (Sơn Trà) -->
-                                <g transform="translate(380, 95)" class="map-marker-group">
-                                    <circle r="14" fill="#17BEBB" class="marker-pulse" />
-                                    <circle r="11" fill="#126782" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
-                                    <rect x="18" y="-12" width="105" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
-                                    <text x="24" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Chùa Linh Ứng</text>
-                                </g>
-
-                                <!-- Marker 2: Bánh tráng Đại Lộc -->
-                                <g transform="translate(260, 200)" class="map-marker-group">
-                                    <circle r="11" fill="#17324D" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#FFB454" text-anchor="middle">2</text>
-                                    <rect x="16" y="-12" width="100" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
-                                    <text x="22" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Bánh tráng Đại Lộc</text>
-                                </g>
-
-                                <!-- Marker 3: Bãi biển Mỹ Khê -->
-                                <g transform="translate(345, 220)" class="map-marker-group">
-                                    <circle r="11" fill="#17BEBB" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#17324D" text-anchor="middle">3</text>
-                                    <rect x="-115" y="-12" width="95" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
-                                    <text x="-110" y="2" font-size="10" font-weight="600" fill="#F5FAFC">Bãi biển Mỹ Khê</text>
-                                </g>
-
-                                <!-- Marker 4: Cầu Rồng & Chợ đêm -->
-                                <g transform="translate(305, 255)" class="map-marker-group">
-                                    <circle r="11" fill="#FFB454" />
-                                    <text x="0" y="4" font-size="11" font-weight="800" fill="#17324D" text-anchor="middle">4</text>
-                                    <rect x="-125" y="-2" width="112" height="20" rx="4" fill="rgba(23, 50, 77, 0.9)" />
-                                    <text x="-120" y="12" font-size="10" font-weight="600" fill="#F5FAFC">Cầu Rồng &amp; Chợ đêm</text>
-                                </g>
-                            </svg>
+                            <div id="osrmItineraryMap" style="width: 100%; height: 100%;"></div>
 
                             <!-- Map Floating Controls -->
                             <div class="map-floating-controls">
-                                <button type="button" class="btn-map-ctrl" title="Phóng to" @click="zoomIn"><i class="bx bx-plus"></i></button>
-                                <button type="button" class="btn-map-ctrl" title="Thu nhỏ" @click="zoomOut"><i class="bx bx-minus"></i></button>
-                                <button type="button" class="btn-map-ctrl btn-locate" title="Định vị tâm lộ trình"><i class="bx bx-target-lock"></i></button>
+                                <button type="button" class="btn-map-ctrl" title="Phóng to" @click="phongToBanDo"><i class="bx bx-plus"></i></button>
+                                <button type="button" class="btn-map-ctrl" title="Thu nhỏ" @click="thuNhoBanDo"><i class="bx bx-minus"></i></button>
+                                <button type="button" class="btn-map-ctrl btn-locate" title="Khôi phục tâm lộ trình" @click="canChinhKhungBanDo"><i class="bx bx-target-lock"></i></button>
                             </div>
                         </div>
 
@@ -409,11 +331,11 @@
                         <div class="map-card-footer">
                             <div class="map-footer-item">
                                 <i class="bx bx-car me-1 text-pink"></i>
-                                <span>Độ dài cung đường: <strong>28.5 km</strong></span>
+                                <span>Độ dài cung đường: <strong>{{ duLieuNgayDangChon.tongQuangDuong }} km</strong></span>
                             </div>
                             <div class="map-footer-item text-primary">
-                                <i class="bx bx-shield-quarter me-1"></i>
-                                <span>Không kẹt xe trên lộ trình</span>
+                                <i class="bx bx-time-five me-1"></i>
+                                <span>Di chuyển dự kiến: <strong>{{ duLieuNgayDangChon.thoiGianDiChuyen }}</strong></span>
                             </div>
                         </div>
                     </div>
@@ -423,33 +345,33 @@
                         <div class="budget-header-flex">
                             <div>
                                 <h4 class="budget-heading">Phân Tích Chi Phí Dự Kiến</h4>
-                                <span class="budget-sub-note">Tự động tổng hợp từ chi_tiet_lich_trinh</span>
+                                <span class="budget-sub-note">Tổng hợp từ {{ tongSoDiaDiem }} điểm dừng ({{ thongTinChuyenDi.soNgay }} ngày)</span>
                             </div>
                             <div class="budget-saving-badge">
-                                Tiết kiệm 23%
+                                {{ thongKeNganSach.tiLePhanTram <= 100 ? 'Trong định mức' : 'Vượt định mức' }}
                             </div>
                         </div>
 
                         <!-- Total Money Metric -->
                         <div class="budget-metric-box">
-                            <div class="metric-label">Đã phân bổ cho chuyến đi:</div>
+                            <div class="metric-label">Chi phí ước tính cho chuyến đi:</div>
                             <div class="metric-value-wrap">
-                                <span class="money-allocated">3.850.000đ</span>
-                                <span class="money-total">/ 5.000.000đ</span>
+                                <span class="money-allocated">{{ dinhDangTienVND(thongKeNganSach.tongUocTinh) }}</span>
+                                <span class="money-total">/ {{ dinhDangTienVND(thongTinChuyenDi.nganSach) }}</span>
                             </div>
                         </div>
 
                         <!-- Multi-color Segmented Progress Bar -->
                         <div class="segmented-progress-bar">
-                            <div class="seg-fill seg-pink" style="width: 38%;" title="Ẩm thực: 1.460.000đ"></div>
-                            <div class="seg-fill seg-purple" style="width: 24%;" title="Vé & Tour: 920.000đ"></div>
-                            <div class="seg-fill seg-cyan" style="width: 15%;" title="Xe máy & Xăng: 570.000đ"></div>
-                            <div class="seg-fill seg-gray" style="width: 23%;" title="Dự phòng: 900.000đ"></div>
+                            <div class="seg-fill seg-pink" :style="{ width: thongKeNganSach.phanTramVe + '%' }" title="Vé tham quan"></div>
+                            <div class="seg-fill seg-purple" :style="{ width: thongKeNganSach.phanTramAnUong + '%' }" title="Ăn uống & trải nghiệm"></div>
+                            <div class="seg-fill seg-cyan" :style="{ width: thongKeNganSach.phanTramDiChuyen + '%' }" title="Di chuyển"></div>
+                            <div class="seg-fill seg-gray" :style="{ width: thongKeNganSach.phanTramDuPhong + '%' }" title="Ngân sách còn lại"></div>
                         </div>
 
                         <div class="budget-remaining-text">
-                            <span>Ngân sách còn lại: <strong>1.150.000đ</strong></span>
-                            <span class="ratio-pill">77.0% định mức</span>
+                            <span>Ngân sách còn lại: <strong>{{ dinhDangTienVND(thongKeNganSach.conLai) }}</strong></span>
+                            <span class="ratio-pill">{{ thongKeNganSach.tiLePhanTram }}% định mức</span>
                         </div>
 
                         <!-- Breakdown Category List -->
@@ -457,49 +379,44 @@
                             <div class="breakdown-item">
                                 <div class="item-left">
                                     <span class="dot-indicator dot-pink"></span>
-                                    <span class="item-name">Ẩm thực & Nhà hàng (4 bữa)</span>
+                                    <span class="item-name">Vé điểm tham quan ({{ tongSoDiaDiem }} điểm)</span>
                                 </div>
-                                <span class="item-val">1.460.000đ</span>
+                                <span class="item-val">{{ dinhDangTienVND(thongKeNganSach.chiPhiVe) }}</span>
                             </div>
                             <div class="breakdown-item">
                                 <div class="item-left">
                                     <span class="dot-indicator dot-purple"></span>
-                                    <span class="item-name">Vé điểm đến & Dịch vụ SUP biển</span>
+                                    <span class="item-name">Ẩm thực &amp; dịch vụ ({{ thongTinChuyenDi.soNgay }} ngày × {{ thongTinChuyenDi.soKhach }} khách)</span>
                                 </div>
-                                <span class="item-val">920.000đ</span>
+                                <span class="item-val">{{ dinhDangTienVND(thongKeNganSach.chiPhiAnUong) }}</span>
                             </div>
                             <div class="breakdown-item">
                                 <div class="item-left">
                                     <span class="dot-indicator dot-cyan"></span>
-                                    <span class="item-name">Thuê xe ga Honda Vision 3 ngày + Xăng</span>
+                                    <span class="item-name">Di chuyển {{ thongTinChuyenDi.nhanPhuongTien }} ({{ thongTinChuyenDi.tongQuangDuongKm }} km)</span>
                                 </div>
-                                <span class="item-val">570.000đ</span>
-                            </div>
-                            <div class="breakdown-item">
-                                <div class="item-left">
-                                    <span class="dot-indicator dot-gray"></span>
-                                    <span class="item-name">Quà lưu niệm & Chi phí dự phòng</span>
-                                </div>
-                                <span class="item-val">900.000đ</span>
+                                <span class="item-val">{{ dinhDangTienVND(thongKeNganSach.chiPhiDiChuyen) }}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. CARD GỢI Ý THÔNG MINH TỪ TRỢ LÝ AI -->
-                    <div class="ai-smart-advice-card">
+                    <div class="ai-smart-advice-card" v-if="diaDiemAiGoiY">
                         <div class="advice-header">
                             <div class="advice-icon-glow">
                                 <i class="bx bx-bot"></i>
                             </div>
-                            <h4 class="advice-title">Gợi Ý Thông Minh Từ Trợ Lý AI</h4>
+                            <h4 class="advice-title">Gợi Ý Điểm Đến Bổ Sung</h4>
                         </div>
                         <p class="advice-body-text">
-                            Phát hiện khung giờ trống <strong>13:30 đến 15:00</strong> tại trung tâm Hải Châu đang trống 90 phút. Ghé thăm <strong>Bảo tàng Điêu khắc Chăm Đà Nẵng</strong> nằm ngay trên trục đường di chuyển đến Bãi biển Mỹ Khê (chỉ lệch 8 phút đi xe).
+                            Bạn có thể bổ sung <strong>{{ diaDiemAiGoiY.ten_dia_diem }}</strong> ({{ diaDiemAiGoiY.ten_danh_muc || 'Điểm nổi bật' }}) tại {{ diaDiemAiGoiY.dia_chi || 'Đà Nẵng' }} vào ngày {{ ngayHienTai }}.
                         </p>
                         <div class="advice-action-footer">
-                            <span class="advice-price">+ 40.000đ vé / khách</span>
-                            <button type="button" class="btn-accept-advice" @click="acceptChamSuggestion">
-                                <i class="bx bx-check-double me-1 font-16"></i> Chấp nhận thêm điểm
+                            <span class="advice-price">
+                                {{ diaDiemAiGoiY.gia_tham_khao > 0 ? '+ ' + dinhDangTienVND(diaDiemAiGoiY.gia_tham_khao) + ' / khách' : 'Miễn phí tham quan' }}
+                            </span>
+                            <button type="button" class="btn-accept-advice" @click="chapNhanDiemGoiY">
+                                <i class="bx bx-check-double me-1 font-16"></i> Thêm vào Ngày {{ ngayHienTai }}
                             </button>
                         </div>
                     </div>
@@ -511,9 +428,9 @@
                         </div>
                         <div class="highlight-info-wrap">
                             <span class="highlight-tag">ĐIỂM NHẤN DU LỊCH</span>
-                            <h5 class="highlight-title">Trải nghiệm đêm tại Đà Nẵng</h5>
+                            <h5 class="highlight-title">Khám phá Đà Nẵng trọn vẹn</h5>
                             <p class="highlight-desc">
-                                Đừng quên mang theo sạc dự phòng để chụp ảnh hiệu ứng rồng phun nước vào thứ 7 và chủ nhật...
+                                Sử dụng nút khóa điểm ở từng địa danh để cố định những điểm ưu tiên trước khi bấm Tính toán lại lộ trình.
                             </p>
                         </div>
                     </div>
@@ -526,42 +443,145 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow p-3">
                     <div class="modal-header border-0 pb-0">
-                        <h5 class="fw-bold text-dark mb-0">Thêm Điểm Tham Quan Mới</h5>
+                        <h5 class="fw-bold text-dark mb-0">Thêm Điểm Tham Quan (Ngày {{ ngayHienTai }})</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Tên địa điểm:</label>
-                            <input type="text" class="form-control rounded-3" v-model="newPoi.name" placeholder="Vd: Bảo tàng Đà Nẵng, Cà phê view biển..." />
+                            <label class="form-label small fw-bold">Chọn từ danh sách địa điểm Đà Nẵng:</label>
+                            <select class="form-select rounded-3" v-model="idDiaDiemDaChon" @change="khiChonDiaDiemTuKho">
+                                <option value="">-- Tự nhập tên điểm mới --</option>
+                                <option v-for="poi in danhSachDiaDiemKhaDung" :key="poi.ma_dia_diem" :value="poi.ma_dia_diem">
+                                    {{ poi.ten_dia_diem }} ({{ poi.ten_danh_muc || 'Khám phá' }})
+                                </option>
+                            </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Danh mục:</label>
-                            <select class="form-select rounded-3" v-model="newPoi.category">
-                                <option value="Check-in & Sống ảo">Check-in & Sống ảo</option>
-                                <option value="Ẩm thực & Cà phê">Ẩm thực & Cà phê</option>
-                                <option value="Văn hóa & Lịch sử">Văn hóa & Lịch sử</option>
-                                <option value="Biển & Giải trí">Biển & Giải trí</option>
-                            </select>
+                            <label class="form-label small fw-bold">Tên địa điểm:</label>
+                            <input type="text" class="form-control rounded-3" v-model="diaDiemMoi.ten" placeholder="Vd: Bảo tàng Đà Nẵng, Chùa Linh Ứng..." />
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-6">
-                                <label class="form-label small fw-bold">Khung giờ:</label>
-                                <input type="text" class="form-control rounded-3" v-model="newPoi.timeRange" placeholder="13:30 – 14:45" />
+                                <label class="form-label small fw-bold">Giờ đến – Giờ rời:</label>
+                                <input type="text" class="form-control rounded-3" v-model="diaDiemMoi.khungGio" placeholder="14:00 – 15:30" />
                             </div>
                             <div class="col-6">
-                                <label class="form-label small fw-bold">Thời gian ở:</label>
-                                <input type="text" class="form-control rounded-3" v-model="newPoi.duration" placeholder="1h 15m" />
+                                <label class="form-label small fw-bold">Chi phí dự kiến (VNĐ):</label>
+                                <input type="number" class="form-control rounded-3" v-model.number="diaDiemMoi.chiPhiUocTinh" min="0" />
                             </div>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold">Giá vé / Chi phí dự kiến:</label>
-                            <input type="text" class="form-control rounded-3" v-model="newPoi.ticket" placeholder="Vé: 40.000đ" />
                         </div>
                     </div>
                     <div class="modal-footer border-0 pt-0">
                         <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Hủy</button>
-                        <button type="button" class="btn btn-trip-primary rounded-pill px-4" @click="saveNewPoi">Thêm vào lịch trình</button>
+                        <button type="button" class="btn btn-trip-primary rounded-pill px-4" @click="luuDiaDiemMoi">Thêm vào lịch trình</button>
                     </div>
+                </div>
+            </div>
+        </div>
+        </template>
+
+        <!-- MODAL: LỊCH TRÌNH ĐƯỢC CỘNG ĐỒNG CHIA SẺ -->
+        <div v-if="hienModalCongDong" class="community-modal-backdrop d-flex align-items-center justify-content-center p-3" @click.self="hienModalCongDong = false">
+            <div class="bg-white rounded-4 shadow-lg overflow-hidden d-flex flex-column" style="max-width: 920px; width: 100%; max-height: 88vh;">
+                <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom bg-light">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: #E0F2FE; color: #126782;">
+                            <i class="bx bx-world fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-0">Lịch Trình Được Cộng Đồng Chia Sẻ</h5>
+                            <small class="text-muted">Khám phá và xem chi tiết hành trình của các du khách khác tại Đà Nẵng</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" @click="hienModalCongDong = false"></button>
+                </div>
+
+                <div class="px-4 py-3 border-bottom">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bx bx-search text-muted"></i></span>
+                        <input
+                            type="text"
+                            class="form-control border-start-0"
+                            v-model="tuKhoaCongDong"
+                            placeholder="Tìm theo tên lịch trình, tác giả hoặc địa điểm..."
+                        />
+                    </div>
+                </div>
+
+                <div class="p-4 overflow-auto flex-grow-1">
+                    <div v-if="dangTaiCongDong" class="text-center py-5">
+                        <div class="spinner-border text-primary mb-2" role="status"></div>
+                        <div class="text-muted small">Đang tải danh sách lịch trình cộng đồng...</div>
+                    </div>
+
+                    <div v-else-if="danhSachCongDongLoc.length === 0" class="text-center py-5 text-muted">
+                        <i class="bx bx-map-pin fs-1 d-block mb-2 opacity-50"></i>
+                        <div class="fw-semibold">Chưa có lịch trình cộng đồng nào được chia sẻ</div>
+                        <small>Khi người dùng khác chia sẻ lịch trình lên cộng đồng, bạn sẽ thấy tất cả tại đây.</small>
+                    </div>
+
+                    <div v-else class="row g-3">
+                        <div v-for="plan in danhSachCongDongLoc" :key="plan.id" class="col-md-6">
+                            <div class="border rounded-4 p-3 h-100 d-flex flex-column justify-content-between bg-white shadow-sm">
+                                <div>
+                                    <div class="d-flex gap-3 mb-2">
+                                        <img
+                                            :src="plan.image || 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400&auto=format&fit=crop&q=80'"
+                                            class="rounded-3 object-fit-cover flex-shrink-0"
+                                            style="width: 88px; height: 76px;"
+                                            :alt="plan.name"
+                                        />
+                                        <div class="min-w-0 flex-grow-1">
+                                            <div class="d-flex align-items-center gap-1 mb-1">
+                                                <span class="badge bg-info-subtle text-primary rounded-pill" style="font-size: 0.68rem;">
+                                                    {{ plan.days }} Ngày • {{ plan.stops_count || 0 }} điểm
+                                                </span>
+                                                <span class="badge bg-light text-secondary border rounded-pill" style="font-size: 0.68rem;">
+                                                    {{ plan.total_km || 0 }} km
+                                                </span>
+                                            </div>
+                                            <h6 class="fw-bold text-dark mb-1 text-truncate" :title="plan.name">{{ plan.name }}</h6>
+                                            <div class="small text-muted d-flex align-items-center gap-1">
+                                                <i class="bx bx-user-circle"></i>
+                                                <span class="text-truncate">{{ plan.author || 'Du khách SmartTrip' }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div v-if="plan.stops_names && plan.stops_names.length" class="d-flex flex-wrap gap-1 mb-2">
+                                        <span v-for="(st, idx) in plan.stops_names" :key="idx" class="badge bg-light text-dark border rounded-pill fw-normal" style="font-size: 0.7rem;">
+                                            {{ st }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                    <span class="small fw-semibold text-teal">
+                                        Ngân sách: {{ dinhDangTienVND(plan.budget || 0) }}
+                                    </span>
+                                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" @click="chonLichTrinhCongDong(plan)">
+                                        Xem chi tiết <i class="bx bx-right-arrow-alt ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ĐỔI TÊN LỊCH TRÌNH -->
+        <div v-if="hienModalDoiTen" class="community-modal-backdrop d-flex align-items-center justify-content-center p-3" @click.self="hienModalDoiTen = false">
+            <div class="bg-white rounded-4 shadow-lg p-4" style="max-width: 440px; width: 100%;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-dark mb-0">Đổi Tên Lịch Trình</h5>
+                    <button type="button" class="btn-close" @click="hienModalDoiTen = false"></button>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Tên lịch trình mới *</label>
+                    <input type="text" class="form-control rounded-3" v-model="tieuDeTam" placeholder="Nhập tên mới cho lịch trình..." @keyup.enter="xacNhanDoiTenLichTrinh" />
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-light rounded-pill px-4" @click="hienModalDoiTen = false">Hủy</button>
+                    <button type="button" class="btn btn-trip-primary rounded-pill px-4 fw-bold" @click="xacNhanDoiTenLichTrinh">Lưu Tên Mới</button>
                 </div>
             </div>
         </div>
@@ -569,391 +589,863 @@
 </template>
 
 <script>
+import api from '@/axios';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { createOpenFreeMapLayer } from '@/utils/openfreemap';
+
 export default {
     name: 'LichTrinhToiUuComponent',
     data() {
         return {
-            currentDay: 1,
-            isRecalculating: false,
-            hasAddedChamMuseum: false,
-            modalInstance: null,
-            newPoi: {
-                name: '',
-                category: 'Check-in & Sống ảo',
-                timeRange: '13:30 – 14:45',
-                duration: '1h 15m',
-                ticket: 'Vé: 40.000đ'
+            ngayHienTai: 1,
+            dangTaiDuLieu: false,
+            coLichTrinh: false,
+            hienModalDoiTen: false,
+            tieuDeTam: '',
+            dangTinhToanLai: false,
+            dangLuuLichTrinh: false,
+            hienModalCongDong: false,
+            dangTaiCongDong: false,
+            tuKhoaCongDong: '',
+            danhSachCongDong: [],
+            banDoLoTrinh: null,
+            lopDanhDauLoTrinh: null,
+            mucThuPhongBanDo: 1,
+            doiTuongModal: null,
+            danhSachDiaDiemKhaDung: [],
+            idDiaDiemDaChon: '',
+            thongTinChuyenDi: {
+                ma_lich_trinh: null,
+                maHienThi: '#AI-NEW',
+                tieuDe: 'Lịch trình Đà Nẵng 3N2Đ Thông Minh',
+                soNgay: 3,
+                nganSach: 5000000,
+                soKhach: 2,
+                phuongTien: 'xe_may',
+                nhanPhuongTien: 'Xe máy tự lái',
+                nhipDo: 'vua_phai',
+                nhanNhipDo: 'Vừa phải',
+                tiLePhuHop: 96.5,
+                tongQuangDuongKm: 0,
+                chuoiThoiGian: 'Lịch trình đề xuất 3 ngày',
+                nhanTrangThai: 'Đang thiết kế'
             },
-            dayData: {
+            diaDiemMoi: {
+                ma_dia_diem: null,
+                ten: '',
+                danhMuc: 'Khám phá',
+                khungGio: '14:00 – 15:30',
+                chiPhiUocTinh: 50000,
+                diaChi: 'Đà Nẵng',
+                vi_do: 16.0544,
+                kinh_do: 108.2022
+            },
+            duLieuTheoNgay: {
                 1: {
-                    legsCount: 4,
-                    totalDistance: '28.5',
-                    travelTime: '57 phút',
-                    departure: {
-                        name: 'Cảng Hàng Không Quốc Tế Đà Nẵng (DAD)',
-                        note: 'Nhận phòng gửi hành lý & nhận xe máy tại cổng Ga đến T1'
+                    soChang: 0,
+                    tongQuangDuong: '0',
+                    thoiGianDiChuyen: '0 phút',
+                    diemXuatPhat: {
+                        ten: 'Trung tâm Thành phố Đà Nẵng',
+                        ghiChu: 'Điểm xuất phát tối ưu tuyến OpenFreeMap'
                     },
-                    pois: [
-                        {
-                            id: 101,
-                            name: 'Bán Đảo Sơn Trà & Chùa Linh Ứng Bãi Bụt',
-                            category: 'Tâm linh & Cảnh quan',
-                            color: 'purple',
-                            timeRange: '09:15 – 11:30',
-                            duration: '2h 15m',
-                            locked: true,
-                            lockReason: 'Khóa cố định',
-                            description: 'Chiêm bái tượng Phật Bà Quán Thế Âm cao 67m hướng biển, ngắm toàn cảnh vịnh Đà Nẵng từ trên cao, chụp ảnh lưu niệm.',
-                            ticket: 'Vé: Miễn phí (0đ)',
-                            parking: 'Gửi xe: 10.000đ',
-                            tip: 'Khuyên dùng: Buổi sáng mát mẻ',
-                            transit: {
-                                distance: '14.2 km',
-                                duration: '25 phút',
-                                route: 'Hoàng Sa (OSRM ma trận chuẩn)',
-                                status: 'Đường thông thoáng'
-                            }
-                        },
-                        {
-                            id: 102,
-                            name: 'Bánh Tráng Cuốn Thịt Heo Đại Lộc',
-                            category: 'Ẩm thực Đặc sản',
-                            color: 'pink',
-                            timeRange: '12:00 – 13:15',
-                            duration: '1h 15m',
-                            locked: true,
-                            lockReason: 'Cố định trưa',
-                            description: 'Thịt heo hai đầu da mềm giòn, rau rừng Đại Lộc tươi sạch cuốn bánh tráng phơi sương chấm mắm nêm đậm vị xứ Quảng.',
-                            ticket: 'Dự kiến: 85.000đ / người',
-                            rating: '4.8★ (1.420 đánh giá)',
-                            address: '97 Trưng Nữ Vương',
-                            transit: {
-                                distance: '8.4 km',
-                                duration: '16 phút',
-                                route: 'Sơn Trà và đường Võ Văn Kiệt',
-                                status: null
-                            }
-                        },
-                        {
-                            id: 103,
-                            name: 'Bãi Biển Mỹ Khê (Tắm biển & Chèo SUP hoàng hôn)',
-                            category: 'Biển & Thể thao nước',
-                            color: 'cyan',
-                            timeRange: '15:00 – 17:30',
-                            duration: '2h 30m',
-                            locked: false,
-                            lockReason: 'Mở khóa (Tự do tối ưu)',
-                            description: 'Thư giãn tại top bãi biển quyến rũ nhất hành tinh do Forbes bình chọn, trải nghiệm chèo ván SUP lướt sóng nhẹ và ngắm hoàng hôn rực sắc.',
-                            ticket: 'Thuê SUP: 150.000đ / ván',
-                            parking: 'Tắm tráng nước ngọt: 5.000đ',
-                            transit: {
-                                distance: '3.8 km',
-                                duration: '9 phút',
-                                route: 'Cầu Rồng đến Bãi tắm',
-                                status: null
-                            }
-                        },
-                        {
-                            id: 104,
-                            name: 'Cầu Rồng Phun Lửa/Nước & Chợ Đêm Sơn Trà',
-                            category: 'Vui chơi Về Đêm',
-                            color: 'pink',
-                            timeRange: '19:00 – 21:30',
-                            duration: '2h 30m',
-                            locked: true,
-                            lockReason: 'Cố định show đêm',
-                            description: 'Dạo mát bên bờ sông Hàn thơ mộng, thưởng ngoạn tiết mục rồng phun lửa & phun nước độc đáo lúc 21:00; sà vào khu ẩm thực hải sản và hoa quả chợ đêm.',
-                            tip: 'Show diễn: 21:00 (Thứ 7 / CN)',
-                            ticket: 'Ẩm thực đêm: ~120.000đ',
-                            transit: {
-                                distance: '2.1 km',
-                                duration: '7 phút',
-                                route: 'dọc đường Võ Nguyên Giáp về Cầu Rồng',
-                                status: null
-                            }
-                        }
-                    ]
-                },
-                2: {
-                    legsCount: 3,
-                    totalDistance: '42.0',
-                    travelTime: '1h 15m',
-                    departure: {
-                        name: 'Khách sạn Biển Mỹ Khê',
-                        note: 'Xe đón tại sảnh khách sạn xuất phát đi Bà Nà'
-                    },
-                    pois: [
-                        {
-                            id: 201,
-                            name: 'Sun World Bà Nà Hills & Cầu Vàng Bàn Tay Khổng Lồ',
-                            category: 'Kỳ quan & Trải nghiệm',
-                            color: 'purple',
-                            timeRange: '08:30 – 12:00',
-                            duration: '3h 30m',
-                            locked: true,
-                            lockReason: 'Khóa vé Cáp treo',
-                            description: 'Đi cáp treo đạt kỷ lục thế giới, check-in Cầu Vàng sương mây huyền ảo và khám phá Làng Pháp cổ kính.',
-                            ticket: 'Vé cáp treo: 900.000đ',
-                            tip: 'Nên mang áo khoác mỏng vì nhiệt độ mát lạnh',
-                            transit: {
-                                distance: '28.0 km',
-                                duration: '45 phút',
-                                route: 'Đường Bà Nà - Suối Mơ (Đường đẹp)',
-                                status: 'Lộ trình cao tốc'
-                            }
-                        },
-                        {
-                            id: 202,
-                            name: 'Buffet Trưa Quốc Tế Nhà Hàng Four Seasons',
-                            category: 'Ẩm thực 5 Sao',
-                            color: 'pink',
-                            timeRange: '12:00 – 13:30',
-                            duration: '1h 30m',
-                            locked: true,
-                            lockReason: 'Đặt bàn trước',
-                            description: 'Thưởng thức hơn 100 món Á - Âu thượng hạng tại đỉnh Bà Nà, nạp năng lượng cho hành trình buổi chiều.',
-                            ticket: 'Vé Buffet: 350.000đ / khách',
-                            transit: {
-                                distance: '0.2 km',
-                                duration: '3 phút',
-                                route: 'Đi bộ nội khu Làng Pháp',
-                                status: null
-                            }
-                        },
-                        {
-                            id: 203,
-                            name: 'Fantasy Park & Hầm Rượu Cổ Debay',
-                            category: 'Giải trí & Trải nghiệm',
-                            color: 'cyan',
-                            timeRange: '13:30 – 16:30',
-                            duration: '3h 00m',
-                            locked: false,
-                            lockReason: 'Tự do trải nghiệm',
-                            description: 'Tham gia các trò chơi cảm giác mạnh, tháp rơi tự do, tàu hỏa leo núi và thưởng thức rượu vang ủ trong lòng núi đá.',
-                            ticket: 'Đã bao gồm trong vé cáp',
-                            transit: {
-                                distance: '0.3 km',
-                                duration: '5 phút',
-                                route: 'Nội khu Fantasy Park',
-                                status: null
-                            }
-                        }
-                    ]
-                },
-                3: {
-                    legsCount: 4,
-                    totalDistance: '22.0',
-                    travelTime: '45 phút',
-                    departure: {
-                        name: 'Khách sạn Trung Tâm Hải Châu',
-                        note: 'Trả phòng, gửi vali tại lễ tân và đi tham quan danh thắng'
-                    },
-                    pois: [
-                        {
-                            id: 301,
-                            name: 'Quần Thể Danh Thắng Ngũ Hành Sơn & Động Huyền Không',
-                            category: 'Di tích & Hang động',
-                            color: 'purple',
-                            timeRange: '08:00 – 10:30',
-                            duration: '2h 30m',
-                            locked: true,
-                            lockReason: 'Cố định sáng',
-                            description: 'Khám phá ngọn Thủy Sơn, vãn cảnh Chùa Tam Thai, Động Tàng Chơn và ánh sáng kỳ ảo xuyên qua vòm Động Huyền Không.',
-                            ticket: 'Vé tham quan: 40.000đ • Thang máy: 15.000đ',
-                            transit: {
-                                distance: '8.5 km',
-                                duration: '18 phút',
-                                route: 'Võ Nguyên Giáp đến Lê Văn Hiến',
-                                status: 'Đường thoáng'
-                            }
-                        },
-                        {
-                            id: 302,
-                            name: 'Đặc Sản Mì Quảng Ếch Bếp Trang',
-                            category: 'Ẩm thực Trứ Danh',
-                            color: 'pink',
-                            timeRange: '11:30 – 12:45',
-                            duration: '1h 15m',
-                            locked: true,
-                            lockReason: 'Cố định trưa',
-                            description: 'Thưởng thức mì Quảng ếch thơm lừng dọn trong thố đất, nước lèo vàng sánh và bánh tráng mè nướng giòn rụm.',
-                            ticket: 'Dự kiến: 65.000đ / tô',
-                            transit: {
-                                distance: '7.2 km',
-                                duration: '14 phút',
-                                route: 'Nguyễn Văn Linh',
-                                status: null
-                            }
-                        },
-                        {
-                            id: 303,
-                            name: 'Chợ Hàn & Chợ Cồn: Mua Sắm Quà Đặc Sản Đà Nẵng',
-                            category: 'Mua sắm & Quà lưu niệm',
-                            color: 'cyan',
-                            timeRange: '13:30 – 15:30',
-                            duration: '2h 00m',
-                            locked: false,
-                            lockReason: 'Tự do mua sắm',
-                            description: 'Mua sắm chả bò Đà Nẵng, mực rim me, tré Bà Đệ, rong biển Mỹ Khê và bánh khô mè Cẩm Lệ làm quà.',
-                            ticket: 'Chi tiêu dự phòng: 500.000đ',
-                            transit: {
-                                distance: '1.5 km',
-                                duration: '5 phút',
-                                route: 'Đường Trần Phú',
-                                status: null
-                            }
-                        }
-                    ]
+                    danhSachDiem: []
                 }
             }
         };
     },
     computed: {
-        activeDayData() {
-            return this.dayData[this.currentDay] || this.dayData[1];
+        danhSachSoNgay() {
+            return Object.keys(this.duLieuTheoNgay).map(Number).sort((a, b) => a - b);
+        },
+        danhSachCongDongLoc() {
+            const kw = (this.tuKhoaCongDong || '').trim().toLowerCase();
+            if (!kw) return this.danhSachCongDong;
+            return this.danhSachCongDong.filter(p =>
+                (p.ten || '').toLowerCase().includes(kw) ||
+                (p.author || '').toLowerCase().includes(kw) ||
+                (p.stops_names || []).some(s => s.toLowerCase().includes(kw))
+            );
+        },
+        duLieuNgayDangChon() {
+            return this.duLieuTheoNgay[this.ngayHienTai] || this.duLieuTheoNgay[this.danhSachSoNgay[0]] || {
+                soChang: 0,
+                tongQuangDuong: '0',
+                thoiGianDiChuyen: '0 phút',
+                diemXuatPhat: { ten: 'Trung tâm Đà Nẵng', ghiChu: '' },
+                danhSachDiem: []
+            };
+        },
+        tongSoDiaDiem() {
+            return this.danhSachSoNgay.reduce((acc, d) => acc + (this.duLieuTheoNgay[d]?.danhSachDiem?.length || 0), 0);
+        },
+        soDiaDiemDaKhoa() {
+            return this.danhSachSoNgay.reduce((acc, d) => {
+                const pois = this.duLieuTheoNgay[d]?.danhSachDiem || [];
+                return acc + pois.filter(p => p.daKhoa).length;
+            }, 0);
+        },
+        danhSachIdDaSuDung() {
+            const ids = [];
+            this.danhSachSoNgay.forEach(d => {
+                (this.duLieuTheoNgay[d]?.danhSachDiem || []).forEach(p => {
+                    if (p.ma_dia_diem) ids.push(String(p.ma_dia_diem));
+                });
+            });
+            return ids;
+        },
+        diaDiemAiGoiY() {
+            return this.danhSachDiaDiemKhaDung.find(p => !this.danhSachIdDaSuDung.includes(String(p.ma_dia_diem))) || null;
+        },
+        danhSachDiemTrenBanDo() {
+            const pois = this.duLieuNgayDangChon.danhSachDiem || [];
+            // Chuẩn hóa tọa độ Đà Nẵng vào khung SVG 500x360
+            const minLng = 107.98;
+            const maxLng = 108.32;
+            const minLat = 15.96;
+            const maxLat = 16.16;
+
+            return pois.map((p, idx) => {
+                const lng = Number(p.kinh_do || 108.2022);
+                const lat = Number(p.vi_do || 16.0544);
+                const rawX = ((lng - minLng) / (maxLng - minLng)) * 400 + 40;
+                const rawY = (1 - (lat - minLat) / (maxLat - minLat)) * 280 + 40;
+                const x = Math.max(30, Math.min(350, Math.round(rawX)));
+                const y = Math.max(30, Math.min(330, Math.round(rawY)));
+                const shortName = (p.ten || 'Điểm dừng').slice(0, 20);
+                return { order: idx + 1, x, y, shortName };
+            });
+        },
+        toaDoDuongNoiBanDo() {
+            return this.danhSachDiemTrenBanDo.map(m => `${m.x},${m.y}`).join(' ');
+        },
+        thongKeNganSach() {
+            let ticketsCost = 0;
+            this.danhSachSoNgay.forEach(d => {
+                (this.duLieuTheoNgay[d]?.danhSachDiem || []).forEach(p => {
+                    ticketsCost += Number(p.chiPhiUocTinh || 0) * Math.max(1, this.thongTinChuyenDi.soKhach);
+                });
+            });
+            const foodCost = this.thongTinChuyenDi.soNgay * this.thongTinChuyenDi.soKhach * 300000;
+            const km = Number(this.thongTinChuyenDi.tongQuangDuongKm || 25);
+            const ratePerKm = this.thongTinChuyenDi.phuongTien === 'o_to' ? 12000 : (this.thongTinChuyenDi.phuongTien === 'di_bo' ? 0 : 3500);
+            const transportCost = Math.round(km * ratePerKm + (this.thongTinChuyenDi.phuongTien === 'xe_may' ? this.thongTinChuyenDi.soNgay * 120000 : 0));
+
+            const totalEstimated = ticketsCost + foodCost + transportCost;
+            const budget = Math.max(1, Number(this.thongTinChuyenDi.nganSach || 5000000));
+            const remaining = Math.max(0, budget - totalEstimated);
+            const denom = Math.max(budget, totalEstimated);
+
+            const ticketsPct = Math.round((ticketsCost / denom) * 100);
+            const foodPct = Math.round((foodCost / denom) * 100);
+            const transportPct = Math.round((transportCost / denom) * 100);
+            const reservePct = Math.max(0, 100 - ticketsPct - foodPct - transportPct);
+            const ratioPercent = Math.round((totalEstimated / budget) * 1000) / 10;
+
+            return {
+                chiPhiVe: ticketsCost,
+                chiPhiAnUong: foodCost,
+                chiPhiDiChuyen: transportCost,
+                tongUocTinh: totalEstimated,
+                conLai: remaining,
+                tiLePhanTram: ratioPercent,
+                phanTramVe: ticketsPct,
+                phanTramAnUong: foodPct,
+                phanTramDiChuyen: transportPct,
+                phanTramDuPhong: reservePct
+            };
+        }
+    },
+    watch: {
+        '$route.query.id'(newId) {
+            if (newId) {
+                this.taiLichTrinhTheoId(newId);
+            } else {
+                this.coLichTrinh = false;
+            }
+        },
+        ngayHienTai() {
+            this.$nextTick(() => {
+                this.veBanDoTheoNgay();
+            });
         }
     },
     mounted() {
         if (window.bootstrap && this.$refs.addPoiModalRef) {
-            this.modalInstance = new window.bootstrap.Modal(this.$refs.addPoiModalRef);
+            this.doiTuongModal = new window.bootstrap.Modal(this.$refs.addPoiModalRef);
+        }
+        this.taiDanhSachDiaDiem();
+        this.khoiTaoLichTrinh();
+    },
+    beforeUnmount() {
+        if (this.banDoLoTrinh) {
+            this.banDoLoTrinh.remove();
+            this.banDoLoTrinh = null;
         }
     },
     methods: {
-        switchDay(day) {
-            this.currentDay = day;
+        dinhDangTienVND(val) {
+            if (!val) return '0 đ';
+            return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + ' đ';
         },
-        toggleLock(item) {
-            item.locked = !item.locked;
-            item.lockReason = item.locked ? 'Khóa cố định' : 'Mở khóa (Tự do tối ưu)';
-            this.showToast(item.locked ? `Đã khóa cố định điểm "${item.name}"!` : `Đã mở khóa điểm "${item.name}"!`);
+        anhXaPhuongTien(val) {
+            if (val === 'car' || val === 'o_to') return { api: 'o_to', label: 'Ô tô / Taxi Grab' };
+            if (val === 'walk' || val === 'di_bo') return { api: 'di_bo', label: 'Đi bộ & Xe đạp' };
+            return { api: 'xe_may', label: 'Xe máy tự lái' };
         },
-        unlockAllPOIs() {
-            this.activeDayData.pois.forEach(p => {
-                p.locked = false;
-                p.lockReason = 'Mở khóa (Tự do tối ưu)';
+        anhXaNhipDo(val) {
+            if (val === 'thong_tha' || val === 'thu_tha') return { api: 'thu_tha', label: 'Thư thả' };
+            if (val === 'day_dac') return { api: 'day_dac', label: 'Dày đặc' };
+            return { api: 'vua_phai', label: 'Vừa phải' };
+        },
+        taiDanhSachDiaDiem() {
+            api.get('/api/khach-hang/dia-diem/get-data')
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data) {
+                        const raw = res.data.data.locations || res.data.data.pois || [];
+                        this.danhSachDiaDiemKhaDung = raw.map(item => ({
+                            ma_dia_diem: item.ma_dia_diem || item.id,
+                            ten_dia_diem: item.ten_dia_diem || item.ten,
+                            ten_danh_muc: item.ten_danh_muc || item.danhMuc_name || 'Khám phá',
+                            gia_tham_khao: Number(item.gia_tham_khao || 0),
+                            dia_chi: item.dia_chi || item.district || 'Đà Nẵng',
+                            mo_ta: item.mo_ta || item.moTa || '',
+                            vi_do: Number(item.vi_do || item.lat || 16.0544),
+                            kinh_do: Number(item.kinh_do || item.lng || 108.2022)
+                        }));
+                    }
+                })
+                .catch(() => {});
+        },
+        khoiTaoLichTrinh() {
+            const q = this.$route.query || {};
+            const tp = this.anhXaPhuongTien(q.transport);
+            const pc = this.anhXaNhipDo(q.pace);
+
+            this.thongTinChuyenDi.soNgay = Math.max(1, Math.min(10, Number(q.days || 3)));
+            this.thongTinChuyenDi.nganSach = Number(q.budget || 5000000);
+            this.thongTinChuyenDi.soKhach = Number(q.guests || 2);
+            this.thongTinChuyenDi.phuongTien = tp.api;
+            this.thongTinChuyenDi.nhanPhuongTien = tp.label;
+            this.thongTinChuyenDi.nhipDo = pc.api;
+            this.thongTinChuyenDi.nhanNhipDo = pc.label;
+
+            if (q.id) {
+                this.taiLichTrinhTheoId(q.id);
+            } else {
+                this.coLichTrinh = false;
+            }
+        },
+        dienDuLieuLichTrinh(data) {
+            const lt = data.lich_trinh || {};
+            const days = data.days || [];
+            const tp = this.anhXaPhuongTien(lt.phuong_tien);
+            const pc = this.anhXaNhipDo(lt.nhip_do);
+
+            this.thongTinChuyenDi = {
+                ma_lich_trinh: lt.ma_lich_trinh,
+                maHienThi: `#LT-${lt.ma_lich_trinh}`,
+                tieuDe: lt.ten_lich_trinh || 'Kế hoạch du lịch Đà Nẵng',
+                soNgay: Math.max(1, days.length),
+                nganSach: Number(lt.tong_ngan_sach || 5000000),
+                soKhach: Number(lt.so_nguoi || 2),
+                phuongTien: tp.api,
+                nhanPhuongTien: tp.label,
+                nhipDo: pc.api,
+                nhanNhipDo: pc.label,
+                tiLePhuHop: Number(lt.ti_le_phu_hop || 95),
+                tongQuangDuongKm: days.reduce((s, d) => s + Number(d.total_km || 0), 0).toFixed(1),
+                chuoiThoiGian: (lt.ngay_bat_dau && lt.ngay_ket_thuc) ? `${lt.ngay_bat_dau} – ${lt.ngay_ket_thuc}` : `Lịch trình ${days.length} ngày`,
+                nhanTrangThai: lt.trang_thai === 'cong_khai' ? 'Đang chia sẻ cộng đồng' : 'Đã lưu hồ sơ'
+            };
+
+            this.apDungDuLieuNgay(days);
+            this.coLichTrinh = true;
+            this.$nextTick(() => {
+                this.veBanDoTheoNgay();
             });
-            this.showToast('Đã mở toàn bộ khóa các điểm trong ngày ' + this.currentDay);
         },
-        handleRecalculate() {
-            this.isRecalculating = true;
-            this.showToast('AI Optimizer đang chạy thuật toán di truyền & OSRM để tái tối ưu lộ trình...');
-            setTimeout(() => {
-                this.isRecalculating = false;
-                this.showToast('Đã tối ưu lại lộ trình thành công! Tiết kiệm thêm 12 phút di chuyển.');
-            }, 1200);
+        taiLichTrinhMoiNhat() {
+            this.dangTaiDuLieu = true;
+            api.get('/api/khach-hang/lich-trinh/chi-tiet')
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data && res.data.data.lich_trinh) {
+                        this.dienDuLieuLichTrinh(res.data.data);
+                    } else {
+                        this.coLichTrinh = false;
+                    }
+                })
+                .catch(() => {
+                    this.coLichTrinh = false;
+                })
+                .finally(() => {
+                    this.dangTaiDuLieu = false;
+                });
         },
-        handleSaveTrip() {
-            this.showToast('Lịch trình đã được lưu vào danh sách của bạn thành công!');
+        taiLichTrinhTheoId(id) {
+            this.dangTaiDuLieu = true;
+            api.get('/api/khach-hang/lich-trinh/chi-tiet', { params: { id } })
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data && res.data.data.lich_trinh) {
+                        this.dienDuLieuLichTrinh(res.data.data);
+                    } else {
+                        this.coLichTrinh = false;
+                        if (this.$toast) {
+                            this.$toast.warning(res.data?.message || 'Không tìm thấy lịch trình này.');
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error('Lỗi tải chi tiết lịch trình:', err);
+                    this.coLichTrinh = false;
+                })
+                .finally(() => {
+                    this.dangTaiDuLieu = false;
+                });
         },
-        handleCopy() {
-            this.showToast('Đã sao chép liên kết chia sẻ lịch trình #DN-2025-3N2D!');
+        apDungDuLieuNgay(daysArray, lockedIds = []) {
+            const colors = ['purple', 'pink', 'cyan'];
+            const nextDayData = {};
+
+            daysArray.forEach((d, dayIdx) => {
+                const dayNum = Number(d.ngay_thu_may || (dayIdx + 1));
+                const stops = d.stops || [];
+                const totalKm = Number(d.tong_km ?? d.total_km ?? 0);
+                const totalMin = stops.reduce((sum, s) => sum + Number(s.thoi_gian_di_chuyen_phut || 12), 0);
+
+                nextDayData[dayNum] = {
+                    soChang: stops.length,
+                    tongQuangDuong: totalKm.toFixed(1),
+                    thoiGianDiChuyen: `${totalMin} phút`,
+                    diemXuatPhat: {
+                        ten: dayNum === 1 ? 'Cảng Hàng Không / Trung tâm Đà Nẵng' : `Điểm xuất phát Ngày ${dayNum}`,
+                        ghiChu: d.tieu_de_ngay || `Hành trình khám phá Đà Nẵng ngày ${dayNum}`
+                    },
+                    danhSachDiem: stops.map((s, idx) => {
+                        const cost = Number(s.chi_phi_uoc_tinh ?? s.gia_tham_khao ?? 0);
+                        const isLocked = Boolean(s.khoa_diem || (Array.isArray(lockedIds) && lockedIds.includes(String(s.ma_dia_diem))));
+                        return {
+                            id: s.ma_dia_diem || (Date.now() + idx),
+                            ma_dia_diem: s.ma_dia_diem,
+                            ten: s.ten_dia_diem,
+                            danhMuc: s.ten_danh_muc || 'Khám phá',
+                            mauSac: colors[idx % colors.length],
+                            khungGio: `${s.gio_den || '08:30'} – ${s.gio_roi || '10:30'}`,
+                            gio_den: s.gio_den || '08:30',
+                            gio_roi: s.gio_roi || '10:30',
+                            daKhoa: isLocked,
+                            lyDoKhoa: isLocked ? 'Khóa cố định' : 'Mở khóa',
+                            moTa: s.mo_ta || 'Điểm dừng chân nổi bật tại Đà Nẵng.',
+                            thongTinVe: cost > 0 ? `Vé: ${this.dinhDangTienVND(cost)}` : 'Miễn phí tham quan',
+                            chiPhiUocTinh: cost,
+                            diaChi: s.dia_chi || 'Đà Nẵng',
+                            vi_do: Number(s.vi_do || 16.0544),
+                            kinh_do: Number(s.kinh_do || 108.2022),
+                            diChuyen: {
+                                khoangCach: `${s.khoang_cach_km ?? 3.2} km`,
+                                khoangCachKm: Number(s.khoang_cach_km ?? 3.2),
+                                thoiGian: s.thoi_gian_di_chuyen || '10 phút',
+                                thoiGianPhut: Number(s.thoi_gian_di_chuyen_phut || 10),
+                                tuyenDuong: s.ghi_chu || 'Tuyến OpenFreeMap tối ưu'
+                            }
+                        };
+                    })
+                };
+            });
+
+            if (Object.keys(nextDayData).length > 0) {
+                this.duLieuTheoNgay = nextDayData;
+                this.ngayHienTai = Number(Object.keys(nextDayData)[0]);
+            }
+            this.tinhLaiTongCong();
+            this.$nextTick(() => {
+                this.veBanDoTheoNgay();
+            });
         },
-        handleExportPDF() {
-            this.showToast('Đang tạo file PDF lịch trình chi tiết kèm bản đồ OSRM...');
+        tinhLaiTongCong() {
+            let grandKm = 0;
+            this.danhSachSoNgay.forEach(d => {
+                const dayObj = this.duLieuTheoNgay[d];
+                const dKm = (dayObj.danhSachDiem || []).reduce((sum, p) => sum + Number(p.diChuyen?.khoangCachKm || 2.5), 0);
+                const dMin = (dayObj.danhSachDiem || []).reduce((sum, p) => sum + Number(p.diChuyen?.thoiGianPhut || 8), 0);
+                dayObj.soChang = (dayObj.danhSachDiem || []).length;
+                dayObj.tongQuangDuong = dKm.toFixed(1);
+                dayObj.thoiGianDiChuyen = `${dMin} phút`;
+                grandKm += dKm;
+            });
+            this.thongTinChuyenDi.tongQuangDuongKm = grandKm.toFixed(1);
+        },
+        chuyenNgay(day) {
+            this.ngayHienTai = day;
+            this.$nextTick(() => {
+                this.veBanDoTheoNgay();
+            });
+        },
+        batTatKhoaDiem(item) {
+            item.daKhoa = !item.daKhoa;
+            item.lyDoKhoa = item.daKhoa ? 'Khóa cố định' : 'Mở khóa';
+            this.hienThongBao(item.daKhoa ? `Đã khóa cố định điểm "${item.ten}"!` : `Đã mở khóa điểm "${item.ten}"!`);
+        },
+        moKhoaTatCaDiem() {
+            this.duLieuNgayDangChon.danhSachDiem.forEach(p => {
+                p.daKhoa = false;
+                p.lyDoKhoa = 'Mở khóa';
+            });
+            this.hienThongBao('Đã mở toàn bộ khóa các điểm trong ngày ' + this.ngayHienTai);
+        },
+        xuLyTinhToanLai() {
+            this.dangTinhToanLai = true;
+            const lockedIds = [];
+            this.danhSachSoNgay.forEach(d => {
+                (this.duLieuTheoNgay[d]?.danhSachDiem || []).forEach(p => {
+                    if (p.daKhoa && p.ma_dia_diem) lockedIds.push(String(p.ma_dia_diem));
+                });
+            });
+
+            api.post('/api/khach-hang/lich-trinh/goi-y', {
+                so_ngay: this.thongTinChuyenDi.soNgay,
+                ngan_sach: this.thongTinChuyenDi.nganSach,
+                phuong_tien: this.thongTinChuyenDi.phuongTien,
+                nhip_do: this.thongTinChuyenDi.nhipDo,
+                so_nguoi: this.thongTinChuyenDi.soKhach,
+                selected_poi_ids: lockedIds
+            }).then(res => {
+                if (res.data && res.data.status && res.data.data) {
+                    const d = res.data.data;
+                    this.thongTinChuyenDi.tiLePhuHop = d.ti_le_phu_hop || this.thongTinChuyenDi.tiLePhuHop;
+                    this.apDungDuLieuNgay(d.days || [], lockedIds);
+                    this.hienThongBao('Đã tính toán & tối ưu lại lộ trình từ dữ liệu thực tế!');
+                } else {
+                    this.$toast.error((res.data && res.data.message) || 'Không thể tối ưu lại lộ trình lúc này.');
+                }
+            }).catch(() => {
+                this.$toast.error('Không thể kết nối tới máy chủ tối ưu lộ trình.');
+            }).finally(() => {
+                this.dangTinhToanLai = false;
+            });
+        },
+        xuLyLuuLichTrinh() {
+            const daysPayload = this.danhSachSoNgay.map(dayNum => ({
+                ngay_thu_may: dayNum,
+                stops: (this.duLieuTheoNgay[dayNum]?.danhSachDiem || []).map((p, idx) => ({
+                    ma_dia_diem: p.ma_dia_diem || 1,
+                    thu_tu: idx + 1,
+                    gio_den: p.gio_den || (p.khungGio ? p.khungGio.split('–')[0].trim() : '08:30'),
+                    gio_roi: p.gio_roi || (p.khungGio ? (p.khungGio.split('–')[1] || '10:30').trim() : '10:30'),
+                    khoang_cach_km: Number(p.diChuyen?.khoangCachKm || 2.5),
+                    thoi_gian_di_chuyen_phut: Number(p.diChuyen?.thoiGianPhut || 10),
+                    chi_phi_uoc_tinh: Number(p.chiPhiUocTinh || 0),
+                    khoa_diem: !!p.daKhoa,
+                    ghi_chu: p.diChuyen?.tuyenDuong || 'Lộ trình SmartTrip'
+                }))
+            }));
+
+            this.dangLuuLichTrinh = true;
+            api.post('/api/khach-hang/lich-trinh/luu', {
+                ma_lich_trinh: this.thongTinChuyenDi.ma_lich_trinh,
+                ten_lich_trinh: this.thongTinChuyenDi.tieuDe,
+                so_ngay: this.thongTinChuyenDi.soNgay,
+                ngan_sach: this.thongTinChuyenDi.nganSach,
+                so_nguoi: this.thongTinChuyenDi.soKhach,
+                phuong_tien: this.thongTinChuyenDi.phuongTien,
+                nhip_do: this.thongTinChuyenDi.nhipDo,
+                tong_chi_phi_du_kien: this.thongKeNganSach.tongUocTinh,
+                ti_le_phu_hop: this.thongTinChuyenDi.tiLePhuHop,
+                days: daysPayload
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.hienThongBao(res.data.message || 'Đã lưu lịch trình vào Lịch sử kế hoạch thành công!');
+                    this.coLichTrinh = false;
+                    this.duLieuTheoNgay = {};
+                    this.thongTinChuyenDi.ma_lich_trinh = null;
+                    if (this.banDoLoTrinh) {
+                        this.banDoLoTrinh.remove();
+                        this.banDoLoTrinh = null;
+                    }
+                    if (this.$route.query.id) {
+                        this.$router.replace({ path: '/client/lich-trinh-toi-uu' });
+                    }
+                } else {
+                    this.$toast.warning((res.data && res.data.message) || 'Vui lòng đăng nhập để lưu lịch trình.');
+                }
+            }).catch(err => {
+                this.$toast.error((err.response && err.response.data && err.response.data.message) || 'Vui lòng đăng nhập tài khoản khách hàng để lưu lịch trình.');
+            }).finally(() => {
+                this.dangLuuLichTrinh = false;
+            });
+        },
+        xuLySaoChep() {
+            if (this.thongTinChuyenDi.ma_lich_trinh) {
+                api.post('/api/khach-hang/lich-trinh/sao-chep', { ma_lich_trinh: this.thongTinChuyenDi.ma_lich_trinh })
+                    .then(res => {
+                        this.hienThongBao((res.data && res.data.message) || 'Đã sao chép lịch trình!');
+                    })
+                    .catch(() => {});
+            } else {
+                const url = window.location.href;
+                if (navigator.clipboard) navigator.clipboard.writeText(url);
+                this.hienThongBao(`Đã sao chép liên kết chia sẻ ${this.thongTinChuyenDi.maHienThi}!`);
+            }
+        },
+        xuLyXuatPDF() {
             window.print();
         },
-        handleDelete() {
-            if (confirm('Bạn có chắc chắn muốn xóa lịch trình này không?')) {
-                this.showToast('Đã xóa lịch trình thành công!');
-            }
-        },
-        editTripTitle() {
-            const newTitle = prompt('Nhập tên mới cho lịch trình:', 'Hành Trình Khám Phá Đà Nẵng 3N2Đ: Biển Xanh & Di Sản');
-            if (newTitle) {
-                this.showToast('Đã đổi tên lịch trình thành công!');
-            }
-        },
-        acceptChamSuggestion() {
-            const chamPoi = {
-                id: 105,
-                name: 'Bảo Tàng Điêu Khắc Chăm Đà Nẵng',
-                category: 'Di sản & Văn hóa',
-                color: 'purple',
-                timeRange: '13:30 – 14:45',
-                duration: '1h 15m',
-                locked: true,
-                lockReason: 'Khóa theo AI gợi ý',
-                description: 'Bảo tàng lưu giữ bộ sưu tập hiện vật điêu khắc Chăm Pa lớn nhất thế giới, kiến trúc Gothic hòa quyện nét Chăm cổ kính.',
-                ticket: 'Vé: 40.000đ / khách',
-                parking: 'Gửi xe: 5.000đ',
-                tip: 'Chỉ lệch 8 phút trên trục đường sang Mỹ Khê',
-                transit: {
-                    distance: '1.2 km',
-                    duration: '4 phút',
-                    route: 'Đường 2 Tháng 9',
-                    status: 'Tối ưu trên cung đường'
-                }
-            };
-            // Chèn vào vị trí số 2 (sau ăn trưa Đại Lộc)
-            this.dayData[1].pois.splice(2, 0, chamPoi);
-            this.dayData[1].legsCount++;
-            this.hasAddedChamMuseum = true;
-            this.showToast('Đã thêm Bảo tàng Điêu khắc Chăm vào lịch trình Ngày 1!');
-        },
-        swapPOI(item) {
-            this.showToast(`Đang tìm các địa điểm tương đương "${item.category}" gần tọa độ...`);
-        },
-        removePOI(id) {
-            const index = this.activeDayData.pois.findIndex(p => p.id === id);
-            if (index > -1) {
-                const name = this.activeDayData.pois[index].name;
-                this.activeDayData.pois.splice(index, 1);
-                this.activeDayData.legsCount--;
-                this.showToast(`Đã xóa "${name}" khỏi ngày ${this.currentDay}`);
-            }
-        },
-        openAddPoiModal() {
-            if (this.modalInstance) {
-                this.modalInstance.show();
+        async xuLyXoaLichTrinh() {
+            const ok = await this.$xacNhan({
+                title: 'Xóa lịch trình',
+                message: 'Bạn có chắc chắn muốn xóa lịch trình này không?',
+                confirmText: 'Xóa lịch trình',
+                variant: 'danger'
+            });
+            if (!ok) return;
+            if (this.thongTinChuyenDi.ma_lich_trinh) {
+                api.post('/api/khach-hang/lich-trinh/delete', { ma_lich_trinh: this.thongTinChuyenDi.ma_lich_trinh })
+                    .then(res => {
+                        this.hienThongBao((res.data && res.data.message) || 'Đã xóa lịch trình!');
+                        this.$router.push('/client/lich-su-ke-hoach');
+                    })
+                    .catch(() => {
+                        this.$toast.error('Không thể xóa lịch trình lúc này.');
+                    });
             } else {
-                const name = prompt('Nhập tên địa điểm mới:');
-                if (name) {
-                    this.saveNewPoiDirect(name);
-                }
+                this.$router.push('/client/ai-travel-planner');
             }
         },
-        saveNewPoi() {
-            if (!this.newPoi.name.trim()) return;
-            this.saveNewPoiDirect(this.newPoi.name);
-            if (this.modalInstance) {
-                this.modalInstance.hide();
-            }
-            this.newPoi.name = '';
+        suaTieuDeLichTrinh() {
+            this.tieuDeTam = this.thongTinChuyenDi.tieuDe || '';
+            this.hienModalDoiTen = true;
         },
-        saveNewPoiDirect(name) {
-            const item = {
-                id: Date.now(),
-                name: name,
-                category: this.newPoi.category || 'Khám phá',
-                color: 'cyan',
-                timeRange: this.newPoi.timeRange || '16:00 – 17:30',
-                duration: this.newPoi.duration || '1h 30m',
-                locked: false,
-                lockReason: 'Mới thêm',
-                description: 'Địa điểm do bạn tự bổ sung vào hành trình.',
-                ticket: this.newPoi.ticket || 'Vé: Tự túc',
-                transit: {
-                    distance: '2.5 km',
-                    duration: '8 phút',
-                    route: 'Trung tâm thành phố',
-                    status: null
-                }
+        xacNhanDoiTenLichTrinh() {
+            const val = (this.tieuDeTam || '').trim();
+            if (!val) {
+                this.hienCanhBao('Vui lòng nhập tên lịch trình!');
+                return;
+            }
+            this.thongTinChuyenDi.tieuDe = val;
+            this.hienModalDoiTen = false;
+            this.hienThongBao('Đã cập nhật tên lịch trình!');
+        },
+        chapNhanDiemGoiY() {
+            const poi = this.diaDiemAiGoiY;
+            if (!poi) return;
+            this.themDiaDiemVaoNgay({
+                ma_dia_diem: poi.ma_dia_diem,
+                ten: poi.ten_dia_diem,
+                danhMuc: poi.ten_danh_muc || 'Khám phá',
+                khungGio: '15:00 – 16:30',
+                chiPhiUocTinh: Number(poi.gia_tham_khao || 0),
+                diaChi: poi.dia_chi || 'Đà Nẵng',
+                vi_do: Number(poi.vi_do || 16.0544),
+                kinh_do: Number(poi.kinh_do || 108.2022),
+                daKhoa: true
+            });
+            this.hienThongBao(`Đã thêm "${poi.ten_dia_diem}" vào Ngày ${this.ngayHienTai}!`);
+        },
+        doiDiaDiem(item, index) {
+            if (item.daKhoa) {
+                this.hienCanhBao(`Địa điểm "${item.ten}" đã được khóa cố định. Vui lòng mở khóa trước khi đổi sang địa điểm khác!`);
+                return;
+            }
+            const candidate = this.danhSachDiaDiemKhaDung.find(p => String(p.ma_dia_diem) !== String(item.ma_dia_diem) && !this.danhSachIdDaSuDung.includes(String(p.ma_dia_diem)));
+            if (!candidate) {
+                this.hienCanhBao('Không còn địa điểm thay thế khác trong danh sách khả dụng.');
+                return;
+            }
+            const cost = Number(candidate.gia_tham_khao || 0);
+            this.duLieuNgayDangChon.danhSachDiem.splice(index, 1, {
+                ...item,
+                id: candidate.ma_dia_diem,
+                ma_dia_diem: candidate.ma_dia_diem,
+                ten: candidate.ten_dia_diem,
+                danhMuc: candidate.ten_danh_muc || item.danhMuc,
+                moTa: candidate.mo_ta || 'Điểm dừng thay thế tối ưu trong khu vực.',
+                thongTinVe: cost > 0 ? `Vé: ${this.dinhDangTienVND(cost)}` : 'Miễn phí tham quan',
+                chiPhiUocTinh: cost,
+                diaChi: candidate.dia_chi || 'Đà Nẵng',
+                vi_do: Number(candidate.vi_do || item.vi_do || 16.0544),
+                kinh_do: Number(candidate.kinh_do || item.kinh_do || 108.2022)
+            });
+            this.tinhLaiTongCong();
+            this.hienThongBao(`Đã đổi sang "${candidate.ten_dia_diem}"!`);
+        },
+        xoaDiaDiem(index) {
+            if (index < 0 || index >= this.duLieuNgayDangChon.danhSachDiem.length) return;
+            const target = this.duLieuNgayDangChon.danhSachDiem[index];
+            if (target && target.daKhoa) {
+                this.hienCanhBao(`Địa điểm "${target.ten}" đã được khóa cố định. Vui lòng mở khóa trước khi xóa!`);
+                return;
+            }
+            const name = target.ten;
+            this.duLieuNgayDangChon.danhSachDiem.splice(index, 1);
+            this.tinhLaiTongCong();
+            this.hienThongBao(`Đã xóa "${name}" khỏi Ngày ${this.ngayHienTai}`);
+        },
+        moModalThemDiaDiem() {
+            this.idDiaDiemDaChon = '';
+            this.diaDiemMoi = {
+                ma_dia_diem: null,
+                ten: '',
+                danhMuc: 'Khám phá',
+                khungGio: '14:00 – 15:30',
+                chiPhiUocTinh: 0,
+                diaChi: 'Đà Nẵng',
+                vi_do: 16.0544,
+                kinh_do: 108.2022
             };
-            this.activeDayData.pois.push(item);
-            this.activeDayData.legsCount++;
-            this.showToast(`Đã thêm "${name}" vào lịch trình ngày ${this.currentDay}!`);
+            if (!this.doiTuongModal && window.bootstrap && this.$refs.addPoiModalRef) {
+                this.doiTuongModal = new window.bootstrap.Modal(this.$refs.addPoiModalRef);
+            }
+            if (this.doiTuongModal) {
+                this.doiTuongModal.show();
+            } else if (this.$refs.addPoiModalRef) {
+                this.$refs.addPoiModalRef.classList.add('show');
+                this.$refs.addPoiModalRef.style.display = 'block';
+            } else {
+                this.hienCanhBao('Vui lòng tạo lịch trình trước khi thêm địa điểm.');
+            }
         },
-        zoomIn() {
-            this.showToast('Phóng to bản đồ OSRM');
+        khiChonDiaDiemTuKho() {
+            const found = this.danhSachDiaDiemKhaDung.find(p => String(p.ma_dia_diem) === String(this.idDiaDiemDaChon));
+            if (found) {
+                this.diaDiemMoi.ma_dia_diem = found.ma_dia_diem;
+                this.diaDiemMoi.ten = found.ten_dia_diem;
+                this.diaDiemMoi.danhMuc = found.ten_danh_muc || 'Khám phá';
+                this.diaDiemMoi.chiPhiUocTinh = Number(found.gia_tham_khao || 0);
+                this.diaDiemMoi.diaChi = found.dia_chi || 'Đà Nẵng';
+                this.diaDiemMoi.vi_do = Number(found.vi_do || 16.0544);
+                this.diaDiemMoi.kinh_do = Number(found.kinh_do || 108.2022);
+            }
         },
-        zoomOut() {
-            this.showToast('Thu nhỏ bản đồ OSRM');
+        luuDiaDiemMoi() {
+            if (!this.diaDiemMoi.ten.trim()) return;
+            this.themDiaDiemVaoNgay({ ...this.diaDiemMoi, ten: this.diaDiemMoi.ten.trim() });
+            if (this.doiTuongModal) {
+                this.doiTuongModal.hide();
+            }
+            this.hienThongBao(`Đã thêm "${this.diaDiemMoi.ten.trim()}" vào Ngày ${this.ngayHienTai}!`);
         },
-        showToast(msg) {
+        themDiaDiemVaoNgay(poiInput) {
+            const cost = Number(poiInput.chiPhiUocTinh || 0);
+            const parts = (poiInput.khungGio || '14:00 – 15:30').split('–');
+            const colors = ['purple', 'pink', 'cyan'];
+            const nextIdx = this.duLieuNgayDangChon.danhSachDiem.length;
+            this.duLieuNgayDangChon.danhSachDiem.push({
+                id: poiInput.ma_dia_diem || Date.now(),
+                ma_dia_diem: poiInput.ma_dia_diem || (this.danhSachDiaDiemKhaDung[0]?.ma_dia_diem || 1),
+                ten: poiInput.ten,
+                danhMuc: poiInput.danhMuc || 'Khám phá',
+                mauSac: colors[nextIdx % colors.length],
+                khungGio: poiInput.khungGio || '14:00 – 15:30',
+                gio_den: (parts[0] || '14:00').trim(),
+                gio_roi: (parts[1] || '15:30').trim(),
+                daKhoa: !!poiInput.daKhoa,
+                lyDoKhoa: poiInput.daKhoa ? 'Khóa cố định' : 'Mới thêm',
+                moTa: 'Điểm dừng được thêm vào hành trình khám phá Đà Nẵng.',
+                thongTinVe: cost > 0 ? `Vé: ${this.dinhDangTienVND(cost)}` : 'Miễn phí tham quan',
+                chiPhiUocTinh: cost,
+                diaChi: poiInput.diaChi || 'Đà Nẵng',
+                vi_do: Number(poiInput.vi_do || 16.0544),
+                kinh_do: Number(poiInput.kinh_do || 108.2022),
+                diChuyen: {
+                    khoangCach: '2.5 km',
+                    khoangCachKm: 2.5,
+                    thoiGian: '8 phút',
+                    thoiGianPhut: 8,
+                    tuyenDuong: 'Trung tâm thành phố'
+                }
+            });
+            this.tinhLaiTongCong();
+            this.$nextTick(() => {
+                this.veBanDoTheoNgay();
+            });
+        },
+        veBanDoTheoNgay() {
+            if (!this.coLichTrinh) {
+                if (this.banDoLoTrinh) {
+                    this.banDoLoTrinh.remove();
+                    this.banDoLoTrinh = null;
+                }
+                return;
+            }
+
+            setTimeout(() => {
+                const container = document.getElementById('osrmItineraryMap');
+                if (!container) return;
+
+                if (!this.banDoLoTrinh) {
+                    this.banDoLoTrinh = L.map(container, {
+                        center: [16.0612, 108.2278],
+                        zoom: 12,
+                        zoomControl: false,
+                        attributionControl: false
+                    });
+
+                    // 1. Lớp nền OpenStreetMap tiêu chuẩn (miễn phí 100%, không bao giờ có watermark)
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; OpenFreeMap'
+                    }).addTo(this.banDoLoTrinh);
+
+                    // 2. Phủ lớp vector OpenFreeMap chính thức
+                    try {
+                        const ofmLayer = createOpenFreeMapLayer('https://tiles.openfreemap.org/styles/bright');
+                        ofmLayer.addTo(this.banDoLoTrinh);
+                    } catch (e) {
+                        console.warn('Lỗi nạp vector OpenFreeMap, hiển thị OSM:', e);
+                    }
+
+                    this.lopDanhDauLoTrinh = L.layerGroup().addTo(this.banDoLoTrinh);
+                }
+
+                this.banDoLoTrinh.invalidateSize();
+
+                if (this.lopDanhDauLoTrinh) {
+                    this.lopDanhDauLoTrinh.clearLayers();
+                }
+
+                const rawPois = this.duLieuNgayDangChon.danhSachDiem || [];
+                const validPois = [];
+                const latLngs = [];
+
+                rawPois.forEach((p, idx) => {
+                    let lat = Number(p.vi_do);
+                    let lng = Number(p.kinh_do);
+                    if (Number.isNaN(lat) || lat < 14 || lat > 18) lat = 16.0544 + (idx * 0.01);
+                    if (Number.isNaN(lng) || lng < 106 || lng > 110) lng = 108.2022 + (idx * 0.01);
+
+                    validPois.push({ ...p, lat, lng, index: idx + 1 });
+                    latLngs.push([lat, lng]);
+
+                    const markerIcon = L.divIcon({
+                        className: 'custom-itinerary-marker',
+                        html: `
+                            <div class="itinerary-pin-wrap">
+                                <div class="itinerary-pin ${idx === 0 ? 'first-stop' : ''}">
+                                    <span class="pin-num">${idx + 1}</span>
+                                </div>
+                                <div class="pin-label-box">${(p.ten || 'Điểm ' + (idx + 1)).substring(0, 18)}</div>
+                            </div>
+                        `,
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 28]
+                    });
+
+                    const marker = L.marker([lat, lng], { icon: markerIcon }).addTo(this.lopDanhDauLoTrinh);
+                    marker.bindPopup(`
+                        <div style="font-family: 'Inter', sans-serif; font-size: 12.5px; min-width: 170px;">
+                            <strong style="color: #17324D; font-size: 13px;">${idx + 1}. ${p.ten || 'Điểm tham quan'}</strong>
+                            <div style="color: #126782; font-size: 11px; margin: 3px 0;">
+                                <i class="bx bx-time"></i> ${p.khungGio || ''}
+                            </div>
+                            <div style="color: #5F7A91; font-size: 11px; margin-bottom: 4px;">
+                                ${p.diaChi || 'Đà Nẵng'}
+                            </div>
+                            <div style="color: #FFB454; font-weight: 700; font-size: 11px;">
+                                ${p.thongTinVe || ''}
+                            </div>
+                        </div>
+                    `);
+                });
+
+                // Vẽ polyline nối tuyến đường
+                if (latLngs.length > 1) {
+                    const fallbackLine = L.polyline(latLngs, {
+                        color: '#126782',
+                        weight: 4,
+                        opacity: 0.85,
+                        dashArray: '8, 6'
+                    }).addTo(this.lopDanhDauLoTrinh);
+
+                    // Thử gọi API OSRM tuyến đường thực tế của thành phố
+                    const coordStr = latLngs.map(p => `${p[1]},${p[0]}`).join(';');
+                    api.get('/api/thoi-tiet/osrm-route', { params: { coords: coordStr }, timeout: 5000 })
+                        .then(res => {
+                            if (res.data?.success && res.data.data?.coordinates?.length > 0) {
+                                if (this.lopDanhDauLoTrinh) {
+                                    this.lopDanhDauLoTrinh.removeLayer(fallbackLine);
+                                    const roadCoords = res.data.data.coordinates.map(c => [c[1], c[0]]);
+                                    L.polyline(roadCoords, {
+                                        color: '#126782',
+                                        weight: 5,
+                                        opacity: 0.95
+                                    }).addTo(this.lopDanhDauLoTrinh);
+                                }
+                            }
+                        })
+                        .catch(() => {});
+                }
+
+                // Căn chỉnh khung nhìn bản đồ bao trọn các điểm dừng
+                if (latLngs.length > 0) {
+                    try {
+                        this.banDoLoTrinh.fitBounds(L.latLngBounds(latLngs), { padding: [45, 45], maxZoom: 15 });
+                    } catch (e) {
+                        this.banDoLoTrinh.setView(latLngs[0], 13);
+                    }
+                } else {
+                    this.banDoLoTrinh.setView([16.0612, 108.2278], 12);
+                }
+
+                // Delay nhẹ lần 2 để đảm bảo Leaflet tính đúng kích thước sau khi DOM hoàn tất render
+                setTimeout(() => {
+                    if (this.banDoLoTrinh) {
+                        this.banDoLoTrinh.invalidateSize();
+                        if (latLngs.length > 0) {
+                            try {
+                                this.banDoLoTrinh.fitBounds(L.latLngBounds(latLngs), { padding: [45, 45], maxZoom: 15 });
+                            } catch (e) {}
+                        }
+                    }
+                }, 250);
+            }, 80);
+        },
+        phongToBanDo() {
+            if (this.banDoLoTrinh) this.banDoLoTrinh.zoomIn();
+        },
+        thuNhoBanDo() {
+            if (this.banDoLoTrinh) this.banDoLoTrinh.zoomOut();
+        },
+        canChinhKhungBanDo() {
+            if (!this.banDoLoTrinh) return;
+            const pois = this.duLieuNgayDangChon.danhSachDiem || [];
+            const latLngs = pois.map(p => [Number(p.vi_do || 16.0544), Number(p.kinh_do || 108.2022)]);
+            if (latLngs.length > 0) {
+                this.banDoLoTrinh.fitBounds(L.latLngBounds(latLngs), { padding: [40, 40], maxZoom: 15 });
+            } else {
+                this.banDoLoTrinh.setView([16.0612, 108.2278], 12);
+            }
+        },
+        moModalCongDong() {
+            this.hienModalCongDong = true;
+            this.dangTaiCongDong = true;
+            api.get('/api/khach-hang/lich-trinh/danh-sach')
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data) {
+                        this.danhSachCongDong = res.data.data.community || [];
+                    }
+                })
+                .catch(() => {
+                    this.hienCanhBao('Không thể tải danh sách lịch trình cộng đồng lúc này.');
+                })
+                .finally(() => {
+                    this.dangTaiCongDong = false;
+                });
+        },
+        chonLichTrinhCongDong(plan) {
+            if (!plan || !plan.id) return;
+            this.hienModalCongDong = false;
+            this.$router.replace({ path: '/client/lich-trinh-toi-uu', query: { id: plan.id } });
+            this.taiLichTrinhTheoId(plan.id);
+        },
+        hienThongBao(msg) {
             if (this.$toast) {
                 this.$toast.success(msg);
-            } else {
-                alert(msg);
+            }
+        },
+        hienCanhBao(msg) {
+            if (this.$toast) {
+                this.$toast.warning(msg);
             }
         }
     }
@@ -1022,7 +1514,7 @@ export default {
 .optimizer-status-banner {
     background: linear-gradient(135deg, #F5FAFC 0%, rgba(23, 190, 187, 0.14) 100%);
     border: 1px solid #D2E5EE;
-    border-radius: 18px;
+    border-radius: 24px;
     padding: 12px 20px;
     display: flex;
     align-items: center;
@@ -1389,7 +1881,7 @@ export default {
 .departure-point-card {
     background: #F5FAFC;
     border: 1.5px solid #17BEBB;
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 18px 22px;
     display: flex;
     align-items: center;
@@ -1673,6 +2165,22 @@ export default {
     border-color: #17BEBB;
 }
 
+.btn-poi-icon.poi-btn-disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    background: #F1F5F9 !important;
+    border-color: #CBD5E1 !important;
+    color: #94A3B8 !important;
+}
+
+.poi-lock-status.is-locked-badge {
+    background: #FEF3C7 !important;
+    color: #92400E !important;
+    border-color: #FCD34D !important;
+    font-weight: 800 !important;
+}
+
 .poi-name {
     font-size: 17px;
     font-weight: 800;
@@ -1776,7 +2284,7 @@ export default {
 .day-summary-box {
     background: #17324D;
     border: 1px solid #126782;
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 18px 22px;
     display: flex;
     align-items: center;
@@ -1847,7 +2355,7 @@ export default {
 .osrm-map-card {
     background: #FFFFFF;
     border: 1px solid #D2E5EE;
-    border-radius: 22px;
+    border-radius: 24px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
@@ -1893,15 +2401,62 @@ export default {
 
 .map-viewport-container {
     position: relative;
-    height: 290px;
+    height: 330px;
     background: #D2E5EE;
     overflow: hidden;
 }
 
-.map-danang-svg {
+#osrmItineraryMap {
     width: 100%;
     height: 100%;
-    display: block;
+    z-index: 1;
+}
+
+:deep(.custom-itinerary-marker) {
+    background: transparent;
+    border: none;
+}
+
+:deep(.itinerary-pin-wrap) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+:deep(.itinerary-pin) {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #17324D;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+:deep(.itinerary-pin.first-stop) {
+    background: #126782;
+    border-color: #FFB454;
+    color: #FFFFFF;
+}
+
+:deep(.pin-label-box) {
+    position: absolute;
+    top: 30px;
+    white-space: nowrap;
+    background: rgba(23, 50, 77, 0.9);
+    color: #F5FAFC;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
 }
 
 .map-floating-controls {
@@ -1950,7 +2505,7 @@ export default {
 .budget-card-vip {
     background: #FFFFFF;
     border: 1px solid #D2E5EE;
-    border-radius: 22px;
+    border-radius: 24px;
     padding: 22px;
     box-shadow: 0 4px 20px rgba(23, 50, 77, 0.05);
 }
@@ -2088,7 +2643,7 @@ export default {
 .ai-smart-advice-card {
     background: linear-gradient(135deg, #F5FAFC 0%, rgba(23, 190, 187, 0.12) 100%);
     border: 1px solid #D2E5EE;
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 18px 20px;
     box-shadow: 0 4px 18px rgba(18, 103, 130, 0.08);
 }
@@ -2165,7 +2720,7 @@ export default {
 .danang-highlight-mini-card {
     background: #FFFFFF;
     border: 1px solid #D2E5EE;
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 12px 14px;
     display: flex;
     align-items: center;
@@ -2262,5 +2817,13 @@ export default {
         width: 100%;
         justify-content: space-between;
     }
+}
+
+.community-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 37, 58, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 1080;
 }
 </style>
