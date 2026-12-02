@@ -26,9 +26,16 @@ class DanhMucDiaDiemController extends Controller
 
         $totalPoi = DB::table('dia_diems')->whereNull('deleted_at')->count();
 
+        $diaDiems = DB::table('dia_diems')
+            ->whereNull('deleted_at')
+            ->select('ma_dia_diem as id', 'ma_danh_muc', 'ten_dia_diem as name', 'hinh_anh as image', 'dia_chi as address', 'gia_tham_khao as price', 'vi_do', 'kinh_do')
+            ->orderBy('ma_dia_diem', 'asc')
+            ->get();
+
         return response()->json([
             'status' => true,
             'data'   => $categories,
+            'dia_diems' => $diaDiems,
             'stats'  => [
                 'total_categories' => $categories->count(),
                 'total_poi'        => $totalPoi,
