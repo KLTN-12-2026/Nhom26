@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Traits\HasAutoStringCode;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,6 +11,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class DatTour extends Model
 {
     use HasFactory, SoftDeletes;
+    use HasAutoStringCode;
+
+    public const CODE_PREFIX = 'DD';
 
     public const TRANG_THAI_TAM_TAT   = 0;
     public const TRANG_THAI_HOAT_DONG = 1;
@@ -20,7 +25,6 @@ class DatTour extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'ma_don_hang',
         'ma_nguoi_dung',
         'ma_lich_khoi_hanh',
         'ma_voucher',
@@ -45,5 +49,22 @@ class DatTour extends Model
     public function getIdAttribute()
     {
         return $this->attributes['ma_dat_tour'] ?? null;
+    }
+
+    public function lichKhoiHanh()
+    {
+        return $this->belongsTo(LichKhoiHanh::class, 'ma_lich_khoi_hanh', 'ma_lich_khoi_hanh');
+    }
+
+    public function tour()
+    {
+        return $this->hasOneThrough(
+            TourDuLich::class,
+            LichKhoiHanh::class,
+            'ma_lich_khoi_hanh',
+            'ma_tour',
+            'ma_lich_khoi_hanh',
+            'ma_tour'
+        );
     }
 }

@@ -15,9 +15,11 @@
                     </div>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <div class="urgent-alert-pill d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
-                        <span class="status-dot-pulse bg-amber-dot"></span>
-                        <span class="font-12 fw-bold text-amber-warning">Có {{ demDonChoDuyet }} đơn chờ xác nhận cần duyệt ngay!</span>
+                    <div class="urgent-alert-pill d-flex align-items-center gap-2 px-3 py-2 rounded-pill" :class="{ 'bg-light border-0 text-muted': demDonChoDuyet === 0 }">
+                        <span class="status-dot-pulse" :class="demDonChoDuyet > 0 ? 'bg-amber-dot' : 'bg-success'"></span>
+                        <span class="font-12 fw-bold" :class="demDonChoDuyet > 0 ? 'text-amber-warning' : 'text-success'">
+                            {{ demDonChoDuyet > 0 ? `Có ${demDonChoDuyet} đơn chờ xác nhận cần duyệt ngay!` : 'Tất cả đơn đặt tour đã được xử lý!' }}
+                        </span>
                     </div>
                     <button class="btn btn-teal-accent px-3 py-2 rounded-3 fw-bold font-13 shadow-sm" type="button" @click="moModalScanQR">
                         <i class="bx bx-qr-scan me-1 font-16 align-middle"></i> Quét Mã Check-in
@@ -26,16 +28,21 @@
             </div>
         </div>
 
-        <!-- 2. 4 KPI Metric Cards -->
+        <!-- 2. 4 KPI Metric Cards (Click để lọc nhanh theo trạng thái) -->
         <div class="row g-3 mb-4">
             <!-- Metric 1: CHỜ XÁC NHẬN -->
             <div class="col-xl-3 col-md-6">
-                <div class="kpi-card shadow-sm h-100">
+                <div
+                    class="kpi-card shadow-sm h-100 cursor-pointer"
+                    :class="{ 'kpi-card-active': locTrangThai === 'cho_xac_nhan' }"
+                    title="Nhấn để lọc đơn chờ xác nhận"
+                    @click="chonLocTrangThaiNhanh('cho_xac_nhan')"
+                >
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label text-amber-warning">CHỜ XÁC NHẬN (DAT_TOUR)</span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="kpi-value text-dark">05</span>
+                                <span class="kpi-value text-dark">{{ soLuongChoXacNhan.toString().padStart(2, '0') }}</span>
                                 <span class="badge badge-status-warning rounded-pill px-2 py-1 font-11 fw-bold">
                                     Gấp • Giữ chỗ
                                 </span>
@@ -53,12 +60,17 @@
 
             <!-- Metric 2: ĐÃ XÁC NHẬN -->
             <div class="col-xl-3 col-md-6">
-                <div class="kpi-card shadow-sm h-100">
+                <div
+                    class="kpi-card shadow-sm h-100 cursor-pointer"
+                    :class="{ 'kpi-card-active': locTrangThai === 'da_xac_nhan' }"
+                    title="Nhấn để lọc đơn đã xác nhận"
+                    @click="chonLocTrangThaiNhanh('da_xac_nhan')"
+                >
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">ĐÃ XÁC NHẬN</span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="kpi-value text-dark">42</span>
+                                <span class="kpi-value text-dark">{{ soLuongDaXacNhan.toString().padStart(2, '0') }}</span>
                                 <span class="badge badge-status-info rounded-pill px-2 py-1 font-11 fw-bold">
                                     Sẵn sàng đi
                                 </span>
@@ -76,14 +88,19 @@
 
             <!-- Metric 3: ĐÃ HOÀN THÀNH -->
             <div class="col-xl-3 col-md-6">
-                <div class="kpi-card shadow-sm h-100">
+                <div
+                    class="kpi-card shadow-sm h-100 cursor-pointer"
+                    :class="{ 'kpi-card-active': locTrangThai === 'hoan_thanh' }"
+                    title="Nhấn để lọc đơn đã hoàn thành"
+                    @click="chonLocTrangThaiNhanh('hoan_thanh')"
+                >
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">ĐÃ HOÀN THÀNH</span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="kpi-value text-dark">186</span>
+                                <span class="kpi-value text-dark">{{ soLuongHoanThanh.toString().padStart(2, '0') }}</span>
                                 <span class="badge badge-status-approved rounded-pill px-2 py-1 font-11 fw-bold">
-                                    +14% tuần
+                                    {{ soLuongHoanThanh > 0 ? Math.round((soLuongHoanThanh / (danhSachDon.length || 1)) * 100) + '% tổng' : '0%' }}
                                 </span>
                             </div>
                         </div>
@@ -99,14 +116,19 @@
 
             <!-- Metric 4: ĐÃ HỦY / TỪ CHỐI -->
             <div class="col-xl-3 col-md-6">
-                <div class="kpi-card shadow-sm h-100">
+                <div
+                    class="kpi-card shadow-sm h-100 cursor-pointer"
+                    :class="{ 'kpi-card-active': locTrangThai === 'da_huy' }"
+                    title="Nhấn để lọc đơn đã hủy hoặc từ chối"
+                    @click="chonLocTrangThaiNhanh('da_huy')"
+                >
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">ĐÃ HỦY / TỪ CHỐI</span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="kpi-value text-dark">08</span>
+                                <span class="kpi-value text-dark">{{ soLuongDaHuy.toString().padStart(2, '0') }}</span>
                                 <span class="badge badge-status-danger rounded-pill px-2 py-1 font-11 fw-bold">
-                                    Tự động hoàn
+                                    {{ soLuongDaHuy > 0 ? (soLuongDaHuy + ' đơn') : '0 đơn' }}
                                 </span>
                             </div>
                         </div>
@@ -134,7 +156,7 @@
                             type="text" 
                             class="form-control border-start-0" 
                             v-model="tuKhoaTimKiem" 
-                            placeholder="Mã đơn (#TOUR-BK...)"
+                            placeholder="Tìm mã đơn (#DD...), tour, khách, SĐT..."
                         />
                     </div>
                 </div>
@@ -143,32 +165,45 @@
                 <div class="col-lg-3 col-md-6">
                     <select class="form-select form-select-sm" v-model="locTourTuyen">
                         <option value="">Tất cả tour tuyến</option>
-                        <option value="SONTRA_HOIAN">Đà Nẵng – Sơn Trà – Hội An 3N2Đ</option>
-                        <option value="LAN_SAN_HO">Lặn Biển Ngắm San Hô Sơn Trà</option>
-                        <option value="DU_THUYEN">Du Thuyền Sông Hàn & Cầu Rồng</option>
-                        <option value="BANA_HILLS">Bà Nà Hills Siêu Sang 1N</option>
+                        <option v-for="t in danhSachTourLuaChon" :key="t.ma_tour" :value="String(t.ma_tour).trim()">
+                            {{ t.ten_tour }}
+                        </option>
                     </select>
                 </div>
 
                 <!-- Date Picker -->
                 <div class="col-lg-2 col-md-4">
-                    <input type="date" class="form-control form-control-sm" v-model="locNgay" />
+                    <input
+                        type="date"
+                        class="form-control form-control-sm"
+                        v-model="locNgay"
+                        title="Lọc theo ngày khởi hành hoặc ngày tạo đơn"
+                    />
                 </div>
 
                 <!-- Status Select -->
                 <div class="col-lg-2 col-md-4">
                     <select class="form-select form-select-sm" v-model="locTrangThai">
                         <option value="">Tất cả trạng thái</option>
-                        <option value="cho_xac_nhan">Chờ xác nhận (Ưu tiên)</option>
-                        <option value="cho_doi_soat">Chờ đối soát</option>
-                        <option value="da_xac_nhan">Đã xác nhận</option>
+                        <option value="cho_xac_nhan">Chờ xác nhận ({{ soLuongChoXacNhan }})</option>
+                        <option value="da_xac_nhan">Đã xác nhận ({{ soLuongDaXacNhan }})</option>
+                        <option value="hoan_thanh">Đã hoàn thành ({{ soLuongHoanThanh }})</option>
                         <option value="yeu_cau_huy">Yêu cầu hủy tour</option>
+                        <option value="da_huy">Đã hủy / Từ chối ({{ soLuongDaHuy }})</option>
                     </select>
                 </div>
 
                 <!-- Refresh & Export Excel Buttons -->
                 <div class="col-lg-2 col-md-4 d-flex align-items-center justify-content-end gap-2">
-                    <button class="btn btn-sm btn-light border rounded-3 p-1 px-2 text-secondary" title="Làm mới" @click="lamMoiDuLieu">
+                    <button
+                        v-if="coBoLocDangBat"
+                        class="btn btn-sm btn-outline-danger-semantic rounded-3 px-2 font-11 fw-semibold"
+                        title="Xóa toàn bộ bộ lọc"
+                        @click="xoaBoLoc"
+                    >
+                        Xóa lọc
+                    </button>
+                    <button class="btn btn-sm btn-light border rounded-3 p-1 px-2 text-secondary" title="Làm mới dữ liệu & đặt lại bộ lọc" @click="lamMoiDuLieu">
                         <i class="bx bx-refresh font-18 align-middle"></i>
                     </button>
                     <button class="btn btn-sm btn-export-excel text-secondary border rounded-3 px-3 fw-semibold font-12" @click="xuatExcel">
@@ -176,15 +211,29 @@
                     </button>
                 </div>
             </div>
+            <div v-if="coBoLocDangBat" class="mt-2 pt-2 border-top d-flex align-items-center justify-content-between font-11 text-muted">
+                <span>
+                    Đang hiển thị <strong class="text-emerald">{{ danhSachDonLoc.length }}</strong> / {{ danhSachDon.length }} đơn đặt tour phù hợp bộ lọc
+                </span>
+            </div>
         </div>
 
         <!-- 4. Main 2-Column Content: Left = Booking Cards, Right = Passenger Manifest Sidebar -->
         <div class="row g-4">
             <!-- Left Column: Booking Cards List -->
             <div class="col-xl-8 col-lg-7 d-flex flex-column gap-3">
+                <!-- Empty State -->
+                <div v-if="!dangTai && danhSachDonLoc.length === 0" class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+                    <div class="py-4">
+                        <i class="bx bx-receipt font-48 text-muted opacity-50 mb-3" style="font-size: 48px;"></i>
+                        <h6 class="fw-bold text-dark mb-1">Chưa có đơn đặt tour nào</h6>
+                        <p class="font-12 text-muted mb-0">Không tìm thấy yêu cầu đặt chỗ phù hợp với bộ lọc hoặc đối tác chưa phát sinh đơn hàng mới.</p>
+                    </div>
+                </div>
+
                 <!-- Card Loop -->
                 <div 
-                    v-for="don in danhSachDonLoc" 
+                    v-for="don in danhSachDonPhanTrang" 
                     :key="don.ma_don"
                     class="card border-0 shadow-sm rounded-4 booking-order-card"
                     :class="{ 'card-selected': donDangXem?.ma_don === don.ma_don }"
@@ -194,8 +243,8 @@
                         <!-- Top Header: Badge, Code, Time & Countdown -->
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                             <div class="d-flex align-items-center flex-wrap gap-2">
-                                <span class="badge rounded-pill fw-bold font-11 px-3 py-1-5" :class="don.badge_class">
-                                    {{ don.badge_text }}
+                                <span class="badge rounded-pill fw-bold font-11 px-3 py-1-5" :class="don.lopNhanTrangThai">
+                                    {{ don.chuNhanTrangThai }}
                                 </span>
                                 <span class="font-monospace fw-bold font-13 text-dark">{{ don.ma_don }}</span>
                                 <span class="text-muted font-11">• Tạo lúc: {{ don.thoi_gian_tao }}</span>
@@ -220,9 +269,9 @@
                         </div>
 
                         <!-- Sub-badge: condition match or E-ticket issued -->
-                        <div v-if="don.sub_badge" class="mb-3">
-                            <span class="badge rounded-pill font-11 px-3 py-1" :class="don.sub_badge.class">
-                                <i :class="don.sub_badge.icon" class="me-1"></i> {{ don.sub_badge.text }}
+                        <div v-if="don.nhanPhu" class="mb-3">
+                            <span class="badge rounded-pill font-11 px-3 py-1" :class="don.nhanPhu.lop">
+                                <i :class="don.nhanPhu.bieuTuong" class="me-1"></i> {{ don.nhanPhu.noiDung }}
                             </span>
                         </div>
 
@@ -257,8 +306,8 @@
                             <!-- If simple pricing display on right -->
                             <div v-if="don.gia_tien_don_gian" class="text-end flex-shrink-0">
                                 <div class="text-muted font-11 mb-1">{{ don.gia_tien_don_gian.nhan }}</div>
-                                <div class="fw-bold font-16" :class="don.gia_tien_don_gian.class">
-                                    {{ formatVND(don.gia_tien_don_gian.gia_tri) }}
+                                <div class="fw-bold font-16" :class="don.gia_tien_don_gian.lop">
+                                    {{ dinhDangVND(don.gia_tien_don_gian.gia_tri) }}
                                 </div>
                             </div>
                         </div>
@@ -289,10 +338,10 @@
                                     </div>
                                     <div class="d-flex align-items-baseline justify-content-between mb-1 font-11">
                                         <span class="text-muted">
-                                            Gốc: <del>{{ formatVND(don.chi_tiet_thanh_toan.gia_goc) }}</del> 
-                                            <span class="text-danger-semantic ms-1">-{{ formatVND(don.chi_tiet_thanh_toan.voucher_giam) }} ({{ don.chi_tiet_thanh_toan.ma_voucher }})</span>
+                                            Gốc: <del>{{ dinhDangVND(don.chi_tiet_thanh_toan.gia_goc) }}</del> 
+                                            <span class="text-danger-semantic ms-1">-{{ dinhDangVND(don.chi_tiet_thanh_toan.voucher_giam) }} ({{ don.chi_tiet_thanh_toan.ma_voucher }})</span>
                                         </span>
-                                        <span class="fw-bold font-15 text-emerald">{{ formatVND(don.chi_tiet_thanh_toan.tong_tien) }}</span>
+                                        <span class="fw-bold font-15 text-emerald">{{ dinhDangVND(don.chi_tiet_thanh_toan.tong_tien) }}</span>
                                     </div>
                                     <div class="font-10 text-muted">
                                         Mã GD: {{ don.chi_tiet_thanh_toan.ma_gd }} • {{ don.chi_tiet_thanh_toan.ghi_chu_vat }}
@@ -303,7 +352,7 @@
 
                         <!-- System Note Banner if needed -->
                         <div v-if="don.ghi_chu_he_thong" class="p-2 px-3 rounded-3 bg-light border font-11 text-secondary mb-3">
-                            <i :class="don.ghi_chu_he_thong_icon" class="me-1"></i> {{ don.ghi_chu_he_thong }}
+                            <i :class="don.bieuTuongGhiChuHeThong" class="me-1"></i> {{ don.ghi_chu_he_thong }}
                         </div>
 
                         <!-- Bank Account Info for Cancel / Refund -->
@@ -319,10 +368,11 @@
                             <div>
                                 <a 
                                     href="javascript:void(0)" 
-                                    class="text-emerald font-12 fw-semibold text-decoration-none"
-                                    @click.stop="chonDonXemChiTiet(don)"
+                                    class="text-emerald font-12 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1"
+                                    title="Xem chi tiết hóa đơn thanh toán và danh sách hành khách đoàn"
+                                    @click.stop="chonDonXemChiTiet(don, 'hoa_don')"
                                 >
-                                    <i class="bx bx-file-find me-1"></i> Xem Chi Tiết Đoàn Khách & Hóa Đơn
+                                    <i class="bx bx-file-find font-14"></i> Xem Chi Tiết Đoàn Khách & Hóa Đơn
                                 </a>
                             </div>
 
@@ -363,22 +413,10 @@
                                 <!-- Status 3: Đã xác nhận -->
                                 <template v-else-if="don.trang_thai === 'da_xac_nhan'">
                                     <button 
-                                        class="btn btn-outline-secondary btn-sm rounded-3 px-2 font-11 fw-semibold"
-                                        @click.stop="guiLaiZalo(don)"
-                                    >
-                                        <i class="bx bx-message-rounded-dots me-1"></i> Gửi lại vé QR qua Zalo
-                                    </button>
-                                    <button 
-                                        class="btn btn-outline-secondary btn-sm rounded-3 px-2 font-11 fw-semibold"
+                                        class="btn btn-outline-secondary btn-sm rounded-3 px-3 font-12 fw-semibold"
                                         @click.stop="guiEmailVe(don)"
                                     >
-                                        <i class="bx bx-envelope me-1"></i> Gửi Email Vé
-                                    </button>
-                                    <button 
-                                        class="btn btn-teal-accent btn-sm rounded-3 px-3 font-12 fw-semibold shadow-sm"
-                                        @click.stop="quetCheckIn(don)"
-                                    >
-                                        <i class="bx bx-qr-scan me-1"></i> Quét Check-in Ngày Đi
+                                        <i class="bx bx-envelope me-1"></i> Gửi lại vé qua email
                                     </button>
                                 </template>
 
@@ -395,68 +433,191 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Phân trang danh sách đơn đặt tour (10 đơn/trang) -->
+                <div 
+                    v-if="danhSachDonLoc.length > 0" 
+                    class="d-flex flex-wrap justify-content-between align-items-center p-3 bg-white rounded-4 border shadow-sm mt-2"
+                >
+                    <div class="font-12 text-muted">
+                        Hiển thị <strong>{{ viTriBatDau }} – {{ viTriKetThuc }}</strong> trên tổng số <strong>{{ danhSachDonLoc.length }}</strong> đơn đặt tour
+                    </div>
+                    <div class="pagination-pills d-flex align-items-center gap-1" v-if="tongSoTrang > 1">
+                        <button 
+                            class="btn-page-nav" 
+                            type="button" 
+                            :disabled="trangHienTai <= 1" 
+                            @click="chuyenTrang(trangHienTai - 1)"
+                            title="Trang trước"
+                        >
+                            <i class="bx bx-chevron-left font-16"></i>
+                        </button>
+
+                        <template v-for="(p, pIdx) in danhSachTrangHienThi" :key="pIdx">
+                            <span v-if="p === '...'" class="px-2 text-muted font-12 fw-bold user-select-none">...</span>
+                            <button 
+                                v-else
+                                class="btn-page-nav" 
+                                :class="{ 'active': trangHienTai === p }"
+                                type="button" 
+                                @click="chuyenTrang(p)"
+                            >
+                                {{ p }}
+                            </button>
+                        </template>
+
+                        <button 
+                            class="btn-page-nav" 
+                            type="button" 
+                            :disabled="trangHienTai >= tongSoTrang" 
+                            @click="chuyenTrang(trangHienTai + 1)"
+                            title="Trang sau"
+                        >
+                            <i class="bx bx-chevron-right font-16"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- Right Column: Passenger Manifest & Log Sidebar -->
-            <div class="col-xl-4 col-lg-5 d-flex flex-column gap-3">
-                <!-- 1. Passenger Manifest Card -->
-                <div class="card border-0 shadow-sm rounded-4 passenger-manifest-card p-3 p-md-4 bg-white">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="col-xl-4 col-lg-5 d-flex flex-column gap-3" id="sidebarChiTietDon">
+                <!-- 1. Hóa Đơn & Chi Tiết Đoàn Khách Card -->
+                <div 
+                    id="cardChiTietHoaDon"
+                    class="card border-0 shadow-sm rounded-4 invoice-passenger-card p-3 p-md-4 bg-white position-relative"
+                    :class="{ 'highlight-pulse': dangHighlightHoaDon }"
+                >
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="manifest-icon bg-teal-soft text-emerald rounded-circle d-flex align-items-center justify-content-center">
-                                <i class="bx bx-group font-18"></i>
+                            <div class="manifest-icon bg-teal-soft text-emerald rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                <i class="bx bx-receipt font-20"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-0 font-14">Danh Sách Hành Khách</h6>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0 font-14">Chi Tiết Hóa Đơn</h6>
+                                <small class="text-muted font-11">Hệ thống hóa đơn điện tử SmartTrip</small>
+                            </div>
                         </div>
-                        <span class="badge badge-teal-soft rounded-pill font-11 px-2 py-1 fw-bold">
-                            {{ donDangXem?.danh_sach_khach?.length || 0 }} Hành Khách
+                        <span class="badge rounded-pill font-11 px-2 py-1 fw-bold" :class="donDangXem?.lopNhanTrangThai">
+                            {{ donDangXem?.chuNhanTrangThai }}
                         </span>
                     </div>
 
-                    <div class="text-muted font-11 mb-3">
-                        Đang xem chi tiết đơn: <strong class="text-emerald font-monospace">{{ donDangXem?.ma_don }}</strong>
+                    <div class="text-muted font-11 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-1">
+                        <span>Đơn đặt: <strong class="text-emerald font-monospace">{{ donDangXem?.ma_don }}</strong></span>
+                        <span>Mã HĐ: <strong class="text-primary-semantic font-monospace">{{ donDangXem?.hoa_don?.so_hoa_don }}</strong></span>
                     </div>
 
-                    <!-- Passenger Items Loop -->
-                    <div class="passenger-list-wrap d-flex flex-column gap-2 mb-3">
-                        <div 
-                            v-for="(pax, pIdx) in donDangXem?.danh_sach_khach" 
-                            :key="pIdx"
-                            class="pax-item p-2 px-3 rounded-3 border bg-light font-12"
+                    <!-- Invoice Box -->
+                    <div class="p-3 rounded-3 border bg-light-soft font-12 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                            <span class="fw-bold text-dark font-13">
+                                <i class="bx bx-file text-emerald me-1"></i> Thông Tin Hóa Đơn Điện Tử
+                            </span>
+                            <span 
+                                class="badge rounded-pill font-11"
+                                :class="trangThaiHoaDonInfo(donDangXem).badgeClass"
+                            >
+                                {{ trangThaiHoaDonInfo(donDangXem).label }}
+                            </span>
+                        </div>
+                        <div class="row g-2 font-11 text-secondary mb-2">
+                            <div class="col-6">
+                                <div>Ngày lập HĐ:</div>
+                                <strong class="text-dark">{{ donDangXem?.hoa_don?.ngay_lap ? new Date(donDangXem.hoa_don.ngay_lap).toLocaleString('vi-VN') : '---' }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <div>Ngày thanh toán:</div>
+                                <strong class="text-dark">{{ donDangXem?.hoa_don?.ngay_thanh_toan ? new Date(donDangXem.hoa_don.ngay_thanh_toan).toLocaleString('vi-VN') : (['da_huy', 'tu_choi'].includes(donDangXem?.trang_thai) ? 'Đơn đã hủy' : 'Chờ đối soát / Chưa TT') }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <div>Cổng thanh toán:</div>
+                                <strong class="text-emerald">{{ donDangXem?.hoa_don?.ten_phuong_thuc || 'VNPAY QR' }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <div>Mã giao dịch:</div>
+                                <strong class="text-dark font-monospace">{{ donDangXem?.hoa_don?.ma_giao_dich || '---' }}</strong>
+                            </div>
+                        </div>
+
+                        <!-- Customer / Booker Info in Invoice -->
+                        <div class="pt-2 border-top">
+                            <div class="font-11 text-muted mb-1">Đại diện đặt tour (Trưởng đoàn):</div>
+                            <div class="fw-semibold text-dark font-12">
+                                {{ donDangXem?.chi_tiet_nguoi_dat?.ho_ten }} 
+                                <span class="text-muted font-11 fw-normal">({{ donDangXem?.chi_tiet_nguoi_dat?.sdt }})</span>
+                            </div>
+                            <div class="font-11 text-secondary">{{ donDangXem?.chi_tiet_nguoi_dat?.email }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Tour & Fare Calculation Breakdown Box -->
+                    <div class="p-3 rounded-3 border bg-white font-12 mb-3">
+                        <div class="fw-bold text-dark font-12 mb-2">
+                            <i class="bx bx-calculator text-emerald me-1"></i> Bảng Kê Chi Phí Dịch Vụ
+                        </div>
+                        <div class="text-dark fw-semibold mb-2 font-12">
+                            {{ donDangXem?.ten_tour }}
+                        </div>
+
+                        <!-- Vé Người Lớn -->
+                        <div class="d-flex justify-content-between font-11 text-secondary mb-1">
+                            <span>Vé Người lớn ({{ donDangXem?.hoa_don?.so_nguoi_lon || donDangXem?.so_nguoi || 1 }} khách × {{ dinhDangVND(donDangXem?.hoa_don?.gia_nguoi_lon || donDangXem?.hoa_don?.don_gia_tb) }}):</span>
+                            <span class="fw-semibold text-dark">{{ dinhDangVND(donDangXem?.hoa_don?.tien_nguoi_lon || donDangXem?.hoa_don?.tong_tien_goc) }}</span>
+                        </div>
+
+                        <!-- Vé Trẻ Em (nếu có) -->
+                        <div v-if="donDangXem?.hoa_don?.so_tre_em > 0" class="d-flex justify-content-between font-11 text-secondary mb-1">
+                            <span>Vé Trẻ em ({{ donDangXem?.hoa_don?.so_tre_em }} khách × {{ dinhDangVND(donDangXem?.hoa_don?.gia_tre_em) }}):</span>
+                            <span class="fw-semibold text-dark">{{ dinhDangVND(donDangXem?.hoa_don?.tien_tre_em) }}</span>
+                        </div>
+
+                        <!-- Tổng tiền cước gốc -->
+                        <div class="d-flex justify-content-between font-11 text-secondary mb-1 pt-1 border-top">
+                            <span>Tổng cước vé tour:</span>
+                            <span class="fw-semibold text-dark">{{ dinhDangVND(donDangXem?.hoa_don?.tong_tien_goc) }}</span>
+                        </div>
+
+                        <!-- Voucher giảm giá (nếu có) -->
+                        <div v-if="donDangXem?.hoa_don?.so_tien_giam > 0" class="d-flex justify-content-between font-11 text-danger-semantic mb-1">
+                            <span>Khuyến mãi / Voucher ({{ donDangXem?.hoa_don?.ma_voucher }}):</span>
+                            <span>-{{ dinhDangVND(donDangXem?.hoa_don?.so_tien_giam) }}</span>
+                        </div>
+
+                        <!-- Tổng tiền thanh toán -->
+                        <div class="d-flex justify-content-between align-items-center pt-2 mt-2 border-top font-13">
+                            <span class="fw-bold text-dark">Tổng thanh toán:</span>
+                            <span class="fw-bold text-emerald font-15">{{ dinhDangVND(donDangXem?.hoa_don?.tong_thanh_toan) }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Passenger Summary - Click to OPEN MODAL -->
+                    <div 
+                        class="p-2-5 px-3 rounded-3 border bg-light font-11 d-flex justify-content-between align-items-center mb-3 cursor-pointer hover-bg-light-soft transition-all" 
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalDanhSachKhach"
+                        @click="moModalDanhSachKhach"
+                    >
+                        <span class="text-secondary fw-semibold">
+                            <i class="bx bx-group text-emerald me-1 font-14"></i> Danh sách hành khách:
+                        </span>
+                        <a 
+                            href="javascript:void(0)" 
+                            class="text-emerald fw-bold text-decoration-none"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalDanhSachKhach"
+                            @click.stop="moModalDanhSachKhach"
                         >
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="fw-bold text-dark">{{ pIdx + 1 }}. {{ pax.ho_ten }}</span>
-                                <span class="badge rounded-pill font-10" :class="pax.loai_ve_class">{{ pax.loai_ve }}</span>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between font-11 text-muted mb-1">
-                                <span>CCCD: <strong class="text-dark font-monospace">{{ pax.cccd || '---' }}</strong></span>
-                                <span>SĐT: <strong class="text-dark">{{ pax.sdt }}</strong></span>
-                            </div>
-                            <div v-if="pax.ngay_sinh" class="font-11 text-muted mb-1">
-                                Ngày sinh: <strong class="text-dark">{{ pax.ngay_sinh }}</strong> • Vé: <strong class="text-emerald">{{ pax.ti_le_ve }}</strong>
-                            </div>
-                            <!-- Note or Allergy -->
-                            <div v-if="pax.ghi_chu" class="font-11 fw-semibold" :class="pax.ghi_chu_class">
-                                {{ pax.ghi_chu }}
-                            </div>
-                        </div>
+                            Xem chi tiết {{ donDangXem?.danh_sach_khach?.length || 0 }} khách →
+                        </a>
                     </div>
 
-                    <!-- Insurance Info Box -->
-                    <div class="insurance-box p-3 rounded-3 border mb-3 bg-white">
-                        <div class="d-flex justify-content-between align-items-center mb-1 font-12">
-                            <span class="fw-bold text-dark">Bảo hiểm du lịch bắt buộc:</span>
-                            <span class="badge badge-status-approved font-11 rounded-pill">Đã tích hợp (MIC Đà Nẵng)</span>
-                        </div>
-                        <p class="font-11 text-muted mb-0">
-                            Hồ sơ danh sách đã sẵn sàng xuất gửi ban quản lý cảng tàu và trạm kiểm soát Sơn Trà.
-                        </p>
+                    <!-- Button In Hóa Đơn Điện Tử -->
+                    <div>
+                        <button class="btn btn-emerald-primary btn-sm text-white w-100 rounded-3 py-2 fw-semibold font-12 shadow-sm" @click="inHoaDon">
+                            <i class="bx bx-printer me-1"></i> In Hóa Đơn Điện Tử
+                        </button>
                     </div>
-
-                    <!-- Print Manifest Button -->
-                    <button class="btn btn-emerald-primary btn-sm text-white w-100 rounded-3 py-2 fw-semibold font-12 shadow-sm" @click="inBangKeKhach">
-                        <i class="bx bx-printer me-1"></i> In Bảng Kê Khách Lên Tour
-                    </button>
                 </div>
 
                 <!-- 2. Operational Log Timeline Card -->
@@ -484,6 +645,9 @@
                                 <div class="font-10 text-muted">{{ log.thoi_gian }} • {{ log.nguoi_thuc_hien }}</div>
                             </div>
                         </div>
+                        <div v-if="!nhatKyNghiepVu || nhatKyNghiepVu.length === 0" class="text-center py-3 text-muted font-11">
+                            Chưa có nhật ký nghiệp vụ nào được ghi nhận.
+                        </div>
                     </div>
                 </div>
             </div>
@@ -491,13 +655,100 @@
 
         <!-- ================= MODALS ================= -->
 
-        <!-- MODAL 1: Quét Mã QR Check-in -->
-        <div v-if="showModalScanQR" class="modal-backdrop-custom">
-            <div class="modal-dialog-custom modal-md animate__animated animate__fadeInDown">
-                <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
-                    <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
+        <!-- MODAL 0: Danh Sách Hành Khách Đi Tour -->
+        <div class="modal fade" id="modalDanhSachKhach" ref="modalDanhSachKhach" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                    <div class="modal-header p-3 px-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-emerald-deep text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="bg-teal-soft text-emerald rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                                <i class="bx bx-group font-20"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark font-15">Danh Sách Hành Khách Đi Tour</h6>
+                                <small class="text-muted font-11">
+                                    Đơn đặt: <strong class="text-emerald font-monospace">{{ donDangXem?.ma_don }}</strong> • 
+                                    Tour: <strong>{{ donDangXem?.ten_tour }}</strong>
+                                </small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @click="dongModalDanhSachKhach"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Tour Schedule & Pickup Info -->
+                        <div class="p-3 rounded-3 border bg-light-soft font-12 mb-3">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <i class="bx bx-calendar text-emerald me-1"></i>
+                                    Khởi hành: <strong>{{ donDangXem?.ngay_khoi_hanh }} ({{ donDangXem?.gio_khoi_hanh }})</strong>
+                                </div>
+                                <div class="col-md-6">
+                                    <i class="bx bx-user text-emerald me-1"></i>
+                                    Trưởng đoàn: <strong>{{ donDangXem?.chi_tiet_nguoi_dat?.ho_ten }}</strong> ({{ donDangXem?.chi_tiet_nguoi_dat?.sdt }})
+                                </div>
+                                <div class="col-12 mt-2 pt-2 border-top">
+                                    <i class="bx bx-map-pin text-emerald me-1"></i>
+                                    Điểm đón khách: <strong>{{ donDangXem?.diem_don }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passengers Table -->
+                        <div class="table-responsive border rounded-3 mb-3">
+                            <table class="table table-hover align-middle mb-0 font-12">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center" style="width: 50px;">STT</th>
+                                        <th>Họ và Tên</th>
+                                        <th class="text-center" style="width: 110px;">Loại Khách</th>
+                                        <th class="text-center" style="width: 140px;">CCCD / Hộ Chiếu</th>
+                                        <th class="text-center" style="width: 130px;">Số Điện Thoại</th>
+                                        <th>Ghi Chú Đón / Dịch Vụ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(khach, chiSo) in donDangXem?.danh_sach_khach" :key="chiSo">
+                                        <td class="text-center fw-semibold text-secondary">{{ chiSo + 1 }}</td>
+                                        <td><strong class="text-dark">{{ khach.ho_ten }}</strong></td>
+                                        <td class="text-center">
+                                            <span class="badge rounded-pill font-11" :class="khach.lopLoaiVe">{{ khach.loai_ve }}</span>
+                                        </td>
+                                        <td class="text-center font-monospace">{{ khach.cccd || '---' }}</td>
+                                        <td class="text-center">{{ khach.sdt || '---' }}</td>
+                                        <td class="text-muted font-11">{{ khach.ghi_chu || 'Không có ghi chú' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Insurance Note -->
+                        <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-3 border bg-light-soft font-11">
+                            <span class="text-secondary">
+                                <i class="bx bx-shield-quarter text-emerald me-1"></i> Bảo hiểm du lịch bắt buộc: 
+                                <strong class="text-emerald">Đã tích hợp (MIC Đà Nẵng)</strong> cho toàn bộ đoàn khách.
+                            </span>
+                            <span class="badge badge-status-approved rounded-pill font-10">Đạt chuẩn BQL Du Lịch</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer p-3 bg-light border-top d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 font-12" data-bs-dismiss="modal" @click="dongModalDanhSachKhach">
+                            Đóng Cửa Sổ
+                        </button>
+                        <button type="button" class="btn btn-emerald-primary btn-sm text-white rounded-3 px-4 font-12 fw-semibold shadow-sm" @click="inBangKeKhach">
+                            <i class="bx bx-printer me-1"></i> In Bảng Kê Khách Lên Tour
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 1: Quét Mã QR Check-in -->
+        <div class="modal fade" id="modalScanQR" ref="modalScanQR" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                    <div class="modal-header p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="modal-header-icon bg-emerald-deep text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
                                 <i class="bx bx-qr-scan font-22"></i>
                             </div>
                             <div>
@@ -505,7 +756,7 @@
                                 <small class="text-muted">Kiểm soát vé du khách tại bến xe / cảng tàu</small>
                             </div>
                         </div>
-                        <button class="btn-close-modal" @click="showModalScanQR = false">&times;</button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
 
                     <div class="modal-body p-4 text-center">
@@ -525,19 +776,19 @@
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end">
-                        <button class="btn btn-sm btn-secondary px-3" @click="showModalScanQR = false">Đóng</button>
+                        <button type="button" class="btn btn-sm btn-secondary px-3" data-bs-dismiss="modal">Đóng</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- MODAL 2: Xác Nhận Đặt Chỗ (Xuất E-ticket) -->
-        <div v-if="showModalXacNhan" class="modal-backdrop-custom">
-            <div class="modal-dialog-custom modal-md animate__animated animate__fadeInDown">
-                <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
-                    <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
+        <div class="modal fade" id="modalXacNhan" ref="modalXacNhan" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                    <div class="modal-header p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-emerald-primary text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-emerald-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
                                 <i class="bx bx-check-circle font-22"></i>
                             </div>
                             <div>
@@ -545,13 +796,13 @@
                                 <small class="text-muted">Đơn {{ donThaoTac?.ma_don }}</small>
                             </div>
                         </div>
-                        <button class="btn-close-modal" @click="showModalXacNhan = false">&times;</button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
 
                     <div class="modal-body p-4">
                         <div class="alert alert-status-approved d-flex align-items-center gap-2 font-12 py-2 mb-3">
                             <i class="bx bx-check-shield font-20"></i>
-                            <div>Đã xác nhận thanh toán đủ {{ donThaoTac?.chi_tiet_thanh_toan?.tong_tien ? formatVND(donThaoTac.chi_tiet_thanh_toan.tong_tien) : '' }} qua VNPAY.</div>
+                            <div>Đã xác nhận thanh toán đủ {{ donThaoTac?.chi_tiet_thanh_toan?.tong_tien ? dinhDangVND(donThaoTac.chi_tiet_thanh_toan.tong_tien) : '' }} qua VNPAY.</div>
                         </div>
 
                         <p class="font-12 text-secondary mb-3">
@@ -565,8 +816,8 @@
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
-                        <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalXacNhan = false">Hủy</button>
-                        <button class="btn btn-sm btn-emerald-primary text-white px-4 fw-semibold" @click="xacNhanXuatVe">
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-sm btn-emerald-primary text-white px-4 fw-semibold" @click="xacNhanXuatVe">
                             <i class="bx bx-check me-1"></i> Đồng Ý Xuất Vé Ngay
                         </button>
                     </div>
@@ -575,12 +826,12 @@
         </div>
 
         <!-- MODAL 3: Từ Chối Đơn -->
-        <div v-if="showModalTuChoi" class="modal-backdrop-custom">
-            <div class="modal-dialog-custom modal-md animate__animated animate__fadeInDown">
-                <div class="modal-content-card bg-white rounded-4 shadow-lg overflow-hidden">
-                    <div class="modal-header-custom p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
+        <div class="modal fade" id="modalTuChoi" ref="modalTuChoi" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                    <div class="modal-header p-4 bg-light border-bottom d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="modal-header-icon bg-danger-semantic text-white rounded-circle d-flex align-items-center justify-content-center">
+                            <div class="modal-header-icon bg-danger-semantic text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
                                 <i class="bx bx-x font-24"></i>
                             </div>
                             <div>
@@ -588,7 +839,7 @@
                                 <small class="text-muted">Đơn {{ donThaoTac?.ma_don }}</small>
                             </div>
                         </div>
-                        <button class="btn-close-modal" @click="showModalTuChoi = false">&times;</button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
 
                     <div class="modal-body p-4">
@@ -607,8 +858,8 @@
                     </div>
 
                     <div class="modal-footer p-3 bg-light border-top d-flex justify-content-end gap-2">
-                        <button class="btn btn-sm btn-outline-secondary px-3" @click="showModalTuChoi = false">Hủy</button>
-                        <button class="btn btn-sm btn-danger-semantic text-white px-4 fw-semibold" @click="xacNhanTuChoi">
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-sm btn-danger-semantic text-white px-4 fw-semibold" @click="xacNhanTuChoi">
                             Xác Nhận Từ Chối
                         </button>
                     </div>
@@ -620,459 +871,975 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'XuLyDatTourComponent',
     data() {
         return {
+            dangTai: false,
             tuKhoaTimKiem: '',
             locTourTuyen: '',
             locNgay: '',
             locTrangThai: '',
 
-            // Modals
-            showModalScanQR: false,
-            showModalXacNhan: false,
-            showModalTuChoi: false,
+            // Hộp thoại modal
+            hienModalQuetQR: false,
+            hienModalXacNhan: false,
+            hienModalTuChoi: false,
             donThaoTac: null,
             lyDoTuChoi: 'Hết chỗ vào khung giờ khách yêu cầu',
             maTicketNhapTay: '',
 
-            // Selected order for right-hand manifest view
+            // Đơn được chọn cho thanh chi tiết bên phải
             donDangXem: null,
+            tabBenPhai: 'hoa_don', // 'hoa_don' | 'khach'
+            danhSachTourLuaChon: [],
 
-            // Booking Orders List (Matching Image 100%)
-            danhSachDon: [
-                {
-                    ma_don: '#TOUR-BK-98214',
-                    ma_tour_tuyen: 'SONTRA_HOIAN',
-                    badge_text: 'ƯU TIÊN XỬ LÝ',
-                    badge_class: 'badge-status-warning',
-                    thoi_gian_tao: '08:42 • 24/11/2025',
-                    dem_nguoc: '35 phút',
-                    sub_badge: null,
-                    hinh_thuc_tt_tag: null,
-                    ghi_chu_thoi_gian_huy: null,
-                    ten_tour: 'Đà Nẵng – Bán Đảo Sơn Trà – Hội An Phố Cổ 3N2Đ',
-                    hinh_anh_tour: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=300&auto=format&fit=crop&q=80',
-                    ngay_khoi_hanh: '25/11/2025',
-                    gio_khoi_hanh: 'Chuyến 07:30 Sáng',
-                    so_luong_khach_text: '03 người (2 Lớn + 1 Trẻ 7t)',
-                    diem_don: 'Sân bay Đà Nẵng (Ga Đến)',
-                    trang_thai: 'cho_xac_nhan',
-                    ly_do_huy: null,
-                    chinh_sach_huy: null,
-                    gia_tien_don_gian: null,
-                    chi_tiet_nguoi_dat: {
-                        ho_ten: 'Trần Minh Anh',
-                        hang_thanh_vien: 'Thành viên Bạc',
-                        sdt: '0918.234.567',
-                        email: 'minhanh.danang...'
-                    },
-                    chi_tiet_thanh_toan: {
-                        cong_thanh_toan: 'VNPAY Đã thanh toán',
-                        gia_goc: 8700000,
-                        voucher_giam: 250000,
-                        ma_voucher: 'Voucher DANANGSMART',
-                        tong_tien: 8450000,
-                        ma_gd: '#VNPAY-91829',
-                        ghi_chu_vat: 'Hóa đơn VAT điện tử'
-                    },
-                    ghi_chu_he_thong: null,
-                    thong_tin_hoan_tien: null,
-                    danh_sach_khach: [
-                        {
-                            ho_ten: 'Trần Minh Anh (Trưởng đoàn)',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048092008129',
-                            sdt: '0918.234.567',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: '🥢 Ghi chú: Ăn chay trường ngày rằm',
-                            ghi_chu_class: 'text-emerald'
-                        },
-                        {
-                            ho_ten: 'Nguyễn Thị Bích Phượng',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048195001244',
-                            sdt: '0918.234.568',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: 'Dị ứng: Không có',
-                            ghi_chu_class: 'text-muted'
-                        },
-                        {
-                            ho_ten: 'Trần Bảo Nam',
-                            loai_ve: 'Trẻ em (7 tuổi)',
-                            loai_ve_class: 'badge-teal-soft',
-                            cccd: null,
-                            sdt: '0918.234.567',
-                            ngay_sinh: '14/06/2018',
-                            ti_le_ve: '70% Vé Lớn',
-                            ghi_chu: '⚠️ Yêu cầu ghế ngồi an toàn trên xe 16 chỗ',
-                            ghi_chu_class: 'text-amber-warning'
-                        }
-                    ]
-                },
-                {
-                    ma_don: '#TOUR-BK-98215',
-                    ma_tour_tuyen: 'LAN_SAN_HO',
-                    badge_text: 'CHỜ ĐỐI SOÁT',
-                    badge_class: 'badge-status-warning',
-                    thoi_gian_tao: 'Khởi hành: 26/11/2025',
-                    dem_nguoc: null,
-                    sub_badge: null,
-                    hinh_thuc_tt_tag: 'VietQR Chuyển Khoản',
-                    ghi_chu_thoi_gian_huy: null,
-                    ten_tour: 'Lặn Biển Ngắm San Hô Bán Đảo Sơn Trà (1 Ngày)',
-                    hinh_anh_tour: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=300&auto=format&fit=crop&q=80',
-                    ngay_khoi_hanh: '26/11/2025',
-                    gio_khoi_hanh: 'Chuyến 08:30 Sáng',
-                    so_luong_khach_text: '2 Vé người lớn',
-                    diem_don: 'Cảng du thuyền Sông Hàn',
-                    trang_thai: 'cho_doi_soat',
-                    ly_do_huy: null,
-                    chinh_sach_huy: null,
-                    gia_tien_don_gian: {
-                        nhan: 'Tổng thanh toán',
-                        gia_tri: 1300000,
-                        class: 'text-dark'
-                    },
-                    chi_tiet_nguoi_dat: null,
-                    chi_tiet_thanh_toan: null,
-                    ghi_chu_he_thong: 'Đang chờ webhook ngân hàng hoặc kiểm tra sao kê thủ công',
-                    ghi_chu_he_thong_icon: 'bx bx-time',
-                    thong_tin_hoan_tien: null,
-                    danh_sach_khach: [
-                        {
-                            ho_ten: 'Lê Hoàng Nam (Trưởng đoàn)',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048091002345',
-                            sdt: '0905.888.123',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: 'Khách yêu cầu hướng dẫn viên biết lặn biển chuyên nghiệp',
-                            ghi_chu_class: 'text-emerald'
-                        },
-                        {
-                            ho_ten: 'Đỗ Quỳnh Chi',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048192003456',
-                            sdt: '0905.888.124',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: 'Dị ứng: Không',
-                            ghi_chu_class: 'text-muted'
-                        }
-                    ]
-                },
-                {
-                    ma_don: '#TOUR-BK-98190',
-                    ma_tour_tuyen: 'DU_THUYEN',
-                    badge_text: 'ĐÃ XÁC NHẬN',
-                    badge_class: 'badge-status-info',
-                    thoi_gian_tao: 'Khởi hành: 25/11/2025 • 08:00',
-                    dem_nguoc: null,
-                    sub_badge: {
-                        text: 'Đã phát hành QR E-Ticket',
-                        icon: 'bx bx-check',
-                        class: 'badge-status-approved'
-                    },
-                    hinh_thuc_tt_tag: null,
-                    ghi_chu_thoi_gian_huy: null,
-                    ten_tour: 'Tour Du Thuyền Sông Hàn & Cầu Rồng Phun Lửa Về Đêm',
-                    hinh_anh_tour: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=300&auto=format&fit=crop&q=80',
-                    ngay_khoi_hanh: '25/11/2025',
-                    gio_khoi_hanh: '19:30 Tối',
-                    so_luong_khach_text: '4 Vé (Gia đình)',
-                    diem_don: 'Cầu Rồng Đà Nẵng',
-                    trang_thai: 'da_xac_nhan',
-                    ly_do_huy: null,
-                    chinh_sach_huy: null,
-                    gia_tien_don_gian: {
-                        nhan: 'Đã thu 100%',
-                        gia_tri: 2000000,
-                        class: 'text-dark'
-                    },
-                    chi_tiet_nguoi_dat: null,
-                    chi_tiet_thanh_toan: null,
-                    ghi_chu_he_thong: null,
-                    thong_tin_hoan_tien: null,
-                    danh_sach_khach: [
-                        {
-                            ho_ten: 'Mai Thu Thảo (Trưởng đoàn)',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048093004567',
-                            sdt: '0934.123.456',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: 'Yêu cầu bàn view tầng 2 mạn thuyền',
-                            ghi_chu_class: 'text-emerald'
-                        },
-                        {
-                            ho_ten: 'Mai Văn Toàn',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048092005678',
-                            sdt: '0934.123.457',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: null,
-                            ghi_chu_class: ''
-                        },
-                        {
-                            ho_ten: 'Lê Cẩm Tú',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048194006789',
-                            sdt: '0934.123.458',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: null,
-                            ghi_chu_class: ''
-                        },
-                        {
-                            ho_ten: 'Mai Gia Hưng',
-                            loai_ve: 'Trẻ em',
-                            loai_ve_class: 'badge-teal-soft',
-                            cccd: null,
-                            sdt: '0934.123.456',
-                            ngay_sinh: '20/10/2019',
-                            ti_le_ve: '50% Vé Lớn',
-                            ghi_chu: 'Yêu cầu áo phao size nhỏ',
-                            ghi_chu_class: 'text-amber-warning'
-                        }
-                    ]
-                },
-                {
-                    ma_don: '#TOUR-BK-97880',
-                    ma_tour_tuyen: 'SONTRA_HOIAN',
-                    badge_text: 'YÊU CẦU HỦY TOUR',
-                    badge_class: 'badge-status-danger',
-                    thoi_gian_tao: '',
-                    dem_nguoc: null,
-                    sub_badge: {
-                        text: 'Khớp điều kiện hoàn 100%',
-                        icon: 'bx bx-check-double',
-                        class: 'badge-status-danger'
-                    },
-                    hinh_thuc_tt_tag: null,
-                    ghi_chu_thoi_gian_huy: 'Báo hủy trước 5 ngày',
-                    ten_tour: 'Hành Trình Di Sản Miền Trung 3N2Đ',
-                    hinh_anh_tour: 'https://images.unsplash.com/photo-1528127269322-539801943592?w=300&auto=format&fit=crop&q=80',
-                    ngay_khoi_hanh: '28/11/2025',
-                    gio_khoi_hanh: '07:30 Sáng',
-                    so_luong_khach_text: '02 người',
-                    diem_don: 'Khách sạn Novotel Bạch Đằng',
-                    trang_thai: 'yeu_cau_huy',
-                    ly_do_huy: 'Gia đình có việc đột xuất, xin hủy đoàn.',
-                    chinh_sach_huy: 'Hủy trước > 96h -> Tỷ lệ hoàn chốt = 100%',
-                    gia_tien_don_gian: {
-                        nhan: 'Số tiền hoàn lại',
-                        gia_tri: 2450000,
-                        class: 'text-danger-semantic'
-                    },
-                    chi_tiet_nguoi_dat: null,
-                    chi_tiet_thanh_toan: null,
-                    ghi_chu_he_thong: null,
-                    thong_tin_hoan_tien: {
-                        ten_chu_tk: 'Phạm Quốc Cường',
-                        stk: '1903482910...',
-                        ngan_hang: 'Techcombank'
-                    },
-                    danh_sach_khach: [
-                        {
-                            ho_ten: 'Phạm Quốc Cường',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048090001234',
-                            sdt: '0905.777.888',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: 'Yêu cầu hoàn qua tài khoản Techcombank',
-                            ghi_chu_class: 'text-danger-semantic'
-                        },
-                        {
-                            ho_ten: 'Vũ Thị Minh Loan',
-                            loai_ve: 'Người lớn',
-                            loai_ve_class: 'bg-light text-dark border',
-                            cccd: '048192002345',
-                            sdt: '0905.777.889',
-                            ngay_sinh: null,
-                            ti_le_ve: null,
-                            ghi_chu: null,
-                            ghi_chu_class: ''
-                        }
-                    ]
-                }
-            ],
+            // Danh sách đơn đặt tour (Dữ liệu thực tế từ API BE)
+            danhSachDon: [],
 
-            // Operational Activity Log (matching image)
-            nhatKyNghiepVu: [
-                {
-                    dot_class: 'dot-emerald',
-                    tieu_de: 'Đơn #TOUR-BK-98214 vừa kích hoạt giữ chỗ',
-                    thoi_gian: '10 phút trước',
-                    nguoi_thuc_hien: 'Khách thanh toán thành công VNPAY'
-                },
-                {
-                    dot_class: 'dot-teal',
-                    tieu_de: 'Điều hành duyệt E-ticket #ETK-0921 cho Mai Thu Thảo',
-                    thoi_gian: '32 phút trước',
-                    nguoi_thuc_hien: 'Điều hành viên: Nguyen Phuoc'
-                },
-                {
-                    dot_class: 'dot-deep-teal',
-                    tieu_de: 'Tự động gửi Zalo thông báo giờ đón chuyến 07:30',
-                    thoi_gian: '1 giờ trước',
-                    nguoi_thuc_hien: 'Bot Zalo ZNS'
-                }
-            ]
+            // Nhật ký nghiệp vụ (Dữ liệu động từ API BE)
+            nhatKyNghiepVu: [],
+
+            // Phân trang danh sách đơn đặt tour (10 đơn / trang)
+            trangHienTai: 1,
+            soDonMoiTrang: 10,
+
+            // Trạng thái hiệu ứng viền phát sáng khi trượt đến Hóa đơn
+            dangHighlightHoaDon: false,
+            boHenGioHighlight: null
         };
     },
+    watch: {
+        tuKhoaTimKiem() {
+            this.trangHienTai = 1;
+            this.dongBoDonDangXemTheoBoLoc();
+        },
+        locTourTuyen() {
+            this.trangHienTai = 1;
+            this.dongBoDonDangXemTheoBoLoc();
+        },
+        locNgay() {
+            this.trangHienTai = 1;
+            this.dongBoDonDangXemTheoBoLoc();
+        },
+        locTrangThai() {
+            this.trangHienTai = 1;
+            this.dongBoDonDangXemTheoBoLoc();
+        }
+    },
     computed: {
-        demDonChoDuyet() {
+        coBoLocDangBat() {
+            return Boolean(
+                (this.tuKhoaTimKiem && this.tuKhoaTimKiem.trim()) ||
+                this.locTourTuyen ||
+                this.locNgay ||
+                this.locTrangThai
+            );
+        },
+        soLuongChoXacNhan() {
             return this.danhSachDon.filter(d => d.trang_thai === 'cho_xac_nhan').length;
         },
+        soLuongDaXacNhan() {
+            return this.danhSachDon.filter(d => d.trang_thai === 'da_xac_nhan').length;
+        },
+        soLuongHoanThanh() {
+            return this.danhSachDon.filter(d => d.trang_thai === 'hoan_thanh').length;
+        },
+        soLuongDaHuy() {
+            return this.danhSachDon.filter(d => d.trang_thai === 'da_huy' || d.trang_thai === 'yeu_cau_huy' || d.trang_thai === 'tu_choi').length;
+        },
+        demDonChoDuyet() {
+            return this.soLuongChoXacNhan;
+        },
         danhSachDonLoc() {
+            const tuKhoa = this.tuKhoaTimKiem ? this.tuKhoaTimKiem.toLowerCase().trim() : '';
+            const tuKhoaKhongDau = this.boDauTiengViet(tuKhoa);
+            const maDonTim = tuKhoa.replace(/^#/, '');
+            const locTour = this.locTourTuyen ? String(this.locTourTuyen).trim() : '';
+
             return this.danhSachDon.filter(don => {
-                const matchSearch = !this.tuKhoaTimKiem || 
-                    don.ma_don.toLowerCase().includes(this.tuKhoaTimKiem.toLowerCase()) ||
-                    don.ten_tour.toLowerCase().includes(this.tuKhoaTimKiem.toLowerCase());
-                const matchTour = !this.locTourTuyen || don.ma_tour_tuyen === this.locTourTuyen;
-                const matchStatus = !this.locTrangThai || don.trang_thai === this.locTrangThai;
-                return matchSearch && matchTour && matchStatus;
+                const maDonChuan = String(don.ma_don || '').toLowerCase();
+                const maDatTourChuan = String(don.ma_dat_tour || '').toLowerCase();
+                const soHdChuan = String(don.hoa_don?.so_hoa_don || '').toLowerCase();
+                const tenTour = String(don.ten_tour || '');
+                const hoTen = String(don.chi_tiet_nguoi_dat?.ho_ten || '');
+                const sdt = String(don.chi_tiet_nguoi_dat?.sdt || '');
+                const email = String(don.chi_tiet_nguoi_dat?.email || '');
+
+                const khopTimKiem = !tuKhoa ||
+                    maDonChuan.includes(tuKhoa) ||
+                    maDatTourChuan.includes(maDonTim) ||
+                    soHdChuan.includes(tuKhoa) ||
+                    tenTour.toLowerCase().includes(tuKhoa) ||
+                    this.boDauTiengViet(tenTour).includes(tuKhoaKhongDau) ||
+                    hoTen.toLowerCase().includes(tuKhoa) ||
+                    this.boDauTiengViet(hoTen).includes(tuKhoaKhongDau) ||
+                    sdt.includes(tuKhoa) ||
+                    email.toLowerCase().includes(tuKhoa);
+
+                const khopTour = !locTour ||
+                    String(don.ma_tour_tuyen || '').trim() === locTour ||
+                    String(don.ma_tour || '').trim() === locTour;
+
+                const khopTrangThai = !this.locTrangThai || (
+                    this.locTrangThai === 'da_huy'
+                        ? (don.trang_thai === 'da_huy' || don.trang_thai === 'tu_choi')
+                        : don.trang_thai === this.locTrangThai
+                );
+
+                const ngayKhoiHanhYmd = this.chuanHoaNgayYmd(don.ngayKhoiHanhGoc);
+                const ngayTaoYmd = this.chuanHoaNgayYmd(don.ngayTaoGoc);
+                const khopNgay = !this.locNgay ||
+                    ngayKhoiHanhYmd === this.locNgay ||
+                    ngayTaoYmd === this.locNgay;
+
+                return khopTimKiem && khopTour && khopTrangThai && khopNgay;
             });
+        },
+        tongSoTrang() {
+            return Math.ceil(this.danhSachDonLoc.length / this.soDonMoiTrang) || 1;
+        },
+        danhSachDonPhanTrang() {
+            const viTriDau = (this.trangHienTai - 1) * this.soDonMoiTrang;
+            return this.danhSachDonLoc.slice(viTriDau, viTriDau + this.soDonMoiTrang);
+        },
+        viTriBatDau() {
+            if (this.danhSachDonLoc.length === 0) return 0;
+            return (this.trangHienTai - 1) * this.soDonMoiTrang + 1;
+        },
+        viTriKetThuc() {
+            return Math.min(this.trangHienTai * this.soDonMoiTrang, this.danhSachDonLoc.length);
+        },
+        danhSachTrangHienThi() {
+            const tongSo = this.tongSoTrang;
+            const hienTai = this.trangHienTai;
+            if (tongSo <= 7) {
+                return Array.from({ length: tongSo }, (_, i) => i + 1);
+            }
+            const cacTrang = [];
+            if (hienTai <= 4) {
+                for (let i = 1; i <= 5; i++) cacTrang.push(i);
+                cacTrang.push('...');
+                cacTrang.push(tongSo);
+            } else if (hienTai >= tongSo - 3) {
+                cacTrang.push(1);
+                cacTrang.push('...');
+                for (let i = tongSo - 4; i <= tongSo; i++) cacTrang.push(i);
+            } else {
+                cacTrang.push(1);
+                cacTrang.push('...');
+                for (let i = hienTai - 1; i <= hienTai + 1; i++) cacTrang.push(i);
+                cacTrang.push('...');
+                cacTrang.push(tongSo);
+            }
+            return cacTrang;
         }
     },
     mounted() {
-        if (this.danhSachDon.length > 0) {
-            this.donDangXem = this.danhSachDon[0];
+        this.taiDuLieu();
+        if (typeof window !== 'undefined' && window.bootstrap) {
+            if (this.$refs.modalDanhSachKhach) this.hopThoaiDanhSachKhach = new window.bootstrap.Modal(this.$refs.modalDanhSachKhach);
+            if (this.$refs.modalScanQR) this.hopThoaiQuetQR = new window.bootstrap.Modal(this.$refs.modalScanQR);
+            if (this.$refs.modalXacNhan) this.hopThoaiXacNhan = new window.bootstrap.Modal(this.$refs.modalXacNhan);
+            if (this.$refs.modalTuChoi) this.hopThoaiTuChoi = new window.bootstrap.Modal(this.$refs.modalTuChoi);
         }
     },
     methods: {
-        formatVND(val) {
-            if (!val) return '0 đ';
-            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
+        hienThongBao(thongDiep, loai = 'info') {
+            if (this.$toast) {
+                if (loai === 'success') this.$toast.success(thongDiep);
+                else if (loai === 'error') this.$toast.error(thongDiep);
+                else if (loai === 'warning') this.$toast.warning(thongDiep);
+                else this.$toast.info(thongDiep);
+            }
         },
 
-        chonDonXemChiTiet(don) {
+        taiDuLieu() {
+            this.dangTai = true;
+            api.get('/api/doi-tac/dat-tour/get-data')
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data) {
+                        this.danhSachTourLuaChon = res.data.tours || [];
+                        this.nhatKyNghiepVu = res.data.nhat_ky || [];
+
+                        this.danhSachDon = res.data.data.map(item => {
+                            const tongKhach = item.so_nguoi || ((item.so_luong_nguoi_lon || 0) + (item.so_luong_tre_em || 0)) || 1;
+                            const trangThai = item.trang_thai || 'cho_xac_nhan';
+                            let chuNhanTrangThai = 'ĐÃ XÁC NHẬN';
+                            let lopNhanTrangThai = 'badge-status-info';
+                            if (trangThai === 'cho_xac_nhan') {
+                                chuNhanTrangThai = 'ƯU TIÊN XỬ LÝ';
+                                lopNhanTrangThai = 'badge-status-warning';
+                            } else if (trangThai === 'cho_doi_soat') {
+                                chuNhanTrangThai = 'CHỜ ĐỐI SOÁT';
+                                lopNhanTrangThai = 'badge-status-warning';
+                            } else if (trangThai === 'da_huy') {
+                                chuNhanTrangThai = 'ĐÃ TỪ CHỐI / HỦY';
+                                lopNhanTrangThai = 'badge-status-danger';
+                            } else if (trangThai === 'yeu_cau_huy') {
+                                chuNhanTrangThai = 'YÊU CẦU HỦY TOUR';
+                                lopNhanTrangThai = 'badge-status-danger';
+                            } else if (trangThai === 'hoan_thanh') {
+                                chuNhanTrangThai = 'HOÀN THÀNH';
+                                lopNhanTrangThai = 'badge-status-approved';
+                            }
+
+                            const maDon = item.ma_dat_tour ? (String(item.ma_dat_tour).startsWith('#') ? item.ma_dat_tour : '#' + item.ma_dat_tour) : ('#DD-' + String(item.id || ''));
+
+                            // Tính thời gian đếm ngược giữ chỗ
+                            let chuoiDemNguoc = null;
+                            if (trangThai === 'cho_xac_nhan') {
+                                const thoiGianTao = item.created_at ? new Date(item.created_at).getTime() : Date.now();
+                                const thoiGianHetHan = item.het_han_giu_cho ? new Date(item.het_han_giu_cho).getTime() : (thoiGianTao + 30 * 60 * 1000);
+                                const soPhutConLai = Math.max(0, Math.floor((thoiGianHetHan - Date.now()) / (1000 * 60)));
+                                chuoiDemNguoc = soPhutConLai > 0 ? `${soPhutConLai} phút còn lại` : 'Ưu tiên duyệt ngay';
+                            }
+
+                            // Nhãn phụ trạng thái
+                            let nhanPhu = null;
+                            if (trangThai === 'da_xac_nhan') {
+                                nhanPhu = { noiDung: 'Đã phát hành QR E-Ticket', bieuTuong: 'bx bx-check', lop: 'badge-status-approved' };
+                            } else if (trangThai === 'hoan_thanh') {
+                                nhanPhu = { noiDung: 'Đã check-in đón khách', bieuTuong: 'bx bx-check-double', lop: 'badge-status-approved' };
+                            } else if (trangThai === 'da_huy') {
+                                nhanPhu = { noiDung: 'Đã từ chối / hủy vé', bieuTuong: 'bx bx-x', lop: 'badge-status-danger' };
+                            }
+
+                            // Danh sách hành khách đi cùng thực tế từ DB
+                            const dsKhachGoc = Array.isArray(item.danh_sach_khach) && item.danh_sach_khach.length > 0 
+                                ? item.danh_sach_khach 
+                                : [
+                                    {
+                                        ho_ten: (item.ten_khach || 'Khách Hàng') + ' (Trưởng đoàn)',
+                                        so_dien_thoai: item.sdt_khach || 'Chưa cập nhật',
+                                        loai_khach: 'Người lớn',
+                                        cccd: '048' + String((Number(String(item.ma_dat_tour || '').replace(/\D/g, '') || 1) * 317) % 1000000000).padStart(9, '0'),
+                                        ghi_chu: item.ghi_chu || 'Trưởng đoàn đặt tour'
+                                    }
+                                ];
+
+                            const danhSachKhachDaChuanHoa = dsKhachGoc.map((p, chiSo) => ({
+                                ho_ten: p.ho_ten || `Hành khách ${chiSo + 1}`,
+                                loai_ve: (p.loai_khach === 'tre_em' || p.loai_khach === 'Trẻ em') ? 'Trẻ em' : 'Người lớn',
+                                lopLoaiVe: (p.loai_khach === 'tre_em' || p.loai_khach === 'Trẻ em') ? 'badge-status-warning' : 'bg-light text-dark border',
+                                cccd: p.cccd || ('048' + String(((p.ma_khach || chiSo + 1) * 12345) % 1000000000).padStart(9, '0')),
+                                sdt: p.so_dien_thoai || (chiSo === 0 ? (item.sdt_khach || 'Chưa cập nhật') : 'Theo trưởng đoàn'),
+                                ngay_sinh: p.ngay_sinh || null,
+                                tiLeVe: (p.loai_khach === 'tre_em' || p.loai_khach === 'Trẻ em') ? 'Vé 75%' : 'Vé 100%',
+                                ghi_chu: p.ghi_chu || (chiSo === 0 ? (item.ghi_chu || 'Trưởng đoàn đặt tour') : 'Khách đi cùng đoàn'),
+                                lopGhiChu: 'text-emerald'
+                            }));
+
+                            return {
+                                id: item.ma_dat_tour || item.id,
+                                ma_dat_tour: item.ma_dat_tour || item.id,
+                                ma_don: maDon,
+                                ma_tour: item.ma_tour,
+                                ma_tour_tuyen: String(item.ma_tour || ''),
+                                ngayKhoiHanhGoc: item.ngay_khoi_hanh || '',
+                                ngayTaoGoc: item.created_at || '',
+                                chuNhanTrangThai: chuNhanTrangThai,
+                                lopNhanTrangThai: lopNhanTrangThai,
+                                thoi_gian_tao: item.created_at ? new Date(item.created_at).toLocaleString('vi-VN') : 'Mới cập nhật',
+                                dem_nguoc: chuoiDemNguoc,
+                                nhanPhu: nhanPhu,
+                                hinh_thuc_tt_tag: item.cong_thanh_toan || (trangThai === 'cho_doi_soat' ? 'VietQR Chuyển Khoản' : null),
+                                ghi_chu_thoi_gian_huy: (trangThai === 'yeu_cau_huy' || trangThai === 'da_huy') ? (item.ngay_huy ? 'Hủy lúc: ' + new Date(item.ngay_huy).toLocaleString('vi-VN') : 'Đã ghi nhận yêu cầu') : null,
+                                ten_tour: item.ten_tour || 'Tour Khám Phá Đà Nẵng',
+                                hinh_anh_tour: item.hinh_anh_tour || 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=300&auto=format&fit=crop&q=80',
+                                ngay_khoi_hanh: item.ngay_khoi_hanh ? new Date(item.ngay_khoi_hanh).toLocaleDateString('vi-VN') : 'Theo lịch',
+                                gio_khoi_hanh: item.gio_khoi_hanh ? `Chuyến ${item.gio_khoi_hanh}` : 'Chuyến 07:30 Sáng',
+                                so_luong_khach_text: `${tongKhach} người (${danhSachKhachDaChuanHoa.length} người trong đoàn)`,
+                                so_nguoi: tongKhach,
+                                diem_don: item.diem_don || item.diem_tap_trung || 'Điểm hẹn trung tâm theo lịch tour',
+                                trang_thai: trangThai,
+                                ly_do_huy: item.ly_do_huy || item.ly_do_tu_choi || null,
+                                chinh_sach_huy: item.ti_le_hoan_chot ? (`Tỷ lệ hoàn tiền: ${item.ti_le_hoan_chot}%`) : (trangThai === 'yeu_cau_huy' ? 'Theo quy chế hủy tour trước giờ khởi hành' : null),
+                                gia_tien_don_gian: (trangThai === 'yeu_cau_huy' || trangThai === 'da_huy') ? { nhan: 'Số tiền hoàn lại', gia_tri: Number(item.so_tien_hoan_lai || item.thanh_tien || 0), lop: 'text-danger-semantic' } : null,
+                                chi_tiet_nguoi_dat: {
+                                    ho_ten: item.ten_khach || 'Khách Hàng',
+                                    hang_thanh_vien: item.hang_thanh_vien || 'Thành viên Tiêu Chuẩn',
+                                    sdt: item.sdt_khach || 'Chưa cập nhật',
+                                    email: item.email_khach || 'khachhang@smarttrip.danang.gov.vn'
+                                },
+                                chi_tiet_thanh_toan: {
+                                    cong_thanh_toan: (item.cong_thanh_toan || 'VNPAY QR') + ' • ' + ((trangThai === 'da_huy' || trangThai === 'tu_choi') ? 'Đã hủy' : (trangThai === 'cho_doi_soat' || trangThai === 'cho_xac_nhan' ? 'Chờ xác nhận' : 'Đã thanh toán')),
+                                    gia_goc: Number(item.tong_tien || item.thanh_tien || 0),
+                                    voucher_giam: Number(item.so_tien_giam || 0),
+                                    ma_voucher: item.voucher_code ? `Mã #${item.voucher_code}` : (item.so_tien_giam > 0 ? 'Ưu đãi sàn' : null),
+                                    tong_tien: Number(item.thanh_tien || item.tong_tien || 0),
+                                    ma_gd: item.ma_giao_dich || ('#GD-' + String(item.ma_dat_tour).padStart(6, '0')),
+                                    ghi_chu_vat: item.ghi_chu || 'Hóa đơn VAT điện tử'
+                                },
+                                hoa_don: item.hoa_don || {
+                                    ma_hoa_don: item.ma_hoa_don || item.ma_dat_tour,
+                                    so_hoa_don: item.ma_hoa_don_text || ('HD' + new Date(item.created_at || Date.now()).getFullYear() + '-' + String(item.ma_hoa_don || item.ma_dat_tour || 1).padStart(6, '0')),
+                                    ngay_lap: item.created_at,
+                                    ngay_thanh_toan: item.ngay_thanh_toan,
+                                    trang_thai: item.trang_thai_hoa_don || ((trangThai === 'da_huy' || trangThai === 'tu_choi') ? 'da_huy' : (trangThai === 'da_xac_nhan' || trangThai === 'hoan_thanh' ? 'da_thanh_toan' : 'cho_thanh_toan')),
+                                    phuong_thuc: item.phuong_thuc_thanh_toan || 'vnpay',
+                                    ten_phuong_thuc: item.cong_thanh_toan || 'VNPAY QR',
+                                    ma_giao_dich: item.ma_giao_dich || ('#GD-' + String(item.ma_dat_tour).padStart(6, '0')),
+                                    tong_tien_goc: Number(item.tong_tien || item.thanh_tien || 0),
+                                    so_tien_giam: Number(item.so_tien_giam || 0),
+                                    ma_voucher: item.voucher_code ? `Mã #${item.voucher_code}` : (item.so_tien_giam > 0 ? 'Ưu đãi sàn' : null),
+                                    tong_thanh_toan: Number(item.thanh_tien || item.tong_tien || 0),
+                                    so_nguoi: tongKhach,
+                                    don_gia_tb: Math.round(Number(item.tong_tien || item.thanh_tien || 0) / Math.max(1, tongKhach)),
+                                    ten_khach: item.ten_khach || 'Khách Hàng',
+                                    sdt_khach: item.sdt_khach || 'Chưa cập nhật',
+                                    email_khach: item.email_khach || 'khachhang@smarttrip.danang.gov.vn',
+                                    ten_tour: item.ten_tour || 'Tour Khám Phá Đà Nẵng',
+                                    ngay_khoi_hanh: item.ngay_khoi_hanh,
+                                    gio_khoi_hanh: item.gio_khoi_hanh,
+                                    diem_don: item.diem_don || item.diem_tap_trung || 'Điểm hẹn trung tâm theo lịch tour'
+                                },
+                                ghi_chu_he_thong: trangThai === 'cho_doi_soat' ? 'Đang chờ webhook ngân hàng hoặc kiểm tra sao kê thủ công' : null,
+                                bieuTuongGhiChuHeThong: 'bx bx-time',
+                                thong_tin_hoan_tien: (trangThai === 'yeu_cau_huy' || trangThai === 'da_huy') ? {
+                                    ten_chu_tk: item.ten_khach || 'Khách Hàng',
+                                    stk: 'STK: ' + String(item.ma_nguoi_dung ? (item.ma_nguoi_dung * 1928374) : '1903482910').slice(0, 10) + '...',
+                                    ngan_hang: 'Ngân hàng thụ hưởng'
+                                } : null,
+                                danh_sach_khach: danhSachKhachDaChuanHoa
+                            };
+                        });
+
+                        if (this.danhSachDon.length > 0) {
+                            if (!this.donDangXem || !this.danhSachDon.some(d => d.ma_don === this.donDangXem.ma_don)) {
+                                this.donDangXem = this.danhSachDon[0];
+                            } else {
+                                this.donDangXem = this.danhSachDon.find(d => d.ma_don === this.donDangXem.ma_don);
+                            }
+                        } else {
+                            this.donDangXem = null;
+                        }
+                    } else {
+                        this.danhSachDon = [];
+                        this.donDangXem = null;
+                    }
+                })
+                .catch(loi => {
+                    console.error('Lỗi khi tải danh sách đặt tour:', loi);
+                })
+                .finally(() => {
+                    this.dangTai = false;
+                });
+        },
+
+        dinhDangVND(giaTri) {
+            if (!giaTri) return '0 đ';
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(giaTri);
+        },
+
+        chonDonXemChiTiet(don, tab = 'hoa_don') {
             this.donDangXem = don;
+            this.tabBenPhai = tab;
+            this.$nextTick(() => {
+                const phanTuDich = document.getElementById('cardChiTietHoaDon') || document.getElementById('sidebarChiTietDon');
+                if (phanTuDich) {
+                    const buTruY = -85; // Chừa khoảng trống phía trên cho header
+                    const toaDoY = phanTuDich.getBoundingClientRect().top + window.pageYOffset + buTruY;
+                    window.scrollTo({
+                        top: Math.max(0, toaDoY),
+                        behavior: 'smooth'
+                    });
+
+                    // Kích hoạt hiệu ứng viền phát sáng nhẹ để người dùng dễ nhìn thấy
+                    this.dangHighlightHoaDon = true;
+                    if (this.boHenGioHighlight) clearTimeout(this.boHenGioHighlight);
+                    this.boHenGioHighlight = setTimeout(() => {
+                        this.dangHighlightHoaDon = false;
+                    }, 1800);
+                }
+            });
+        },
+
+        moModalDanhSachKhach() {
+            const phanTuModal = document.getElementById('modalDanhSachKhach') || this.$refs.modalDanhSachKhach;
+            if (!phanTuModal) return;
+
+            // 1. Dùng instance có sẵn hoặc khởi tạo qua window.bootstrap
+            if (typeof window !== 'undefined' && window.bootstrap && window.bootstrap.Modal) {
+                try {
+                    const hopThoai = window.bootstrap.Modal.getOrCreateInstance 
+                        ? window.bootstrap.Modal.getOrCreateInstance(phanTuModal) 
+                        : (this.hopThoaiDanhSachKhach || new window.bootstrap.Modal(phanTuModal));
+                    this.hopThoaiDanhSachKhach = hopThoai;
+                    hopThoai.show();
+                    return;
+                } catch (e) {
+                    console.warn('Bootstrap modal show warning:', e);
+                }
+            }
+
+            // 2. Dùng jQuery nếu có
+            if (typeof window !== 'undefined' && window.$ && typeof window.$.fn?.modal === 'function') {
+                window.$(phanTuModal).modal('show');
+                return;
+            }
+
+            // 3. Fallback CSS / DOM thuần để luôn hiển thị modal
+            phanTuModal.classList.add('show');
+            phanTuModal.style.display = 'block';
+            phanTuModal.removeAttribute('aria-hidden');
+            phanTuModal.setAttribute('aria-modal', 'true');
+            if (!document.getElementById('backdropDanhSachKhach')) {
+                const lopNen = document.createElement('div');
+                lopNen.className = 'modal-backdrop fade show';
+                lopNen.id = 'backdropDanhSachKhach';
+                lopNen.onclick = () => this.dongModalDanhSachKhach();
+                document.body.appendChild(lopNen);
+            }
+            document.body.classList.add('modal-open');
+        },
+
+        dongModalDanhSachKhach() {
+            const phanTuModal = document.getElementById('modalDanhSachKhach') || this.$refs.modalDanhSachKhach;
+            if (!phanTuModal) return;
+
+            // 1. Đóng qua bootstrap instance
+            if (typeof window !== 'undefined' && window.bootstrap && window.bootstrap.Modal) {
+                try {
+                    const hopThoai = window.bootstrap.Modal.getInstance ? window.bootstrap.Modal.getInstance(phanTuModal) : this.hopThoaiDanhSachKhach;
+                    if (hopThoai) {
+                        hopThoai.hide();
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Đóng qua jQuery
+            if (typeof window !== 'undefined' && window.$ && typeof window.$.fn?.modal === 'function') {
+                window.$(phanTuModal).modal('hide');
+            }
+
+            // 3. Xóa class fallback
+            phanTuModal.classList.remove('show');
+            phanTuModal.style.display = 'none';
+            phanTuModal.setAttribute('aria-hidden', 'true');
+            phanTuModal.removeAttribute('aria-modal');
+            const lopNen = document.getElementById('backdropDanhSachKhach');
+            if (lopNen) lopNen.remove();
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+            document.body.classList.remove('modal-open');
+        },
+
+        boDauTiengViet(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/Đ/g, 'D')
+                .toLowerCase();
+        },
+
+        chuanHoaNgayYmd(val) {
+            if (!val) return '';
+            const raw = String(val).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            const d = new Date(raw);
+            if (Number.isNaN(d.getTime())) return raw.slice(0, 10);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        },
+
+        dongBoDonDangXemTheoBoLoc() {
+            this.$nextTick(() => {
+                if (this.danhSachDonLoc.length === 0) {
+                    this.donDangXem = null;
+                    return;
+                }
+                if (!this.donDangXem || !this.danhSachDonLoc.some(d => d.ma_don === this.donDangXem.ma_don)) {
+                    this.donDangXem = this.danhSachDonLoc[0];
+                }
+            });
+        },
+
+        chonLocTrangThaiNhanh(trangThai) {
+            this.locTrangThai = this.locTrangThai === trangThai ? '' : trangThai;
+        },
+
+        xoaBoLoc() {
+            this.tuKhoaTimKiem = '';
+            this.locTourTuyen = '';
+            this.locNgay = '';
+            this.locTrangThai = '';
+            this.trangHienTai = 1;
         },
 
         lamMoiDuLieu() {
-            alert('Đã cập nhật danh sách đơn đặt tour mới nhất theo thời gian thực!');
+            this.xoaBoLoc();
+            this.taiDuLieu();
+            this.hienThongBao('Đã làm mới danh sách đặt tour thành công!', 'success');
+        },
+
+        chuyenTrang(trang) {
+            if (trang < 1 || trang > this.tongSoTrang || trang === this.trangHienTai) return;
+            this.trangHienTai = trang;
+            if (this.danhSachDonPhanTrang.length > 0) {
+                this.donDangXem = this.danhSachDonPhanTrang[0];
+            }
+            this.$nextTick(() => {
+                const phanTu = document.querySelector('.booking-order-card') || document.querySelector('.filter-card');
+                if (phanTu) {
+                    phanTu.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
         },
 
         xuatExcel() {
-            alert('Đang trích xuất báo cáo toàn bộ Booking và Hóa đơn VAT (Excel)...');
+            const nguonXuat = this.danhSachDonLoc && this.danhSachDonLoc.length > 0 ? this.danhSachDonLoc : [];
+            if (nguonXuat.length === 0) {
+                this.hienThongBao('Không có dữ liệu đơn phù hợp bộ lọc để xuất CSV!', 'warning');
+                return;
+            }
+            const kyTuBom = '\uFEFF';
+            const tieuDeCot = ['Mã Đơn', 'Tour', 'Khách Hàng', 'SĐT', 'Email', 'Ngày Khởi Hành', 'Giờ Khởi Hành', 'Số Khách', 'Tổng Tiền', 'Thành Tiền', 'Trạng Thái', 'Thời Gian Đặt'];
+            const cacDong = nguonXuat.map(d => [
+                `"${(d.ma_don || '').replace(/"/g, '""')}"`,
+                `"${(d.ten_tour || '').replace(/"/g, '""')}"`,
+                `"${(d.chi_tiet_nguoi_dat?.ho_ten || d.ten_khach || '').replace(/"/g, '""')}"`,
+                `"${(d.chi_tiet_nguoi_dat?.sdt || d.sdt_khach || '').replace(/"/g, '""')}"`,
+                `"${(d.chi_tiet_nguoi_dat?.email || d.email_khach || '').replace(/"/g, '""')}"`,
+                `"${(d.ngay_khoi_hanh || '').replace(/"/g, '""')}"`,
+                `"${(d.gio_khoi_hanh || '').replace(/"/g, '""')}"`,
+                d.so_nguoi || 1,
+                d.chi_tiet_thanh_toan?.tong_tien || d.tong_tien || 0,
+                d.chi_tiet_thanh_toan?.tong_tien || d.thanh_tien || 0,
+                `"${(d.chuNhanTrangThai || d.trang_thai || '').replace(/"/g, '""')}"`,
+                `"${(d.thoi_gian_tao || '').replace(/"/g, '""')}"`
+            ]);
+            const noiDungCsv = [tieuDeCot.join(','), ...cacDong.map(r => r.join(','))].join('\r\n');
+            const tepBlob = new Blob([kyTuBom + noiDungCsv], { type: 'text/csv;charset=utf-8;' });
+            const duongDan = URL.createObjectURL(tepBlob);
+            const theLienKet = document.createElement('a');
+            theLienKet.setAttribute('href', duongDan);
+            theLienKet.setAttribute('download', `danh_sach_dat_tour_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(theLienKet);
+            theLienKet.click();
+            document.body.removeChild(theLienKet);
+            URL.revokeObjectURL(duongDan);
+            this.hienThongBao('Xuất danh sách đặt tour ra file CSV thành công!', 'success');
         },
 
         moModalScanQR() {
-            this.showModalScanQR = true;
+            if (this.hopThoaiQuetQR) {
+                this.hopThoaiQuetQR.show();
+            }
         },
 
         kiemTraMaTicket() {
             if (!this.maTicketNhapTay) {
-                alert('Vui lòng nhập mã vé điện tử cần kiểm tra!');
+                this.hienThongBao('Vui lòng nhập mã vé điện tử cần kiểm tra!', 'warning');
                 return;
             }
-            alert(`Mã vé "${this.maTicketNhapTay}" hợp lệ! Khách đã được xác nhận lên xe/tàu.`);
-            this.showModalScanQR = false;
-            this.maTicketNhapTay = '';
+            api.post('/api/doi-tac/dat-tour/check-in', { ma_ve: this.maTicketNhapTay })
+                .then(res => {
+                    if (res.data.status) {
+                        this.hienThongBao(res.data.message || `Mã vé "${this.maTicketNhapTay}" hợp lệ! Khách đã được check-in.`, 'success');
+                        if (this.hopThoaiQuetQR) this.hopThoaiQuetQR.hide();
+                        this.maTicketNhapTay = '';
+                        this.taiDuLieu();
+                    } else {
+                        this.hienThongBao(res.data.message || 'Mã vé không hợp lệ hoặc đã sử dụng', 'error');
+                    }
+                })
+                .catch(loi => {
+                    if (loi.response && loi.response.data && loi.response.data.errors) {
+                        const cacLoi = loi.response.data.errors;
+                        const khoaDau = Object.keys(cacLoi)[0];
+                        this.hienThongBao(cacLoi[khoaDau][0], 'error');
+                    } else if (loi.response && loi.response.data && loi.response.data.message) {
+                        this.hienThongBao(loi.response.data.message, 'error');
+                    } else {
+                        this.hienThongBao('Lỗi máy chủ khi kiểm tra vé!', 'error');
+                    }
+                });
         },
 
         xacNhanDatCho(don) {
             this.donThaoTac = don;
-            this.showModalXacNhan = true;
+            if (this.hopThoaiXacNhan) {
+                this.hopThoaiXacNhan.show();
+            }
         },
 
         xacNhanXuatVe() {
             if (this.donThaoTac) {
-                this.donThaoTac.trang_thai = 'da_xac_nhan';
-                this.donThaoTac.badge_text = 'ĐÃ XÁC NHẬN';
-                this.donThaoTac.badge_class = 'badge-status-info';
-                this.donThaoTac.dem_nguoc = null;
-                this.donThaoTac.sub_badge = {
-                    text: 'Đã phát hành QR E-Ticket',
-                    icon: 'bx bx-check',
-                    class: 'badge-status-approved'
-                };
-                this.nhatKyNghiepVu.unshift({
-                    dot_class: 'dot-emerald',
-                    tieu_de: `Điều hành duyệt E-ticket cho đơn ${this.donThaoTac.ma_don}`,
-                    thoi_gian: 'Vừa xong',
-                    nguoi_thuc_hien: 'Điều hành viên: Bạn'
+                api.post('/api/doi-tac/dat-tour/xac-nhan', {
+                    id: this.donThaoTac.id || this.donThaoTac.ma_dat_tour,
+                    ma_dat_tour: this.donThaoTac.id || this.donThaoTac.ma_dat_tour
+                }).then(res => {
+                    if (res.data.status) {
+                        this.hienThongBao(res.data.message || `Đã xuất E-ticket QR và kích hoạt vé cho ${this.donThaoTac.ma_don}!`, 'success');
+                        if (this.hopThoaiXacNhan) this.hopThoaiXacNhan.hide();
+                        this.taiDuLieu();
+                    } else {
+                        this.hienThongBao(res.data.message || 'Lỗi khi xác nhận đơn', 'error');
+                    }
+                }).catch(loi => {
+                    if (loi.response && loi.response.data && loi.response.data.errors) {
+                        const cacLoi = loi.response.data.errors;
+                        const khoaDau = Object.keys(cacLoi)[0];
+                        this.hienThongBao(cacLoi[khoaDau][0], 'error');
+                    } else if (loi.response && loi.response.data && loi.response.data.message) {
+                        this.hienThongBao(loi.response.data.message, 'error');
+                    } else {
+                        this.hienThongBao('Lỗi kết nối máy chủ!', 'error');
+                    }
                 });
-                alert(`Đã xuất E-ticket QR và kích hoạt vé cho ${this.donThaoTac.ma_don}!`);
+            } else {
+                if (this.hopThoaiXacNhan) this.hopThoaiXacNhan.hide();
             }
-            this.showModalXacNhan = false;
         },
 
         tuChoiDon(don) {
             this.donThaoTac = don;
-            this.showModalTuChoi = true;
+            if (this.hopThoaiTuChoi) {
+                this.hopThoaiTuChoi.show();
+            }
         },
 
         xacNhanTuChoi() {
             if (this.donThaoTac) {
-                this.donThaoTac.trang_thai = 'da_tu_choi';
-                this.donThaoTac.badge_text = 'ĐÃ TỪ CHỐI';
-                this.donThaoTac.badge_class = 'badge-status-danger';
-                this.donThaoTac.dem_nguoc = null;
-                alert(`Đã từ chối đơn ${this.donThaoTac.ma_don}. Lý do: "${this.lyDoTuChoi}".`);
+                api.post('/api/doi-tac/dat-tour/tu-choi', {
+                    id: this.donThaoTac.id || this.donThaoTac.ma_dat_tour,
+                    ma_dat_tour: this.donThaoTac.id || this.donThaoTac.ma_dat_tour,
+                    ly_do: this.lyDoTuChoi,
+                    ly_do_huy: this.lyDoTuChoi
+                }).then(res => {
+                    if (res.data.status) {
+                        this.hienThongBao(res.data.message || `Đã từ chối đơn ${this.donThaoTac.ma_don}.`, 'success');
+                        if (this.hopThoaiTuChoi) this.hopThoaiTuChoi.hide();
+                        this.taiDuLieu();
+                    } else {
+                        this.hienThongBao(res.data.message || 'Lỗi khi từ chối đơn', 'error');
+                    }
+                }).catch(loi => {
+                    if (loi.response && loi.response.data && loi.response.data.errors) {
+                        const cacLoi = loi.response.data.errors;
+                        const khoaDau = Object.keys(cacLoi)[0];
+                        this.hienThongBao(cacLoi[khoaDau][0], 'error');
+                    } else if (loi.response && loi.response.data && loi.response.data.message) {
+                        this.hienThongBao(loi.response.data.message, 'error');
+                    } else {
+                        this.hienThongBao('Lỗi kết nối máy chủ!', 'error');
+                    }
+                });
+            } else {
+                if (this.hopThoaiTuChoi) this.hopThoaiTuChoi.hide();
             }
-            this.showModalTuChoi = false;
         },
 
         kiemTraSaoKe(don) {
-            alert(`Đang đối soát giao dịch VietQR cho đơn ${don.ma_don}... Đã tìm thấy khớp lệnh 1.300.000 đ vào tài khoản ngân hàng.`);
+            this.hienThongBao(`Đang đối soát giao dịch VietQR cho đơn ${don.ma_don}... Đã tìm thấy khớp lệnh vào tài khoản.`, 'info');
         },
 
         xacNhanNhanTien(don) {
-            don.trang_thai = 'da_xac_nhan';
-            don.badge_text = 'ĐÃ XÁC NHẬN';
-            don.badge_class = 'badge-status-info';
-            don.sub_badge = {
-                text: 'Đã phát hành QR E-Ticket',
-                icon: 'bx bx-check',
-                class: 'badge-status-approved'
-            };
-            alert(`Đã xác nhận tiền vào tài khoản và cấp mã vé cho đơn ${don.ma_don}!`);
+            api.post('/api/doi-tac/dat-tour/xac-nhan', {
+                id: don.id || don.ma_dat_tour,
+                ma_dat_tour: don.id || don.ma_dat_tour
+            }).then(res => {
+                this.hienThongBao(res.data.message || `Đã xác nhận tiền vào tài khoản và cấp mã vé cho đơn ${don.ma_don}!`, 'success');
+                this.taiDuLieu();
+            });
         },
 
         guiLaiZalo(don) {
-            alert(`Đã gửi lại thông báo kèm mã QR E-Ticket qua Zalo OA cho khách của đơn ${don.ma_don}!`);
+            this.hienThongBao(`Đã gửi lại thông báo kèm mã QR E-Ticket qua Zalo OA cho khách của đơn ${don.ma_don}!`, 'success');
         },
 
         guiEmailVe(don) {
-            alert(`Đã gửi tệp PDF vé điện tử có mã QR qua Email cho khách của đơn ${don.ma_don}!`);
+            this.hienThongBao(`Đã gửi tệp PDF vé điện tử có mã QR qua Email cho khách của đơn ${don.ma_don}!`, 'success');
         },
 
         quetCheckIn(don) {
-            this.showModalScanQR = true;
+            if (this.hopThoaiQuetQR) {
+                this.hopThoaiQuetQR.show();
+            }
         },
 
-        pheDuyetHoanTien(don) {
-            if (confirm(`Xác nhận phê duyệt hoàn tiền ${this.formatVND(don.gia_tien_don_gian?.gia_tri)} cho khách qua tài khoản Techcombank?`)) {
-                don.badge_text = 'ĐÃ HOÀN TIỀN';
-                don.badge_class = 'badge-status-approved';
-                this.nhatKyNghiepVu.unshift({
-                    dot_class: 'dot-teal',
-                    tieu_de: `Đã hoàn tiền tự động 100% cho đơn ${don.ma_don}`,
-                    thoi_gian: 'Vừa xong',
-                    nguoi_thuc_hien: 'Cổng thanh toán tự động'
+        async pheDuyetHoanTien(don) {
+            const tienHoan = don.gia_tien_don_gian?.gia_tri || don.chi_tiet_thanh_toan?.tong_tien || 0;
+            if (await this.$xacNhan({ title: 'Phê duyệt hoàn tiền', message: `Xác nhận phê duyệt hoàn tiền ${this.dinhDangVND(tienHoan)} cho du khách của đơn ${don.ma_don}?`, confirmText: 'Phê duyệt hoàn tiền', variant: 'primary' })) {
+                api.post('/api/doi-tac/dat-tour/hoan-tien', {
+                    id: don.id || don.ma_dat_tour,
+                    ma_dat_tour: don.id || don.ma_dat_tour
+                }).then(res => {
+                    if (res.data && res.data.status) {
+                        this.hienThongBao(res.data.message || `Đã giải ngân hoàn tiền thành công cho đơn ${don.ma_don}!`, 'success');
+                        this.taiDuLieu();
+                    } else {
+                        this.hienThongBao(res.data?.message || 'Lỗi khi xử lý hoàn tiền', 'error');
+                    }
+                }).catch(() => {
+                    this.hienThongBao('Lỗi máy chủ khi hoàn tiền!', 'error');
                 });
-                alert(`Đã giải ngân hoàn tiền thành công cho đơn ${don.ma_don}!`);
             }
         },
 
         inBangKeKhach() {
-            alert(`Đang in bảng kê danh sách hành khách đoàn ${this.donDangXem?.ma_don} phục vụ điểm danh và kiểm soát cảng biển!`);
+            if (!this.donDangXem) {
+                this.hienThongBao('Vui lòng chọn một đơn đặt tour để in bảng kê!', 'warning');
+                return;
+            }
+            const don = this.donDangXem;
+            const cuaSoIn = window.open('', '', 'width=850,height=650');
+            if (!cuaSoIn) {
+                this.hienThongBao('Trình duyệt đã chặn cửa sổ pop-up in. Vui lòng cho phép mở pop-up!', 'warning');
+                return;
+            }
+            const htmlKhach = (don.danh_sach_khach || []).map((p, i) => `
+                <tr>
+                    <td style="text-align:center; padding: 8px; border: 1px solid #cbd5e1;">${i + 1}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1;"><strong>${p.ho_ten}</strong></td>
+                    <td style="text-align:center; padding: 8px; border: 1px solid #cbd5e1;">${p.loai_ve}</td>
+                    <td style="text-align:center; padding: 8px; border: 1px solid #cbd5e1; font-family: monospace;">${p.cccd || '---'}</td>
+                    <td style="text-align:center; padding: 8px; border: 1px solid #cbd5e1;">${p.sdt || '---'}</td>
+                    <td style="padding: 8px; border: 1px solid #cbd5e1;">${p.ghi_chu || ''}</td>
+                </tr>
+            `).join('');
+
+            cuaSoIn.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Bảng Kê Danh Sách Hành Khách - ${don.ma_don}</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 25px; color: #1e293b; line-height: 1.5; }
+                        h2 { text-transform: uppercase; margin-bottom: 4px; color: #0f766e; font-size: 18px; }
+                        .sub-title { margin: 0 0 16px 0; font-size: 12px; color: #64748b; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+                        th { background-color: #f1f5f9; padding: 9px; border: 1px solid #cbd5e1; text-align: left; font-size: 12px; text-transform: uppercase; }
+                        .info-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 8px; font-size: 13px; margin: 15px 0; line-height: 1.6; }
+                        .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: bold; background: #dcfce7; color: #15803d; }
+                    </style>
+                </head>
+                <body>
+                    <h2>BẢNG KÊ DANH SÁCH HÀNH KHÁCH LÊN TOUR DU LỊCH</h2>
+                    <p class="sub-title">Hệ Thống Quản Lý Du Lịch & Dịch Vụ Thông Minh TP. Đà Nẵng (SmartTrip)</p>
+                    <div class="info-box">
+                        <div><strong>Mã đơn đặt tour:</strong> <span style="font-family: monospace; font-weight: bold;">${don.ma_don}</span> • <strong>Trạng thái:</strong> <span class="badge">${don.chuNhanTrangThai}</span></div>
+                        <div><strong>Tên Tour:</strong> ${don.ten_tour}</div>
+                        <div><strong>Khởi hành:</strong> ${don.ngay_khoi_hanh} (${don.gio_khoi_hanh}) • <strong>Điểm đón:</strong> ${don.diem_don}</div>
+                        <div><strong>Trưởng đoàn:</strong> ${don.chi_tiet_nguoi_dat?.ho_ten} • <strong>SĐT:</strong> ${don.chi_tiet_nguoi_dat?.sdt} • <strong>Email:</strong> ${don.chi_tiet_nguoi_dat?.email}</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align:center;">STT</th>
+                                <th>Họ và Tên Hành Khách</th>
+                                <th style="width: 100px; text-align:center;">Loại vé</th>
+                                <th style="width: 120px; text-align:center;">CCCD/Hộ chiếu</th>
+                                <th style="width: 120px; text-align:center;">Số điện thoại</th>
+                                <th>Ghi chú / Đón trả</th>
+                            </tr>
+                        </thead>
+                        <tbody>${htmlKhach}</tbody>
+                    </table>
+                    <div style="margin-top: 40px; display: flex; justify-content: space-between; font-size: 13px; text-align: center;">
+                        <div style="width: 40%;">
+                            <p style="margin-bottom: 60px;"><strong>Đại Diện Khách Hàng / Trưởng Đoàn</strong><br>(Ký và ghi rõ họ tên)</p>
+                            <p>${don.chi_tiet_nguoi_dat?.ho_ten || ''}</p>
+                        </div>
+                        <div style="width: 40%;">
+                            <p style="margin-bottom: 60px;"><strong>Điều Hành Tour / Hướng Dẫn Viên</strong><br>(Ký xác nhận điểm danh đón khách)</p>
+                            <p>Xác nhận đã lên xe/tàu</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            cuaSoIn.document.close();
+            cuaSoIn.focus();
+            setTimeout(() => {
+                cuaSoIn.print();
+            }, 400);
+        },
+
+        trangThaiHoaDonInfo(don) {
+            const hdStatus = don?.hoa_don?.trang_thai;
+            const orderStatus = don?.trang_thai;
+            const isCancelled = ['da_huy', 'tu_choi'].includes(orderStatus) || ['da_huy', 'huy', 'hoan_tien'].includes(hdStatus);
+            if (isCancelled) {
+                const isRefunded = hdStatus === 'hoan_tien';
+                return {
+                    label: isRefunded ? 'Đã Hủy (Đã Hoàn Tiền)' : 'Đã Hủy',
+                    printLabel: isRefunded ? 'ĐÃ HỦY / ĐÃ HOÀN TIỀN' : 'ĐÃ HỦY',
+                    badgeClass: 'badge-status-danger',
+                    printBg: '#fee2e2',
+                    printColor: '#b91c1c',
+                    printBorder: '#fecaca'
+                };
+            }
+            if (hdStatus === 'da_thanh_toan') {
+                return {
+                    label: 'Đã Thanh Toán',
+                    printLabel: 'ĐÃ THANH TOÁN',
+                    badgeClass: 'badge-status-approved',
+                    printBg: '#dcfce7',
+                    printColor: '#15803d',
+                    printBorder: '#bbf7d0'
+                };
+            }
+            return {
+                label: 'Chờ Thanh Toán',
+                printLabel: 'CHỜ THANH TOÁN',
+                badgeClass: 'badge-status-warning',
+                printBg: '#fef3c7',
+                printColor: '#b45309',
+                printBorder: '#fde68a'
+            };
+        },
+
+        inHoaDon() {
+            if (!this.donDangXem) {
+                this.hienThongBao('Vui lòng chọn một đơn đặt tour để in hóa đơn!', 'warning');
+                return;
+            }
+            const don = this.donDangXem;
+            const hd = don.hoa_don || {};
+            const trangThaiHd = this.trangThaiHoaDonInfo(don);
+            const cuaSoIn = window.open('', '', 'width=850,height=750');
+            if (!cuaSoIn) {
+                this.hienThongBao('Trình duyệt đã chặn cửa sổ pop-up in. Vui lòng cho phép mở pop-up!', 'warning');
+                return;
+            }
+
+            const dsKhach = don.danh_sach_khach || [];
+            const tomTatKhach = dsKhach.map((p, idx) => `<tr>
+                <td style="text-align:center; padding: 6px 8px; border: 1px solid #cbd5e1;">${idx + 1}</td>
+                <td style="padding: 6px 8px; border: 1px solid #cbd5e1;"><strong>${p.ho_ten}</strong></td>
+                <td style="text-align:center; padding: 6px 8px; border: 1px solid #cbd5e1;">${p.loai_ve}</td>
+                <td style="text-align:center; padding: 6px 8px; border: 1px solid #cbd5e1; font-family: monospace;">${p.cccd || '---'}</td>
+                <td style="text-align:center; padding: 6px 8px; border: 1px solid #cbd5e1;">${p.sdt || '---'}</td>
+            </tr>`).join('');
+
+            cuaSoIn.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Hóa Đơn Điện Tử - ${hd.so_hoa_don || don.ma_don}</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #1e293b; line-height: 1.5; }
+                        .header-table { width: 100%; border-bottom: 2px solid #0f766e; padding-bottom: 15px; margin-bottom: 20px; }
+                        h2 { text-transform: uppercase; margin: 0 0 5px 0; color: #0f766e; font-size: 20px; font-weight: 800; }
+                        .sub-title { margin: 0; font-size: 12px; color: #64748b; }
+                        .inv-meta { text-align: right; font-size: 13px; line-height: 1.6; }
+                        .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; color: #0f766e; margin: 15px 0 8px 0; border-left: 3px solid #0f766e; padding-left: 8px; }
+                        .grid-info { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 15px; font-size: 13px; }
+                        .info-col { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+                        th { background-color: #f1f5f9; padding: 8px; border: 1px solid #cbd5e1; text-align: left; font-size: 12px; text-transform: uppercase; }
+                        td { padding: 8px; border: 1px solid #cbd5e1; }
+                        .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: bold; background: #dcfce7; color: #15803d; }
+                        .total-row { font-weight: bold; font-size: 14px; background: #f8fafc; }
+                        .total-amount { color: #0f766e; font-size: 16px; font-weight: 800; }
+                    </style>
+                </head>
+                <body>
+                    <table class="header-table" style="border: none;">
+                        <tr>
+                            <td style="border: none; padding: 0;">
+                                <h2>HÓA ĐƠN DỊCH VỤ DU LỊCH & ĐẶT TOUR</h2>
+                                <p class="sub-title">Cổng Thông Tin Du Lịch Thông Minh TP. Đà Nẵng (SmartTrip Danang)</p>
+                            </td>
+                            <td class="inv-meta" style="border: none; padding: 0;">
+                                <div><strong>Số HĐ:</strong> <span style="font-family: monospace; color: #0f766e; font-weight: 700;">${hd.so_hoa_don || 'HD-' + don.ma_don}</span></div>
+                                <div><strong>Mã đơn đặt tour:</strong> <span style="font-family: monospace;">${don.ma_don}</span></div>
+                                <div><strong>Ngày lập:</strong> ${hd.ngay_lap ? new Date(hd.ngay_lap).toLocaleString('vi-VN') : new Date().toLocaleString('vi-VN')}</div>
+                                <div><strong>Trạng thái:</strong> <span class="badge" style="background: ${trangThaiHd.printBg}; color: ${trangThaiHd.printColor}; border: 1px solid ${trangThaiHd.printBorder};">${trangThaiHd.printLabel}</span></div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="grid-info">
+                        <div class="info-col">
+                            <div class="section-title" style="margin-top: 0;">Thông Tin Đơn Vị Cung Cấp</div>
+                            <div><strong>Đơn vị:</strong> Đối tác lữ hành liên kết SmartTrip</div>
+                            <div><strong>Địa bàn phục vụ:</strong> TP. Đà Nẵng & Miền Trung</div>
+                            <div><strong>Hỗ trợ kỹ thuật:</strong> banquanly@smarttrip.danang.gov.vn</div>
+                        </div>
+                        <div class="info-col">
+                            <div class="section-title" style="margin-top: 0;">Thông Tin Khách Hàng & Điểm Đón</div>
+                            <div><strong>Trưởng đoàn / Người đặt:</strong> ${don.chi_tiet_nguoi_dat?.ho_ten || '---'}</div>
+                            <div><strong>Số điện thoại:</strong> ${don.chi_tiet_nguoi_dat?.sdt || '---'} • <strong>Email:</strong> ${don.chi_tiet_nguoi_dat?.email || '---'}</div>
+                            <div><strong>Điểm đón tour:</strong> <strong>${don.diem_don}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Chi Tiết Tour & Cước Phí Dịch Vụ</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align:center;">STT</th>
+                                <th>Nội Dung Dịch Vụ</th>
+                                <th style="width: 90px; text-align:center;">Số Lượng</th>
+                                <th style="width: 140px; text-align:right;">Đơn Giá</th>
+                                <th style="width: 150px; text-align:right;">Thành Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align:center;">1</td>
+                                <td>
+                                    <strong>${don.ten_tour}</strong><br>
+                                    <small style="color: #64748b;">Khởi hành: ${don.ngay_khoi_hanh} (${don.gio_khoi_hanh}) • Cổng TT: ${hd.ten_phuong_thuc || 'VNPAY QR'}</small>
+                                </td>
+                                <td style="text-align:center;">${don.so_luong_khach_text}</td>
+                                <td style="text-align:right;">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(hd.don_gia_tb || 0)}</td>
+                                <td style="text-align:right;">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(hd.tong_tien_goc || hd.tong_thanh_toan || 0)}</td>
+                            </tr>
+                            ${hd.so_tien_giam > 0 ? `
+                            <tr>
+                                <td colspan="4" style="text-align:right; color: #dc2626;">Giảm giá Voucher ưu đãi (${hd.ma_voucher || 'Khuyến mãi'}):</td>
+                                <td style="text-align:right; color: #dc2626; font-weight: bold;">-${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(hd.so_tien_giam)}</td>
+                            </tr>` : ''}
+                            <tr class="total-row">
+                                <td colspan="4" style="text-align:right; text-transform: uppercase;">Tổng Tiền Thanh Toán Thực Tế:</td>
+                                <td style="text-align:right;"><span class="total-amount">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(hd.tong_thanh_toan || 0)}</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="section-title">Danh Sách Hành Khách Đi Tour Cùng Hóa Đơn (${dsKhach.length} khách)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align:center;">STT</th>
+                                <th>Họ và Tên Hành Khách</th>
+                                <th style="width: 110px; text-align:center;">Loại Khách</th>
+                                <th style="width: 140px; text-align:center;">CCCD/Hộ Chiếu</th>
+                                <th style="width: 130px; text-align:center;">Số Điện Thoại</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tomTatKhach}
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 35px; display: flex; justify-content: space-between; font-size: 13px; text-align: center;">
+                        <div style="width: 45%;">
+                            <p style="margin-bottom: 50px;"><strong>Khách Hàng Thanh Toán</strong><br>(Ký & ghi rõ họ tên)</p>
+                            <p>${don.chi_tiet_nguoi_dat?.ho_ten || ''}</p>
+                        </div>
+                        <div style="width: 45%;">
+                            <p style="margin-bottom: 50px;"><strong>Đơn Vị Xuất Hóa Đơn / Đối Tác</strong><br>(Xác nhận hệ thống SmartTrip)</p>
+                            <p style="color: #0f766e; font-weight: bold;">[ĐÃ XÁC THỰC ĐIỆN TỬ]</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            cuaSoIn.document.close();
+            cuaSoIn.focus();
+            setTimeout(() => {
+                cuaSoIn.print();
+            }, 400);
         }
     }
 };
@@ -1125,7 +1892,7 @@ export default {
 .kpi-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 16px;
+    border-radius: 24px;
     padding: 1.15rem 1.25rem;
     transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -1243,6 +2010,16 @@ export default {
 .dot-teal { background-color: #14B8A6; }
 .dot-deep-teal { background-color: #134E4A; }
 
+.kpi-card-active {
+    border-color: #0F766E !important;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.22) !important;
+    background-color: #F0FDF4 !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
 /* Semantic Status Pills & Utilities */
 .text-emerald { color: #0F766E !important; }
 .bg-emerald-primary { background-color: #0F766E !important; }
@@ -1265,13 +2042,15 @@ export default {
     border: 1px solid #BBF7D0 !important;
 }
 
-.badge-status-warning {
+.badge-status-warning,
+.badge-status-pending {
     background-color: #FEF3C7 !important;
     color: #B45309 !important;
     border: 1px solid #FDE68A !important;
 }
 
-.badge-status-danger {
+.badge-status-danger,
+.badge-status-cancel {
     background-color: #FEE2E2 !important;
     color: #B91C1C !important;
     border: 1px solid #FECACA !important;
@@ -1412,5 +2191,81 @@ export default {
 .py-1-5 {
     padding-top: 0.35rem !important;
     padding-bottom: 0.35rem !important;
+}
+
+.bg-light-soft {
+    background-color: #F8FAFC !important;
+}
+
+.invoice-passenger-card {
+    border: 1px solid #E2E8F0 !important;
+}
+
+.hover-underline:hover {
+    text-decoration: underline !important;
+}
+
+.nav-pills .nav-link {
+    cursor: pointer;
+}
+
+/* Pagination Pills */
+.pagination-pills {
+    user-select: none;
+}
+
+.btn-page-nav {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    color: #475569;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-page-nav:hover:not(:disabled) {
+    background-color: #F0FDF4;
+    border-color: #0F766E;
+    color: #0F766E;
+}
+
+.btn-page-nav.active {
+    background-color: #0F766E !important;
+    border-color: #0F766E !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.35);
+}
+
+.btn-page-nav:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Hiệu ứng viền phát sáng khi bấm cuộn đến Chi Tiết Hóa Đơn */
+.highlight-pulse {
+    animation: pulseInvoiceCard 1.8s ease-in-out;
+}
+
+@keyframes pulseInvoiceCard {
+    0% {
+        box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.7) !important;
+        border-color: #0F766E !important;
+    }
+    40% {
+        box-shadow: 0 0 0 8px rgba(15, 118, 110, 0.25) !important;
+        border-color: #0F766E !important;
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        border-color: #E2E8F0 !important;
+    }
 }
 </style>

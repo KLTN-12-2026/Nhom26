@@ -10,10 +10,10 @@ class VoucherSeeder extends Seeder
     public function run(): void
     {
         $now = now();
-        DB::table('vouchers')->insert([
+        $records = [
             [
-                'ma_voucher'            => 1,
-                'nguoi_tao_id'          => 1, // Super Admin
+                'ma_voucher'            => 'VC01',
+                'nguoi_tao_id'          => 'ND01', // Super Admin
                 'ma_doi_tac'            => null,
                 'ma_giam_gia'           => 'HELLOVN10',
                 'loai_giam_gia'         => 'phan_tram',
@@ -29,9 +29,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(30),
             ],
             [
-                'ma_voucher'            => 2,
-                'nguoi_tao_id'          => 11, // Đối tác 1 (Việt Discovery)
-                'ma_doi_tac'            => 1,
+                'ma_voucher'            => 'VC02',
+                'nguoi_tao_id'          => 'ND11', // Đối tác 1 (Việt Discovery)
+                'ma_doi_tac'            => 'DT01',
                 'ma_giam_gia'           => 'DISCOVERY500',
                 'loai_giam_gia'         => 'tien_mat',
                 'gia_tri_giam'          => 500000.00,
@@ -46,8 +46,8 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(20),
             ],
             [
-                'ma_voucher'            => 3,
-                'nguoi_tao_id'          => 1, // Super Admin
+                'ma_voucher'            => 'VC03',
+                'nguoi_tao_id'          => 'ND01', // Super Admin
                 'ma_doi_tac'            => null,
                 'ma_giam_gia'           => 'SMARTTRIP20',
                 'loai_giam_gia'         => 'phan_tram',
@@ -63,9 +63,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(15),
             ],
             [
-                'ma_voucher'            => 4,
-                'nguoi_tao_id'          => 13, // Đối tác 3 (Sun World)
-                'ma_doi_tac'            => 3,
+                'ma_voucher'            => 'VC04',
+                'nguoi_tao_id'          => 'ND13', // Đối tác 3 (Sun World)
+                'ma_doi_tac'            => 'DT03',
                 'ma_giam_gia'           => 'SUNWORLD100',
                 'loai_giam_gia'         => 'tien_mat',
                 'gia_tri_giam'          => 100000.00,
@@ -80,9 +80,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(10),
             ],
             [
-                'ma_voucher'            => 5,
-                'nguoi_tao_id'          => 14, // Đối tác 4 (Danang River Cruise)
-                'ma_doi_tac'            => 4,
+                'ma_voucher'            => 'VC05',
+                'nguoi_tao_id'          => 'ND14', // Đối tác 4 (Danang River Cruise)
+                'ma_doi_tac'            => 'DT04',
                 'ma_giam_gia'           => 'CRUISE50K',
                 'loai_giam_gia'         => 'tien_mat',
                 'gia_tri_giam'          => 50000.00,
@@ -97,8 +97,8 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(10),
             ],
             [
-                'ma_voucher'            => 6,
-                'nguoi_tao_id'          => 1, // Super Admin
+                'ma_voucher'            => 'VC06',
+                'nguoi_tao_id'          => 'ND01', // Super Admin
                 'ma_doi_tac'            => null,
                 'ma_giam_gia'           => 'DANANGFEST',
                 'loai_giam_gia'         => 'phan_tram',
@@ -114,9 +114,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(5),
             ],
             [
-                'ma_voucher'            => 7,
-                'nguoi_tao_id'          => 15, // Đối tác 5 (Heritage Routes)
-                'ma_doi_tac'            => 5,
+                'ma_voucher'            => 'VC07',
+                'nguoi_tao_id'          => 'ND15', // Đối tác 5 (Heritage Routes)
+                'ma_doi_tac'            => 'DT05',
                 'ma_giam_gia'           => 'HERITAGE15',
                 'loai_giam_gia'         => 'phan_tram',
                 'gia_tri_giam'          => 15.00,
@@ -131,9 +131,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(5),
             ],
             [
-                'ma_voucher'            => 8,
-                'nguoi_tao_id'          => 16, // Đối tác 6 (Miền Trung Explorer)
-                'ma_doi_tac'            => 6,
+                'ma_voucher'            => 'VC08',
+                'nguoi_tao_id'          => 'ND16', // Đối tác 6 (Miền Trung Explorer)
+                'ma_doi_tac'            => 'DT06',
                 'ma_giam_gia'           => 'CHAMISLAND10',
                 'loai_giam_gia'         => 'phan_tram',
                 'gia_tri_giam'          => 10.00,
@@ -148,9 +148,9 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(3),
             ],
             [
-                'ma_voucher'            => 9,
-                'nguoi_tao_id'          => 19, // Đối tác 9 (Hoian Eco)
-                'ma_doi_tac'            => 9,
+                'ma_voucher'            => 'VC09',
+                'nguoi_tao_id'          => 'ND19', // Đối tác 9 (Hoian Eco)
+                'ma_doi_tac'            => 'DT09',
                 'ma_giam_gia'           => 'HOIANECO50K',
                 'loai_giam_gia'         => 'tien_mat',
                 'gia_tri_giam'          => 50000.00,
@@ -165,8 +165,8 @@ class VoucherSeeder extends Seeder
                 'updated_at'            => $now->copy()->subDays(2),
             ],
             [
-                'ma_voucher'            => 10,
-                'nguoi_tao_id'          => 1, // Super Admin
+                'ma_voucher'            => 'VC10',
+                'nguoi_tao_id'          => 'ND01', // Super Admin
                 'ma_doi_tac'            => null,
                 'ma_giam_gia'           => 'VIPMEMBER30',
                 'loai_giam_gia'         => 'phan_tram',
@@ -181,6 +181,44 @@ class VoucherSeeder extends Seeder
                 'created_at'            => $now->copy()->subDay(),
                 'updated_at'            => $now->copy()->subDay(),
             ],
-        ]);
+            // 11. Voucher tạm dừng (trang_thai_kich_hoat = false)
+            [
+                'ma_voucher'            => 'VC11',
+                'nguoi_tao_id'          => 'ND01',
+                'ma_doi_tac'            => null,
+                'ma_giam_gia'           => 'SUMMERPAUSE',
+                'loai_giam_gia'         => 'phan_tram',
+                'gia_tri_giam'          => 25.00,
+                'gia_tri_don_toi_thieu' => 1200000.00,
+                'giam_toi_da'           => 250000.00,
+                'ngay_bat_dau'          => $now->copy()->subDays(15),
+                'ngay_ket_thuc'         => $now->copy()->addDays(15),
+                'gioi_han_su_dung'      => 80,
+                'so_lan_da_dung'        => 20,
+                'trang_thai_kich_hoat'  => false,
+                'created_at'            => $now->copy()->subDays(15),
+                'updated_at'            => $now->copy()->subDays(1),
+            ],
+            // 12. Voucher đã hết hạn (ngay_ket_thuc < now())
+            [
+                'ma_voucher'            => 'VC12',
+                'nguoi_tao_id'          => 'ND01',
+                'ma_doi_tac'            => null,
+                'ma_giam_gia'           => 'SPRING2025',
+                'loai_giam_gia'         => 'tien_mat',
+                'gia_tri_giam'          => 100000.00,
+                'gia_tri_don_toi_thieu' => 800000.00,
+                'giam_toi_da'           => 100000.00,
+                'ngay_bat_dau'          => $now->copy()->subDays(60),
+                'ngay_ket_thuc'         => $now->copy()->subDays(5),
+                'gioi_han_su_dung'      => 100,
+                'so_lan_da_dung'        => 85,
+                'trang_thai_kich_hoat'  => true,
+                'created_at'            => $now->copy()->subDays(60),
+                'updated_at'            => $now->copy()->subDays(5),
+            ],
+        ];
+
+        DB::table('vouchers')->upsert($records, ['ma_voucher']);
     }
 }

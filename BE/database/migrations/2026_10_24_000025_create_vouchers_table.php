@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('vouchers', function (Blueprint $table) {
-            $table->bigIncrements('ma_voucher');
-            $table->unsignedBigInteger('nguoi_tao_id')->comment('Admin hoặc Đối tác');
-            $table->unsignedBigInteger('ma_doi_tac')->nullable()->comment('Null = Toàn hệ thống; có giá trị = đối tác');
+            $table->string('ma_voucher', 50)->primary();
+            $table->string('nguoi_tao_id', 50)->comment('Admin hoặc Đối tác');
+            $table->string('ma_doi_tac', 50)->nullable()->comment('Null = Toàn hệ thống; có giá trị = đối tác');
             $table->string('ma_giam_gia', 50)->unique();
             $table->string('loai_giam_gia', 20)->comment('phan_tram, tien_mat');
             $table->decimal('gia_tri_giam', 12, 2);

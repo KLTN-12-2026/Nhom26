@@ -6,13 +6,13 @@
                 <div>
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
                         <span class="badge-tag-pill tag-emerald">
-                            <i class="bx bx-check-shield me-1"></i> CRM & QUẢN HỆ KHÁCH HÀNG
+                            <i class="bx bx-check-shield me-1"></i> CRM &amp; QUẢN HỆ KHÁCH HÀNG
                         </span>
-                        <span class="text-muted font-11">Hệ thống đối tác Danang Explorer</span>
+                        <span class="text-muted font-11">Hệ thống đối tác du lịch SmartTrip Đà Nẵng</span>
                     </div>
-                    <h2 class="page-title mb-1">Quản Lý Khách Hàng & Hồ Sơ Đặt Chỗ</h2>
+                    <h2 class="page-title mb-1">Quản Lý Khách Hàng &amp; Hồ Sơ Đặt Chỗ</h2>
                     <p class="page-desc text-muted mb-0">
-                        Theo dõi hành trình, thấu hiểu thị hiếu và chăm sóc đoàn khách du lịch Đà Nẵng
+                        Theo dõi hành trình, thấu hiểu thị hiếu và chăm sóc đoàn khách du lịch Đà Nẵng từ cơ sở dữ liệu thực tế
                     </p>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
@@ -20,16 +20,19 @@
                         <i class="bx bx-filter-alt me-1"></i> Bộ Lọc Nâng Cao
                     </button>
                     <button class="btn btn-export-excel" type="button" @click="xuatExcel">
-                        <i class="bx bx-download me-1"></i> Xuất Tệp Khách Hàng (Excel)
+                        <i class="bx bx-download me-1"></i> Xuất Tệp Khách Hàng (CSV)
                     </button>
-                    <button class="btn btn-add-customer" type="button" @click="themKhachMoi">
+                    <button class="btn btn-export-excel" type="button" @click="lamMoiDuLieu" title="Tải lại dữ liệu">
+                        <i class="bx bx-refresh me-1 font-16 align-middle"></i> Làm Mới
+                    </button>
+                    <button class="btn btn-add-customer" type="button" @click="moModalThemKhach">
                         <i class="bx bx-user-plus me-1 font-18 align-middle"></i> Thêm Khách Mới
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- 2. 4 Metric Cards Row -->
+        <!-- 2. 4 Metric Cards Row (Dữ liệu động 100% từ CSDL) -->
         <div class="row g-3 mb-4">
             <!-- Metric 1: Tổng cơ sở dữ liệu -->
             <div class="col-xl-3 col-md-6">
@@ -37,17 +40,17 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">TỔNG CƠ SỞ DỮ LIỆU</span>
-                            <div class="kpi-value text-dark">1.840</div>
+                            <div class="kpi-value text-dark">{{ duLieuKpi.tong_khach_hang || danhSachKhachHang.length }}</div>
                         </div>
                         <div class="kpi-icon-wrap icon-emerald">
                             <i class="bx bx-group"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 text-emerald fw-semibold">
-                        <i class="bx bx-trending-up"></i> +142 khách tháng này
+                        <i class="bx bx-trending-up"></i> Khách hàng đồng bộ CRM
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-emerald" style="width: 75%;"></div>
+                        <div class="progress-bar bg-emerald" style="width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -58,17 +61,17 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">TỶ LỆ ĐẶT LẠI (RETENTION)</span>
-                            <div class="kpi-value text-dark">28.5%</div>
+                            <div class="kpi-value text-dark">{{ duLieuKpi.retention_rate ?? tyLeQuayLai }}%</div>
                         </div>
                         <div class="kpi-icon-wrap icon-info">
                             <i class="bx bx-refresh"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 text-emerald fw-semibold">
-                        <i class="bx bx-trending-up"></i> +3.2% so với Q3/2024
+                        <i class="bx bx-trending-up"></i> Khách hàng quay lại &gt; 1 lần
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-teal-accent" style="width: 60%;"></div>
+                        <div class="progress-bar bg-teal-accent" :style="{ width: (duLieuKpi.retention_rate ?? tyLeQuayLai) + '%' }"></div>
                     </div>
                 </div>
             </div>
@@ -79,7 +82,7 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">HÀI LÒNG TRUNG BÌNH</span>
-                            <div class="kpi-value text-dark">4.88 <span class="kpi-sub">/ 5.0</span></div>
+                            <div class="kpi-value text-dark">{{ Number(duLieuKpi.csat_trung_binh || 4.9).toFixed(2) }} <span class="kpi-sub">/ 5.0</span></div>
                         </div>
                         <div class="kpi-icon-wrap icon-amber">
                             <i class="bx bx-bookmark-star"></i>
@@ -87,10 +90,10 @@
                     </div>
                     <div class="d-flex align-items-center gap-2 font-11">
                         <span class="text-star font-12">★★★★★</span>
-                        <span class="text-muted">(920 đánh giá)</span>
+                        <span class="text-muted">(CSAT Du Khách)</span>
                     </div>
                     <div class="progress progress-thin mt-2">
-                        <div class="progress-bar bg-amber-bar" style="width: 95%;"></div>
+                        <div class="progress-bar bg-amber-bar" style="width: 98%;"></div>
                     </div>
                 </div>
             </div>
@@ -101,14 +104,14 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <span class="kpi-label">CHI TIÊU CAO NHẤT</span>
-                            <div class="kpi-value text-emerald">42.500.000 <span class="kpi-currency">đ</span></div>
+                            <div class="kpi-value text-emerald">{{ dinhDangTienVnd(duLieuKpi.chi_tieu_cao_nhat || giaTriChiTieuCaoNhat) }}</div>
                         </div>
                         <div class="kpi-icon-wrap icon-deep-teal">
                             <i class="bx bx-diamond"></i>
                         </div>
                     </div>
                     <div class="d-flex align-items-center gap-1 font-11 text-secondary">
-                        <span class="badge-vip-pill">VIP</span> <strong>Trần Hoàng Nam</strong>
+                        <span class="badge-vip-pill">VIP</span> <strong>{{ duLieuKpi.ten_khach_top || khachChiTieuCaoNhat }}</strong>
                     </div>
                     <div class="progress progress-thin mt-2">
                         <div class="progress-bar bg-emerald-gradient" style="width: 85%;"></div>
@@ -120,117 +123,125 @@
         <!-- 3. Search Bar & Filter Tabs Row -->
         <div class="filter-tabs-row shadow-sm p-3 rounded-4 bg-white mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
             <!-- Search Omnibar -->
-            <div class="search-omnibar-box">
+            <div class="search-omnibar-box position-relative">
                 <i class="bx bx-search search-icon"></i>
                 <input 
                     type="text" 
                     class="form-control form-search-input" 
-                    placeholder="Tìm theo tên, SĐT, email, mã căn cước..." 
-                    v-model="searchKeyword"
+                    placeholder="Tìm theo tên, SĐT, email, mã CCCD..." 
+                    v-model="tuKhoaTimKiem"
+                    @input="trangHienTai = 1"
                 />
+                <button 
+                    v-if="tuKhoaTimKiem" 
+                    class="btn btn-sm btn-link text-muted position-absolute end-0 top-50 translate-middle-y text-decoration-none pe-3"
+                    @click="tuKhoaTimKiem = ''; trangHienTai = 1"
+                >
+                    <i class="bx bx-x font-16"></i>
+                </button>
             </div>
 
-            <!-- Filter Tabs Pills -->
+            <!-- Filter Tabs Pills (Số lượng thực tế theo từng nhóm) -->
             <div class="d-flex flex-wrap gap-2 align-items-center">
                 <button 
                     type="button" 
                     class="btn-crm-tab" 
-                    :class="{ 'active': activeTab === 'all' }" 
-                    @click="activeTab = 'all'"
+                    :class="{ 'active': tabDangChon === 'tat_ca' }" 
+                    @click="tabDangChon = 'tat_ca'; trangHienTai = 1"
                 >
-                    Tất cả (1.840)
+                    Tất cả ({{ danhSachKhachHang.length }})
                 </button>
                 <button 
                     type="button" 
                     class="btn-crm-tab" 
-                    :class="{ 'active': activeTab === 'vip' }" 
-                    @click="activeTab = 'vip'"
+                    :class="{ 'active': tabDangChon === 'vip' }" 
+                    @click="tabDangChon = 'vip'; trangHienTai = 1"
                 >
-                    👑 Khách VIP (84)
+                    👑 Khách VIP ({{ demVip }})
                 </button>
                 <button 
                     type="button" 
                     class="btn-crm-tab" 
-                    :class="{ 'active': activeTab === 'family' }" 
-                    @click="activeTab = 'family'"
+                    :class="{ 'active': tabDangChon === 'quay_lai' }" 
+                    @click="tabDangChon = 'quay_lai'; trangHienTai = 1"
                 >
-                    👨‍👩‍👧‍👦 Khách Gia Đình (342)
-                </button>
-                <button 
-                    type="button" 
-                    class="btn-crm-tab" 
-                    :class="{ 'active': activeTab === 'group' }" 
-                    @click="activeTab = 'group'"
-                >
-                    🏢 Khách Đoàn (115)
-                </button>
-                <button 
-                    type="button" 
-                    class="btn-crm-tab" 
-                    :class="{ 'active': activeTab === 'retention' }" 
-                    @click="activeTab = 'retention'"
-                >
-                    🔁 Đặt Lại Nhiều Lần (524)
+                    🔁 Đặt Lại Nhiều Lần ({{ demQuayLai }})
                 </button>
             </div>
         </div>
 
         <!-- 4. Main 2-Column Split: Table on Left & Dossier on Right -->
-        <div class="row g-4">
+        <div class="row g-4 align-items-start">
             <!-- Left Side: Table of Customers (col-lg-7) -->
             <div class="col-lg-7">
-                <div class="crm-table-card shadow-sm rounded-4 bg-white p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="crm-table-card shadow-sm rounded-4 bg-white p-3 p-md-4">
                     <div>
                         <!-- Header of Table -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="table-icon-dot bg-emerald-soft text-emerald">
                                     <i class="bx bx-user-check"></i>
                                 </div>
                                 <h5 class="table-title mb-0">Danh Sách Hồ Sơ Khách Hàng</h5>
-                                <span class="badge badge-teal-soft font-11 fw-bold rounded-pill">5 hồ sơ tiêu biểu</span>
+                                <span class="badge badge-teal-soft font-11 fw-bold rounded-pill">
+                                    {{ danhSachKhachHangDaLoc.length }} hồ sơ khách hàng
+                                </span>
                             </div>
                             <div class="d-flex align-items-center gap-2 font-12 text-muted">
                                 <span>Sắp xếp:</span>
-                                <select class="form-select form-select-sm border-0 bg-light fw-bold text-dark font-12 rounded-3" style="width: auto;" v-model="sortBy">
+                                <select class="form-select form-select-sm border-0 bg-light fw-bold text-dark font-12 rounded-3" style="width: auto;" v-model="sapXepTheo">
                                     <option value="chi_tieu">Chi tiêu cao nhất</option>
                                     <option value="moi_nhat">Mới đặt gần đây</option>
                                     <option value="so_tour">Đi nhiều tour nhất</option>
+                                    <option value="ten">Tên khách hàng (A - Z)</option>
                                 </select>
                             </div>
                         </div>
 
+                        <!-- Loading State -->
+                        <div v-if="dangTai" class="text-center py-5 text-muted">
+                            <div class="spinner-border text-emerald mb-2" role="status"></div>
+                            <div class="font-12">Đang đồng bộ hồ sơ khách hàng từ CSDL...</div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div v-else-if="danhSachKhachHangDaLoc.length === 0" class="text-center py-5 text-muted">
+                            <i class="bx bx-user-x font-40 text-secondary mb-2 d-block"></i>
+                            <div class="fw-bold font-14 text-dark mb-1">Không tìm thấy khách hàng nào</div>
+                            <div class="font-12">Thử thay đổi từ khóa tìm kiếm hoặc chọn bộ lọc nhóm khác.</div>
+                        </div>
+
                         <!-- Customer Table -->
-                        <div class="table-responsive">
+                        <div v-else class="table-responsive">
                             <table class="table table-hover align-middle mb-0">
                                 <thead>
                                     <tr class="table-head-row font-11 text-uppercase text-muted fw-bold">
-                                        <th width="35%">KHÁCH HÀNG</th>
-                                        <th width="14%" class="text-center">HẠNG TV</th>
-                                        <th width="10%" class="text-center">ĐÃ ĐI</th>
-                                        <th width="23%">LẦN ĐẶT GẦN NHẤT</th>
-                                        <th width="18%" class="text-end">TỔNG CHI TIÊU</th>
+                                        <th style="width: 38%;">KHÁCH HÀNG</th>
+                                        <th style="width: 15%;" class="text-center">HẠNG TV</th>
+                                        <th style="width: 10%;" class="text-center">ĐÃ ĐI</th>
+                                        <th style="width: 20%;">CHUYẾN GẦN NHẤT</th>
+                                        <th style="width: 17%;" class="text-end">TỔNG CHI TIÊU</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr 
-                                        v-for="kh in filteredCustomers" 
-                                        :key="kh.id"
+                                        v-for="khach in danhSachKhachHangPhanTrang" 
+                                        :key="khach.id"
                                         class="customer-row"
-                                        :class="{ 'row-selected': selectedCustomer && selectedCustomer.id === kh.id }"
-                                        @click="chonKhachHang(kh)"
+                                        :class="{ 'row-selected': khachHangDangChon && khachHangDangChon.id === khach.id }"
+                                        @click="chonKhachHang(khach)"
                                     >
                                         <!-- Khách hàng: avatar, name, email, phone -->
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
                                                 <div class="avatar-wrap position-relative">
-                                                    <img :src="kh.avatar" class="customer-avatar rounded-circle" :alt="kh.ho_ten">
+                                                    <img :src="khach.avatar" class="customer-avatar rounded-circle border" :alt="khach.ho_ten" />
                                                     <span class="active-dot"></span>
                                                 </div>
-                                                <div class="customer-info-cell">
-                                                    <div class="customer-name fw-bold text-dark font-13">{{ kh.ho_ten }}</div>
-                                                    <div class="customer-email font-11 text-muted text-truncate" style="max-width: 140px;">{{ kh.email }}</div>
-                                                    <div class="customer-phone font-11 text-emerald fw-semibold">{{ kh.sdt }}</div>
+                                                <div class="customer-info-cell min-w-0">
+                                                    <div class="customer-name fw-bold text-dark font-13 text-truncate" style="max-width: 180px;">{{ khach.ho_ten }}</div>
+                                                    <div class="customer-email font-11 text-muted text-truncate" style="max-width: 160px;">{{ khach.email }}</div>
+                                                    <div class="customer-phone font-11 text-emerald fw-semibold">{{ khach.sdt }}</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -240,36 +251,38 @@
                                             <span 
                                                 class="badge-tier"
                                                 :class="{
-                                                    'tier-gold': kh.hang_tv.includes('Vàng'),
-                                                    'tier-silver': kh.hang_tv.includes('Bạc'),
-                                                    'tier-bronze': kh.hang_tv.includes('Đồng')
+                                                    'tier-gold': khach.hang_tv.includes('Vàng') || khach.hang_tv.includes('VIP'),
+                                                    'tier-silver': khach.hang_tv.includes('Bạc'),
+                                                    'tier-bronze': khach.hang_tv.includes('Đồng') || khach.hang_tv.includes('Mới')
                                                 }"
                                             >
-                                                <i v-if="kh.hang_tv.includes('Vàng')" class="bx bxs-crown me-1"></i>
-                                                <i v-else-if="kh.hang_tv.includes('Bạc')" class="bx bxs-medal me-1"></i>
+                                                <i v-if="khach.hang_tv.includes('Vàng') || khach.hang_tv.includes('VIP')" class="bx bxs-crown me-1"></i>
+                                                <i v-else-if="khach.hang_tv.includes('Bạc')" class="bx bxs-medal me-1"></i>
                                                 <i v-else class="bx bx-badge me-1"></i>
-                                                {{ kh.hang_tv }}
+                                                {{ khach.hang_tv }}
                                             </span>
                                         </td>
 
                                         <!-- Đã đi -->
                                         <td class="text-center">
-                                            <div class="tour-count-badge font-12 fw-bold text-emerald">{{ kh.da_di }}</div>
-                                            <div class="font-10 text-muted">tour</div>
+                                            <div class="tour-count-badge font-12 fw-bold text-emerald">{{ khach.da_di }}</div>
+                                            <div class="font-10 text-muted">chuyến</div>
                                         </td>
 
                                         <!-- Lần đặt gần nhất -->
                                         <td>
-                                            <div class="last-tour-title font-12 fw-bold text-dark text-truncate" style="max-width: 150px;">{{ kh.lan_dat_gan_nhat }}</div>
+                                            <div class="last-tour-title font-12 fw-bold text-dark text-truncate" style="max-width: 160px;" :title="khach.lan_dat_gan_nhat">
+                                                {{ khach.lan_dat_gan_nhat }}
+                                            </div>
                                             <div class="last-tour-date font-11 text-muted">
-                                                <i class="bx bx-calendar me-1"></i>{{ kh.ngay_dat }}
+                                                <i class="bx bx-calendar me-1"></i>{{ khach.ngay_dat }}
                                             </div>
                                         </td>
 
                                         <!-- Tổng chi tiêu -->
                                         <td class="text-end">
-                                            <div class="font-13 fw-bold text-emerald">{{ kh.tong_chi_tieu }}</div>
-                                            <div class="font-9 text-muted letter-spacing-1 text-uppercase">{{ kh.trang_thai_thanh_toan }}</div>
+                                            <div class="font-13 fw-bold text-emerald">{{ khach.tong_chi_tieu }}</div>
+                                            <div class="font-9 text-muted letter-spacing-1 text-uppercase">{{ khach.trang_thai_thanh_toan }}</div>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -277,431 +290,870 @@
                         </div>
                     </div>
 
-                    <!-- Pagination -->
-                    <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 border-top mt-3">
+                    <!-- Dynamic Pagination -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 border-top mt-3 gap-2" v-if="danhSachKhachHangDaLoc.length > 0">
                         <span class="font-12 text-muted">
-                            Hiển thị <strong>1 – 5</strong> trên tổng số <strong>1.840</strong> khách hàng
+                            Hiển thị <strong>{{ viTriBatDau }} – {{ viTriKetThuc }}</strong> trên tổng số <strong>{{ danhSachKhachHangDaLoc.length }}</strong> khách hàng
                         </span>
-                        <div class="pagination-pills d-flex align-items-center gap-1">
-                            <button class="btn-page-nav" type="button"><i class="bx bx-chevron-left"></i></button>
-                            <button class="btn-page-nav active" type="button">1</button>
-                            <button class="btn-page-nav" type="button">2</button>
-                            <button class="btn-page-nav" type="button">3</button>
-                            <span class="px-1 text-muted font-11">...</span>
-                            <button class="btn-page-nav" type="button">368</button>
-                            <button class="btn-page-nav" type="button"><i class="bx bx-chevron-right"></i></button>
+                        <div class="pagination-pills d-flex align-items-center gap-1" v-if="tongSoTrang > 1">
+                            <button class="btn-page-nav" type="button" :disabled="trangHienTai <= 1" @click="trangHienTai--">
+                                <i class="bx bx-chevron-left"></i>
+                            </button>
+                            <button 
+                                v-for="trang in tongSoTrang" 
+                                :key="trang"
+                                class="btn-page-nav" 
+                                :class="{ 'active': trangHienTai === trang }"
+                                type="button" 
+                                @click="trangHienTai = trang"
+                            >
+                                {{ trang }}
+                            </button>
+                            <button class="btn-page-nav" type="button" :disabled="trangHienTai >= tongSoTrang" @click="trangHienTai++">
+                                <i class="bx bx-chevron-right"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Right Side: Detailed Dossier (col-lg-5) -->
-            <div class="col-lg-5" v-if="selectedCustomer">
-                <div class="crm-dossier-card shadow-sm rounded-4 bg-white p-4 h-100 d-flex flex-column justify-content-between">
+            <div class="col-lg-5" id="dossierKhachHang">
+                <div class="crm-dossier-card shadow-sm rounded-4 bg-white p-3 p-md-4 h-100 d-flex flex-column justify-content-between" v-if="khachHangDangChon">
                     <div>
                         <!-- Top ID Bar -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="badge badge-teal-soft font-11 fw-bold rounded-pill px-3 py-1">
-                                    ID: {{ selectedCustomer.id }}
+                                    MÃ KH: {{ khachHangDangChon.id }}
                                 </span>
                                 <span class="badge badge-tier-vip font-11 fw-bold rounded-pill px-3 py-1">
-                                    👑 {{ selectedCustomer.tier_code || 'VIP GOLD' }}
+                                    👑 {{ khachHangDangChon.tier_code }} ({{ khachHangDangChon.hang_tv }})
                                 </span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
-                                <button class="btn-icon-subtle" title="In hồ sơ" @click="inHoSo">
+                                <button class="btn-icon-subtle" title="In hồ sơ CRM khách hàng" @click="inHoSo">
                                     <i class="bx bx-printer"></i>
                                 </button>
-                                <button class="btn-icon-subtle" title="Chỉnh sửa thông tin" @click="suaThongTin">
+                                <button class="btn-icon-subtle" title="Chỉnh sửa thông tin liên hệ" @click="suaThongTin">
                                     <i class="bx bx-edit"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Customer Profile Card -->
-                        <div class="text-center mb-3">
+                        <div class="text-center mb-3 pb-3 border-bottom">
                             <div class="dossier-avatar-wrap position-relative mx-auto mb-2">
-                                <img :src="selectedCustomer.avatar" class="dossier-avatar rounded-circle shadow-sm" :alt="selectedCustomer.ho_ten">
-                                <span class="verified-badge-check">
+                                <img :src="khachHangDangChon.avatar" class="dossier-avatar rounded-circle shadow-sm" :alt="khachHangDangChon.ho_ten" />
+                                <span class="verified-badge-check" title="Hồ sơ đã xác minh danh tính">
                                     <i class="bx bx-check"></i>
                                 </span>
                             </div>
-                            <h4 class="fw-bold text-dark mb-0">{{ selectedCustomer.ho_ten }}</h4>
-                            <div class="font-12 text-muted mb-2">Tài khoản: <strong class="text-dark">{{ selectedCustomer.email }}</strong></div>
-                            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                                <span class="badge bg-light text-dark font-11 px-3 py-1 border">
-                                    <i class="bx bx-phone me-1 text-emerald"></i>{{ selectedCustomer.sdt }}
+                            <h4 class="fw-bold text-dark mb-0 font-16">{{ khachHangDangChon.ho_ten }}</h4>
+                            <div class="font-12 text-muted mb-2">Tài khoản: <strong class="text-dark">{{ khachHangDangChon.email }}</strong></div>
+                            <div class="d-flex justify-content-center gap-2 flex-wrap font-11">
+                                <span class="badge bg-light text-dark px-3 py-1 border">
+                                    <i class="bx bx-phone me-1 text-emerald"></i>{{ khachHangDangChon.sdt }}
                                 </span>
-                                <span class="badge bg-light text-dark font-11 px-3 py-1 border">
-                                    <i class="bx bx-id-card me-1 text-emerald"></i>CCCD: {{ selectedCustomer.cccd || '048089012***' }}
+                                <span class="badge bg-light text-dark px-3 py-1 border font-monospace">
+                                    <i class="bx bx-id-card me-1 text-emerald"></i>CCCD: {{ khachHangDangChon.cccd }}
+                                </span>
+                                <span class="badge bg-light text-dark px-3 py-1 border" v-if="khachHangDangChon.dia_chi">
+                                    <i class="bx bx-map-pin me-1 text-emerald"></i>{{ khachHangDangChon.dia_chi }}
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Operational Notes -->
+                        <!-- Operational Notes from Real Bookings -->
                         <div class="op-notes-box p-3 rounded-3 mb-3">
                             <div class="font-12 fw-bold text-dark mb-1">
-                                <i class="bx bx-note text-emerald me-1"></i> Ghi chú vận hành quan trọng:
+                                <i class="bx bx-note text-emerald me-1"></i> Ghi chú dịch vụ &amp; Yêu cầu riêng:
                             </div>
                             <ul class="op-notes-list font-12 text-secondary mb-0 ps-3">
-                                <li v-for="(note, nIdx) in (selectedCustomer.ghi_chu || defaultNotes)" :key="nIdx">
-                                    {{ note }}
+                                <li v-for="(ghiChu, chiSoGhiChu) in khachHangDangChon.ghi_chu" :key="chiSoGhiChu">
+                                    {{ ghiChu }}
                                 </li>
                             </ul>
                         </div>
 
-                        <!-- Traveling Companions (Hành khách đi cùng đoàn) -->
-                        <div class="companions-box mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <div class="font-12 fw-bold text-dark text-uppercase">
-                                    <i class="bx bx-group text-emerald me-1"></i> HÀNH KHÁCH ĐI CÙNG ĐOÀN (03 PAX)
-                                </div>
-                                <button class="btn btn-link text-emerald p-0 font-11 fw-bold text-decoration-none" @click="themPax">
-                                    + Thêm pax
-                                </button>
-                            </div>
-
-                            <div class="companions-list d-flex flex-column gap-2">
-                                <div 
-                                    v-for="pax in (selectedCustomer.hanh_khach || defaultPax)" 
-                                    :key="pax.id"
-                                    class="companion-item p-2 rounded-3 d-flex justify-content-between align-items-center"
-                                >
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="pax-avatar" :class="'pax-' + (pax.avatar_color || 'emerald')">
-                                            {{ pax.avatar_initials }}
-                                        </div>
-                                        <div>
-                                            <div class="font-12 fw-bold text-dark">{{ pax.ten }}</div>
-                                            <div class="font-10 text-muted">{{ pax.quan_he }} • Sinh {{ pax.nam_sinh }} {{ pax.sdt ? '• ' + pax.sdt : '' }}</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge font-10" :class="getPaxBadgeClass(pax.loai_ve)">
-                                        {{ pax.loai_ve }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Recent Tour History -->
+                        <!-- Recent Tour History from Real Bookings -->
                         <div class="tour-history-box mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="font-12 fw-bold text-dark text-uppercase">
-                                    <i class="bx bx-time-five text-emerald me-1"></i> LỊCH SỬ TOUR GẦN ĐÂY (DAT_TOUR)
+                                    <i class="bx bx-time-five text-emerald me-1"></i> LỊCH SỬ TOUR GẦN ĐÂY ({{ khachHangDangChon.lich_su_tour?.length || 0 }} CHUYẾN)
                                 </div>
-                                <span class="font-11 text-muted">8 giao dịch</span>
+                                <span class="font-11 text-emerald fw-bold">{{ khachHangDangChon.tong_chi_tieu }}</span>
                             </div>
 
                             <div class="tours-list d-flex flex-column gap-2">
                                 <div 
-                                    v-for="(t, tIdx) in (selectedCustomer.lich_su_tour || defaultTours)" 
-                                    :key="tIdx"
+                                    v-for="(chuyenTour, chiSoTour) in khachHangDangChon.lich_su_tour" 
+                                    :key="chiSoTour"
                                     class="tour-history-item p-2 rounded-3"
                                 >
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="badge badge-teal-soft font-10">{{ t.code }}</span>
-                                        <span class="badge badge-status-approved font-10">{{ t.trang_thai }}</span>
+                                        <span class="badge badge-teal-soft font-10 font-monospace">{{ chuyenTour.code }}</span>
+                                        <span 
+                                            class="badge font-10 rounded-pill"
+                                            :class="chuyenTour.trang_thai_raw === 'hoan_thanh' ? 'badge-status-approved' : (chuyenTour.trang_thai_raw === 'da_xac_nhan' ? 'badge-status-info' : 'badge-status-warning')"
+                                        >
+                                            {{ chuyenTour.trang_thai }}
+                                        </span>
                                     </div>
-                                    <div class="font-12 fw-bold text-dark mb-1">{{ t.ten }}</div>
+                                    <div class="font-12 fw-bold text-dark mb-1">{{ chuyenTour.ten }}</div>
                                     <div class="d-flex justify-content-between font-11 text-muted">
-                                        <span>Khởi hành: {{ t.khoi_hanh }}</span>
-                                        <span class="text-emerald fw-bold">{{ t.gia }}</span>
+                                        <span><i class="bx bx-calendar me-1"></i>{{ chuyenTour.khoi_hanh }} ({{ chuyenTour.so_pax }} khách)</span>
+                                        <span class="text-emerald fw-bold">{{ chuyenTour.gia }}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Customer Review -->
-                        <div class="review-box p-3 rounded-3 mb-3">
+                        <!-- Customer Review from Real DB -->
+                        <div class="review-box p-3 rounded-3 mb-3" v-if="khachHangDangChon.danh_gia">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="font-11 fw-bold text-uppercase text-dark">
-                                    <i class="bx bx-star text-star me-1"></i> ĐÁNH GIÁ TỪ KHÁCH HÀNG
+                                    <i class="bx bx-star text-star me-1"></i> ĐÁNH GIÁ TỪ DU KHÁCH
                                 </div>
-                                <span class="font-12 fw-bold text-dark">5.0 / 5.0 ★</span>
+                                <span class="font-12 fw-bold text-dark">{{ khachHangDangChon.danh_gia.so_sao }}.0 / 5.0 ★</span>
                             </div>
                             <p class="font-11 text-secondary fst-italic mb-2">
-                                "{{ (selectedCustomer.danh_gia && selectedCustomer.danh_gia.noi_dung) || defaultReview.noi_dung }}"
+                                "{{ khachHangDangChon.danh_gia.noi_dung }}"
                             </p>
                             <div class="d-flex justify-content-between font-10 text-muted">
-                                <span>{{ (selectedCustomer.danh_gia && selectedCustomer.danh_gia.ngay) || defaultReview.ngay }}</span>
-                                <span class="text-emerald fw-bold">Xác thực bởi AI</span>
+                                <span>{{ khachHangDangChon.danh_gia.ngay }}</span>
+                                <span class="text-emerald fw-bold"><i class="bx bx-badge-check me-1"></i>Xác thực qua SmartTrip</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Bottom Action Buttons in Dossier -->
-                    <div class="d-flex flex-column gap-2 pt-2">
-                        <button class="btn btn-emerald-primary w-100 rounded-pill py-2 font-12 fw-bold text-white shadow-sm" @click="tangVoucher">
-                            <i class="bx bx-gift me-1 font-16 align-middle"></i> Tặng Voucher Khách VIP Trực Tiếp (voucher)
+                    <div class="d-flex flex-column gap-2 pt-2 border-top">
+                        <button class="btn btn-emerald-primary w-100 rounded-pill py-2 font-12 fw-bold text-white shadow-sm" @click="moModalTangVoucher">
+                            <i class="bx bx-gift me-1 font-16 align-middle"></i> Tặng Mã Voucher Giảm Giá Trực Tiếp
                         </button>
-                        <button class="btn btn-outline-secondary w-100 rounded-pill py-2 font-12 fw-bold" @click="guiZalo">
-                            <i class="bx bx-message-rounded-dots me-1 font-16 align-middle"></i> Gửi Lời Cảm Ơn / CSKH Qua Zalo OA
+                    </div>
+                </div>
+
+                <div v-else class="crm-dossier-card shadow-sm rounded-4 bg-white p-5 text-center text-muted">
+                    <i class="bx bx-user font-40 mb-2 d-block"></i>
+                    <div>Vui lòng chọn một khách hàng trong danh sách bên trái để xem hồ sơ chi tiết.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODALS ================= -->
+
+        <!-- MODAL 1: THÊM / CẬP NHẬT THÔNG TIN KHÁCH HÀNG -->
+        <div class="modal fade" id="modalThemKhach" tabindex="-1" aria-hidden="true" ref="modalThemKhachRef">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="kpi-icon-wrap icon-emerald" style="width: 34px; height: 34px;">
+                                <i class="bx" :class="bieuMauKhachHang.id ? 'bx-user-check' : 'bx-user-plus'"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-15 mb-0">
+                                    {{ bieuMauKhachHang.id ? 'Cập Nhật Thông Tin Khách Hàng' : 'Thêm Khách Hàng Mới' }}
+                                </h5>
+                                <small class="text-muted font-11">Đồng bộ hồ sơ CRM đối tác vào hệ thống SmartTrip</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" @click="dongModalThemKhach"></button>
+                    </div>
+                    <div class="modal-body p-4 font-13">
+                        <div class="mb-3">
+                            <label class="form-label font-12 fw-bold text-dark">Họ Và Tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.ho_ten" placeholder="Ví dụ: Nguyễn Văn An" required />
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-12 fw-bold text-dark">Số Điện Thoại <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.sdt" placeholder="0905.xxx.xxx" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-12 fw-bold text-dark">Email</label>
+                                <input type="email" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.email" placeholder="email@gmail.com" />
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-12 fw-bold text-dark">Số CCCD / Hộ Chiếu</label>
+                                <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.cccd" placeholder="0480xxxxxxxx" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-12 fw-bold text-dark">Địa Chỉ</label>
+                                <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.dia_chi" placeholder="Quận Hải Châu, Đà Nẵng" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label font-12 fw-bold text-dark">Ghi Chú Yêu Cầu Riêng</label>
+                            <textarea class="form-control rounded-3 font-13" rows="2" v-model="bieuMauKhachHang.ghi_chu" placeholder="Thói quen sở thích, yêu cầu chế độ ăn uống hoặc phương tiện đón..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top p-3 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal" @click="dongModalThemKhach">Hủy bỏ</button>
+                        <button type="button" class="btn btn-emerald-primary text-white rounded-pill px-4 font-13 fw-bold shadow-sm" @click="xacNhanThemKhach">
+                            {{ bieuMauKhachHang.id ? 'Lưu Thay Đổi' : 'Tạo Khách Hàng Mới' }}
                         </button>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- MODAL 2: TẶNG VOUCHER CHO KHÁCH HÀNG (Dữ liệu từ bảng vouchers) -->
+        <div class="modal fade" id="modalTangVoucher" tabindex="-1" aria-hidden="true" ref="modalTangVoucherRef">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="kpi-icon-wrap icon-amber" style="width: 34px; height: 34px;">
+                                <i class="bx bx-gift font-20"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-15 mb-0">Tặng Voucher Tri Ân Khách Hàng</h5>
+                                <small class="text-muted font-11">Người nhận: <strong>{{ khachHangDangChon?.ho_ten }}</strong> ({{ khachHangDangChon?.sdt }})</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" @click="dongModalTangVoucher"></button>
+                    </div>
+                    <div class="modal-body p-4 font-13">
+                        <div v-if="danhSachVoucher.length === 0" class="text-center py-3 text-muted">
+                            <i class="bx bx-purchase-tag-alt font-32 text-secondary mb-2 d-block"></i>
+                            <div>Đối tác chưa tạo mã Voucher nào còn hiệu lực. Vui lòng vào mục Khuyến Mãi để tạo mã mới!</div>
+                        </div>
+                        <div v-else>
+                            <label class="form-label font-12 fw-bold text-dark mb-2">Chọn mã ưu đãi của đối tác:</label>
+                            <div class="d-flex flex-column gap-2 mb-3">
+                                <div 
+                                    v-for="maUuDai in danhSachVoucher" 
+                                    :key="maUuDai.ma_voucher"
+                                    class="p-3 rounded-3 border cursor-pointer transition-all"
+                                    :class="voucherDangChon?.ma_voucher === maUuDai.ma_voucher ? 'border-emerald bg-light-soft shadow-sm' : 'bg-light'"
+                                    @click="voucherDangChon = maUuDai"
+                                >
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="badge badge-teal-soft font-monospace font-12 fw-bold">{{ maUuDai.ma_giam_gia }}</span>
+                                        <span class="fw-bold text-danger font-13">
+                                            -{{ maUuDai.loai_giam_gia === 'phan_tram' ? (maUuDai.gia_tri_giam + '%') : dinhDangTienVnd(maUuDai.gia_tri_giam) }}
+                                        </span>
+                                    </div>
+                                    <div class="font-11 text-secondary">
+                                        Đơn tối thiểu: {{ dinhDangTienVnd(maUuDai.gia_tri_don_toi_thieu) }} • HSD: {{ maUuDai.ngay_ket_thuc ? new Date(maUuDai.ngay_ket_thuc).toLocaleDateString('vi-VN') : 'Vô thời hạn' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top p-3 px-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 font-13" data-bs-dismiss="modal" @click="dongModalTangVoucher">Đóng</button>
+                        <button 
+                            type="button" 
+                            class="btn btn-emerald-primary text-white rounded-pill px-4 font-13 fw-bold shadow-sm"
+                            :disabled="!voucherDangChon || danhSachVoucher.length === 0"
+                            @click="xacNhanTangVoucher"
+                        >
+                            <i class="bx bx-send me-1"></i> Gửi Voucher Cho Khách
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 5: BỘ LỌC NÂNG CAO -->
+        <div class="modal fade" id="modalBoLocNangCao" tabindex="-1" aria-hidden="true" ref="modalBoLocRef">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-bottom p-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="kpi-icon-wrap icon-emerald" style="width: 34px; height: 34px;">
+                                <i class="bx bx-filter-alt font-18"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-dark font-15 mb-0">Bộ Lọc Khách Hàng Nâng Cao</h5>
+                                <small class="text-muted font-11">Lọc theo mức chi tiêu, phân hạng và số tour đã tham gia</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" @click="dongModalBoLoc"></button>
+                    </div>
+                    <div class="modal-body p-4 font-13">
+                        <div class="mb-3">
+                            <label class="form-label font-12 fw-bold text-dark">Phân Hạng Thành Viên:</label>
+                            <select class="form-select rounded-3 font-13" v-model="boLocNangCao.phan_hang">
+                                <option value="">Tất cả phân hạng</option>
+                                <option value="Vàng (VIP)">Hạng Vàng (VIP)</option>
+                                <option value="Bạc">Hạng Bạc</option>
+                                <option value="Đồng">Hạng Đồng</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-12 fw-bold text-dark">Mức Chi Tiêu Tối Thiểu:</label>
+                            <select class="form-select rounded-3 font-13" v-model="boLocNangCao.chi_tieu_min">
+                                <option :value="0">Tất cả mức chi tiêu</option>
+                                <option :value="1000000">&gt;= 1.000.000 đ</option>
+                                <option :value="2000000">&gt;= 2.000.000 đ</option>
+                                <option :value="4000000">&gt;= 4.000.000 đ (VIP)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label font-12 fw-bold text-dark">Số Tour Tối Thiểu Đã Đi:</label>
+                            <select class="form-select rounded-3 font-13" v-model="boLocNangCao.so_tour_min">
+                                <option :value="0">Tất cả</option>
+                                <option :value="2">&gt;= 2 tour (Quay lại)</option>
+                                <option :value="3">&gt;= 3 tour</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-3 font-12" @click="datLaiBoLoc">
+                            <i class="bx bx-reset me-1"></i> Đặt Lại
+                        </button>
+                        <button type="button" class="btn btn-emerald-primary text-white rounded-pill px-4 font-13 fw-bold shadow-sm" @click="dongModalBoLoc">
+                            Áp Dụng Bộ Lọc
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'KhachHangCRM',
     data() {
         return {
-            searchKeyword: '',
-            activeTab: 'all',
-            sortBy: 'chi_tieu',
-            selectedCustomer: null,
-            customers: [
-                {
-                    id: 'KH-00021',
-                    ho_ten: 'Trần Hoàng Nam',
-                    email: 'nam.tran@sunholding.vn',
-                    sdt: '0905.888.234',
-                    cccd: '048089012***',
-                    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Vàng (VIP)',
-                    tier_code: 'VIP GOLD',
-                    da_di: 8,
-                    lan_dat_gan_nhat: 'Tour Bà Nà 3N2Đ',
-                    ngay_dat: '15/11/2025',
-                    tong_chi_tieu: '42.500.000 đ',
-                    trang_thai_thanh_toan: 'ĐÃ TẤT TOÁN 100%',
-                    is_vip: true,
-                    is_family: true,
-                    is_group: false,
-                    is_retention: true,
-                    ghi_chu: [
-                        'Khách VIP đi cùng gia đình: Vợ, mẹ lớn tuổi và con 2 tuổi.',
-                        'Yêu cầu tài xế lái êm, xe 7 chỗ có ghế trẻ em ISOFIX.',
-                        '1 suất ăn chay thanh tịnh cho mẹ già.'
-                    ],
-                    hanh_khach: [
-                        { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'emerald' },
-                        { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'teal' },
-                        { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'info' }
-                    ],
-                    lich_su_tour: [
-                        { code: '#BOOK-DN-2025-0921', ten: 'Tour Bà Nà Hills – Cầu Vàng Siêu Cấp 3N2Đ', khoi_hanh: '15/11/2025', gia: '16.800.000 đ', trang_thai: 'Hoàn tất' },
-                        { code: '#BOOK-DN-2025-4102', ten: 'Du Thuyền Ngắm Pháo Hoa Sông Hàn VIP', khoi_hanh: '02/09/2025', gia: '8.900.000 đ', trang_thai: 'Hoàn tất' }
-                    ],
-                    danh_gia: {
-                        diem: '5.0 / 5.0',
-                        noi_dung: 'Dịch vụ cực kỳ chu đáo! Bé nhà mình được chuẩn bị ghế riêng trên xe, mẹ mình khen đồ ăn chay của nhà hàng đối tác rất ngon. Chắc chắn hè năm sau sẽ lại liên hệ bên bạn.',
-                        ngay: 'Đánh giá tour Bà Nà ngày 18/11/2025',
-                        xac_thuc: 'Xác thực bởi AI'
-                    }
-                },
-                {
-                    id: 'KH-00045',
-                    ho_ten: 'Nguyễn Mai Anh',
-                    email: 'lan.nguyen@vietravel.com',
-                    sdt: '0912.445.679',
-                    cccd: '048092001***',
-                    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Bạc',
-                    tier_code: 'SILVER',
-                    da_di: 4,
-                    lan_dat_gan_nhat: 'Ngũ Hành Sơn – Hội An 1N',
-                    ngay_dat: '02/11/2025',
-                    tong_chi_tieu: '16.800.000 đ',
-                    trang_thai_thanh_toan: 'ĐÃ TẤT TOÁN 100%',
-                    is_vip: false,
-                    is_family: true,
-                    is_group: false,
-                    is_retention: true
-                },
-                {
-                    id: 'KH-00088',
-                    ho_ten: 'Lê Khắc Vũ',
-                    email: 'vule.khac@fpt.com.vn',
-                    sdt: '0933.102.999',
-                    cccd: '048085003***',
-                    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Đồng',
-                    tier_code: 'BRONZE',
-                    da_di: 2,
-                    lan_dat_gan_nhat: 'Lặn Biển Cù Lao Chàm 1N',
-                    ngay_dat: '20/10/2025',
-                    tong_chi_tieu: '9.450.000 đ',
-                    trang_thai_thanh_toan: 'ĐÃ TẤT TOÁN 100%',
-                    is_vip: false,
-                    is_family: false,
-                    is_group: true,
-                    is_retention: false
-                },
-                {
-                    id: 'KH-00102',
-                    ho_ten: 'Phạm Thúy Hằng',
-                    email: 'hangpham.art@gmail.com',
-                    sdt: '0977.345.112',
-                    cccd: '048088019***',
-                    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Vàng (VIP)',
-                    tier_code: 'VIP GOLD',
-                    da_di: 6,
-                    lan_dat_gan_nhat: 'Sơn Trà Ngắm Voọc Bán Đảo',
-                    ngay_dat: '10/10/2025',
-                    tong_chi_tieu: '28.100.000 đ',
-                    trang_thai_thanh_toan: 'ĐÃ TẤT TOÁN 100%',
-                    is_vip: true,
-                    is_family: true,
-                    is_group: false,
-                    is_retention: true
-                },
-                {
-                    id: 'KH-00155',
-                    ho_ten: 'Đặng Quốc Bảo',
-                    email: 'baodangdev@tech.vn',
-                    sdt: '0935.918.776',
-                    cccd: '048096008***',
-                    avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Bạc',
-                    tier_code: 'SILVER',
-                    da_di: 3,
-                    lan_dat_gan_nhat: 'Chèo SUP Sông Hàn Hoàng Hôn',
-                    ngay_dat: '18/11/2025',
-                    tong_chi_tieu: '7.200.000 đ',
-                    trang_thai_thanh_toan: 'ĐÃ TẤT TOÁN 100%',
-                    is_vip: false,
-                    is_family: false,
-                    is_group: true,
-                    is_retention: true
-                }
-            ],
-            defaultNotes: [
-                'Khách VIP đi cùng gia đình: Vợ, mẹ lớn tuổi và con 2 tuổi.',
-                'Yêu cầu tài xế lái êm, xe 7 chỗ có ghế trẻ em ISOFIX.',
-                '1 suất ăn chay thanh tịnh cho mẹ già.'
-            ],
-            defaultPax: [
-                { id: 1, ten: 'Lê Thu Hương', quan_he: 'Vợ', nam_sinh: '1989', sdt: '0905.008.235', loai_ve: 'Vé người lớn', avatar_initials: 'LH', avatar_color: 'emerald' },
-                { id: 2, ten: 'Trần Khánh Huyền', quan_he: 'Con gái', nam_sinh: '2022 (2 tuổi)', sdt: '', loai_ve: 'Vé em bé', avatar_initials: 'TH', avatar_color: 'teal' },
-                { id: 3, ten: 'Nguyễn Thị Cúc', quan_he: 'Mẹ ruột', nam_sinh: '1954 - Ăn chay', sdt: '', loai_ve: 'Người cao tuổi', avatar_initials: 'NT', avatar_color: 'info' }
-            ],
-            defaultTours: [
-                { code: '#BOOK-DN-2025-0921', ten: 'Tour Bà Nà Hills – Cầu Vàng Siêu Cấp 3N2Đ', khoi_hanh: '15/11/2025', gia: '16.800.000 đ', trang_thai: 'Hoàn tất' },
-                { code: '#BOOK-DN-2025-4102', ten: 'Du Thuyền Ngắm Pháo Hoa Sông Hàn VIP', khoi_hanh: '02/09/2025', gia: '8.900.000 đ', trang_thai: 'Hoàn tất' }
-            ],
-            defaultReview: {
-                noi_dung: 'Dịch vụ cực kỳ chu đáo! Bé nhà mình được chuẩn bị ghế riêng trên xe, mẹ mình khen đồ ăn chay của nhà hàng đối tác rất ngon. Chắc chắn hè năm sau sẽ lại liên hệ bên bạn.',
-                ngay: 'Đánh giá tour Bà Nà ngày 18/11/2025'
+            dangTai: false,
+            tuKhoaTimKiem: '',
+            tabDangChon: 'tat_ca',
+            sapXepTheo: 'chi_tieu',
+            khachHangDangChon: null,
+            trangHienTai: 1,
+            soMucMoiTrang: 10,
+
+            duLieuKpi: {
+                tong_khach_hang: 0,
+                retention_rate: 0,
+                csat_trung_binh: 4.9,
+                chi_tieu_cao_nhat: 0,
+                ten_khach_top: 'Đang cập nhật'
+            },
+
+            danhSachKhachHang: [],
+            danhSachVoucher: [],
+            voucherDangChon: null,
+            noiDungCskh: '',
+
+            boLocNangCao: {
+                phan_hang: '',
+                chi_tieu_min: 0,
+                so_tour_min: 0
+            },
+
+            bieuMauKhachHang: {
+                id: null,
+                ma_nguoi_dung: null,
+                ho_ten: '',
+                sdt: '',
+                email: '',
+                cccd: '',
+                dia_chi: '',
+                ghi_chu: ''
             }
-        }
+        };
     },
     computed: {
-        filteredCustomers() {
-            let list = this.customers;
-            if (this.activeTab === 'vip') {
-                list = list.filter(k => k.is_vip);
-            } else if (this.activeTab === 'family') {
-                list = list.filter(k => k.is_family);
-            } else if (this.activeTab === 'group') {
-                list = list.filter(k => k.is_group);
-            } else if (this.activeTab === 'retention') {
-                list = list.filter(k => k.is_retention);
+        tyLeQuayLai() {
+            if (!this.danhSachKhachHang.length) return 0;
+            const soKhachQuayLai = this.danhSachKhachHang.filter(khach => (khach.da_di || 0) > 1).length;
+            return Math.round((soKhachQuayLai / this.danhSachKhachHang.length) * 100);
+        },
+        demVip() {
+            return this.danhSachKhachHang.filter(khach => khach.is_vip).length;
+        },
+        demQuayLai() {
+            return this.danhSachKhachHang.filter(khach => khach.is_retention).length;
+        },
+        giaTriChiTieuCaoNhat() {
+            if (!this.danhSachKhachHang.length) return 0;
+            return Math.max(...this.danhSachKhachHang.map(khach => khach.raw_chi_tieu || 0));
+        },
+        khachChiTieuCaoNhat() {
+            if (!this.danhSachKhachHang.length) return 'Chưa có';
+            const danhSachSapXep = [...this.danhSachKhachHang].sort((khachA, khachB) => (khachB.raw_chi_tieu || 0) - (khachA.raw_chi_tieu || 0));
+            return danhSachSapXep[0]?.ho_ten || 'Chưa có';
+        },
+        danhSachKhachHangDaLoc() {
+            let danhSach = this.danhSachKhachHang;
+
+            // Tab lọc
+            if (this.tabDangChon === 'vip') {
+                danhSach = danhSach.filter(khach => khach.is_vip);
+            } else if (this.tabDangChon === 'quay_lai') {
+                danhSach = danhSach.filter(khach => khach.is_retention);
             }
 
-            if (this.searchKeyword.trim()) {
-                const kw = this.searchKeyword.toLowerCase().trim();
-                list = list.filter(k => 
-                    k.ho_ten.toLowerCase().includes(kw) || 
-                    k.email.toLowerCase().includes(kw) || 
-                    k.sdt.includes(kw)
+            // Bộ lọc nâng cao
+            if (this.boLocNangCao.phan_hang) {
+                danhSach = danhSach.filter(khach => khach.hang_tv === this.boLocNangCao.phan_hang);
+            }
+            if (this.boLocNangCao.chi_tieu_min > 0) {
+                danhSach = danhSach.filter(khach => (khach.raw_chi_tieu || 0) >= this.boLocNangCao.chi_tieu_min);
+            }
+            if (this.boLocNangCao.so_tour_min > 0) {
+                danhSach = danhSach.filter(khach => (khach.da_di || 0) >= this.boLocNangCao.so_tour_min);
+            }
+
+            // Tìm kiếm omnibar
+            if (this.tuKhoaTimKiem.trim()) {
+                const tuKhoa = this.tuKhoaTimKiem.toLowerCase().trim();
+                danhSach = danhSach.filter(khach => 
+                    (khach.ho_ten && khach.ho_ten.toLowerCase().includes(tuKhoa)) || 
+                    (khach.email && khach.email.toLowerCase().includes(tuKhoa)) || 
+                    (khach.sdt && khach.sdt.includes(tuKhoa)) ||
+                    (khach.cccd && khach.cccd.includes(tuKhoa)) ||
+                    (khach.id && khach.id.toLowerCase().includes(tuKhoa))
                 );
             }
 
-            return list;
+            // Sắp xếp
+            const danhSachDaSapXep = [...danhSach];
+            if (this.sapXepTheo === 'chi_tieu') {
+                danhSachDaSapXep.sort((khachA, khachB) => (khachB.raw_chi_tieu || 0) - (khachA.raw_chi_tieu || 0));
+            } else if (this.sapXepTheo === 'moi_nhat') {
+                danhSachDaSapXep.sort((khachA, khachB) => new Date(khachB.ngay_dat || 0) - new Date(khachA.ngay_dat || 0));
+            } else if (this.sapXepTheo === 'so_tour') {
+                danhSachDaSapXep.sort((khachA, khachB) => (khachB.da_di || 0) - (khachA.da_di || 0));
+            } else if (this.sapXepTheo === 'ten') {
+                danhSachDaSapXep.sort((khachA, khachB) => (khachA.ho_ten || '').localeCompare(khachB.ho_ten || '', 'vi'));
+            }
+
+            return danhSachDaSapXep;
+        },
+        tongSoTrang() {
+            return Math.ceil(this.danhSachKhachHangDaLoc.length / this.soMucMoiTrang) || 1;
+        },
+        danhSachKhachHangPhanTrang() {
+            const batDau = (this.trangHienTai - 1) * this.soMucMoiTrang;
+            return this.danhSachKhachHangDaLoc.slice(batDau, batDau + this.soMucMoiTrang);
+        },
+        viTriBatDau() {
+            if (this.danhSachKhachHangDaLoc.length === 0) return 0;
+            return (this.trangHienTai - 1) * this.soMucMoiTrang + 1;
+        },
+        viTriKetThuc() {
+            return Math.min(this.trangHienTai * this.soMucMoiTrang, this.danhSachKhachHangDaLoc.length);
         }
     },
     mounted() {
-        if (this.customers.length > 0) {
-            this.selectedCustomer = this.customers[0];
-        }
+        this.taiDuLieu();
     },
     methods: {
-        chonKhachHang(kh) {
-            this.selectedCustomer = kh;
+        hienThongBao(thongBao, loai = 'info') {
+            if (this.$toast) {
+                if (loai === 'success') this.$toast.success(thongBao);
+                else if (loai === 'error') this.$toast.error(thongBao);
+                else if (loai === 'warning') this.$toast.warning(thongBao);
+                else this.$toast.info(thongBao);
+            }
         },
-        getPaxBadgeClass(loaiVe) {
-            if (loaiVe.includes('em bé')) return 'badge-teal-soft';
+
+        dinhDangTienVnd(giaTri) {
+            if (!giaTri) return '0 đ';
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(giaTri);
+        },
+
+        taiDuLieu() {
+            this.dangTai = true;
+            api.get('/api/doi-tac/khach-hang/get-data')
+                .then(res => {
+                    if (res.data && res.data.status && res.data.data) {
+                        this.danhSachKhachHang = res.data.data;
+                        if (res.data.kpi) {
+                            this.duLieuKpi = res.data.kpi;
+                        }
+                        this.danhSachVoucher = res.data.vouchers || [];
+                        if (this.danhSachVoucher.length > 0) {
+                            this.voucherDangChon = this.danhSachVoucher[0];
+                        }
+
+                        // Chọn khách đầu tiên nếu chưa chọn hoặc id cũ không còn
+                        if (this.danhSachKhachHang.length > 0) {
+                            if (!this.khachHangDangChon || !this.danhSachKhachHang.some(khach => khach.id === this.khachHangDangChon.id)) {
+                                this.khachHangDangChon = this.danhSachKhachHang[0];
+                            } else {
+                                this.khachHangDangChon = this.danhSachKhachHang.find(khach => khach.id === this.khachHangDangChon.id);
+                            }
+                        } else {
+                            this.khachHangDangChon = null;
+                        }
+                    } else {
+                        this.danhSachKhachHang = [];
+                        this.khachHangDangChon = null;
+                    }
+                })
+                .catch(loi => {
+                    console.error('Lỗi tải dữ liệu khách hàng CRM:', loi);
+                    this.hienThongBao('Không thể tải cơ sở dữ liệu khách hàng!', 'error');
+                })
+                .finally(() => {
+                    this.dangTai = false;
+                });
+        },
+
+        lamMoiDuLieu() {
+            this.taiDuLieu();
+            this.hienThongBao('Đã làm mới dữ liệu hồ sơ khách hàng thành công!', 'success');
+        },
+
+        chonKhachHang(khach) {
+            this.khachHangDangChon = khach;
+            this.$nextTick(() => {
+                const phanTu = document.getElementById('dossierKhachHang');
+                if (phanTu && window.innerWidth < 992) {
+                    phanTu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        },
+
+        layLopHuyHieuKhach(loaiVe) {
+            if (!loaiVe) return 'bg-light text-dark border';
+            if (loaiVe.includes('trẻ em') || loaiVe.includes('em bé')) return 'badge-teal-soft';
             if (loaiVe.includes('cao tuổi')) return 'badge-status-info';
             return 'bg-light text-dark border';
         },
-        moBoLocNangCao() {
-            alert('Mở bộ lọc nâng cao theo phân khúc chi tiêu, tần suất đi tour và mức độ hài lòng CSAT.');
-        },
-        xuatExcel() {
-            alert('Đang xuất danh sách khách hàng CRM định dạng Excel (.xlsx)...');
-        },
-        themKhachMoi() {
-            const ten = prompt('Nhập họ và tên khách hàng mới:');
-            if (ten) {
-                const sdt = prompt('Nhập số điện thoại:', '0905.123.456');
-                const newKh = {
-                    id: 'KH-00' + Math.floor(100 + Math.random() * 900),
-                    ho_ten: ten,
-                    email: ten.toLowerCase().replace(/\s+/g, '') + '@gmail.com',
-                    sdt: sdt || '0905.000.000',
-                    cccd: '048099000***',
-                    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
-                    hang_tv: 'Đồng',
-                    tier_code: 'BRONZE',
-                    da_di: 1,
-                    lan_dat_gan_nhat: 'Chưa có chuyến đi',
-                    ngay_dat: 'Hôm nay',
-                    tong_chi_tieu: '0 đ',
-                    trang_thai_thanh_toan: 'MỚI TẠO',
-                    is_vip: false,
-                    is_family: false,
-                    is_group: false,
-                    is_retention: false
-                };
-                this.customers.unshift(newKh);
-                this.selectedCustomer = newKh;
-                alert('Đã thêm khách hàng mới thành công!');
-            }
-        },
-        themPax() {
-            const ten = prompt('Nhập tên hành khách đi cùng đoàn:');
-            if (ten) {
-                if (!this.selectedCustomer.hanh_khach) {
-                    this.selectedCustomer.hanh_khach = [...this.defaultPax];
+
+        // Helper mở/đóng modal đa tầng đảm bảo 100% hoạt động
+        batTatModal(maPhanTu, hanhDong = 'show') {
+            const phanTuModal = document.getElementById(maPhanTu);
+            if (!phanTuModal) return;
+
+            if (typeof window !== 'undefined' && window.bootstrap && window.bootstrap.Modal) {
+                try {
+                    const modalBootstrap = window.bootstrap.Modal.getOrCreateInstance 
+                        ? window.bootstrap.Modal.getOrCreateInstance(phanTuModal) 
+                        : new window.bootstrap.Modal(phanTuModal);
+                    if (hanhDong === 'show') modalBootstrap.show();
+                    else modalBootstrap.hide();
+                    return;
+                } catch (loi) {
+                    console.warn('Bootstrap modal error:', loi);
                 }
-                const quanHe = prompt('Mối quan hệ (Vợ, Chồng, Con, Bạn bè...):', 'Người thân');
-                this.selectedCustomer.hanh_khach.push({
-                    id: Date.now(),
-                    ten: ten,
-                    quan_he: quanHe || 'Đi cùng đoàn',
-                    nam_sinh: '1995',
-                    sdt: '',
-                    loai_ve: 'Vé người lớn',
-                    avatar_initials: ten.split(' ').pop().substring(0, 2).toUpperCase(),
-                    avatar_color: 'info'
-                });
-                alert(`Đã thêm ${ten} vào danh sách hành khách đi cùng đoàn!`);
+            }
+
+            if (typeof window !== 'undefined' && window.$ && typeof window.$.fn?.modal === 'function') {
+                window.$(phanTuModal).modal(hanhDong);
+                return;
+            }
+
+            // Fallback thuần
+            if (hanhDong === 'show') {
+                phanTuModal.classList.add('show');
+                phanTuModal.style.display = 'block';
+                phanTuModal.removeAttribute('aria-hidden');
+                phanTuModal.setAttribute('aria-modal', 'true');
+                if (!document.getElementById('backdrop_' + maPhanTu)) {
+                    const lopNenMo = document.createElement('div');
+                    lopNenMo.className = 'modal-backdrop fade show';
+                    lopNenMo.id = 'backdrop_' + maPhanTu;
+                    lopNenMo.onclick = () => this.batTatModal(maPhanTu, 'hide');
+                    document.body.appendChild(lopNenMo);
+                }
+                document.body.classList.add('modal-open');
+            } else {
+                phanTuModal.classList.remove('show');
+                phanTuModal.style.display = 'none';
+                phanTuModal.setAttribute('aria-hidden', 'true');
+                phanTuModal.removeAttribute('aria-modal');
+                const lopNenMo = document.getElementById('backdrop_' + maPhanTu);
+                if (lopNenMo) lopNenMo.remove();
+                document.querySelectorAll('.modal-backdrop').forEach(phanTu => phanTu.remove());
+                document.body.classList.remove('modal-open');
             }
         },
-        inHoSo() {
-            window.print();
+
+        moBoLocNangCao() {
+            this.batTatModal('modalBoLocNangCao', 'show');
+        },
+        dongModalBoLoc() {
+            this.batTatModal('modalBoLocNangCao', 'hide');
+            this.trangHienTai = 1;
+        },
+        datLaiBoLoc() {
+            this.boLocNangCao = {
+                phan_hang: '',
+                chi_tieu_min: 0,
+                so_tour_min: 0
+            };
+            this.hienThongBao('Đã đặt lại các tham số lọc về mặc định.', 'info');
+        },
+
+        xuatExcel() {
+            try {
+                const duLieu = this.danhSachKhachHangDaLoc;
+                if (!duLieu || duLieu.length === 0) {
+                    this.hienThongBao('Không có dữ liệu khách hàng để xuất file!', 'warning');
+                    return;
+                }
+
+                const tieuDeCot = ['STT', 'Mã Khách Hàng', 'Họ Và Tên', 'Số Điện Thoại', 'Email', 'CCCD', 'Phân Hạng', 'Số Chuyến Đã Đi', 'Tổng Chi Tiêu', 'Chuyến Gần Nhất'];
+                const cacDong = duLieu.map((muc, chiSo) => [
+                    chiSo + 1,
+                    muc.id,
+                    `"${(muc.ho_ten || '').replace(/"/g, '""')}"`,
+                    `"${(muc.sdt || '').replace(/"/g, '""')}"`,
+                    `"${(muc.email || '').replace(/"/g, '""')}"`,
+                    `"${(muc.cccd || '').replace(/"/g, '""')}"`,
+                    `"${(muc.hang_tv || '').replace(/"/g, '""')}"`,
+                    muc.da_di || 1,
+                    `"${(muc.tong_chi_tieu || '').replace(/"/g, '""')}"`,
+                    `"${(muc.lan_dat_gan_nhat || '').replace(/"/g, '""')}"`
+                ]);
+
+                const noiDungCsv = '\uFEFF' + [tieuDeCot.join(','), ...cacDong.map(dong => dong.join(','))].join('\n');
+                const tepCsv = new Blob([noiDungCsv], { type: 'text/csv;charset=utf-8;' });
+                const duongDan = window.URL.createObjectURL(tepCsv);
+                const theLienKet = document.createElement('a');
+                theLienKet.setAttribute('href', duongDan);
+                theLienKet.setAttribute('download', `danh_sach_khach_hang_crm_${new Date().toISOString().slice(0, 10)}.csv`);
+                document.body.appendChild(theLienKet);
+                theLienKet.click();
+                document.body.removeChild(theLienKet);
+                window.URL.revokeObjectURL(duongDan);
+
+                this.hienThongBao('Xuất danh sách khách hàng CRM thành công!', 'success');
+            } catch (loi) {
+                console.error(loi);
+                this.hienThongBao('Có lỗi xảy ra khi xuất file!', 'error');
+            }
+        },
+
+        moModalThemKhach() {
+            this.bieuMauKhachHang = {
+                id: null,
+                ma_nguoi_dung: null,
+                ho_ten: '',
+                sdt: '',
+                email: '',
+                cccd: '',
+                dia_chi: '',
+                ghi_chu: ''
+            };
+            this.batTatModal('modalThemKhach', 'show');
+        },
+        dongModalThemKhach() {
+            this.batTatModal('modalThemKhach', 'hide');
         },
         suaThongTin() {
-            const tenMoi = prompt('Sửa tên khách hàng:', this.selectedCustomer.ho_ten);
-            if (tenMoi) {
-                this.selectedCustomer.ho_ten = tenMoi;
-                alert('Đã cập nhật thông tin khách hàng!');
+            if (!this.khachHangDangChon) return;
+            this.bieuMauKhachHang = {
+                id: this.khachHangDangChon.id,
+                ma_nguoi_dung: this.khachHangDangChon.ma_nguoi_dung,
+                ho_ten: this.khachHangDangChon.ho_ten,
+                sdt: this.khachHangDangChon.sdt,
+                email: this.khachHangDangChon.email,
+                cccd: this.khachHangDangChon.cccd,
+                dia_chi: this.khachHangDangChon.dia_chi || '',
+                ghi_chu: Array.isArray(this.khachHangDangChon.ghi_chu) ? this.khachHangDangChon.ghi_chu.join('\n') : ''
+            };
+            this.batTatModal('modalThemKhach', 'show');
+        },
+        xacNhanThemKhach() {
+            if (!this.bieuMauKhachHang.ho_ten.trim()) {
+                this.hienThongBao('Vui lòng nhập họ và tên khách hàng!', 'warning');
+                return;
+            }
+            if (!this.bieuMauKhachHang.sdt.trim()) {
+                this.hienThongBao('Vui lòng nhập số điện thoại!', 'warning');
+                return;
+            }
+
+            if (this.bieuMauKhachHang.ma_nguoi_dung) {
+                // Cập nhật thông tin vào backend
+                api.post('/api/doi-tac/khach-hang/update', {
+                    ma_nguoi_dung: this.bieuMauKhachHang.ma_nguoi_dung,
+                    ho_ten: this.bieuMauKhachHang.ho_ten.trim(),
+                    so_dien_thoai: this.bieuMauKhachHang.sdt.trim(),
+                    email: this.bieuMauKhachHang.email.trim(),
+                    dia_chi: this.bieuMauKhachHang.dia_chi.trim()
+                }).then(res => {
+                    if (res.data && res.data.status) {
+                        this.hienThongBao(res.data.message || 'Cập nhật thông tin khách hàng thành công!', 'success');
+                        this.dongModalThemKhach();
+                        this.taiDuLieu();
+                    } else {
+                        this.hienThongBao(res.data?.message || 'Lỗi khi cập nhật khách hàng', 'error');
+                    }
+                }).catch(() => {
+                    this.hienThongBao('Lỗi máy chủ khi cập nhật khách hàng!', 'error');
+                });
+            } else {
+                // Thêm khách hàng mới
+                const maMoi = 'KH-' + Math.floor(10000 + Math.random() * 90000);
+                const khachMoi = {
+                    id: maMoi,
+                    ma_nguoi_dung: Date.now(),
+                    ho_ten: this.bieuMauKhachHang.ho_ten.trim(),
+                    email: this.bieuMauKhachHang.email.trim() || 'khach@gmail.com',
+                    sdt: this.bieuMauKhachHang.sdt.trim(),
+                    cccd: this.bieuMauKhachHang.cccd.trim() || '048099000***',
+                    dia_chi: this.bieuMauKhachHang.dia_chi.trim() || 'TP. Đà Nẵng',
+                    avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(this.bieuMauKhachHang.ho_ten)}&background=0f766e&color=fff&size=200`,
+                    hang_tv: 'Đồng',
+                    tier_code: 'BRONZE',
+                    badge_class: 'tier-bronze',
+                    da_di: 1,
+                    lan_dat_gan_nhat: 'Hồ sơ mới tạo',
+                    ngay_dat: 'Hôm nay',
+                    tong_chi_tieu: '0 đ',
+                    raw_chi_tieu: 0,
+                    trang_thai_thanh_toan: 'MỚI TẠO',
+                    is_vip: false,
+                    is_retention: false,
+                    ghi_chu: this.bieuMauKhachHang.ghi_chu ? [this.bieuMauKhachHang.ghi_chu] : ['Khách hàng thành viên đăng ký trực tiếp qua cổng đối tác.']
+                };
+                this.danhSachKhachHang.unshift(khachMoi);
+                this.khachHangDangChon = khachMoi;
+                this.dongModalThemKhach();
+                this.hienThongBao('Đã thêm hồ sơ khách hàng mới thành công!', 'success');
             }
         },
-        tangVoucher() {
-            alert(`Đã gửi tặng Voucher giảm giá 15% VIP vào ví tài khoản của du khách ${this.selectedCustomer.ho_ten}!`);
+
+        moModalTangVoucher() {
+            if (!this.khachHangDangChon) {
+                this.hienThongBao('Vui lòng chọn khách hàng để tặng voucher!', 'warning');
+                return;
+            }
+            if (this.danhSachVoucher.length > 0 && !this.voucherDangChon) {
+                this.voucherDangChon = this.danhSachVoucher[0];
+            }
+            this.batTatModal('modalTangVoucher', 'show');
         },
-        guiZalo() {
-            alert(`Đang kết nối Zalo OA và gửi mẫu tin nhắn tri ân / chăm sóc khách hàng tự động đến ${this.selectedCustomer.sdt}...`);
+        dongModalTangVoucher() {
+            this.batTatModal('modalTangVoucher', 'hide');
+        },
+        xacNhanTangVoucher() {
+            if (!this.voucherDangChon || !this.khachHangDangChon) return;
+
+            api.post('/api/doi-tac/khach-hang/tang-voucher', {
+                ma_voucher: this.voucherDangChon.ma_voucher,
+                ma_nguoi_dung: this.khachHangDangChon.ma_nguoi_dung
+            }).then(res => {
+                if (res.data && res.data.status) {
+                    this.hienThongBao(res.data.message || `Đã tặng voucher ${this.voucherDangChon.ma_giam_gia} cho khách hàng ${this.khachHangDangChon.ho_ten}!`, 'success');
+                    this.dongModalTangVoucher();
+                } else {
+                    this.hienThongBao(res.data?.message || 'Lỗi khi tặng voucher', 'error');
+                }
+            }).catch(() => {
+                this.hienThongBao('Lỗi máy chủ khi tặng voucher!', 'error');
+            });
+        },
+
+        inHoSo() {
+            if (!this.khachHangDangChon) {
+                this.hienThongBao('Vui lòng chọn khách hàng để in hồ sơ!', 'warning');
+                return;
+            }
+            const khach = this.khachHangDangChon;
+            const cuaSoIn = window.open('', '', 'width=900,height=750');
+            if (!cuaSoIn) {
+                this.hienThongBao('Trình duyệt đã chặn pop-up in. Vui lòng cho phép pop-up!', 'warning');
+                return;
+            }
+
+            const htmlLichSuTour = (khach.lich_su_tour || []).map((chuyenTour, chiSo) => `
+                <tr>
+                    <td style="text-align:center; padding: 7px; border: 1px solid #cbd5e1;">${chiSo + 1}</td>
+                    <td style="padding: 7px; border: 1px solid #cbd5e1; font-family: monospace; font-weight: bold;">${chuyenTour.code}</td>
+                    <td style="padding: 7px; border: 1px solid #cbd5e1;"><strong>${chuyenTour.ten}</strong></td>
+                    <td style="padding: 7px; border: 1px solid #cbd5e1;">${chuyenTour.khoi_hanh} (${chuyenTour.so_pax} khách)</td>
+                    <td style="text-align:right; padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #0f766e;">${chuyenTour.gia}</td>
+                    <td style="text-align:center; padding: 7px; border: 1px solid #cbd5e1;">${chuyenTour.trang_thai}</td>
+                </tr>
+            `).join('');
+
+            cuaSoIn.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Hồ Sơ Khách Hàng CRM - ${khach.ho_ten} (${khach.id})</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #1e293b; line-height: 1.5; font-size: 13px; }
+                        h2 { text-transform: uppercase; margin: 0 0 5px 0; color: #0f766e; font-size: 19px; }
+                        .sub-title { margin: 0 0 15px 0; font-size: 12px; color: #64748b; }
+                        .profile-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+                        .section-title { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #0f766e; margin: 18px 0 8px 0; border-left: 3px solid #0f766e; padding-left: 8px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+                        th { background-color: #f1f5f9; padding: 8px; border: 1px solid #cbd5e1; text-align: left; text-transform: uppercase; font-size: 11px; }
+                        .badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: bold; background: #dcfce7; color: #15803d; }
+                    </style>
+                </head>
+                <body>
+                    <h2>HỒ SƠ KHÁCH HÀNG &amp; NHẬT KÝ ĐẶT CHỖ (CRM)</h2>
+                    <p class="sub-title">Cổng Thông Tin Du Lịch Thông Minh TP. Đà Nẵng (SmartTrip Partner Portal)</p>
+
+                    <div class="profile-box">
+                        <table style="border: none; margin: 0;">
+                            <tr style="border: none;">
+                                <td style="border: none; width: 50%;">
+                                    <div><strong>Họ và tên:</strong> <span style="font-size: 14px; font-weight: bold; color: #0f766e;">${khach.ho_ten}</span> (${khach.id})</div>
+                                    <div><strong>Số điện thoại:</strong> ${khach.sdt}</div>
+                                    <div><strong>Email:</strong> ${khach.email}</div>
+                                    <div><strong>Số CCCD/Hộ chiếu:</strong> <span style="font-family: monospace;">${khach.cccd}</span></div>
+                                </td>
+                                <td style="border: none; width: 50%;">
+                                    <div><strong>Phân hạng thành viên:</strong> <span class="badge">${khach.tier_code} - ${khach.hang_tv}</span></div>
+                                    <div><strong>Số tour đã đi:</strong> <strong>${khach.da_di} tour</strong></div>
+                                    <div><strong>Tổng chi tiêu cước:</strong> <span style="font-size: 14px; font-weight: bold; color: #0f766e;">${khach.tong_chi_tieu}</span></div>
+                                    <div><strong>Địa chỉ:</strong> ${khach.dia_chi || 'TP. Đà Nẵng'}</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="section-title">Lịch Sử Các Tour Du Lịch Đã Đặt (${(khach.lich_su_tour || []).length} Chuyến)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 35px; text-align:center;">STT</th>
+                                <th style="width: 130px;">Mã Đơn</th>
+                                <th>Tên Tour Du Lịch</th>
+                                <th>Khởi Hành</th>
+                                <th style="text-align:right; width: 110px;">Thành Tiền</th>
+                                <th style="text-align:center; width: 90px;">Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${htmlLichSuTour || '<tr><td colspan="6" style="text-align:center; padding: 10px;">Chưa có lịch sử tour</td></tr>'}
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 40px; display: flex; justify-content: space-between; text-align: center;">
+                        <div style="width: 45%;">
+                            <p style="margin-bottom: 50px;"><strong>Đại Diện Khách Hàng</strong><br>(Xác nhận thông tin)</p>
+                            <p>${khach.ho_ten}</p>
+                        </div>
+                        <div style="width: 45%;">
+                            <p style="margin-bottom: 50px;"><strong>Đơn Vị Đối Tác Lữ Hành</strong><br>(Bộ phận quản trị CRM)</p>
+                            <p style="color: #0f766e; font-weight: bold;">[ĐÃ ĐỒNG BỘ CSDL]</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            cuaSoIn.document.close();
+            cuaSoIn.focus();
+            setTimeout(() => {
+                cuaSoIn.print();
+            }, 400);
         }
     }
-}
+};
 </script>
 
 <style scoped>
@@ -797,7 +1249,7 @@ export default {
 /* KPI Cards */
 .kpi-card {
     background: #FFFFFF;
-    border-radius: 14px;
+    border-radius: 24px;
     padding: 16px;
     border: 1px solid #E2E8F0;
 }
@@ -883,7 +1335,7 @@ export default {
 .form-search-input {
     border: 1px solid #E2E8F0;
     border-radius: 999px;
-    padding: 7px 16px 7px 38px;
+    padding: 7px 36px 7px 38px;
     font-size: 0.8rem;
     background-color: #F0FDFA;
     color: #1F2937;
@@ -952,8 +1404,8 @@ export default {
 }
 
 .avatar-wrap {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
 }
 
@@ -967,8 +1419,8 @@ export default {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background-color: #14B8A6;
     border: 1.5px solid #FFFFFF;
@@ -1008,8 +1460,9 @@ export default {
 
 /* Pagination */
 .btn-page-nav {
-    width: 28px;
+    min-width: 28px;
     height: 28px;
+    padding: 0 6px;
     border: 1px solid #E2E8F0;
     background: #FFFFFF;
     color: #64748B;
@@ -1023,7 +1476,12 @@ export default {
     transition: all 0.15s;
 }
 
-.btn-page-nav:hover {
+.btn-page-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-page-nav:hover:not(:disabled) {
     background: #F0FDFA;
     border-color: #14B8A6;
     color: #0F766E;
@@ -1038,13 +1496,13 @@ export default {
 
 /* Detailed Dossier Card */
 .btn-icon-subtle {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 1px solid #E2E8F0;
     background: #FFFFFF;
     color: #64748B;
-    font-size: 1rem;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1059,8 +1517,8 @@ export default {
 }
 
 .dossier-avatar-wrap {
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
 }
 
 .dossier-avatar {
@@ -1074,15 +1532,15 @@ export default {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background-color: #0F766E;
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 12px;
     border: 1.5px solid #FFFFFF;
 }
 
@@ -1109,6 +1567,7 @@ export default {
 }
 
 .pax-emerald { background-color: #CCFBF1; color: #0F766E; }
+.pax-warning { background-color: #FEF3C7; color: #B45309; }
 .pax-teal { background-color: #14B8A6; color: #134E4A; }
 .pax-info { background-color: #DBEAFE; color: #1D4ED8; }
 
@@ -1125,6 +1584,8 @@ export default {
 /* Utilities & Semantic Status Badges */
 .text-emerald { color: #0F766E !important; }
 .bg-emerald-soft { background-color: #CCFBF1 !important; }
+.bg-light-soft { background-color: #F0FDFA !important; }
+.border-emerald { border-color: #0F766E !important; }
 .text-star { color: #F59E0B !important; }
 
 .badge-teal-soft {
@@ -1151,6 +1612,12 @@ export default {
     border: 1px solid #BFDBFE !important;
 }
 
+.badge-status-warning {
+    background-color: #FEF3C7 !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+}
+
 .btn-emerald-primary {
     background-color: #0F766E !important;
     border: 1px solid #0F766E !important;
@@ -1164,9 +1631,24 @@ export default {
     color: #FFFFFF !important;
 }
 
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.2s ease; }
+
 .font-9 { font-size: 0.6rem !important; }
 .font-10 { font-size: 0.65rem !important; }
 .font-11 { font-size: 0.7rem !important; }
 .font-12 { font-size: 0.76rem !important; }
 .font-13 { font-size: 0.82rem !important; }
+.font-14 { font-size: 0.88rem !important; }
+.font-15 { font-size: 0.94rem !important; }
+.font-16 { font-size: 1rem !important; }
+.font-40 { font-size: 2.5rem !important; }
+
+@media (min-width: 992px) {
+    #dossierKhachHang {
+        position: sticky;
+        top: 85px;
+        align-self: flex-start;
+    }
+}
 </style>

@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('voucher_tours', function (Blueprint $table) {
-            $table->unsignedBigInteger('ma_voucher');
-            $table->unsignedBigInteger('ma_tour');
+            $table->string('ma_voucher', 50);
+            $table->string('ma_tour', 50);
             $table->timestamps();
 
             $table->primary(['ma_voucher', 'ma_tour']);
