@@ -8,7 +8,7 @@
                     <!-- Avatar with gradient ring and verified badge -->
                     <div class="profile-avatar-wrapper position-relative flex-shrink-0">
                         <img 
-                            :src="profile.avatar" 
+                            :src="hoSo.anhDaiDien" 
                             alt="Avatar" 
                             class="profile-avatar-img rounded-circle object-fit-cover"
                         />
@@ -20,38 +20,34 @@
                     <!-- User Info Details -->
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                            <h1 class="h3 fw-bold text-dark mb-0">{{ profile.ho_va_ten }}</h1>
+                            <h1 class="h3 fw-bold text-dark mb-0">{{ hoSo.ho_va_ten }}</h1>
                             <span class="badge-explorer-pill">
-                                <i class="bx bx-shield-quarter me-1"></i>{{ profile.hang_thanh_vien }}
+                                <i class="bx bx-shield-quarter me-1"></i>{{ hoSo.hang_thanh_vien }}
                             </span>
                         </div>
 
                         <!-- Email, Phone, Location row with bullets -->
                         <div class="profile-meta-row d-flex align-items-center flex-wrap gap-2 text-muted small mb-2">
-                            <span><i class="bx bx-envelope me-1 text-primary"></i>{{ profile.email }}</span>
+                            <span><i class="bx bx-envelope me-1 text-primary"></i>{{ hoSo.email }}</span>
                             <span class="meta-dot">•</span>
-                            <span><i class="bx bx-mobile-alt me-1 text-primary"></i>{{ profile.so_dien_thoai }}</span>
+                            <span><i class="bx bx-mobile-alt me-1 text-primary"></i>{{ hoSo.so_dien_thoai }}</span>
                             <span class="meta-dot">•</span>
-                            <span><i class="bx bx-map me-1 text-danger"></i>{{ profile.dia_chi }}</span>
+                            <span><i class="bx bx-map me-1 text-danger"></i>{{ hoSo.dia_chi }}</span>
                         </div>
 
                         <!-- Bio / Objective -->
                         <p class="profile-bio-text text-secondary small mb-0">
-                            <strong>Mục tiêu:</strong> {{ profile.muc_tieu }}
+                            <strong>Mục tiêu:</strong> {{ hoSo.muc_tieu }}
                         </p>
                     </div>
                 </div>
 
                 <!-- Right Action Buttons -->
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-edit-profile rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2" @click="openEditProfileModal">
-                        <i class="bx bx-edit font-18"></i>
-                        <span>Sửa Thông Tin</span>
+                    <button type="button" class="btn btn-edit-profile rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2" @click="moModalChiTietHoSo">
+                        <i class="bx bx-show font-18"></i>
+                        <span>Xem Chi Tiết</span>
                     </button>
-                    <router-link to="/client/ai-travel-planner" class="btn btn-create-trip rounded-pill px-3 py-2 fw-bold text-white d-flex align-items-center gap-2 text-decoration-none">
-                        <i class="bx bx-calendar-plus font-18"></i>
-                        <span>Tạo Lịch Trình Mới</span>
-                    </router-link>
                 </div>
             </div>
 
@@ -63,9 +59,9 @@
                         <i class="bx bx-bot"></i>
                     </div>
                     <div>
-                        <div class="stat-mini-val">06</div>
+                        <div class="stat-mini-val">{{ String(thongKe.lich_trinh_count).padStart(2, '0') }}</div>
                         <div class="stat-mini-label">Lịch Trình AI Đã Lập</div>
-                        <div class="stat-mini-sub text-pink">Tiết kiệm ~24h</div>
+                        <div class="stat-mini-sub text-pink">Đã lưu trữ</div>
                     </div>
                 </div>
 
@@ -75,9 +71,9 @@
                         <i class="bx bx-heart"></i>
                     </div>
                     <div>
-                        <div class="stat-mini-val">14</div>
+                        <div class="stat-mini-val">{{ String(thongKe.yeu_thich_count).padStart(2, '0') }}</div>
                         <div class="stat-mini-label">Điểm Đến Đã Ghim</div>
-                        <div class="stat-mini-sub text-purple">Đà Nẵng &amp; Hội An</div>
+                        <div class="stat-mini-sub text-purple">Đà Nẵng &amp; Lân cận</div>
                     </div>
                 </div>
 
@@ -87,9 +83,9 @@
                         <i class="bx bx-briefcase-alt-2"></i>
                     </div>
                     <div>
-                        <div class="stat-mini-val">03</div>
+                        <div class="stat-mini-val">{{ String(thongKe.dat_tour_count).padStart(2, '0') }}</div>
                         <div class="stat-mini-label">Tour Trải Nghiệm</div>
-                        <div class="stat-mini-sub text-cyan">Hoàn thành 100%</div>
+                        <div class="stat-mini-sub text-cyan">Đơn đã đặt</div>
                     </div>
                 </div>
 
@@ -99,9 +95,9 @@
                         <i class="bx bx-award"></i>
                     </div>
                     <div>
-                        <div class="stat-mini-val">12</div>
+                        <div class="stat-mini-val">{{ String(thongKe.danh_gia_count).padStart(2, '0') }}</div>
                         <div class="stat-mini-label">Đánh Giá &amp; Nhận Xét</div>
-                        <div class="stat-mini-sub text-rose">Huy hiệu Đóng Góp</div>
+                        <div class="stat-mini-sub text-rose">Đóng góp cộng đồng</div>
                     </div>
                 </div>
             </div>
@@ -121,7 +117,7 @@
                 class="btn btn-tab-pill rounded-pill px-4 py-2 small fw-semibold text-secondary d-flex align-items-center gap-2 text-decoration-none"
             >
                 <i class="bx bx-heart"></i>
-                <span>Điểm Yêu Thích (14)</span>
+                <span>Điểm Yêu Thích ({{ thongKe.yeu_thich_count }})</span>
             </router-link>
             <router-link 
                 to="/client/bao-mat-tai-khoan"
@@ -130,30 +126,6 @@
                 <i class="bx bx-shield-quarter"></i>
                 <span>Bảo Mật &amp; Phiên Đăng Nhập</span>
             </router-link>
-        </div>
-
-        <!-- 3. AI ALGORITHM BANNER (THUẬT TOÁN HỌC SÂU & TỐI ƯU HÓA) -->
-        <div class="card algo-banner-card border-0 rounded-4 p-4 mb-4">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div class="d-flex align-items-start gap-3 flex-grow-1" style="max-width: 900px;">
-                    <div class="algo-icon-circle flex-shrink-0">
-                        <i class="bx bx-slider-alt"></i>
-                    </div>
-                    <div>
-                        <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
-                            <h2 class="h6 fw-bold text-dark mb-0">THUẬT TOÁN HỌC SÂU &amp; TỐI ƯU HÓA TUYẾN ĐƯỜNG ĐÀ NẴNG</h2>
-                            <span class="badge-algo-ver">SMARTTRIP AI V2.4</span>
-                        </div>
-                        <p class="algo-desc-text small text-secondary mb-0">
-                            Hệ thống biểu diễn sở thích dưới dạng ma trận trọng số (<code>the_so_thich × muc_do_uu_tien</code>). Khi bấm tạo lịch trình tự động, thuật toán Simulated Annealing &amp; Genetic Algorithm sẽ cân bằng giữa sở thích sao cao, khoảng cách di chuyển thực tế từ OpenStreetMap (OSM) và thời gian hoạt động lý tưởng của từng điểm đến.
-                        </p>
-                    </div>
-                </div>
-
-                <button type="button" class="btn btn-reset-algo rounded-pill px-3 py-2 small fw-semibold" @click="resetToDefault">
-                    Khôi Phục Mặc Định
-                </button>
-            </div>
         </div>
 
         <!-- 4. PREFERENCES 2x2 GRID (4 CATEGORIES) -->
@@ -177,22 +149,22 @@
                     <!-- Items List -->
                     <div class="pref-items-list d-flex flex-column gap-2">
                         <div 
-                            v-for="item in categories.nature.items" 
-                            :key="item.id" 
+                            v-for="muc in danhMucSoThich.thienNhien.danhSach" 
+                            :key="muc.maThe" 
                             class="pref-item-row p-3 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
                         >
                             <div>
-                                <div class="item-name fw-bold text-dark">{{ item.name }}</div>
-                                <div class="item-sub text-muted smaller">{{ item.sub }}</div>
+                                <div class="item-name fw-bold text-dark">{{ muc.ten }}</div>
+                                <div class="item-sub text-muted smaller">{{ muc.moTaPhu }}</div>
                             </div>
                             <!-- Star Rating -->
                             <div class="star-rating-box d-flex align-items-center gap-1">
                                 <i 
-                                    v-for="star in 5" 
-                                    :key="star"
+                                    v-for="sao in 5" 
+                                    :key="sao"
                                     class="bx font-18 cursor-pointer"
-                                    :class="star <= item.rating ? 'bxs-star star-pink' : 'bx-star star-empty'"
-                                    @click="setRating(item, star)"
+                                    :class="sao <= muc.mucDoUuTien ? 'bxs-star star-pink' : 'bx-star star-empty'"
+                                    @click="datMucDoUuTien(muc, sao)"
                                     title="Chỉnh mức độ yêu thích"
                                 ></i>
                             </div>
@@ -220,22 +192,22 @@
                     <!-- Items List -->
                     <div class="pref-items-list d-flex flex-column gap-2">
                         <div 
-                            v-for="item in categories.culture.items" 
-                            :key="item.id" 
+                            v-for="muc in danhMucSoThich.vanHoa.danhSach" 
+                            :key="muc.maThe" 
                             class="pref-item-row p-3 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
                         >
                             <div>
-                                <div class="item-name fw-bold text-dark">{{ item.name }}</div>
-                                <div class="item-sub text-muted smaller">{{ item.sub }}</div>
+                                <div class="item-name fw-bold text-dark">{{ muc.ten }}</div>
+                                <div class="item-sub text-muted smaller">{{ muc.moTaPhu }}</div>
                             </div>
                             <!-- Star Rating -->
                             <div class="star-rating-box d-flex align-items-center gap-1">
                                 <i 
-                                    v-for="star in 5" 
-                                    :key="star"
+                                    v-for="sao in 5" 
+                                    :key="sao"
                                     class="bx font-18 cursor-pointer"
-                                    :class="star <= item.rating ? 'bxs-star star-purple' : 'bx-star star-empty'"
-                                    @click="setRating(item, star)"
+                                    :class="sao <= muc.mucDoUuTien ? 'bxs-star star-purple' : 'bx-star star-empty'"
+                                    @click="datMucDoUuTien(muc, sao)"
                                     title="Chỉnh mức độ yêu thích"
                                 ></i>
                             </div>
@@ -263,22 +235,22 @@
                     <!-- Items List -->
                     <div class="pref-items-list d-flex flex-column gap-2">
                         <div 
-                            v-for="item in categories.food.items" 
-                            :key="item.id" 
+                            v-for="muc in danhMucSoThich.amThuc.danhSach" 
+                            :key="muc.maThe" 
                             class="pref-item-row p-3 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
                         >
                             <div>
-                                <div class="item-name fw-bold text-dark">{{ item.name }}</div>
-                                <div class="item-sub text-muted smaller">{{ item.sub }}</div>
+                                <div class="item-name fw-bold text-dark">{{ muc.ten }}</div>
+                                <div class="item-sub text-muted smaller">{{ muc.moTaPhu }}</div>
                             </div>
                             <!-- Star Rating -->
                             <div class="star-rating-box d-flex align-items-center gap-1">
                                 <i 
-                                    v-for="star in 5" 
-                                    :key="star"
+                                    v-for="sao in 5" 
+                                    :key="sao"
                                     class="bx font-18 cursor-pointer"
-                                    :class="star <= item.rating ? 'bxs-star star-rose' : 'bx-star star-empty'"
-                                    @click="setRating(item, star)"
+                                    :class="sao <= muc.mucDoUuTien ? 'bxs-star star-rose' : 'bx-star star-empty'"
+                                    @click="datMucDoUuTien(muc, sao)"
                                     title="Chỉnh mức độ yêu thích"
                                 ></i>
                             </div>
@@ -306,22 +278,22 @@
                     <!-- Items List -->
                     <div class="pref-items-list d-flex flex-column gap-2">
                         <div 
-                            v-for="item in categories.outdoor.items" 
-                            :key="item.id" 
+                            v-for="muc in danhMucSoThich.ngoaiTroi.danhSach" 
+                            :key="muc.maThe" 
                             class="pref-item-row p-3 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
                         >
                             <div>
-                                <div class="item-name fw-bold text-dark">{{ item.name }}</div>
-                                <div class="item-sub text-muted smaller">{{ item.sub }}</div>
+                                <div class="item-name fw-bold text-dark">{{ muc.ten }}</div>
+                                <div class="item-sub text-muted smaller">{{ muc.moTaPhu }}</div>
                             </div>
                             <!-- Star Rating -->
                             <div class="star-rating-box d-flex align-items-center gap-1">
                                 <i 
-                                    v-for="star in 5" 
-                                    :key="star"
+                                    v-for="sao in 5" 
+                                    :key="sao"
                                     class="bx font-18 cursor-pointer"
-                                    :class="star <= item.rating ? 'bxs-star star-cyan' : 'bx-star star-empty'"
-                                    @click="setRating(item, star)"
+                                    :class="sao <= muc.mucDoUuTien ? 'bxs-star star-cyan' : 'bx-star star-empty'"
+                                    @click="datMucDoUuTien(muc, sao)"
                                     title="Chỉnh mức độ yêu thích"
                                 ></i>
                             </div>
@@ -340,57 +312,93 @@
                     </div>
                     <div>
                         <div class="fw-bold text-dark small">
-                            Độ Tương Thích AI Hiện Tại: <span class="text-pink">{{ compatibilityScore }}%</span>
+                            Độ Tương Thích AI Hiện Tại: <span class="text-pink">{{ diemTuongThich }}%</span>
                         </div>
                         <div class="text-muted smaller">
-                            Lần cập nhật gần nhất: {{ lastUpdatedText }} (Bởi {{ profile.ho_va_ten }})
+                            Lần cập nhật gần nhất: {{ thoiGianCapNhatCuoi }} (Bởi {{ hoSo.ho_va_ten }})
                         </div>
                     </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <button type="button" class="btn btn-retrain-ai rounded-pill px-4 py-2 small fw-bold" @click="retrainAI">
-                        Cho AI Học Lại Từ Đầu
-                    </button>
-                    <button type="button" class="btn btn-save-pref rounded-pill px-4 py-2 small fw-bold text-white d-flex align-items-center gap-2" @click="savePreferences" :disabled="isSaving">
-                        <i class="bx" :class="isSaving ? 'bx-loader-alt bx-spin' : 'bxs-save'"></i>
-                        <span>{{ isSaving ? 'Đang lưu...' : 'Lưu Cập Nhật Sở Thích' }}</span>
+                    <button type="button" class="btn btn-save-pref rounded-pill px-4 py-2 small fw-bold text-white d-flex align-items-center gap-2" @click="luuSoThich()" :disabled="dangLuu">
+                        <i class="bx" :class="dangLuu ? 'bx-loader-alt bx-spin' : 'bxs-save'"></i>
+                        <span>{{ dangLuu ? 'Đang lưu...' : 'Lưu Cập Nhật Sở Thích' }}</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- MODAL: SỬA THÔNG TIN CÁ NHÂN -->
-        <div class="modal fade" id="modalEditProfile" tabindex="-1" aria-hidden="true" ref="editProfileModalRef">
+        <!-- MODAL: CHI TIẾT & CẬP NHẬT THÔNG TIN CÁ NHÂN -->
+        <div class="modal fade" id="modalEditProfile" tabindex="-1" aria-hidden="true" ref="hopThoaiSuaHoSoRef">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header border-0 pb-0">
                         <h5 class="modal-title fw-bold text-dark">
-                            <i class="bx bx-user-circle text-pink me-2"></i>Chỉnh Sửa Hồ Sơ Cá Nhân
+                            <i class="bx bx-user-circle text-pink me-2"></i>{{ cheDoChinhSua ? 'Cập Nhật Thông Tin Cá Nhân' : 'Chi Tiết Hồ Sơ Cá Nhân' }}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-secondary">HỌ VÀ TÊN</label>
-                            <input v-model="editForm.ho_va_ten" type="text" class="form-control rounded-3" placeholder="Nhập họ và tên...">
+                        <div v-if="!cheDoChinhSua" class="d-flex flex-column gap-3">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-4 bg-light border">
+                                <img :src="hoSo.anhDaiDien" alt="Avatar" class="rounded-circle object-fit-cover flex-shrink-0" style="width: 60px; height: 60px; border: 2px solid #17BEBB;">
+                                <div class="min-w-0">
+                                    <div class="fw-bold text-dark fs-6 text-truncate">{{ hoSo.ho_va_ten }}</div>
+                                    <span class="badge-explorer-pill mt-1 d-inline-block">{{ hoSo.hang_thanh_vien }}</span>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-4 border bg-white d-flex flex-column gap-2 small">
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="text-muted">Email:</span>
+                                    <strong class="text-dark text-end">{{ hoSo.email || 'Chưa cập nhật' }}</strong>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="text-muted">Số điện thoại:</span>
+                                    <strong class="text-dark text-end">{{ hoSo.so_dien_thoai }}</strong>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2">
+                                    <span class="text-muted">Khu vực / Địa chỉ:</span>
+                                    <strong class="text-dark text-end">{{ hoSo.dia_chi }}</strong>
+                                </div>
+                                <div class="pt-2 border-top">
+                                    <span class="text-muted d-block mb-1">Mục tiêu du lịch &amp; phong cách:</span>
+                                    <p class="text-dark mb-0 fw-medium">{{ hoSo.muc_tieu }}</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
-                            <input v-model="editForm.so_dien_thoai" type="text" class="form-control rounded-3" placeholder="Nhập số điện thoại...">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-secondary">KHU VỰC / ĐỊA CHỈ</label>
-                            <input v-model="editForm.dia_chi" type="text" class="form-control rounded-3" placeholder="VD: Hải Châu, Đà Nẵng">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-secondary">MỤC TIÊU DU LỊCH &amp; PHONG CÁCH</label>
-                            <textarea v-model="editForm.muc_tieu" rows="3" class="form-control rounded-3" placeholder="Ghi chú gu trải nghiệm..."></textarea>
+
+                        <div v-else>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">HỌ VÀ TÊN</label>
+                                <input v-model="bieuMauSua.ho_va_ten" type="text" class="form-control rounded-3" placeholder="Nhập họ và tên...">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
+                                <input v-model="bieuMauSua.so_dien_thoai" type="text" class="form-control rounded-3" placeholder="Nhập số điện thoại...">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">KHU VỰC / ĐỊA CHỈ</label>
+                                <input v-model="bieuMauSua.dia_chi" type="text" class="form-control rounded-3" placeholder="VD: Hải Châu, Đà Nẵng">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">MỤC TIÊU DU LỊCH &amp; PHONG CÁCH</label>
+                                <textarea v-model="bieuMauSua.muc_tieu" rows="3" class="form-control rounded-3" placeholder="Ghi chú gu trải nghiệm..."></textarea>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer border-0 pt-0">
-                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
-                        <button type="button" class="btn btn-save-pref text-white rounded-pill px-4" @click="saveProfileModal">Lưu thay đổi</button>
+                        <template v-if="!cheDoChinhSua">
+                            <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-save-pref text-white rounded-pill px-4 fw-bold d-flex align-items-center gap-1" @click="batCheDoChinhSua">
+                                <i class="bx bx-edit"></i>
+                                <span>Cập Nhật Thông Tin</span>
+                            </button>
+                        </template>
+                        <template v-else>
+                            <button type="button" class="btn btn-light border rounded-pill px-4" @click="cheDoChinhSua = false">Quay Lại</button>
+                            <button type="button" class="btn btn-save-pref text-white rounded-pill px-4 fw-bold" @click="luuHoSoCaNhan">Lưu thay đổi</button>
+                        </template>
                     </div>
                 </div>
             </div>
@@ -399,161 +407,217 @@
 </template>
 
 <script>
+import api from '@/axios';
+
 export default {
     name: 'HoSoSoThichComponent',
     data() {
         return {
-            isSaving: false,
-            modalInstance: null,
-            lastUpdatedText: 'Hôm nay, 14:20',
-
-            // Profile info matching screenshot
-            profile: {
-                ho_va_ten: 'Trần Minh Anh',
-                email: 'minhanh.danang@gmail.com',
-                so_dien_thoai: '(+84) 934 888 234',
-                dia_chi: 'Hải Châu, Đà Nẵng',
-                hang_thanh_vien: 'Du Khách Năng Động (Level 3 Explorer)',
-                muc_tieu: 'Chinh phục toàn bộ các cung đường biển & ẩm thực đường phố miền Trung với sự hỗ trợ của thuật toán tối ưu đa tiêu chí.',
-                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80'
+            dangLuu: false,
+            cheDoChinhSua: false,
+            doiTuongModal: null,
+            thoiGianCapNhatCuoi: 'Đang tải...',
+            thongKe: {
+                lich_trinh_count: 0,
+                yeu_thich_count: 0,
+                dat_tour_count: 0,
+                danh_gia_count: 0
             },
 
-            editForm: {
+            hoSo: {
+                ho_va_ten: 'Đang tải...',
+                email: '',
+                so_dien_thoai: 'Chưa cập nhật',
+                dia_chi: 'Đà Nẵng',
+                hang_thanh_vien: 'Thành viên SmartTrip',
+                muc_tieu: 'Khám phá Đà Nẵng cá nhân hóa theo sở thích và tối ưu lịch trình thông minh.',
+                anhDaiDien: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80'
+            },
+
+            bieuMauSua: {
                 ho_va_ten: '',
                 so_dien_thoai: '',
                 dia_chi: '',
                 muc_tieu: ''
             },
 
-            // 4 Categories with items & ratings
-            categories: {
-                nature: {
-                    items: [
-                        { id: 101, name: 'Núi & Rừng Nguyên Sinh Sơn Trà', sub: 'Voọc chà vá chân nâu, Đỉnh Bàn Cờ', rating: 5 },
-                        { id: 102, name: 'Biển Mỹ Khê & Lặn Biển Cù Lao Chàm', sub: 'Bãi tắm top thế giới, lặn san hô', rating: 5 },
-                        { id: 103, name: 'Thác Suối Mơ & Hòa Phú Thành', sub: 'Trượt thác, picnic sông suối dã ngoại', rating: 3 }
-                    ]
-                },
-                culture: {
-                    items: [
-                        { id: 201, name: 'Phố Cổ Hội An & Làng Gốm Thanh Hà', sub: 'Đèn lồng, thuyền hoa đăng sông Hoài', rating: 4 },
-                        { id: 202, name: 'Bảo Tàng Điêu Khắc Chăm & Cổ Viện', sub: 'Lịch sử Chăm Pa thế kỷ VII-XV', rating: 3 },
-                        { id: 203, name: 'Chùa Linh Ứng & Quần Thể Ngũ Hành Sơn', sub: 'Tượng Phật Bà 67m, Động Huyền Không', rating: 4 }
-                    ]
-                },
-                food: {
-                    items: [
-                        { id: 301, name: 'Món Ngon (Bánh Tráng Thịt Heo, Mì Quảng)', sub: 'Quán Mậu, Bà Vị, Bún Chả Cá 109', rating: 5 },
-                        { id: 302, name: 'Chợ Đêm Sơn Trà & Phố Đi Bộ Bạch Đằng', sub: 'Hải sản xiên que, cầu Rồng phun lửa', rating: 5 },
-                        { id: 303, name: 'Cafe View Biển & Sky Lounge Ngắm Sông Hàn', sub: 'Check-in hoàng hôn, ngắm thành phố đêm', rating: 4 }
-                    ]
-                },
-                outdoor: {
-                    items: [
-                        { id: 401, name: 'Chèo SUP Ngắm Bình Minh Bán Đảo', sub: 'Bãi Bụt, Hòn Sụp, biển Mỹ Khê', rating: 5 },
-                        { id: 402, name: 'Trekking Đỉnh Bàn Cờ & Hải Đăng Tiên Sa', sub: 'Độ khó vừa phải, tầm nhìn 360 độ', rating: 3 },
-                        { id: 403, name: 'Beach Bar & Nhạc Acoustic Dọc Biển', sub: 'Dana Beach Club, Esco Beach Chill', rating: 2 }
-                    ]
-                }
+            // 4 nhóm sở thích liên kết trực tiếp với bảng the_so_thichs & so_thich_du_khachs
+            danhMucSoThich: {
+                thienNhien: { danhSach: [] },
+                vanHoa: { danhSach: [] },
+                amThuc: { danhSach: [] },
+                ngoaiTroi: { danhSach: [] }
             }
         };
     },
     computed: {
-        compatibilityScore() {
-            let totalStars = 0;
-            let count = 0;
-            Object.values(this.categories).forEach(cat => {
-                cat.items.forEach(item => {
-                    totalStars += item.rating;
-                    count++;
+        diemTuongThich() {
+            let tongSao = 0;
+            let soLuong = 0;
+            Object.values(this.danhMucSoThich).forEach(nhom => {
+                nhom.danhSach.forEach(muc => {
+                    tongSao += muc.mucDoUuTien;
+                    soLuong++;
                 });
             });
-            const avg = totalStars / (count * 5);
-            return (avg * 100).toFixed(1);
+            if (soLuong === 0) return '0.0';
+            const trungBinh = tongSao / (soLuong * 5);
+            return (trungBinh * 100).toFixed(1);
         }
     },
     mounted() {
-        if (window.bootstrap && this.$refs.editProfileModalRef) {
-            this.modalInstance = new window.bootstrap.Modal(this.$refs.editProfileModalRef);
+        if (window.bootstrap && this.$refs.hopThoaiSuaHoSoRef) {
+            this.doiTuongModal = new window.bootstrap.Modal(this.$refs.hopThoaiSuaHoSoRef);
         }
+        this.taiDuLieuSoThich();
     },
     methods: {
-        setRating(item, star) {
-            item.rating = star;
+        taiDuLieuSoThich() {
+            api.get('/api/khach-hang/so-thich/get-data')
+                .then(res => {
+                    if (res.data.status && res.data.data) {
+                        const duLieu = res.data.data;
+                        if (duLieu.stats) {
+                            this.thongKe = duLieu.stats;
+                        }
+                        if (duLieu.last_updated) {
+                            this.thoiGianCapNhatCuoi = duLieu.last_updated;
+                        }
+                        const nguoiDung = duLieu.user;
+                        if (nguoiDung) {
+                            if (nguoiDung.ho_va_ten) this.hoSo.ho_va_ten = nguoiDung.ho_va_ten;
+                            if (nguoiDung.email) this.hoSo.email = nguoiDung.email;
+                            this.hoSo.so_dien_thoai = nguoiDung.so_dien_thoai || 'Chưa cập nhật';
+                            this.hoSo.dia_chi = nguoiDung.dia_chi || 'Đà Nẵng';
+                            if (nguoiDung.anh_dai_dien) this.hoSo.anhDaiDien = nguoiDung.anh_dai_dien;
+                        }
+
+                        // Map real DB tags (ma_the 1..10) into the 4 UI categories
+                        const danhSachThe = duLieu.tags || [];
+                        const chuyenThanhMuc = the => ({
+                            maThe: the.ma_the,
+                            ten: the.ten_the,
+                            moTaPhu: the.mo_ta || 'Sở thích du lịch cá nhân hóa',
+                            mucDoUuTien: Number(the.muc_do_uu_tien || 3)
+                        });
+
+                        const theThienNhien = danhSachThe.filter(the => the.nhom_the === 'thien_nhien');
+                        const theVanHoa = danhSachThe.filter(the => the.nhom_the === 'van_hoa' && !the.ten_the.toLowerCase().includes('ẩm thực'));
+                        const theAmThuc = danhSachThe.filter(the => the.ten_the.toLowerCase().includes('ẩm thực') || the.ten_the.toLowerCase().includes('cafe') || the.ten_the.toLowerCase().includes('đêm'));
+                        const dsIdDaDung = new Set([...theThienNhien, ...theVanHoa, ...theAmThuc].map(the => the.ma_the));
+                        const theNgoaiTroi = danhSachThe.filter(the => !dsIdDaDung.has(the.ma_the));
+
+                        this.danhMucSoThich = {
+                            thienNhien: { danhSach: theThienNhien.map(chuyenThanhMuc) },
+                            vanHoa: { danhSach: theVanHoa.map(chuyenThanhMuc) },
+                            amThuc: { danhSach: theAmThuc.map(chuyenThanhMuc) },
+                            ngoaiTroi: { danhSach: theNgoaiTroi.map(chuyenThanhMuc) }
+                        };
+                    }
+                })
+                .catch(() => {});
         },
-        openEditProfileModal() {
-            this.editForm = {
-                ho_va_ten: this.profile.ho_va_ten,
-                so_dien_thoai: this.profile.so_dien_thoai,
-                dia_chi: this.profile.dia_chi,
-                muc_tieu: this.profile.muc_tieu
-            };
-            if (this.modalInstance) {
-                this.modalInstance.show();
+        datMucDoUuTien(muc, soSao) {
+            muc.mucDoUuTien = soSao;
+        },
+        moModalChiTietHoSo() {
+            this.cheDoChinhSua = false;
+            if (this.doiTuongModal) {
+                this.doiTuongModal.show();
             } else {
-                const el = document.getElementById('modalEditProfile');
-                if (el && window.bootstrap) {
-                    new window.bootstrap.Modal(el).show();
+                const phanTuModal = document.getElementById('modalEditProfile');
+                if (phanTuModal && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(phanTuModal).show();
                 }
             }
         },
-        saveProfileModal() {
-            this.profile.ho_va_ten = this.editForm.ho_va_ten;
-            this.profile.so_dien_thoai = this.editForm.so_dien_thoai;
-            this.profile.dia_chi = this.editForm.dia_chi;
-            this.profile.muc_tieu = this.editForm.muc_tieu;
-
-            if (this.modalInstance) {
-                this.modalInstance.hide();
-            }
-
-            if (this.$toast) {
-                this.$toast.success('Đã cập nhật thông tin cá nhân thành công!');
-            }
+        batCheDoChinhSua() {
+            this.bieuMauSua = {
+                ho_va_ten: this.hoSo.ho_va_ten,
+                so_dien_thoai: this.hoSo.so_dien_thoai === 'Chưa cập nhật' ? '' : this.hoSo.so_dien_thoai,
+                dia_chi: this.hoSo.dia_chi,
+                muc_tieu: this.hoSo.muc_tieu
+            };
+            this.cheDoChinhSua = true;
         },
-        resetToDefault() {
-            this.categories.nature.items[0].rating = 5;
-            this.categories.nature.items[1].rating = 5;
-            this.categories.nature.items[2].rating = 3;
-
-            this.categories.culture.items[0].rating = 4;
-            this.categories.culture.items[1].rating = 3;
-            this.categories.culture.items[2].rating = 4;
-
-            this.categories.food.items[0].rating = 5;
-            this.categories.food.items[1].rating = 5;
-            this.categories.food.items[2].rating = 4;
-
-            this.categories.outdoor.items[0].rating = 5;
-            this.categories.outdoor.items[1].rating = 3;
-            this.categories.outdoor.items[2].rating = 2;
-
-            if (this.$toast) {
-                this.$toast.info('Đã khôi phục các trọng số sở thích về mặc định.');
-            }
-        },
-        retrainAI() {
-            if (this.$toast) {
-                this.$toast.info('AI đang nạp lại ma trận sở thích và tối ưu lại các tuyến đường...');
-            }
-            setTimeout(() => {
-                const now = new Date();
-                this.lastUpdatedText = `Hôm nay, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-                if (this.$toast) {
-                    this.$toast.success('AI đã hoàn tất quá trình huấn luyện lại mô hình đề xuất cá nhân!');
+        moModalSuaHoSo() {
+            this.batCheDoChinhSua();
+            if (this.doiTuongModal) {
+                this.doiTuongModal.show();
+            } else {
+                const phanTuModal = document.getElementById('modalEditProfile');
+                if (phanTuModal && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(phanTuModal).show();
                 }
-            }, 800);
+            }
         },
-        savePreferences() {
-            this.isSaving = true;
-            setTimeout(() => {
-                this.isSaving = false;
-                const now = new Date();
-                this.lastUpdatedText = `Hôm nay, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-                if (this.$toast) {
-                    this.$toast.success('Đã lưu cập nhật ma trận sở thích thành công! Thuật toán AI đã sẵn sàng.');
+        luuHoSoCaNhan() {
+            api.post('/api/khach-hang/ho-so/update', {
+                ho_va_ten: this.bieuMauSua.ho_va_ten,
+                so_dien_thoai: this.bieuMauSua.so_dien_thoai,
+                dia_chi: this.bieuMauSua.dia_chi
+            }).then(res => {
+                if (res.data.status) {
+                    this.hoSo.ho_va_ten = this.bieuMauSua.ho_va_ten;
+                    this.hoSo.so_dien_thoai = this.bieuMauSua.so_dien_thoai || 'Chưa cập nhật';
+                    this.hoSo.dia_chi = this.bieuMauSua.dia_chi || 'Đà Nẵng';
+                    this.hoSo.muc_tieu = this.bieuMauSua.muc_tieu;
+                    if (this.$toast) this.$toast.success(res.data.message || 'Đã cập nhật thông tin cá nhân thành công!');
+                } else {
+                    if (this.$toast) this.$toast.error(res.data.message || 'Lỗi cập nhật hồ sơ');
                 }
-            }, 600);
+            }).catch(() => {
+                if (this.$toast) this.$toast.error('Không thể kết nối máy chủ!');
+            }).finally(() => {
+                if (this.doiTuongModal) {
+                    this.doiTuongModal.hide();
+                }
+            });
+        },
+        khoiPhucMacDinh() {
+            Object.values(this.danhMucSoThich).forEach(nhom => {
+                nhom.danhSach.forEach(muc => {
+                    muc.mucDoUuTien = 3;
+                });
+            });
+            if (this.$toast) {
+                this.$toast.info('Đã đưa các trọng số sở thích về mức trung bình (3 sao). Nhấn Lưu để áp dụng!');
+            }
+        },
+        huanLuyenLaiAi() {
+            this.luuSoThich('AI đã nạp lại ma trận sở thích và cập nhật mô hình đề xuất cá nhân!');
+        },
+        luuSoThich(thongBaoTuyChinh = null) {
+            this.dangLuu = true;
+
+            const danhSachUuTien = [];
+            Object.values(this.danhMucSoThich).forEach(nhom => {
+                nhom.danhSach.forEach(muc => {
+                    danhSachUuTien.push({
+                        ma_the: muc.maThe,
+                        muc_do_uu_tien: muc.mucDoUuTien
+                    });
+                });
+            });
+
+            api.post('/api/khach-hang/so-thich/luu', { preferences: danhSachUuTien })
+                .then(res => {
+                    const hienTai = new Date();
+                    this.thoiGianCapNhatCuoi = `Hôm nay, ${hienTai.getHours().toString().padStart(2, '0')}:${hienTai.getMinutes().toString().padStart(2, '0')}`;
+                    if (res.data.status) {
+                        if (this.$toast) {
+                            this.$toast.success(thongBaoTuyChinh || res.data.message || 'Đã lưu cập nhật ma trận sở thích thành công!');
+                        }
+                    } else {
+                        if (this.$toast) this.$toast.error(res.data.message || 'Lưu sở thích thất bại.');
+                    }
+                })
+                .catch(() => {
+                    if (this.$toast) this.$toast.error('Lỗi kết nối máy chủ!');
+                })
+                .finally(() => {
+                    this.dangLuu = false;
+                });
         }
     }
 };
