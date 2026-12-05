@@ -125,13 +125,6 @@ class DoiTacKhachHangController extends Controller
                 ->filter(fn($n) => !empty($n) && !str_contains($n, 'SmartTrip'))
                 ->values()
                 ->all();
-            if (empty($notes)) {
-                $notes = [
-                    'Khách hàng thành viên đặt tour trực tuyến trên hệ thống SmartTrip Danang.',
-                    'Số điện thoại liên hệ xác nhận dịch vụ: ' . ($first->so_dien_thoai ?: '0905.xxx.xxx'),
-                    'Thanh toán điện tử đầy đủ qua cổng thanh toán bảo mật sàn.'
-                ];
-            }
 
             // Đánh giá thực tế của khách hàng nếu có
             $userReviews = $reviewsByUser->get($userId);
@@ -144,12 +137,6 @@ class DoiTacKhachHangController extends Controller
                     'ngay'     => 'Đánh giá lúc ' . date('d/m/Y', strtotime($rev->created_at)),
                     'tour_id'  => $rev->ma_tour
                 ];
-            } else {
-                $reviewData = [
-                    'so_sao'   => 5,
-                    'noi_dung' => 'Dịch vụ tour du lịch rất chuyên nghiệp, đúng giờ và chu đáo. Nhân viên hỗ trợ nhiệt tình!',
-                    'ngay'     => 'Trải nghiệm tour ' . ($first->ten_tour ?? 'Đà Nẵng')
-                ];
             }
 
             // Phân loại khách hàng đặt tour
@@ -161,10 +148,9 @@ class DoiTacKhachHangController extends Controller
                 'id'                   => 'KH-' . str_pad((string)$userNum, 5, '0', STR_PAD_LEFT),
                 'ma_nguoi_dung'        => $userId,
                 'ho_ten'               => $first->ho_va_ten ?: 'Khách Hàng',
-                'email'                => $first->email ?: 'khachhang@danang.gov.vn',
-                'sdt'                  => $first->so_dien_thoai ?: 'Chưa cập nhật',
-                'dia_chi'              => $first->dia_chi ?: 'TP. Đà Nẵng',
-                'cccd'                 => '048' . str_pad((string)(($userNum * 281 + 1000) % 1000000000), 9, '0', STR_PAD_LEFT),
+                'email'                => $first->email,
+                'sdt'                  => $first->so_dien_thoai,
+                'dia_chi'              => $first->dia_chi,
                 'avatar'               => $first->anh_dai_dien ?: ('https://ui-avatars.com/api/?name=' . urlencode($first->ho_va_ten ?: 'User') . '&background=0f766e&color=fff&size=200'),
                 'hang_tv'              => $hangTv,
                 'tier_code'            => $tierCode,
@@ -196,7 +182,7 @@ class DoiTacKhachHangController extends Controller
             ->whereIn('ma_tour', $tourIds)
             ->where('trang_thai', 1)
             ->avg('so_sao');
-        $csatRate = $avgScore ? round((float)$avgScore, 2) : 4.90;
+        $csatRate = $avgScore !== null ? round((float)$avgScore, 2) : 0;
 
         $topSpender = !empty($customersList) ? $customersList[0] : null;
 

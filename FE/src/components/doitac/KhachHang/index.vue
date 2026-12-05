@@ -128,7 +128,7 @@
                 <input 
                     type="text" 
                     class="form-control form-search-input" 
-                    placeholder="Tìm theo tên, SĐT, email, mã CCCD..." 
+                    placeholder="Tìm theo tên, SĐT, email, mã khách hàng..."
                     v-model="tuKhoaTimKiem"
                     @input="trangHienTai = 1"
                 />
@@ -355,9 +355,6 @@
                                 <span class="badge bg-light text-dark px-3 py-1 border">
                                     <i class="bx bx-phone me-1 text-emerald"></i>{{ khachHangDangChon.sdt }}
                                 </span>
-                                <span class="badge bg-light text-dark px-3 py-1 border font-monospace">
-                                    <i class="bx bx-id-card me-1 text-emerald"></i>CCCD: {{ khachHangDangChon.cccd }}
-                                </span>
                                 <span class="badge bg-light text-dark px-3 py-1 border" v-if="khachHangDangChon.dia_chi">
                                     <i class="bx bx-map-pin me-1 text-emerald"></i>{{ khachHangDangChon.dia_chi }}
                                 </span>
@@ -477,15 +474,9 @@
                                 <input type="email" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.email" placeholder="email@gmail.com" />
                             </div>
                         </div>
-                        <div class="row g-3 mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label font-12 fw-bold text-dark">Số CCCD / Hộ Chiếu</label>
-                                <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.cccd" placeholder="0480xxxxxxxx" />
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label font-12 fw-bold text-dark">Địa Chỉ</label>
-                                <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.dia_chi" placeholder="Quận Hải Châu, Đà Nẵng" />
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label font-12 fw-bold text-dark">Địa Chỉ</label>
+                            <input type="text" class="form-control rounded-3 font-13" v-model="bieuMauKhachHang.dia_chi" placeholder="Quận Hải Châu, Đà Nẵng" />
                         </div>
                         <div>
                             <label class="form-label font-12 fw-bold text-dark">Ghi Chú Yêu Cầu Riêng</label>
@@ -638,7 +629,7 @@ export default {
             duLieuKpi: {
                 tong_khach_hang: 0,
                 retention_rate: 0,
-                csat_trung_binh: 4.9,
+                csat_trung_binh: 0,
                 chi_tieu_cao_nhat: 0,
                 ten_khach_top: 'Đang cập nhật'
             },
@@ -660,7 +651,6 @@ export default {
                 ho_ten: '',
                 sdt: '',
                 email: '',
-                cccd: '',
                 dia_chi: '',
                 ghi_chu: ''
             }
@@ -715,7 +705,6 @@ export default {
                     (khach.ho_ten && khach.ho_ten.toLowerCase().includes(tuKhoa)) || 
                     (khach.email && khach.email.toLowerCase().includes(tuKhoa)) || 
                     (khach.sdt && khach.sdt.includes(tuKhoa)) ||
-                    (khach.cccd && khach.cccd.includes(tuKhoa)) ||
                     (khach.id && khach.id.toLowerCase().includes(tuKhoa))
                 );
             }
@@ -900,21 +889,28 @@ export default {
                     return;
                 }
 
-                const tieuDeCot = ['STT', 'Mã Khách Hàng', 'Họ Và Tên', 'Số Điện Thoại', 'Email', 'CCCD', 'Phân Hạng', 'Số Chuyến Đã Đi', 'Tổng Chi Tiêu', 'Chuyến Gần Nhất'];
+                const tieuDeCot = ['STT', 'Mã Khách Hàng', 'Họ Và Tên', 'Số Điện Thoại', 'Email', 'Phân Hạng', 'Số Chuyến Đã Đi', 'Tổng Chi Tiêu', 'Chuyến Gần Nhất'];
+                const taoOcsv = giaTri => {
+                    const chuoi = String(giaTri ?? '');
+                    const coTheLaCongThuc = typeof giaTri === 'string' && /^[\t\r\n ]*[=+\-@]/.test(chuoi);
+                    const giaTriAnToan = coTheLaCongThuc ? `'${chuoi}` : chuoi;
+                    return `"${giaTriAnToan.replace(/"/g, '""')}"`;
+                };
                 const cacDong = duLieu.map((muc, chiSo) => [
                     chiSo + 1,
                     muc.id,
-                    `"${(muc.ho_ten || '').replace(/"/g, '""')}"`,
-                    `"${(muc.sdt || '').replace(/"/g, '""')}"`,
-                    `"${(muc.email || '').replace(/"/g, '""')}"`,
-                    `"${(muc.cccd || '').replace(/"/g, '""')}"`,
-                    `"${(muc.hang_tv || '').replace(/"/g, '""')}"`,
-                    muc.da_di || 1,
-                    `"${(muc.tong_chi_tieu || '').replace(/"/g, '""')}"`,
-                    `"${(muc.lan_dat_gan_nhat || '').replace(/"/g, '""')}"`
+                    muc.ho_ten,
+                    muc.sdt,
+                    muc.email,
+                    muc.hang_tv,
+                    muc.da_di ?? 0,
+                    muc.raw_chi_tieu ?? 0,
+                    muc.lan_dat_gan_nhat
                 ]);
 
-                const noiDungCsv = '\uFEFF' + [tieuDeCot.join(','), ...cacDong.map(dong => dong.join(','))].join('\n');
+                const noiDungCsv = '\uFEFF' + [tieuDeCot, ...cacDong]
+                    .map(dong => dong.map(taoOcsv).join(','))
+                    .join('\r\n');
                 const tepCsv = new Blob([noiDungCsv], { type: 'text/csv;charset=utf-8;' });
                 const duongDan = window.URL.createObjectURL(tepCsv);
                 const theLienKet = document.createElement('a');
@@ -923,7 +919,7 @@ export default {
                 document.body.appendChild(theLienKet);
                 theLienKet.click();
                 document.body.removeChild(theLienKet);
-                window.URL.revokeObjectURL(duongDan);
+                window.setTimeout(() => window.URL.revokeObjectURL(duongDan), 1000);
 
                 this.hienThongBao('Xuất danh sách khách hàng CRM thành công!', 'success');
             } catch (loi) {
@@ -939,7 +935,6 @@ export default {
                 ho_ten: '',
                 sdt: '',
                 email: '',
-                cccd: '',
                 dia_chi: '',
                 ghi_chu: ''
             };
@@ -956,7 +951,6 @@ export default {
                 ho_ten: this.khachHangDangChon.ho_ten,
                 sdt: this.khachHangDangChon.sdt,
                 email: this.khachHangDangChon.email,
-                cccd: this.khachHangDangChon.cccd,
                 dia_chi: this.khachHangDangChon.dia_chi || '',
                 ghi_chu: Array.isArray(this.khachHangDangChon.ghi_chu) ? this.khachHangDangChon.ghi_chu.join('\n') : ''
             };
@@ -998,16 +992,15 @@ export default {
                     id: maMoi,
                     ma_nguoi_dung: Date.now(),
                     ho_ten: this.bieuMauKhachHang.ho_ten.trim(),
-                    email: this.bieuMauKhachHang.email.trim() || 'khach@gmail.com',
+                    email: this.bieuMauKhachHang.email.trim(),
                     sdt: this.bieuMauKhachHang.sdt.trim(),
-                    cccd: this.bieuMauKhachHang.cccd.trim() || '048099000***',
-                    dia_chi: this.bieuMauKhachHang.dia_chi.trim() || 'TP. Đà Nẵng',
+                    dia_chi: this.bieuMauKhachHang.dia_chi.trim(),
                     avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(this.bieuMauKhachHang.ho_ten)}&background=0f766e&color=fff&size=200`,
                     hang_tv: 'Đồng',
                     tier_code: 'BRONZE',
                     badge_class: 'tier-bronze',
-                    da_di: 1,
-                    lan_dat_gan_nhat: 'Hồ sơ mới tạo',
+                    da_di: 0,
+                    lan_dat_gan_nhat: '',
                     ngay_dat: 'Hôm nay',
                     tong_chi_tieu: '0 đ',
                     raw_chi_tieu: 0,
@@ -1102,15 +1095,14 @@ export default {
                             <tr style="border: none;">
                                 <td style="border: none; width: 50%;">
                                     <div><strong>Họ và tên:</strong> <span style="font-size: 14px; font-weight: bold; color: #0f766e;">${khach.ho_ten}</span> (${khach.id})</div>
-                                    <div><strong>Số điện thoại:</strong> ${khach.sdt}</div>
-                                    <div><strong>Email:</strong> ${khach.email}</div>
-                                    <div><strong>Số CCCD/Hộ chiếu:</strong> <span style="font-family: monospace;">${khach.cccd}</span></div>
+                                    <div><strong>Số điện thoại:</strong> ${khach.sdt || 'Chưa cập nhật'}</div>
+                                    <div><strong>Email:</strong> ${khach.email || 'Chưa cập nhật'}</div>
                                 </td>
                                 <td style="border: none; width: 50%;">
                                     <div><strong>Phân hạng thành viên:</strong> <span class="badge">${khach.tier_code} - ${khach.hang_tv}</span></div>
                                     <div><strong>Số tour đã đi:</strong> <strong>${khach.da_di} tour</strong></div>
                                     <div><strong>Tổng chi tiêu cước:</strong> <span style="font-size: 14px; font-weight: bold; color: #0f766e;">${khach.tong_chi_tieu}</span></div>
-                                    <div><strong>Địa chỉ:</strong> ${khach.dia_chi || 'TP. Đà Nẵng'}</div>
+                                    <div><strong>Địa chỉ:</strong> ${khach.dia_chi || 'Chưa cập nhật'}</div>
                                 </td>
                             </tr>
                         </table>
