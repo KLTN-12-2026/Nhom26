@@ -16,6 +16,7 @@ use App\Http\Controllers\DiaDiemController;
 use App\Http\Controllers\DanhMucDiaDiemController;
 use App\Http\Controllers\CauHinhHeThongController;
 use App\Http\Controllers\PhanQuyenController;
+use App\Http\Controllers\DoiTacDiaDiemController;
 
 /*
 |--------------------------------------------------------------------------
@@ -207,4 +208,12 @@ Route::prefix('admin')->group(function () {
     });
 
 
+});
+
+Route::prefix('doi-tac')->middleware('checkLogin')->group(function () {
+    Route::prefix('de-xuat-dia-diem')->group(function () {
+        Route::get('/get-data', [DoiTacDiaDiemController::class, 'getDeXuatDiaDiemData']);
+        Route::post('/store', [DoiTacDiaDiemController::class, 'storeDeXuatDiaDiem']);
+        Route::post('/delete', [DoiTacDiaDiemController::class, 'destroyDeXuatDiaDiem']);
+    });
 });
